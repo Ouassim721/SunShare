@@ -1,0 +1,10 @@
+{
+  "etats": 2160,
+  "etats_observes": 610,
+  "iterations_valeur": 166,
+  "iterations_politique": 7,
+  "accord_vi_pi": 1.0,
+  "accord_ql_pd": 0.3944239525278662,
+  "ql_quasi_optimal": 0.9368531050955414,
+  "episodes": 40000
+}
