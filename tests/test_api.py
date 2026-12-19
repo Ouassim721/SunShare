@@ -46,7 +46,7 @@ def test_every_act_runs_from_start_to_end(act):
         with client.websocket_connect("/ws") as ws:
             send(ws, "panels", names=["market", "messages"])
             send(
-                ws, "start", configuration=variant["configuration"], scenario=STORY["scenario"], seed=STORY["seed"],
+                ws, "start", configuration=variant["configuration"], scenario=act.get("scenario", STORY["scenario"]), seed=STORY["seed"],
                 reference=act["reference"], overrides=variant.get("overrides", {}),
             )  # fmt: skip
             assert receive(ws, "init")["configuration"]["code"] == variant["configuration"]

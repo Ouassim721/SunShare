@@ -16,6 +16,7 @@ elle choisit quoi faire de cette énergie, même si personne ne lui demande rien
 
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING
 
 from sunshare.agents.base import Beliefs, EnergyAgent, StepContext, StorageDecision
@@ -194,8 +195,9 @@ class HouseAgent(EnergyAgent):
         buys = [t for t in self.model.trades if t.buyer == self.id and t.delivered_kwh > 0.005]
         if sales:
             best = max(sales, key=lambda t: t.kwh)
+            others = len(sales) - 1
             names = self.model.label_of(best.buyer) + (
-                f" et {len(sales) - 1} autre(s)" if len(sales) > 1 else ""
+                f" et {others} autre{'s' if others > 1 else ''}" if others else ""
             )
             total = sum(t.delivered_kwh for t in sales)
             verb = "Je donne" if best.kind == "don" else "Je vends"
@@ -230,8 +232,10 @@ class HouseAgent(EnergyAgent):
             parts.append(f"il me manque {self.flows.unserved:.2f} kWh, je garde l'essentiel")
         moved = next((t for t in self.tasks if t.plan and t.reason != "habitude"), None)
         if moved:
-            parts.append(f"{moved.label} prévue à {self.model.clock.label(moved.plan[0])} ({moved.reason})")
+            parts.append(
+                f"prochain appareil : {moved.label} à {self.model.clock.label(moved.plan[0])} ({moved.reason})"
+            )
         if not parts:
             return "Je suis à l'équilibre : ma production couvre ma consommation."
-        text = " ; ".join(parts)
+        text = re.sub(r"(?<=\d)\.(?=\d)", ",", " ; ".join(parts))  # virgule décimale
         return text[0].upper() + text[1:] + "."

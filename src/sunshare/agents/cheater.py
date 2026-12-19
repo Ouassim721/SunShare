@@ -34,7 +34,8 @@ class CheaterAgent(HouseAgent):
         return ctx.buyback if self.position.phantom > 0 else super().selling_price(ctx)
 
     def on_marche_accept_proposal(self, message: ACLMessage) -> list[ACLMessage]:
-        if self.cheat_kind != "faux_surplus" or "trades" not in message.content:
+        bluffing = self.cheat_kind == "faux_surplus" and self.position.phantom > 0
+        if not bluffing or "trades" not in message.content:
             return super().on_marche_accept_proposal(message)  # s'engage... sans intention de livrer
         return [  # le prix a déjà chuté : il se rétracte
             self.message(Performative.CANCEL, buyer, Ontology.MARKET, {"trade": number})

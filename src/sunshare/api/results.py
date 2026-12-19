@@ -139,7 +139,6 @@ BILAN = [
     ("facture_moyenne_dh_j", "Facture moyenne d'un foyer", "DH/j", 2),
     ("effort_modeste_pct", "Part du revenu des foyers modestes", "%", 2),
     ("co2_kg_j", "CO₂ du quartier", "kg/j", 0),
-    ("donnees_brutes_ko", "Données privées partagées", "Ko/j", 0),
 ]
 # fmt: on
 
@@ -172,6 +171,12 @@ def bilan(scenario: str = "histoire_soutenance", seed: int = 1) -> dict:
         }
         for key, label, unit, digits in BILAN
     ]
+    # Dernière ligne : la même question un soir de blackout (scénario dédié).
+    vital = {c: summarize(simulate(c, "blackout_soir"))["vital_servi_pct"] for c in columns}
+    label = "Besoins vitaux servis pendant un blackout de 6 h"
+    rows.append(
+        {"label": label, "unit": "%", "digits": 0, **{c: round(float(v), 1) for c, v in vital.items()}}
+    )
     return {"scenario": scenario, "seed": seed, "rows": rows}
 
 

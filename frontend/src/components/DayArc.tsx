@@ -1,0 +1,62 @@
+import { COLOR, fr, hourLabel, PERIOD } from "../theme";
+import type { Description, State } from "../types";
+
+const W = 230;
+const H = 46;
+
+/** Bandeau de la journée : soleil sur son arc, horloge, météo et tarif. Cliquer sur l'arc change l'heure. */
+export function DayArc({ description, state, onGoto }: { description: Description; state: State | null; onGoto: (hour: number) => void }) {
+  const step = state?.step ?? 0;
+  const { sunrise, sunset, steps } = description;
+  const isDay = step >= sunrise && step <= sunset;
+  const toX = (s: number) => 8 + ((W - 16) * s) / (steps - 1);
+  const height = (s: number) => {
+    const p = (s - sunrise) / Math.max(1, sunset - sunrise);
+    return H - 10 - Math.sin(Math.PI * Math.min(1, Math.max(0, p))) * (H - 20);
+  };
+  const arc = Array.from({ length: 41 }, (_, i) => sunrise + ((sunset - sunrise) * i) / 40);
+  const path = arc.map((s, i) => `${i ? "L" : "M"}${toX(s).toFixed(1)} ${height(s).toFixed(1)}`).join("");
+  const cloud = description.cloud[step] ?? 0;
+  return (
+    <div className="day">
+      <div className="clock" aria-live="off">{hourLabel(state?.label ?? description.labels[0])}</div>
+      <svg width={W} height={H} role="img" aria-label="Position du soleil ; cliquez pour changer d'heure" className="arc"
+        onClick={(e) => {
+          const box = e.currentTarget.getBoundingClientRect();
+          const s = Math.round(((e.clientX - box.left - 8) / (W - 16)) * (steps - 1));
+          const [h, m] = description.labels[Math.min(steps - 1, Math.max(0, s))].split(":").map(Number);
+          onGoto(h + m / 60);
+        }}>
+        <line x1={8} x2={W - 8} y1={H - 10} y2={H - 10} stroke="#d7d7d3" />
+        <path d={path} fill="none" stroke="#e3cf93" strokeWidth={1.5} />
+        {isDay ? (
+          <circle cx={toX(step)} cy={height(step)} r={7} fill={COLOR.solar} stroke="#ffffff" strokeWidth={2} />
+        ) : (
+          <circle cx={toX(step)} cy={H - 10} r={5} fill="#ffffff" stroke={COLOR.muted} strokeWidth={1.8} />
+        )}
+      </svg>
+      <div className="weather">
+        <WeatherIcon cloud={cloud} night={!isDay} />
+        <span>{fr(description.temp[step] ?? 0, 0)} °C</span>
+      </div>
+      <div className="tariff">
+        <span>{PERIOD[state?.period ?? description.periods[0]]}</span>
+        <b>{fr(description.retail[step] ?? 0, 2)} DH/kWh</b>
+      </div>
+    </div>
+  );
+}
+
+function WeatherIcon({ cloud, night }: { cloud: number; night: boolean }) {
+  const cloudy = cloud > 0.25;
+  return (
+    <svg width={30} height={24} viewBox="0 0 30 24" aria-label={cloudy ? "nuageux" : night ? "nuit claire" : "ensoleillé"} role="img">
+      {night ? (
+        <path d="M17 4a7.5 7.5 0 1 0 5 12.5A8.5 8.5 0 0 1 17 4z" fill="none" stroke={COLOR.muted} strokeWidth={1.6} />
+      ) : (
+        <circle cx={cloudy ? 18 : 15} cy={cloudy ? 9 : 12} r={5.5} fill={COLOR.solar} />
+      )}
+      {cloudy && <path d="M8 20h13a4 4 0 0 0 .5-8 6 6 0 0 0-11.5-1.4A4.8 4.8 0 0 0 8 20z" fill="#ffffff" stroke={COLOR.muted} strokeWidth={1.6} />}
+    </svg>
+  );
+}

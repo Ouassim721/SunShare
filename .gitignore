@@ -18,3 +18,6 @@ logs/
 # Secrets
 .env
 *.pem
+
+# Démo hors ligne (fabriquée par `make replay`)
+demo_hors_ligne.html

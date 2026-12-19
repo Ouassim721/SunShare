@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from sunshare.communication.acl import Ontology, Performative
 from sunshare.core.engine import NeighborhoodEngine
 from sunshare.metrics.fairness import live_effort
 
@@ -78,6 +79,7 @@ def snapshot(model: NeighborhoodEngine) -> dict:
             "pv": round(f.pv / dt, 2),
             "load": round(f.load / dt, 2),
             "import": round(f.grid_import / dt, 2),
+            "export": round(f.grid_export / dt, 2),
             "lost": round(f.curtailed / dt, 2),
             "net": round((f.pv - f.load) / dt, 2),
             "charging": round((f.charge - f.discharge) / dt, 2),
@@ -133,6 +135,7 @@ def snapshot(model: NeighborhoodEngine) -> dict:
             "cfp": model.transformer_agent.cfp_count,
             "moved_kwh": round(model.flexibility_kwh, 1),
         },
+        "bubbles": _bubbles(model, t),
         "events": model.events.since(t),
         "messages_now": int(rec.messages[t]),
     }
@@ -162,6 +165,19 @@ def _flows(model: NeighborhoodEngine) -> list[dict]:
         if kw > FLOW_MIN_KW
     ]
     return sorted(flows, key=lambda f: -f["kw"])
+
+
+def _bubbles(model: NeighborhoodEngine, t: int) -> dict[str, str]:
+    """Négociation de flexibilité en cours (P3) : dernier performatif envoyé par chaque agent."""
+    bubbles: dict[str, str] = {}
+    for message in reversed(model.bus.history):
+        if message.step < t:
+            break
+        if message.ontology == Ontology.FLEXIBILITY and message.performative != Performative.INFORM:
+            bubbles.setdefault(message.sender, str(message.performative))
+    if "transformateur" in bubbles:
+        bubbles["transformateur"] = "CFP"
+    return bubbles
 
 
 def _forecast(model: NeighborhoodEngine, t: int) -> list[float]:

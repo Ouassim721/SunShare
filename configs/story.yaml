@@ -1,6 +1,6 @@
 # Mode « Histoire » : la démo de soutenance en 8 actes (§10.4).
 # Chaque acte : une configuration, une référence (pointillés), des moments clés, une phrase « problème » et une
-# phrase « solution ». `focus` désigne le graphique mis en évidence, `kpi` les compteurs entourés.
+# phrase « solution » (`labels` change leurs étiquettes). `focus` désigne le graphique mis en évidence, `kpi` les compteurs entourés.
 scenario: histoire_soutenance
 seed: 1
 acts:
@@ -8,9 +8,10 @@ acts:
     title: "Le quartier aujourd'hui"
     configuration: C1
     reference: C0
-    problem: "À midi, le soleil produit trop : la loi plafonne l'injection à 20 % et le surplus est perdu."
-    solution: "Le soir, tout le monde achète au réseau en même temps : c'est la « courbe du canard »."
-    watch: "Le compteur « Énergie perdue » qui monte à midi, puis la bosse du soir."
+    labels: ["À midi", "Le soir"]
+    problem: "Le soleil produit trop : la loi plafonne l'injection à 20 % et le surplus est perdu."
+    solution: "Tout le monde achète au réseau en même temps : c'est la « courbe du canard »."
+    watch: "Le compteur « Soleil perdu » qui monte à midi, puis la bosse du soir."
     problems: [P1, P2]
     focus: duck
     kpi: [lost, self]
@@ -22,8 +23,9 @@ acts:
     title: "On partage"
     configuration: C4
     reference: C1
-    problem: "Les voisins échangent leur soleil (flux verts) et l'énergie perdue est divisée par plus de deux."
-    solution: "Mais à 22 h, au tarif réduit, toutes les voitures et les batteries se branchent : surcharge !"
+    labels: ["Solution", "Nouveau problème"]
+    problem: "Les voisins échangent leur soleil (flux verts) : l'énergie perdue est divisée par deux."
+    solution: "À 22 h, au tarif réduit, voitures et batteries se branchent toutes ensemble : surcharge !"
     watch: "Les flux verts à midi, puis la jauge du transformateur à 22 h."
     problems: [P1, P3]
     focus: transformer
@@ -52,8 +54,9 @@ acts:
     title: "Personne n'est laissé de côté"
     configuration: C6
     reference: C5
+    scenario: quartier_inegal      # 40 % de foyers modestes sans panneaux : le cas étudié pour P4
     problem: "Le marché profite surtout à ceux qui ont des panneaux : l'inégalité augmente."
-    solution: "Dons, prix social et batterie commune (flux violets) : la part du revenu des foyers modestes baisse."
+    solution: "Dons, prix social et batterie commune (flux violets) : l'effort des foyers modestes est divisé par deux."
     watch: "Les barres par catégorie de revenu et l'indice de Gini, comparés au repère sans solidarité."
     problems: [P4]
     focus: bills
