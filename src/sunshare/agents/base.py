@@ -155,7 +155,6 @@ class EnergyAgent(SunAgent):
         self.on_sale_kwh = 0.0  # stock encore disponible pendant une négociation bilatérale
         self.ask_price = 0.0  # prix minimal pendant cette négociation
         self.island: IslandState | None = None  # rempli seulement pendant un blackout
-        self.explanation = ""
 
     def begin_step(self) -> None:
         """Oublie les négociations du pas précédent."""

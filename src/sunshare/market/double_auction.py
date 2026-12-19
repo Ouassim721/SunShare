@@ -88,10 +88,14 @@ def pair_neighbours(
     if distance is not None:
         pairs.sort(key=lambda pair: distance(*pair))
     trades = []
+    left = min(sum(sellers.values()), sum(buyers.values()))
     for seller, buyer in pairs:
+        if left <= EPSILON:
+            break  # tout est servi : inutile de parcourir les paires éloignées
         kwh = min(remaining_sale[seller], remaining_buy[buyer])
         if kwh > EPSILON:
             trades.append(Trade(seller, buyer, kwh, price, kind))
             remaining_sale[seller] -= kwh
             remaining_buy[buyer] -= kwh
+            left -= kwh
     return trades

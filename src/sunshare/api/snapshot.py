@@ -292,7 +292,7 @@ def house_card(model: NeighborhoodEngine, agent_id: str) -> dict | None:
         "bought_kwh": round(sum(x.kwh for x in trades if x.buyer == agent_id), 1),
         "bill": round(house.ledger.bill, 2),
         "reputation": round(model.trust.score(house.id), 2),
-        "explanation": house.explanation,
+        "explanation": house.explain(model.ctx) if model.t else "",
         "messages": message_view(model, agent_id, 14),
     }
 

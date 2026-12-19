@@ -156,6 +156,7 @@ class NeighborhoodEngine(mesa.Model):
             if agent:
                 self.bus.register(agent.id, agent.handle)
         self._positions = {s.id: (s.column, s.row) for s in self.specs}
+        self._distances: dict[tuple[str, str], float] = {}  # calculées une seule fois
 
     def _choose_cheaters(self) -> dict[str, str]:
         """Désigne les maisons malveillantes (P6) parmi celles qui ont des panneaux."""
@@ -362,6 +363,12 @@ class NeighborhoodEngine(mesa.Model):
 
     def distance(self, a: str, b: str) -> float:
         """Distance sur le plan ; changer de rue coûte plus cher (flux plus courts à l'écran)."""
+        known = self._distances.get((a, b))
+        if known is None:
+            known = self._distances[a, b] = self._street_distance(a, b)
+        return known
+
+    def _street_distance(self, a: str, b: str) -> float:
         center = (
             self.settings.neighborhood.columns / 2,
             len(self.specs) / self.settings.neighborhood.columns / 2,

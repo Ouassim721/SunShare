@@ -91,7 +91,6 @@ class HouseAgent(EnergyAgent):
                 self.comfort_failures += 1  # eau froide, voiture non chargée...
                 task.done_steps = task.steps_needed  # abandon : l'usage n'a plus de sens
         self.tasks = [t for t in self.tasks if not t.finished]
-        self.explanation = self.explain(ctx)
 
     # ------------------------------------------------------------------ 2. Marché (P1)
 

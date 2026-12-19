@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from sunshare.agents.base import StepContext, SunAgent
 from sunshare.communication.acl import ACLMessage, Ontology, Performative
+from sunshare.market.double_auction import pair_neighbours
 from sunshare.market.orders import EPSILON, Trade
 from sunshare.solidarity.community_battery_policy import battery_support_kwh, learn_priority_need
 from sunshare.solidarity.donation import donation_kwh
@@ -90,23 +91,33 @@ class SolidarityDesk(SunAgent):
             self.model.bus.send(agent.message(Performative.PROPOSE, self.id, Ontology.SOLIDARITY, content))
 
     def _allocate(self) -> list[Trade]:
-        """Sert les besoins : dons d'abord, puis prix social, puis batterie ; au prorata des besoins."""
+        """Sert les besoins : dons d'abord, puis prix social, puis batterie ; au prorata des besoins.
+
+        Chaque mécanisme est traité comme un pot commun : les offres y sont versées dans l'ordre, puis
+        réparties. On évite ainsi un engagement par couple (donateur, foyer) : moins de messages (P9).
+        """
         trades: list[Trade] = []
         agents = self.model.energy_agents
-        order = {"don": 0, "social": 1, "batterie_solidaire": 2}
-        for seller, kind, kwh, price in sorted(self.offers, key=lambda o: order[o[1]]):
+        for tool in ("don", "social", "batterie_solidaire"):
+            offers = [(seller, kwh, price) for seller, kind, kwh, price in self.offers if kind == tool]
             total = sum(self.needs.values())
-            given = min(kwh, total)
-            if given > EPSILON:
-                for buyer, need in list(self.needs.items()):
-                    part = given * need / total
-                    if part > EPSILON:
-                        trades.append(Trade(seller, buyer, part, price, kind))
-                        self.needs[buyer] -= part
-                        agents[buyer].position.deficit -= part
-                        self._reserve(agents[seller], part)
-            if kind == "don" and kwh - given > EPSILON:
-                trades += self._store_donation(seller, kwh - given)
+            given = min(sum(kwh for _, kwh, _ in offers), total)
+            left, givers = given, {}
+            for seller, kwh, _ in offers:
+                part = min(kwh, left)
+                left -= part
+                if part > EPSILON:
+                    givers[seller] = part
+                    self._reserve(agents[seller], part)
+                if tool == "don" and kwh - part > EPSILON:
+                    trades += self._store_donation(seller, kwh - part)
+            if given <= EPSILON:
+                continue
+            receivers = {buyer: given * need / total for buyer, need in self.needs.items() if need > 0}
+            for buyer, part in receivers.items():
+                self.needs[buyer] -= part
+                agents[buyer].position.deficit -= part
+            trades += pair_neighbours(givers, receivers, offers[0][2], self.model.distance, tool)
         return trades
 
     def _store_donation(self, seller: str, kwh: float) -> list[Trade]:
