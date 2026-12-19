@@ -1,0 +1,20 @@
+# Environnements
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# Données brutes (téléchargées par `make data`)
+data/raw/
+# Les petits fichiers dérivés de data/processed sont versionnés (ADR-003) : la démo doit tourner hors ligne.
+# Sorties lourdes
+experiments/results/**/raw/
+ray_results/
+frontend/dist/
+logs/
+*.log
+# Secrets
+.env
+*.pem

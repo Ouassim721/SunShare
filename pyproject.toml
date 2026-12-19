@@ -1,0 +1,52 @@
+[project]
+name = "sunshare"
+version = "1.0.0"
+description = "SunShare : un quartier solaire intelligent, simulé par des maisons-agents (IA distribuée)."
+requires-python = ">=3.11"
+authors = [{ name = "Ouassim Derja" }, { name = "Badreddine Benhila" }]
+# Dépendances du moteur et de l'API : suffisantes pour lancer la démo.
+dependencies = [
+  "mesa>=3.0",
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "pvlib>=0.11",
+  "scipy>=1.11",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "websockets>=12",
+]
+
+[project.optional-dependencies]
+# Agents SPADE sur XMPP (cours SMA, TP)
+spade = ["spade>=4.0"]
+# Apprentissage et expériences distribuées (cours Architectures)
+ml = ["ray[default,tune]>=2.9", "scikit-learn>=1.4", "lightgbm>=4.0", "torch>=2.2", "matplotlib>=3.8"]
+# Outils de développement et de rapports
+dev = ["pytest>=8", "pytest-xdist>=3.5", "ruff>=0.4", "httpx>=0.27", "typst>=0.11", "jinja2>=3.1", "markdown-it-py>=3.0", "playwright>=1.44"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests", "tools"]
+extend-exclude = ["cours", "frontend", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+  "spade: tests qui démarrent de vrais agents SPADE sur XMPP",
+  "slow: tests longs (apprentissage, Ray)",
+]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
