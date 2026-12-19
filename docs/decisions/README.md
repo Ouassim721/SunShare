@@ -1,0 +1,20 @@
+# Décisions d'architecture (ADR)
+
+| N° | Décision |
+|---|---|
+| [ADR-001](ADR-001-python-311-dans-venv-rien-d-installe.md) | Python 3.11 dans .venv, rien d'installé sur la machine |
+| [ADR-002](ADR-002-un-moteur-mesa-deux-transports-interchangeables.md) | Un moteur Mesa, deux transports interchangeables |
+| [ADR-003](ADR-003-les-donnees-preparees-sont-versionnees.md) | Les données préparées sont versionnées |
+| [ADR-004](ADR-004-une-journee-va-de-7-h-a.md) | Une journée va de 7 h à 7 h, par pas de 15 minutes |
+| [ADR-005](ADR-005-modele-de-la-loi-82-21-et.md) | Modèle de la loi 82-21 et des échanges entre voisins |
+| [ADR-006](ADR-006-le-meme-tarif-horaire-pour-toutes-les.md) | Le même tarif horaire pour toutes les configurations |
+| [ADR-007](ADR-007-l-enchere-double-comme-marche-par-defaut.md) | L'enchère double comme marché par défaut |
+| [ADR-008](ADR-008-l-optimiseur-central-en-deux-etapes.md) | L'optimiseur central en deux étapes |
+| [ADR-009](ADR-009-mesurer-l-equite-par-le-taux-d.md) | Mesurer l'équité par le taux d'effort, pas par la facture brute |
+| [ADR-010](ADR-010-un-petit-reseau-numpy-pour-la-prevision.md) | Un petit réseau numpy pour la prévision fédérée |
+| [ADR-011](ADR-011-un-mdp-a-decision-horaire-sans-unite.md) | Un MDP à décision horaire, sans unité |
+| [ADR-012](ADR-012-xmpp-prosody-dans-docker-sinon-un.md) | XMPP : Prosody dans Docker, sinon un serveur embarqué |
+| [ADR-013](ADR-013-dessiner-les-flux-comme-un-plan-de.md) | Dessiner les flux comme un plan de métro |
+| [ADR-014](ADR-014-le-mode-histoire-rejoue-la-meme-journee.md) | Le mode Histoire rejoue la même journée |
+| [ADR-015](ADR-015-les-rapports-sont-generes-jamais-saisis.md) | Les rapports sont générés, jamais saisis |
+| [ADR-016](ADR-016-les-dons-sont-regroupes-par-seance.md) | Les dons sont regroupés par séance |
