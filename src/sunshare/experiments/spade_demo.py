@@ -15,7 +15,6 @@ import time
 from sunshare.communication.spade_bus import SpadeBus
 from sunshare.core.config import RESULTS_DIR, load_settings
 from sunshare.core.engine import NeighborhoodEngine
-from sunshare.core.seeds import rng_for
 
 START_STEP = 20  # midi : le moment où il y a du soleil à partager
 

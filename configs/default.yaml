@@ -129,6 +129,7 @@ humans:
   adhesion: 0.0                   # part des recommandations réellement suivies
   reaction_delay_steps: 4         # [HYP] 1 h de retard de réaction
   forget_probability: 0.15        # [HYP] oubli d'un appareil relancé plus tard
+  player: null                    # maison pilotée par une personne réelle (Défiez l'IA)
 
 forecasting:
   method: naif                    # naif | federe | parfait

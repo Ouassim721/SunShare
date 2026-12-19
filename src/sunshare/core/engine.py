@@ -28,6 +28,7 @@ from sunshare.agents.critical_load import CriticalLoadAgent
 from sunshare.agents.grid_agent import GridAgent
 from sunshare.agents.house import HouseAgent
 from sunshare.agents.human_household import HumanHouseholdAgent
+from sunshare.agents.human_player import HumanPlayerAgent
 from sunshare.agents.market_agent import MarketAgent
 from sunshare.agents.smart_meter import SmartMeterAgent
 from sunshare.agents.transformer_agent import TransformerAgent
@@ -165,6 +166,8 @@ class NeighborhoodEngine(mesa.Model):
 
     def _make_building(self, index: int, spec: BuildingSpec) -> HouseAgent:
         """Choisit la bonne classe d'agent pour un bâtiment."""
+        if spec.id == self.settings.humans.player:
+            return HumanPlayerAgent(self, spec, index)
         if spec.id in self.cheaters:
             return CheaterAgent(self, spec, index, self.cheaters[spec.id])
         if spec.kind in ("sante", "pompe"):

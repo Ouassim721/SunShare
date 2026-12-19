@@ -1,0 +1,198 @@
+"""Serveur web de SunShare : API REST + WebSocket (F14).
+
+    python -m sunshare.api.server            ->  http://localhost:8000
+
+- REST      : contenus fixes (actes, chaîne des problèmes, résultats fédérés, carte de politique...) ;
+- WebSocket : une simulation par navigateur connecté. L'interface envoie des commandes (jouer, pause,
+  aller à 13 h, couper le réseau...) et reçoit l'état du quartier à chaque pas.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import contextlib
+import json
+
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+
+from sunshare.api import results
+from sunshare.api.game import Game
+from sunshare.api.session import PANELS, Session
+from sunshare.core.config import ROOT
+
+DIST = ROOT / "frontend" / "dist"
+MAX_STEPS_PER_SECOND = 8.0
+
+app = FastAPI(title="SunShare", description="Quartier solaire intelligent — API de démonstration")
+app.get("/api/story")(results.story)
+app.get("/api/catalogue")(results.catalogue)
+app.get("/api/federated")(results.federated)
+app.get("/api/policy")(results.policy_map)
+
+
+@app.get("/api/chain")
+def get_chain() -> list[dict]:
+    return results.problem_chain()
+
+
+@app.get("/api/bilan")
+def get_bilan() -> dict:
+    return results.bilan()
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+class Player:
+    """Lecteur : exécute les commandes d'un navigateur et diffuse les pas au bon rythme."""
+
+    def __init__(self, socket: WebSocket) -> None:
+        self.socket = socket
+        self.session = Session()
+        self.game: Game | None = None
+        self.speed = 4.0  # pas par seconde (4 = une heure simulée par seconde)
+        self.task: asyncio.Task | None = None
+
+    async def send(self, data: dict) -> None:
+        await self.socket.send_text(json.dumps(data, ensure_ascii=False, default=float))
+
+    async def send_state(self) -> None:
+        """Renvoie l'état affiché puis signale l'arrêt de la lecture."""
+        await self.send(self.session.view())
+        await self.send({"type": "paused", "finished": self.session.finished})
+
+    # --- Lecture ---------------------------------------------------------------------------------------
+
+    async def play(self, steps: int | None = None) -> None:
+        """Lance la lecture, pour toute la journée ou pour `steps` pas (jeu)."""
+        await self.stop()
+        self.task = asyncio.create_task(self._loop(steps))
+
+    async def stop(self) -> None:
+        if self.task:
+            self.task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await self.task
+            self.task = None
+
+    async def _loop(self, steps: int | None) -> None:
+        played = 0
+        while not self.session.finished and (steps is None or played < steps):
+            await self.send(self.session.step())
+            played += 1
+            await asyncio.sleep(1 / self.speed)
+        if self.game and self.session.finished:
+            await self.send(self.game.result())
+        await self.send({"type": "paused", "finished": self.session.finished})
+
+    # --- Commandes ---------------------------------------------------------------------------------------
+
+    async def handle(self, command: dict) -> None:
+        """Aiguille une commande de l'interface vers la méthode `do_<nom>`."""
+        action = getattr(self, f"do_{command.pop('cmd', '')}", None)
+        if action is None:
+            await self.send({"type": "error", "text": "Commande inconnue"})
+            return
+        try:
+            await action(**command)
+        except (TypeError, ValueError, KeyError, AttributeError, FileNotFoundError) as error:
+            await self.send({"type": "error", "text": f"Commande refusée : {error}"})
+
+    async def do_start(self, **request) -> None:
+        await self.stop()
+        self.game, self.session.selected = None, None
+        await self.send(await asyncio.to_thread(self.session.start, **request))
+        self.session.advance()
+        await self.send_state()
+
+    async def do_play(self) -> None:
+        await self.play()
+
+    async def do_pause(self) -> None:
+        await self.stop()
+        await self.send({"type": "paused", "finished": self.session.finished})
+
+    async def do_step(self) -> None:
+        await self.stop()
+        if not self.session.finished:
+            self.session.advance()
+        await self.send_state()
+
+    async def do_speed(self, value: float) -> None:
+        self.speed = min(MAX_STEPS_PER_SECOND, max(1 / 60, float(value)))
+
+    async def do_goto(self, hour: float | None = None, event: str | None = None) -> None:
+        await self.stop()
+        await asyncio.to_thread(self.session.goto, hour, event)
+        await self.send_state()
+
+    async def do_adjust(self, overrides: dict) -> None:
+        await self.stop()
+        await self.send(await asyncio.to_thread(self.session.adjust, overrides))
+        await self.send_state()
+
+    async def do_intervene(self, action: str, value: float | None = None) -> None:
+        self.session.intervene(action, value)
+
+    async def do_select(self, house: str | None = None) -> None:
+        self.session.selected = house
+        await self._refresh()
+
+    async def do_panels(self, names: list[str]) -> None:
+        self.session.panels = PANELS & set(names)
+        await self._refresh()
+
+    async def _refresh(self) -> None:
+        if self.session.model and self.session.model.t > 0:
+            await self.send(self.session.view())
+
+    async def do_game(self) -> None:
+        await self.stop()
+        self.game = await asyncio.to_thread(Game, self.session)
+        await self.send(self.game.init)
+        await self.send(self.game.briefing())
+
+    async def do_game_plan(self, starts: dict[str, int]) -> None:
+        self.game.plan({name: int(step) for name, step in starts.items()})
+
+    async def do_game_action(self, action: str) -> None:
+        await self.play(self.game.decide(action))
+
+
+@app.websocket("/ws")
+async def websocket(socket: WebSocket) -> None:
+    """Une connexion = un lecteur indépendant."""
+    await socket.accept()
+    player = Player(socket)
+    with contextlib.suppress(WebSocketDisconnect):
+        while True:
+            await player.handle(json.loads(await socket.receive_text()))
+    await player.stop()
+
+
+if DIST.exists():
+    app.mount("/", StaticFiles(directory=DIST, html=True), name="interface")
+else:
+
+    @app.get("/", response_class=HTMLResponse)
+    def missing_interface() -> str:
+        return "<h1>SunShare</h1><p>Interface non construite : lancez <code>make setup</code>.</p>"
+
+
+def main() -> None:
+    import uvicorn
+
+    parser = argparse.ArgumentParser(description="Serveur de démonstration SunShare")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--host", default="127.0.0.1")
+    args = parser.parse_args()
+    uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
+
+
+if __name__ == "__main__":
+    main()

@@ -185,6 +185,7 @@ class HumansCfg(Section):
     adhesion: float
     reaction_delay_steps: int
     forget_probability: float
+    player: str | None
 
 
 class ForecastingCfg(Section):
