@@ -1,0 +1,22 @@
+# ============================================================================
+# Tarifs et règles. Sources détaillées et liens : docs/sources.md
+# ============================================================================
+tariff:
+  name: maroc_82_21
+  # ONEE, usage domestique, tranche 101-200 kWh/mois : 1,0732 DH/kWh TTC.
+  base_dh_per_kwh: 1.0732
+  # [HYP] Signal horaire : rapports de prix du tarif moyenne tension ONEE
+  # (heures creuses 0,74 ; pleines 1,01 ; pointe 1,42 DH/kWh — Challenge.ma), appliqués au tarif domestique.
+  off_peak_ratio: 0.733
+  peak_ratio: 1.406
+  off_peak_hours: [22.0, 7.0]     # « tarif réduit à 22 h »
+  peak_hours: [18.0, 22.0]
+  # ANRE, décision n° 04/26 (mars 2026 - février 2027), fixée pour MT/HT/THT seulement.
+  # [HYP] On l'applique à la basse tension, dont le tarif n'est pas encore publié (décembre 2026).
+  buyback_peak: 0.21
+  buyback_off_peak: 0.18
+  # Loi 82-21 : excédent injecté limité à 20 % de la production annuelle.
+  export_cap_share: 0.20
+environment:
+  # Intensité carbone du réseau marocain en 2025 : ~565 gCO2eq/kWh (LowCarbonPower ; fourchette 530-600).
+  grid_kgco2_per_kwh: 0.565

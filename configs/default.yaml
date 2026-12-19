@@ -1,0 +1,164 @@
+# ============================================================================
+# SunShare — paramètres par défaut.
+# Règle du projet (§0.6) : toute valeur est soit SOURCÉE (voir docs/sources.md),
+# soit signalée comme [HYP] = hypothèse de simulation, modifiable ici.
+# Unités : kW = puissance, kWh = énergie, DH = dirham marocain.
+# ============================================================================
+simulation:
+  seed: 1
+  days: 1                 # nombre de journées simulées
+  step_minutes: 15        # un pas de négociation = 15 min
+  day_start_hour: 7       # une « journée » va de 7 h à 7 h : elle contient le soir ET la recharge de nuit
+  weekday_of_first_day: 1 # 0 = lundi ... 6 = dimanche (1 = mardi)
+
+site:
+  name: Safi
+  latitude: 32.30
+  longitude: -9.24
+  altitude_m: 19
+  utc_offset_h: 1         # heure légale du Maroc (UTC+1)
+  timezone: Etc/GMT-1
+
+weather:
+  season: ete             # ete | hiver | printemps | automne
+  sky: mixte              # clair | nuageux | mixte : quels jours de l'année type on tire au sort
+  temp_offset_c: 0.0      # [HYP] canicule éventuelle
+  cloud_noise: 0.15       # [HYP] variabilité rapide due aux nuages (entre deux heures)
+
+solar:
+  performance_loss: 0.14  # pertes système PVWatts (valeur par défaut pvlib/NREL)
+  inverter_efficiency: 0.96
+  gamma_pdc: -0.0035      # perte de rendement par °C, module cristallin courant
+  tilt_deg: 30            # [HYP] proche de la latitude
+  orientations: {sud: 180, sud_est: 140, sud_ouest: 220}
+
+loads:
+  activity_shift_minutes: 45      # [HYP] décalage d'horaires entre foyers (écart maximal)
+  ac_threshold_c: 24.0            # [HYP] température extérieure où la climatisation démarre
+  ac_full_c: 32.0                 # [HYP] température où elle tourne à pleine puissance
+  essential_share: 0.35           # [HYP] part « essentielle » de la charge (réfrigérateur, éclairage)
+  essential_cap_kw: 0.30          # [HYP] plafond de cette part pour un foyer
+  medical_fridge_kw: 0.10         # [HYP] réfrigérateur de médicaments déclaré
+
+appliances:
+  # power_kw x steps x 0,25 h = énergie. Fenêtres en heures ; une heure < 7 signifie « le lendemain ».
+  chauffe_eau_soir:  {power_kw: 1.5, steps: 8,  earliest: 7.0,  deadline: 19.0, habit_start: 17.0, interruptible: true}   # [HYP] eau chaude prête à 19 h
+  chauffe_eau_matin: {power_kw: 1.5, steps: 4,  earliest: 19.0, deadline: 7.0,  habit_start: 5.5,  interruptible: true}   # [HYP]
+  lave_linge:        {power_kw: 1.0, steps: 4,  earliest: 9.0,  deadline: 7.0,  habit_start: 19.5, interruptible: false}  # [HYP] terminé avant le réveil
+  voiture:           {power_kw: 3.7, steps: 10, earliest: 18.5, deadline: 7.0,  habit_start: 18.5, interruptible: true}   # [HYP] ~50 km/jour, prise domestique ; 80 % à 7 h
+  voiture_jour:      {power_kw: 3.7, steps: 10, earliest: 10.0, deadline: 7.0,  habit_start: 18.5, interruptible: true}   # [HYP] véhicule présent en journée
+  pompe_citerne:     {power_kw: 4.0, steps: 12, earliest: 7.0,  deadline: 7.0,  habit_start: 19.0, interruptible: true}   # [HYP] remplissage du château d'eau
+  washer_probability: 0.6         # [HYP] probabilité d'une lessive un jour donné
+  habit_jitter_minutes: 60        # [HYP] dispersion des habitudes humaines
+
+battery:
+  round_trip_efficiency: 0.85     # NREL ATB 2025 (valeur représentative, stockage résidentiel)
+  min_soc: 0.10                   # [HYP] on ne vide jamais complètement une batterie
+  initial_soc: 0.20               # [HYP]
+  power_per_kwh: 0.40             # NREL ATB 2024 : système type 5 kW / 12,5 kWh
+  pack_cost_usd_per_kwh: 283      # NREL ATB 2024, pack LFP résidentiel
+  usd_to_mad: 9.3                 # [HYP] taux de change arrondi
+  cycle_life: 6000                # [HYP] ordre de grandeur des fiches techniques LFP
+  # coût d'usure = 283 x 9,3 / 6000 = 0,44 DH par kWh déchargé
+
+community_battery:
+  enabled: false
+  capacity_kwh: 60                # [HYP]
+  power_kw: 24                    # [HYP]
+  island_reserve_soc: 0.30        # [HYP] réserve gardée pour un éventuel blackout
+
+transformer:
+  capacity_kw: 63                 # [HYP] puissance normalisée (63 kVA, cos phi = 1) pour une trentaine de bâtiments
+  alert_ratio: 0.85               # au-delà : l'agent transformateur anticipe une congestion
+  lookahead_h: 3.0                # il regarde 3 h devant lui
+  cfp_cooldown_steps: 1
+  congestion_coefficient: 1.5     # [HYP] DH/kWh par unité de dépassement du seuil
+
+market:
+  mechanism: aucun                # aucun (M0) | centralise (M1) | enchere (M2) | bilateral (M3) | consensus (M4)
+  bid_discount: 0.03              # [HYP] un acheteur veut payer un peu moins que le tarif du réseau
+  seller_margin: 0.10             # [HYP] marge demandée au-dessus du prix de rachat
+  neighbours: 6                   # voisins sollicités en négociation bilatérale
+  bilateral_rounds: 2
+  consensus_rounds: 12
+  consensus_step: 0.06
+
+flexibility:
+  strategy: habitude              # habitude | tarif (signal de prix naïf) | coordonne
+  inconvenience_dh_per_kwh: 0.05  # [HYP] dédommagement demandé pour décaler un appareil
+  delay_cost_dh_per_kwh_h: 0.01   # [HYP] + ce montant par heure de décalage
+
+storage:
+  policy: aucune                  # aucune | B0 | B1 | B2 | B3
+  grid_charge: false              # B1 : recharger sur le réseau quand le tarif est bas
+
+solidarity:
+  mechanism: aucun                # aucun | prix_social | don | batterie | complet
+  social_price_dh_per_kwh: 0.30   # [HYP]
+  social_quota: 0.15              # [HYP] part du surplus vendue au prix social
+  donation_share: 0.10            # [HYP] part du surplus donnée par une maison volontaire
+
+trust:
+  enabled: false
+  learning_rate: 0.30             # vitesse de mise à jour de la réputation
+  threshold: 0.60                 # en dessous : vendeur écarté
+  tolerance: 0.02                 # écart de livraison toléré (mesure)
+  exclusion_steps: 48             # 12 h d'exclusion, doublée à chaque récidive
+  penalty_factor: 0.5             # pénalité : 50 % du tarif par kWh non livré
+
+cheaters:
+  count: 0
+  kinds: [non_livraison, faux_surplus]
+  phantom_kw: 3.0                 # [HYP] puissance fantôme annoncée
+  start_hour: 9.0
+
+blackout:
+  islanding: false                # le quartier sait-il former un micro-réseau ? (C3 et C6)
+  start_hour: null                # ex. 19.0
+  duration_h: 6.0
+  day: 0
+  aggregator_fails: false         # le serveur central tombe en même temps
+  comfort_min_soc: 0.60           # en îlot, pas de confort si la batterie est sous ce niveau
+
+aggregator:
+  fail_hour: null                 # panne du serveur central (hors blackout)
+  overload_penalty: 20.0          # DH/kWh dans la programmation linéaire
+
+humans:
+  enabled: false
+  adhesion: 0.0                   # part des recommandations réellement suivies
+  reaction_delay_steps: 4         # [HYP] 1 h de retard de réaction
+  forget_probability: 0.15        # [HYP] oubli d'un appareil relancé plus tard
+
+forecasting:
+  method: naif                    # naif | federe | parfait
+  pv_error: 0.12                  # [HYP] erreur relative de la prévision météo
+
+network:
+  loss_probability: 0.0
+  latency_ms: 0.0
+
+rl:
+  alpha: 0.1                      # comme le TP
+  gamma: 0.9                      # comme le TP (par pas de décision d'UNE HEURE)
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  training_episodes: 40000        # épisodes de 48 h
+  soc_levels: 10
+  outage_probability: 0.001       # [HYP] risque de coupure par heure (~9 par an)
+  outage_penalty: 20.0            # [HYP] DH par kWh essentiel non couvert
+
+# Équipement et consommation par catégorie de foyer : [HYP], les modestes sont moins équipés.
+households:
+  modeste: {base_kwh_day: 4.0,  pv_probability: 0.10, pv_kwp: [1.0, 1.5], battery_probability: 0.00, battery_kwh: [0, 0],   ev_probability: 0.00, heater_probability: 0.35, ac_kw: 0.0, priority_probability: 0.80, monthly_income_dh: 4000}
+  moyen:   {base_kwh_day: 7.0,  pv_probability: 0.50, pv_kwp: [2.0, 3.5], battery_probability: 0.40, battery_kwh: [5, 7],   ev_probability: 0.30, heater_probability: 0.70, ac_kw: 0.8, priority_probability: 0.05, monthly_income_dh: 10000}
+  aise:    {base_kwh_day: 12.0, pv_probability: 0.85, pv_kwp: [4.0, 7.0], battery_probability: 0.85, battery_kwh: [8, 12],  ev_probability: 0.85, heater_probability: 0.90, ac_kw: 1.8, priority_probability: 0.00, monthly_income_dh: 25000}
+ev_home_daytime_probability: 0.25
+medical_fridge_probability: 0.15
+solidarity_volunteer_probability: 0.60
+
+services:
+  commerce: {base_kwh_day: 18.0, pv_kwp: 4.0, battery_kwh: 0}
+  ecole:    {base_kwh_day: 30.0, pv_kwp: 10.0, battery_kwh: 0}
+  sante:    {base_kwh_day: 28.0, pv_kwp: 5.0, battery_kwh: 0, vital_kw: 1.2}
+  pompe:    {base_kwh_day: 14.0, pv_kwp: 0.0, battery_kwh: 0, vital_kw: 0.6}

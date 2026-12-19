@@ -1,0 +1,3 @@
+scenario: {name: tricheurs, title: "Tricheurs", problems: [P6], summary: "10 % d'agents malveillants."}
+weather: {season: ete, sky: clair}
+cheaters: {count: 3}

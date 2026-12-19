@@ -1,0 +1,4 @@
+scenario: {name: quartier_inegal, title: "Quartier inégal", problems: [P4], summary: "40 % de foyers modestes sans équipement."}
+weather: {season: ete, sky: clair}
+households:
+  modeste: {pv_probability: 0.0, priority_probability: 1.0}

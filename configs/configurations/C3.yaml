@@ -1,0 +1,8 @@
+configuration: {code: C3, title: "Agrégateur centralisé", shows: "Référence d'efficacité, sans vie privée, fragile"}
+equipment: {pv: true, battery: true}
+storage: {policy: centralise}
+flexibility: {strategy: centralise}
+market: {mechanism: centralise}
+community_battery: {enabled: true}
+forecasting: {method: parfait}
+blackout: {islanding: true}

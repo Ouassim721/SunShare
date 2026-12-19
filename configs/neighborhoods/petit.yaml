@@ -1,0 +1,6 @@
+# Quartier de démonstration : 28 bâtiments, lisible à l'écran. Composition : [HYP].
+neighborhood:
+  name: petit
+  columns: 7
+  buildings: {maison: 23, commerce: 2, ecole: 1, sante: 1, pompe: 1}
+  income_shares: {modeste: 0.40, moyen: 0.35, aise: 0.25}

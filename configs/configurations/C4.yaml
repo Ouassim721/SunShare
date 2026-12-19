@@ -1,0 +1,5 @@
+configuration: {code: C4, title: "P2P naïf", shows: "Moins de gaspillage, mais effet rebond (P3)"}
+equipment: {pv: true, battery: true}
+storage: {policy: B1, grid_charge: true}
+flexibility: {strategy: tarif}
+market: {mechanism: enchere}

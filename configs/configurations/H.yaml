@@ -1,0 +1,7 @@
+configuration: {code: H, title: "Quartier humain", shows: "Comparaison humains et agents (P10)"}
+equipment: {pv: true, battery: true}
+storage: {policy: B2}
+flexibility: {strategy: coordonne}
+market: {mechanism: enchere}
+community_battery: {enabled: true}
+humans: {enabled: true, adhesion: 0.0}

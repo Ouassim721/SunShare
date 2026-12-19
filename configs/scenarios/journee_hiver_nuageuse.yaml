@@ -1,0 +1,2 @@
+scenario: {name: journee_hiver_nuageuse, title: "Journée d'hiver nuageuse", problems: [P2], summary: "Production faible et irrégulière."}
+weather: {season: hiver, sky: nuageux}

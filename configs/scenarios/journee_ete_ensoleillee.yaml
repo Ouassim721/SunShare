@@ -1,0 +1,2 @@
+scenario: {name: journee_ete_ensoleillee, title: "Journée d'été ensoleillée", problems: [P1, P2], summary: "Fort soleil, climatisation en fin de journée."}
+weather: {season: ete, sky: clair, temp_offset_c: 3.0}

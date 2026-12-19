@@ -1,0 +1,3 @@
+scenario: {name: usure_batteries, title: "Usure des batteries", problems: [P7], summary: "Un mois simulé pour comparer les politiques."}
+simulation: {days: 30}
+weather: {season: ete, sky: mixte}

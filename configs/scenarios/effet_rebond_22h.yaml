@@ -1,0 +1,5 @@
+scenario: {name: effet_rebond_22h, title: "Effet rebond à 22 h", problems: [P3], summary: "Tarif réduit à 22 h et nombreuses voitures électriques."}
+weather: {season: ete, sky: clair, temp_offset_c: 3.0}
+households:
+  moyen: {ev_probability: 0.60}
+  aise: {ev_probability: 1.0}

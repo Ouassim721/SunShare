@@ -1,0 +1,7 @@
+neighborhood:
+  name: moyen
+  columns: 8
+  buildings: {maison: 34, commerce: 3, ecole: 1, sante: 1, pompe: 1}
+  income_shares: {modeste: 0.40, moyen: 0.35, aise: 0.25}
+transformer: {capacity_kw: 100}
+community_battery: {capacity_kwh: 85, power_kw: 34}

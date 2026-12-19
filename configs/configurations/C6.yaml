@@ -1,0 +1,10 @@
+configuration: {code: C6, title: "SunShare complet", shows: "Tous les problèmes P1 à P8 traités"}
+equipment: {pv: true, battery: true}
+storage: {policy: B3}
+flexibility: {strategy: coordonne}
+market: {mechanism: enchere}
+community_battery: {enabled: true}
+solidarity: {mechanism: complet}
+trust: {enabled: true}
+forecasting: {method: federe}
+blackout: {islanding: true}

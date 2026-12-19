@@ -1,0 +1,8 @@
+# Passage à l'échelle : 500 bâtiments, sans interface graphique.
+neighborhood:
+  name: grand
+  columns: 25
+  buildings: {maison: 440, commerce: 40, ecole: 8, sante: 4, pompe: 8}
+  income_shares: {modeste: 0.40, moyen: 0.35, aise: 0.25}
+transformer: {capacity_kw: 1250}
+community_battery: {capacity_kwh: 1000, power_kw: 400}

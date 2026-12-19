@@ -1,0 +1,2 @@
+scenario: {name: donnees_privees, title: "Données privées", problems: [P5], summary: "Prévision locale, centralisée ou fédérée."}
+weather: {season: ete, sky: mixte}
