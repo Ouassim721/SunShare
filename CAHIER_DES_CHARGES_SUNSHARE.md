@@ -2,7 +2,7 @@
 ## Un quartier solaire intelligent : des maisons-agents qui produisent, stockent, échangent et partagent leur énergie entre voisins, sans chef central
 
 > **Module** : Intelligence Artificielle Distribuée (Master SDA)
-> **Étudiant** : Ouassim
+> **Étudiants** : Ouassim Derja & Badreddine Benhila
 > **Destinataire principal** : Claude Code (agent de développement), puis l'étudiant et l'enseignant.
 > **Version** : 1.0, 19/12/2026 (projet de **réalisation**, exécution **autonome** par Claude Code)
 
