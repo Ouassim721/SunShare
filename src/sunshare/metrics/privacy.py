@@ -14,10 +14,10 @@ BYTES_PER_VALUE = 4  # un nombre réel simple précision
 
 
 def privacy_metrics(rec: Recorder) -> dict[str, float]:
-    """Volume de données brutes et nombre d'offres nettes publiées."""
+    """Volume de données brutes et nombre d'offres nettes publiées, par jour."""
     stats = rec.model.bus.stats
     raw = stats.raw_values
     return {
-        "donnees_brutes_ko": raw * BYTES_PER_VALUE / 1024,
-        "offres_marche": stats.by_ontology.get(str(Ontology.MARKET), 0) if raw == 0 else 0,
+        "donnees_brutes_ko": raw * BYTES_PER_VALUE / 1024 / rec.days,
+        "offres_marche": stats.by_ontology.get(str(Ontology.MARKET), 0) / rec.days if raw == 0 else 0,
     }

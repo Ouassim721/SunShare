@@ -8,19 +8,19 @@ from sunshare.metrics.recorder import Recorder
 
 
 def transformer_metrics(rec: Recorder) -> dict[str, float]:
-    """Surcharges du transformateur : durée, ampleur, taux de charge maximal."""
+    """Surcharges du transformateur : durée, ampleur, taux de charge maximal (durées et énergies par jour)."""
     capacity, dt = rec.model.transformer.capacity_kw, rec.model.clock.dt_h
     excess = np.clip(np.abs(rec.transformer_kw) - capacity, 0, None)
     over = excess > 1e-6
     episodes = int(np.count_nonzero(over[1:] & ~over[:-1]) + (over[0] if len(over) else 0))
     return {
-        "surcharge_h": float(over.sum() * dt),
-        "surcharge_episodes": episodes,
-        "surcharge_kwh": float(excess.sum() * dt),
+        "surcharge_h": float(over.sum() * dt / rec.days),
+        "surcharge_episodes": episodes / rec.days,
+        "surcharge_kwh": float(excess.sum() * dt / rec.days),
         "charge_max_pct": float(100 * np.abs(rec.transformer_kw).max() / capacity),
-        "cfp_lances": rec.model.transformer_agent.cfp_count,
-        "flexibilite_kwh": rec.model.flexibility_kwh,
-        "flexibilite_dh": rec.model.flexibility_paid_dh,
+        "cfp_lances": rec.model.transformer_agent.cfp_count / rec.days,
+        "flexibilite_kwh": rec.model.flexibility_kwh / rec.days,
+        "flexibilite_dh": rec.model.flexibility_paid_dh / rec.days,
     }
 
 
@@ -46,7 +46,7 @@ def communication_metrics(rec: Recorder) -> dict[str, float]:
     """Coût de la communication (P9)."""
     stats = rec.model.bus.stats
     return {
-        "messages": stats.total,
+        "messages": stats.total / rec.days,
         "messages_par_pas": stats.total / max(rec.model.t, 1),
         "messages_perdus": stats.lost,
         "messages_rejetes": stats.rejected,

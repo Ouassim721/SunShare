@@ -83,6 +83,15 @@ class Recorder:
                     TradeRecord(t, trade.seller, trade.buyer, trade.delivered_kwh, trade.price, trade.kind)
                 )
 
+    @property
+    def days(self) -> float:
+        """Durée simulée, en jours."""
+        return max(self.model.t / self.model.clock.steps_per_day, 1e-9)
+
+    def per_day(self, flow: str) -> float:
+        """Énergie moyenne par jour d'un flux du quartier (kWh/j)."""
+        return self.total(flow) / self.days
+
     def total(self, name: str) -> float:
         """Somme d'un flux sur toute la simulation et tout le quartier (kWh)."""
         return float(self.flows[name].sum())
