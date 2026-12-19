@@ -145,7 +145,13 @@ BILAN = [
 
 @lru_cache(maxsize=1)
 def problem_chain() -> list[dict]:
-    """La chaîne P1 à P10, avec l'indicateur mesuré sans puis avec la solution (une graine, en direct)."""
+    """La chaîne P1 à P10, avec l'indicateur mesuré sans puis avec la solution.
+
+    Les moyennes de la campagne sont lues si elles existent ; sinon on simule une graine en direct.
+    """
+    measured = RESULTS_DIR / "campaign" / "chaine.json"
+    if measured.exists():
+        return json.loads(measured.read_text(encoding="utf-8"))
     rows = []
     for p in CHAIN:
         values = [
@@ -153,7 +159,7 @@ def problem_chain() -> list[dict]:
             for code, overrides in (p.before, p.after)
         ]
         row = {k: getattr(p, k) for k in ("code", "problem", "solution", "creates", "indicator", "unit")}
-        rows.append(row | {"before": round(values[0], 3), "after": round(values[1], 3)})
+        rows.append(row | {"before": round(values[0], 3), "after": round(values[1], 3), "seeds": 1})
     return rows
 
 

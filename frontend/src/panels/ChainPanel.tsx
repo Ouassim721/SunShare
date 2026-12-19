@@ -10,6 +10,7 @@ interface Link {
   unit: string;
   before: number;
   after: number;
+  seeds: number;
 }
 
 /** La chaîne des problèmes : chaque solution crée un nouveau problème, résolu à son tour (§2.2). */
@@ -17,7 +18,10 @@ export function ChainPanel({ current }: { current: string[] }) {
   const chain = useRest<Link[]>("chain");
   if (!chain) return <p className="empty">Mesure des dix problèmes en cours (quelques secondes)…</p>;
   const digits = (v: number) => (v === 0 || Math.abs(v) >= 100 ? 0 : Math.abs(v) < 10 ? 2 : 1);
+  const seeds = chain[0].seeds;
   return (
+    <>
+    <p className="note">{seeds > 1 ? `Moyennes sur ${seeds} tirages de météo et d'habitudes.` : "Une seule simulation, en direct."}</p>
     <ol className="chain">
       {chain.map((p) => {
         const max = Math.max(p.before, p.after, 1e-9);
@@ -35,5 +39,6 @@ export function ChainPanel({ current }: { current: string[] }) {
         );
       })}
     </ol>
+    </>
   );
 }

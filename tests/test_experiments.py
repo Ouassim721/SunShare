@@ -1,0 +1,50 @@
+"""Campagnes et rapports : plan d'expériences, agrégation, chaîne des problèmes (§9.2)."""
+
+from __future__ import annotations
+
+import pytest
+
+from sunshare.experiments.campaigns import aggregate, chain_from, read_plan
+from sunshare.experiments.runner_ray import Job, run_job, run_parallel, run_sequential
+
+
+def test_plan_covers_every_objective():
+    """La campagne teste chaque configuration et utilise assez de graines."""
+    jobs = read_plan()
+    assert {j.configuration for j in jobs} == {"C0", "C1", "C2", "C3", "C4", "C5", "C6", "H"}
+    assert min(len({j.seed for j in jobs if j.experiment == e}) for e in {j.experiment for j in jobs}) >= 5
+
+
+def test_same_seed_gives_same_result():
+    """Reproductibilité : même graine = même météo, mêmes habitudes, mêmes décisions."""
+    job = Job("essai", "journee_ete_ensoleillee", "C6", 3, "C6")
+    first, second = run_job(job), run_job(job)
+    assert first["cout_total_dh_j"] == second["cout_total_dh_j"]
+    assert first["courbe_kw"] == second["courbe_kw"]
+
+
+def test_summary_and_chain():
+    """Moyenne, écart-type et lignes « avant / après » sont bien tirés des simulations."""
+    jobs = [j for j in read_plan(quick=True) if j.experiment != "batteries"]
+    rows = []
+    for job in {(j.experiment, j.label, j.variant, j.seed): j for j in jobs}.values():
+        rows.append(
+            {"experience": job.experiment, "scenario": job.label, "variante": job.variant, "graine": job.seed}
+        )
+    assert len(rows) == len(jobs)  # aucune variante en double
+    sample = run_sequential(jobs[:1] + jobs[1:2])
+    _, summary, curves = aggregate(sample)
+    assert summary.loc[0, "graines"] == 2 and len(next(iter(curves.values()))["C0"]) == 96
+    with pytest.raises(KeyError):
+        chain_from(summary)  # campagne incomplète : on refuse d'inventer les chiffres manquants
+
+
+@pytest.mark.slow
+def test_ray_gives_the_same_results():
+    """Paralléliser ne change aucun chiffre."""
+    import ray
+
+    jobs = [Job("essai", "journee_ete_ensoleillee", c, 1, c) for c in ("C1", "C5")]
+    parallel = run_parallel(jobs, workers=2)
+    ray.shutdown()
+    assert [r["cout_total_dh_j"] for r in parallel] == [r["cout_total_dh_j"] for r in run_sequential(jobs)]

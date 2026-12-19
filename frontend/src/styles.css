@@ -24,6 +24,7 @@ small { font-size: 12px; font-weight: 400; color: var(--muted); }
 code { font: 11.5px/1.4 Consolas, "Cascadia Mono", monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
 .muted, .empty { color: var(--muted); font-size: 12.5px; }
 .empty { padding: 16px 0; }
+.note { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; }
 .alert-text { color: var(--alert); font-weight: 600; fill: var(--alert); }
 
 button, select, input { font: inherit; color: inherit; }

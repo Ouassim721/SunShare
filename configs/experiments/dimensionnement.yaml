@@ -1,0 +1,9 @@
+# Dimensionnement avec Ray Tune (F16) : quelle batterie commune, pour quel équipement solaire ?
+seeds: 4
+seasons: [ete, hiver]
+community_battery_kwh: [0, 30, 60, 90, 120]
+pv_rate: [0.5, 0.75, 1.0, 1.25, 1.5]     # multiplicateur de la probabilité d'avoir des panneaux
+# Coût des équipements, étalé sur leur durée de vie (le prix de la batterie vient de configs/default.yaml).
+battery_life_years: 15                   # [HYP]
+pv_cost_dh_per_kwp: 10000                # [HYP] installation comprise
+pv_life_years: 25                        # [HYP]

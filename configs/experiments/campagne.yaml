@@ -1,0 +1,96 @@
+# Campagne principale (§9.2). Chaque expérience compare des variantes sur les MÊMES graines :
+# même météo, mêmes habitudes, seule la variante change. `proves` : objectifs et problèmes concernés.
+seeds: 10
+experiments:
+  configurations:
+    proves: [D1, D2, P1, P2]
+    scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
+    variants:
+      C0: {configuration: C0}
+      C1: {configuration: C1}
+      C2: {configuration: C2}
+      C3: {configuration: C3}
+      C4: {configuration: C4}
+      C5: {configuration: C5}
+      C6: {configuration: C6}
+  effet_rebond:
+    proves: [D3, P3]
+    scenarios: [effet_rebond_22h]
+    variants:
+      C1: {configuration: C1}
+      C4: {configuration: C4}
+      C5 sans CFP: {configuration: C5, flexibility: {strategy: tarif}}
+      C5: {configuration: C5}
+      C6: {configuration: C6}
+  solidarite:
+    proves: [D4, P4]
+    scenarios: [quartier_inegal, histoire_soutenance]
+    variants:
+      Statu quo (C1): {configuration: C1}
+      Sans solidarité: {configuration: C6, solidarity: {mechanism: aucun}}
+      Prix social: {configuration: C6, solidarity: {mechanism: prix_social}}
+      Don: {configuration: C6, solidarity: {mechanism: don}}
+      Batterie commune: {configuration: C6, solidarity: {mechanism: batterie}}
+      Les trois (C6): {configuration: C6}
+  previsions:
+    proves: [D5, P5]
+    scenarios: [donnees_privees]
+    variants:
+      Naïve: {configuration: C6, forecasting: {method: naif}}
+      Fédérée: {configuration: C6}
+      Parfaite: {configuration: C6, forecasting: {method: parfait}}
+      Centralisé (C3): {configuration: C3}
+  triche:
+    proves: [D6, P6]
+    scenarios: [tricheurs]
+    variants:
+      Sans tricheur: {configuration: C6, cheaters: {count: 0}}
+      Sans réputation: {configuration: C6, trust: {enabled: false}}
+      Avec réputation: {configuration: C6}
+  blackout:
+    proves: [D8, P8]
+    scenarios: [blackout_soir]
+    variants:
+      C1: {configuration: C1}
+      C2: {configuration: C2}
+      C3: {configuration: C3}
+      C3, serveur en panne: {configuration: C3, blackout: {aggregator_fails: true}}
+      C5 sans îlotage: {configuration: C5}
+      C6: {configuration: C6}
+      C6, serveur en panne: {configuration: C6, blackout: {aggregator_fails: true}}
+  humains:
+    proves: [D9, P10]
+    scenarios: [adhesion_humaine]
+    variants:
+      Humains 0 %: {configuration: H, humans: {adhesion: 0.0}}
+      Humains 30 %: {configuration: H, humans: {adhesion: 0.3}}
+      Humains 60 %: {configuration: H, humans: {adhesion: 0.6}}
+      Humains 100 %: {configuration: H, humans: {adhesion: 1.0}}
+      Agents: {configuration: C5}
+  marches:
+    proves: [P1, P9]
+    scenarios: [journee_ete_ensoleillee]
+    variants:
+      Sans marché: {configuration: C5, market: {mechanism: aucun}}
+      Enchère double: {configuration: C5}
+      Contract Net bilatéral: {configuration: C5, market: {mechanism: bilateral}}
+      Consensus: {configuration: C5, market: {mechanism: consensus}}
+      Centralisé (C3): {configuration: C3}
+  pannes_reseau_messages:
+    proves: [P9]
+    scenarios: [journee_ete_ensoleillee]
+    variants:
+      0 % perdus: {configuration: C6}
+      5 % perdus: {configuration: C6, network: {loss_probability: 0.05}}
+      20 % perdus: {configuration: C6, network: {loss_probability: 0.20}}
+  batteries:
+    proves: [D7, P7]
+    seeds: 5
+    scenarios: [usure_batteries]
+    seasons: [ete, hiver]
+    variants:
+      B0 immédiate: {configuration: C6, storage: {policy: B0}}
+      B1 tarif: {configuration: C6, storage: {policy: B1}}
+      B2 prévision: {configuration: C6, storage: {policy: B2}}
+      B3 Q-Learning: {configuration: C6, storage: {policy: B3}}
+      B3 prog. dynamique: {configuration: C6, storage: {policy: B3-PD}}
