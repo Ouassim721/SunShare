@@ -12,7 +12,7 @@ C5 et C6 utilisent l'enchère double sur tableau noir.
 
 ## Conséquences
 
-C'est le meilleur compromis mesuré : presque l'efficacité du centralisé, environ dix fois moins de messages que la négociation bilatérale, aucune courbe privée.
+C'est le meilleur compromis mesuré : presque l'efficacité du centralisé, environ neuf fois moins de messages que la négociation bilatérale, aucune courbe privée.
 
 ## Alternative écartée
 

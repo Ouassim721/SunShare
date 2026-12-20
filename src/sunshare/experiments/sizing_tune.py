@@ -33,7 +33,7 @@ def overrides_for(capacity_kwh: float, pv_rate: float) -> dict:
     base = load_settings("C6")
     households = {}
     for category in ("modeste", "moyen", "aise"):
-        probability = getattr(base.households, category).pv_probability
+        probability = base.households[category].pv_probability
         households[category] = {"pv_probability": min(1.0, probability * pv_rate)}
     battery = {"enabled": capacity_kwh > 0}
     if capacity_kwh > 0:
@@ -58,8 +58,10 @@ def evaluate(capacity_kwh: float, pv_rate: float, plan: dict) -> dict[str, float
             overrides = overrides_for(capacity_kwh, pv_rate) | {"simulation": {"seed": seed}}
             model = simulate("C6", SCENARIOS[season], **overrides)
             row = summarize(model)
-            # Coût complet : énergie achetée + équipements (l'usure est déjà dans l'amortissement).
-            row["cout_dh_j"] = row["cout_reseau_dh_j"] + amortisation(model, plan)
+            # Coût complet : énergie achetée + équipements + usure des batteries des maisons (celle de la
+            # batterie commune est déjà comptée dans son amortissement).
+            homes = sum(b.battery.wear_dh for b in model.buildings if b.battery) / model.recorder.days
+            row["cout_dh_j"] = row["cout_reseau_dh_j"] + amortisation(model, plan) + homes
             row["puissance_pv_kwc"] = sum(s.pv_kwp for s in model.specs)
             results.append(row)
     return {name: float(np.mean([r[name] for r in results])) for name in METRICS}
@@ -90,13 +92,20 @@ def main() -> None:
         ),
     )
     grid = tuner.fit()
+    if grid.errors:
+        raise RuntimeError(f"{len(grid.errors)} essais ont échoué ; premier : {grid.errors[0]}")
     rows = [
         {"kwh": r.config["kwh"], "pv": r.config["pv"], **{k: round(r.metrics[k], 4) for k in METRICS}}
         for r in grid
     ]
     best = grid.get_best_result()
     FOLDER.mkdir(parents=True, exist_ok=True)
-    facts = {"essais": rows, "meilleur_cout": best.config, "duree_s": round(time.perf_counter() - start, 1)}
+    facts = {
+        "essais": rows,
+        "meilleur_cout": best.config,
+        "graines": plan["seeds"],
+        "duree_s": round(time.perf_counter() - start, 1),
+    }
     (FOLDER / "sizing.json").write_text(json.dumps(facts, indent=1), encoding="utf-8")
     print(f"{len(rows)} essais en {facts['duree_s']} s ; coût minimal : {best.config}")
 

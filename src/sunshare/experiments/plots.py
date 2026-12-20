@@ -17,6 +17,7 @@ import pandas as pd
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 from sunshare.core.config import RESULTS_DIR, ROOT
+from sunshare.experiments.objectives import fr as number
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402  (après le choix du moteur sans écran)
@@ -36,11 +37,6 @@ plt.rcParams.update(
         "legend.frameon": False, "figure.dpi": 160, "savefig.bbox": "tight", "figure.constrained_layout.use": True, "axes.titlepad": 12,
     }
 )  # fmt: skip
-
-
-def number(value: float, digits: int = 0) -> str:
-    """Nombre à la française (virgule décimale)."""
-    return f"{value:,.{digits}f}".replace(",", " ").replace(".", ",")
 
 
 FRENCH = FuncFormatter(lambda value, _: f"{value:g}".replace("-", "−").replace(".", ","))

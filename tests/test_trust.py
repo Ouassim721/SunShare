@@ -49,3 +49,19 @@ def test_reputation_drops_then_excludes():
 def test_gini_known_values():
     assert gini(np.ones(10)) == pytest.approx(0)
     assert gini(np.array([0, 0, 0, 1])) == pytest.approx(0.75)
+
+
+def test_money_is_conserved(run):
+    """Les échanges déplacent l'argent entre voisins. Seuls deux flux relient le quartier à l'extérieur :
+    le réseau national, et le dédommagement de flexibilité payé par le gestionnaire du transformateur."""
+    for configuration, scenario in (
+        ("C6", "tricheurs"),
+        ("C5", "effet_rebond_22h"),
+        ("C4", "effet_rebond_22h"),
+    ):
+        model = run(configuration, scenario)
+        ledgers = [agent.ledger for agent in model.energy_agents.values()]
+        network = sum(book.grid_cost - book.export_income for book in ledgers)
+        assert sum(book.bill for book in ledgers) == pytest.approx(
+            network - model.flexibility_paid_dh, abs=1e-6
+        )

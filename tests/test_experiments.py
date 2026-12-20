@@ -48,3 +48,19 @@ def test_ray_gives_the_same_results():
     parallel = run_parallel(jobs, workers=2)
     ray.shutdown()
     assert [r["cout_total_dh_j"] for r in parallel] == [r["cout_total_dh_j"] for r in run_sequential(jobs)]
+
+
+def test_sizing_trial_counts_the_equipment():
+    """Un essai de dimensionnement tourne vraiment ; plus de toits équipés = plus de soleil installé."""
+    from sunshare.experiments.sizing_tune import evaluate
+
+    plan = {
+        "seasons": ["ete"],
+        "seeds": 1,
+        "battery_life_years": 15,
+        "pv_life_years": 25,
+        "pv_cost_dh_per_kwp": 10000,
+    }
+    few, many = evaluate(0, 0.5, plan), evaluate(60, 1.5, plan)
+    assert many["puissance_pv_kwc"] > few["puissance_pv_kwc"]
+    assert many["autonomie_pct"] > few["autonomie_pct"]
