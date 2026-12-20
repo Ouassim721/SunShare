@@ -1,0 +1,2 @@
+configuration: {code: C1, title: "Statu quo 82-21", shows: "Le gaspillage (P1)"}
+equipment: {pv: true, battery: false}

@@ -1,0 +1,30 @@
+{
+  "simulations": 50,
+  "sequentiel_s": 17.807137700001476,
+  "ray": [
+    {
+      "processus": 2,
+      "demarrage_s": 23.444486499996856,
+      "dont_ray_init_s": 18.95409590000054,
+      "calcul_s": 9.457215500005987,
+      "acceleration": 1.8829155050966326,
+      "resultats_identiques": true
+    },
+    {
+      "processus": 4,
+      "demarrage_s": 22.751263199999812,
+      "dont_ray_init_s": 17.668743600006565,
+      "calcul_s": 5.1671895000035875,
+      "acceleration": 3.446194048038903,
+      "resultats_identiques": true
+    },
+    {
+      "processus": 8,
+      "demarrage_s": 23.447609800001374,
+      "dont_ray_init_s": 17.636528499991982,
+      "calcul_s": 3.6888390999956755,
+      "acceleration": 4.8273012775272175,
+      "resultats_identiques": true
+    }
+  ]
+}

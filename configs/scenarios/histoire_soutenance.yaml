@@ -1,0 +1,5 @@
+scenario: {name: histoire_soutenance, title: "Histoire de la soutenance", problems: [P1, P2, P3, P4, P5, P6, P7, P8, P9, P10], summary: "Enchaîne les huit actes de la démo."}
+weather: {season: ete, sky: clair, temp_offset_c: 3.0}
+households:
+  moyen: {ev_probability: 0.60}
+  aise: {ev_probability: 1.0}

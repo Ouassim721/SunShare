@@ -1,0 +1,285 @@
+{
+ "essais": [
+  {
+   "kwh": 0,
+   "pv": 0.5,
+   "cout_dh_j": 316.0831,
+   "autonomie_pct": 39.9697,
+   "autoconsommation_pct": 93.2877,
+   "gini_effort": 0.1312,
+   "effort_modeste_pct": 3.5877,
+   "pointe_jour_kw": 51.7219,
+   "puissance_pv_kwc": 45.9
+  },
+  {
+   "kwh": 30,
+   "pv": 0.5,
+   "cout_dh_j": 320.1334,
+   "autonomie_pct": 42.5504,
+   "autoconsommation_pct": 99.2378,
+   "gini_effort": 0.1361,
+   "effort_modeste_pct": 2.8273,
+   "pointe_jour_kw": 49.0497,
+   "puissance_pv_kwc": 45.9
+  },
+  {
+   "kwh": 60,
+   "pv": 0.5,
+   "cout_dh_j": 331.9681,
+   "autonomie_pct": 42.9035,
+   "autoconsommation_pct": 100.0,
+   "gini_effort": 0.137,
+   "effort_modeste_pct": 2.811,
+   "pointe_jour_kw": 49.0945,
+   "puissance_pv_kwc": 45.9
+  },
+  {
+   "kwh": 90,
+   "pv": 0.5,
+   "cout_dh_j": 346.3894,
+   "autonomie_pct": 42.9035,
+   "autoconsommation_pct": 100.0,
+   "gini_effort": 0.137,
+   "effort_modeste_pct": 2.811,
+   "pointe_jour_kw": 49.0945,
+   "puissance_pv_kwc": 45.9
+  },
+  {
+   "kwh": 120,
+   "pv": 0.5,
+   "cout_dh_j": 360.8108,
+   "autonomie_pct": 42.9035,
+   "autoconsommation_pct": 100.0,
+   "gini_effort": 0.137,
+   "effort_modeste_pct": 2.811,
+   "pointe_jour_kw": 49.0945,
+   "puissance_pv_kwc": 45.9
+  },
+  {
+   "kwh": 0,
+   "pv": 0.75,
+   "cout_dh_j": 298.4307,
+   "autonomie_pct": 46.0361,
+   "autoconsommation_pct": 91.3955,
+   "gini_effort": 0.1493,
+   "effort_modeste_pct": 3.2074,
+   "pointe_jour_kw": 51.693,
+   "puissance_pv_kwc": 54.5
+  },
+  {
+   "kwh": 30,
+   "pv": 0.75,
+   "cout_dh_j": 298.1394,
+   "autonomie_pct": 49.0312,
+   "autoconsommation_pct": 97.2558,
+   "gini_effort": 0.1409,
+   "effort_modeste_pct": 2.4022,
+   "pointe_jour_kw": 48.8296,
+   "puissance_pv_kwc": 54.5
+  },
+  {
+   "kwh": 60,
+   "pv": 0.75,
+   "cout_dh_j": 308.314,
+   "autonomie_pct": 49.8255,
+   "autoconsommation_pct": 99.5685,
+   "gini_effort": 0.1437,
+   "effort_modeste_pct": 2.3695,
+   "pointe_jour_kw": 48.8653,
+   "puissance_pv_kwc": 54.5
+  },
+  {
+   "kwh": 90,
+   "pv": 0.75,
+   "cout_dh_j": 322.9129,
+   "autonomie_pct": 49.8446,
+   "autoconsommation_pct": 99.984,
+   "gini_effort": 0.1438,
+   "effort_modeste_pct": 2.3681,
+   "pointe_jour_kw": 48.8259,
+   "puissance_pv_kwc": 54.5
+  },
+  {
+   "kwh": 120,
+   "pv": 0.75,
+   "cout_dh_j": 337.3342,
+   "autonomie_pct": 49.8446,
+   "autoconsommation_pct": 99.984,
+   "gini_effort": 0.1438,
+   "effort_modeste_pct": 2.3681,
+   "pointe_jour_kw": 48.8259,
+   "puissance_pv_kwc": 54.5
+  },
+  {
+   "kwh": 0,
+   "pv": 1.0,
+   "cout_dh_j": 285.4514,
+   "autonomie_pct": 50.8226,
+   "autoconsommation_pct": 88.284,
+   "gini_effort": 0.1761,
+   "effort_modeste_pct": 3.0759,
+   "pointe_jour_kw": 50.9492,
+   "puissance_pv_kwc": 63.0
+  },
+  {
+   "kwh": 30,
+   "pv": 1.0,
+   "cout_dh_j": 284.1622,
+   "autonomie_pct": 54.1327,
+   "autoconsommation_pct": 94.1648,
+   "gini_effort": 0.1462,
+   "effort_modeste_pct": 2.1841,
+   "pointe_jour_kw": 48.4988,
+   "puissance_pv_kwc": 63.0
+  },
+  {
+   "kwh": 60,
+   "pv": 1.0,
+   "cout_dh_j": 294.0108,
+   "autonomie_pct": 54.5686,
+   "autoconsommation_pct": 97.0015,
+   "gini_effort": 0.1469,
+   "effort_modeste_pct": 2.1321,
+   "pointe_jour_kw": 48.2543,
+   "puissance_pv_kwc": 63.0
+  },
+  {
+   "kwh": 90,
+   "pv": 1.0,
+   "cout_dh_j": 309.9348,
+   "autonomie_pct": 54.477,
+   "autoconsommation_pct": 99.1651,
+   "gini_effort": 0.1456,
+   "effort_modeste_pct": 2.1322,
+   "pointe_jour_kw": 48.7015,
+   "puissance_pv_kwc": 63.0
+  },
+  {
+   "kwh": 120,
+   "pv": 1.0,
+   "cout_dh_j": 324.9516,
+   "autonomie_pct": 54.3912,
+   "autoconsommation_pct": 99.8425,
+   "gini_effort": 0.1454,
+   "effort_modeste_pct": 2.1321,
+   "pointe_jour_kw": 48.7015,
+   "puissance_pv_kwc": 63.0
+  },
+  {
+   "kwh": 0,
+   "pv": 1.25,
+   "cout_dh_j": 280.82,
+   "autonomie_pct": 53.0622,
+   "autoconsommation_pct": 83.1729,
+   "gini_effort": 0.2012,
+   "effort_modeste_pct": 3.0119,
+   "pointe_jour_kw": 51.66,
+   "puissance_pv_kwc": 70.9
+  },
+  {
+   "kwh": 30,
+   "pv": 1.25,
+   "cout_dh_j": 276.8025,
+   "autonomie_pct": 56.9187,
+   "autoconsommation_pct": 89.7632,
+   "gini_effort": 0.1553,
+   "effort_modeste_pct": 2.0357,
+   "pointe_jour_kw": 47.8116,
+   "puissance_pv_kwc": 70.9
+  },
+  {
+   "kwh": 60,
+   "pv": 1.25,
+   "cout_dh_j": 287.7214,
+   "autonomie_pct": 57.5607,
+   "autoconsommation_pct": 93.0501,
+   "gini_effort": 0.1595,
+   "effort_modeste_pct": 1.9621,
+   "pointe_jour_kw": 47.0966,
+   "puissance_pv_kwc": 70.9
+  },
+  {
+   "kwh": 90,
+   "pv": 1.25,
+   "cout_dh_j": 304.0821,
+   "autonomie_pct": 57.3778,
+   "autoconsommation_pct": 95.6536,
+   "gini_effort": 0.1627,
+   "effort_modeste_pct": 1.9587,
+   "pointe_jour_kw": 47.0966,
+   "puissance_pv_kwc": 70.9
+  },
+  {
+   "kwh": 120,
+   "pv": 1.25,
+   "cout_dh_j": 319.9712,
+   "autonomie_pct": 57.4468,
+   "autoconsommation_pct": 98.3316,
+   "gini_effort": 0.1642,
+   "effort_modeste_pct": 1.957,
+   "pointe_jour_kw": 47.0966,
+   "puissance_pv_kwc": 70.9
+  },
+  {
+   "kwh": 0,
+   "pv": 1.5,
+   "cout_dh_j": 279.4204,
+   "autonomie_pct": 53.9442,
+   "autoconsommation_pct": 81.9614,
+   "gini_effort": 0.2074,
+   "effort_modeste_pct": 2.9737,
+   "pointe_jour_kw": 51.5393,
+   "puissance_pv_kwc": 73.6
+  },
+  {
+   "kwh": 30,
+   "pv": 1.5,
+   "cout_dh_j": 274.6482,
+   "autonomie_pct": 58.0848,
+   "autoconsommation_pct": 88.6987,
+   "gini_effort": 0.1389,
+   "effort_modeste_pct": 1.9906,
+   "pointe_jour_kw": 47.0065,
+   "puissance_pv_kwc": 73.6
+  },
+  {
+   "kwh": 60,
+   "pv": 1.5,
+   "cout_dh_j": 286.4225,
+   "autonomie_pct": 58.4975,
+   "autoconsommation_pct": 91.8601,
+   "gini_effort": 0.1464,
+   "effort_modeste_pct": 1.9283,
+   "pointe_jour_kw": 46.9081,
+   "puissance_pv_kwc": 73.6
+  },
+  {
+   "kwh": 90,
+   "pv": 1.5,
+   "cout_dh_j": 301.8553,
+   "autonomie_pct": 58.5254,
+   "autoconsommation_pct": 94.4654,
+   "gini_effort": 0.1506,
+   "effort_modeste_pct": 1.923,
+   "pointe_jour_kw": 46.9219,
+   "puissance_pv_kwc": 73.6
+  },
+  {
+   "kwh": 120,
+   "pv": 1.5,
+   "cout_dh_j": 317.7657,
+   "autonomie_pct": 58.4929,
+   "autoconsommation_pct": 96.9901,
+   "gini_effort": 0.1506,
+   "effort_modeste_pct": 1.9179,
+   "pointe_jour_kw": 46.9219,
+   "puissance_pv_kwc": 73.6
+  }
+ ],
+ "meilleur_cout": {
+  "kwh": 30,
+  "pv": 1.5
+ },
+ "graines": 4,
+ "duree_s": 90.8
+}

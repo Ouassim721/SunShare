@@ -1,0 +1,105 @@
+# Guide de soutenance
+
+Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil conducteur tient en une phrase :
+
+> « Un système qui résout des problèmes en crée d'autres. Nous allons vous montrer lesquels, et comment nous les avons traités. »
+
+## Avant de commencer
+
+1. Branchez l'ordinateur et fermez les autres applications.
+2. Lancez `make demo`. Le navigateur s'ouvre sur l'acte 1.
+3. Passez en plein écran (F11).
+4. Gardez `demo_hors_ligne.html` ouvert dans un autre onglet : c'est le plan B. Il rejoue les actes 1 à 7 et le bilan ; seul l'acte 8 a besoin du serveur.
+
+| Touche | Effet |
+|---|---|
+| Espace | lecture ou pause |
+| → et ← | moment clé suivant ou précédent |
+| N | acte suivant |
+| S | avancer d'un quart d'heure |
+| Échap | fermer un panneau |
+
+## Le déroulé
+
+### Acte 1. Le quartier aujourd'hui (2 min)
+**Faire** : 13 h, puis 20 h.
+**Dire** : « Voici 28 bâtiments à Safi. À midi, les panneaux barrés perdent leur énergie : la loi 82-21 limite la vente à 20 %. Le soir, tout le monde achète en même temps. C'est la courbe du canard. »
+**Montrer** : le compteur « Soleil perdu », puis la bosse du soir.
+
+### Acte 2. On partage (2 min)
+**Faire** : 13 h, puis 22 h.
+**Dire** : « Les voisins s'achètent leur surplus. La perte est divisée par deux. Mais à 22 h, au tarif réduit, toutes les voitures se branchent : le transformateur passe au rouge. Notre solution vient de créer un problème. »
+**Montrer** : les flux verts, puis la jauge rouge.
+
+### Acte 3. On se coordonne (2 min)
+**Faire** : « L'appel à flexibilité », puis 22 h. Ouvrir le panneau Messages.
+**Dire** : « Le transformateur est un agent. Il voit venir la surcharge et lance un appel d'offres : c'est le Contract Net du cours. Les maisons proposent ou refusent. La jauge reste verte. »
+**Montrer** : les bulles CFP, PROPOSE, REFUSE.
+
+### Acte 4. Personne n'est laissé de côté (2 min)
+**Faire** : 13 h, puis fin de journée.
+**Dire** : « Le marché profite surtout à ceux qui ont des panneaux. Nous ajoutons des dons, un prix social et une batterie commune. La part du revenu dépensée par les foyers modestes est divisée par deux. »
+**Préciser** : « Cet acte utilise un quartier plus inégal que les autres. Dans le quartier des autres actes, l'effort des modestes baisse aussi, mais l'indice de Gini monte, à cause des foyers moyens. Le rapport l'explique. »
+
+### Acte 5. Sans espionner personne (1 min)
+**Faire** : le panneau « Apprentissage fédéré » s'ouvre.
+**Dire** : « Chaque maison apprend chez elle et n'envoie que les paramètres de son modèle. Nous prévoyons presque aussi bien qu'avec toutes les données, et aucune courbe ne sort. »
+
+### Acte 6. Les tricheurs (1 min)
+**Faire** : 10 h 15, puis 11 h. Essayer « Sans réputation ».
+**Dire** : « Trois maisons promettent sans livrer. Le compteur compare promis et livré, la réputation chute, elles sont écartées. »
+
+### Acte 7. Le blackout (2 min)
+**Faire** : 19 h 30, 23 h, puis la variante « Centralisé, serveur en panne » à 23 h.
+**Dire** : « Le réseau tombe à 19 h. Le centre de santé et la pompe restent alimentés, sans aucun serveur. Voici la même panne avec un système centralisé dont le serveur est tombé : les charges vitales s'éteignent. »
+
+### Acte 8. À vous (2 min)
+**Faire** : proposer à l'enseignant de jouer.
+**Dire** : « Huit décisions pour une journée. L'agent joue la même maison, avec la même météo. »
+**Astuce** : garder les heures habituelles fait perdre. Pour battre l'agent (recette vérifiée, 6,37 DH contre 8,02) : placer les appareils vers 15 h quand c'est permis, puis choisir dans l'ordre *attendre, charger, charger, attendre, vendre, décharger, vendre, attendre*.
+**Expliquer** : l'agent décide sans connaître les prix à venir ; un joueur qui a déjà vu la journée a un avantage.
+
+### Bilan (1 min)
+**Faire** : bouton « Bilan », puis panneau « Chaîne des problèmes ».
+**Dire** : « Dix problèmes, dix mesures. Huit fois la solution fonctionne dans tous nos tests, deux fois seulement en partie. Nous vous disons lesquelles. »
+
+## Les questions probables
+
+**Pourquoi un système multi-agents ? Un serveur central ferait mieux.**
+Il est en effet un peu plus efficace, et nous l'avons mesuré (configuration C3). Mais il exige toutes les données privées, et il s'arrête avec son serveur. Le pair à pair perd quelques points d'efficacité et gagne la vie privée et la robustesse.
+
+**Où est l'intelligence ?**
+Dans quatre endroits : la planification des maisons, l'anticipation du transformateur, la prévision fédérée et la politique de batterie apprise.
+
+**Quelle différence entre votre programmation dynamique et votre Q-Learning ?**
+La première connaît les probabilités et calcule la meilleure politique. Le second ne les connaît pas et apprend en essayant. Ils obtiennent presque le même gain.
+
+**Le Q-Learning bat-il toujours les règles simples ?**
+Non. Il gagne en été à chaque tirage. En hiver, une règle simple fait un peu mieux.
+
+**Vos agents utilisent-ils vraiment SPADE ?**
+Oui : `make spade` envoie les messages par un serveur XMPP. Les échanges sont exactement les mêmes qu'avec le bus local. Les grandes campagnes utilisent le bus local, beaucoup plus rapide.
+
+**D'où viennent vos données ?**
+Le soleil et les tarifs sont marocains. Les courbes de consommation viennent d'un foyer français, car aucun jeu public marocain n'a été trouvé. Tout est listé dans `docs/sources.md`.
+
+**Est-ce légal au Maroc ?**
+Pas encore pour la vente entre voisins. Nous supposons un cadre d'autoconsommation collective et nous le signalons.
+
+**Que se passe-t-il si des messages se perdent ?**
+Le quartier continue. Avec 5 % de messages perdus, il coûte un peu plus cher ; aucun service n'est interrompu. Chaque phase a un délai maximal et un repli sûr : acheter au réseau.
+
+**Est-ce que cela passe à l'échelle ?**
+Une journée avec 500 bâtiments se simule en 20 secondes environ. Au-delà, il faudrait un marché par quartier.
+
+**Qu'est-ce qui marche le moins bien ?**
+L'indice d'équité dans certains quartiers, et l'apprentissage en hiver. Le rapport « Problèmes et solutions » détaille les deux.
+
+## Si quelque chose ne marche pas
+
+| Problème | Que faire |
+|---|---|
+| Le navigateur ne s'ouvre pas | aller à l'adresse affichée dans le terminal (`http://localhost:8000`) |
+| La page reste vide | relancer `make demo` ; sinon ouvrir `demo_hors_ligne.html` |
+| Le port est occupé | rien : le suivant est choisi automatiquement |
+| Plus de connexion Internet | aucun effet, la démo est locale |

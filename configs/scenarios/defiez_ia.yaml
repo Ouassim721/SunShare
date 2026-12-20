@@ -1,0 +1,2 @@
+scenario: {name: defiez_ia, title: "Défiez l'IA", problems: [P10], summary: "Un humain réel gère une maison contre l'agent."}
+weather: {season: ete, sky: clair, temp_offset_c: 3.0}

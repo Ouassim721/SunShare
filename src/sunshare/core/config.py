@@ -1,0 +1,361 @@
+"""Chargement et validation de la configuration (YAML -> objets typés).
+
+Rôle : aucune constante magique dans le code ; tout vient de `configs/` (§13.8).
+Une simulation est décrite par une CONFIGURATION (C0..C6, H : ce que le quartier sait faire)
+et un SCÉNARIO (météo, tricheurs, blackout... : ce qui lui arrive).
+
+Ordre de fusion (le dernier l'emporte) :
+    default.yaml <- tarifs <- quartier <- scénario <- configuration <- surcharges
+"""
+
+from __future__ import annotations
+
+import copy
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import yaml
+from pydantic import BaseModel, ConfigDict
+
+ROOT = Path(__file__).resolve().parents[3]
+CONFIG_DIR = ROOT / "configs"
+DATA_DIR = ROOT / "data"
+MODELS_DIR = ROOT / "models"
+RESULTS_DIR = ROOT / "experiments" / "results"
+
+
+class Section(BaseModel):
+    """Section de configuration : refuse toute clé inconnue pour détecter les fautes de frappe."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class SimulationCfg(Section):
+    seed: int
+    days: int
+    step_minutes: int
+    day_start_hour: int
+    weekday_of_first_day: int
+
+
+class SiteCfg(Section):
+    name: str
+    latitude: float
+    longitude: float
+    altitude_m: float
+    utc_offset_h: int
+    timezone: str
+
+
+class WeatherCfg(Section):
+    season: str
+    sky: str
+    temp_offset_c: float
+    cloud_noise: float
+
+
+class SolarCfg(Section):
+    performance_loss: float
+    inverter_efficiency: float
+    gamma_pdc: float
+    tilt_deg: float
+    orientations: dict[str, float]
+
+
+class LoadsCfg(Section):
+    activity_shift_minutes: int
+    ac_threshold_c: float
+    ac_full_c: float
+    essential_share: float
+    essential_cap_kw: float
+    medical_fridge_kw: float
+
+
+class ApplianceCfg(Section):
+    power_kw: float
+    steps: int
+    earliest: float
+    deadline: float
+    habit_start: float
+    interruptible: bool
+
+
+class AppliancesCfg(Section):
+    chauffe_eau_soir: ApplianceCfg
+    chauffe_eau_matin: ApplianceCfg
+    lave_linge: ApplianceCfg
+    voiture: ApplianceCfg
+    voiture_jour: ApplianceCfg
+    pompe_citerne: ApplianceCfg
+    washer_probability: float
+    habit_jitter_minutes: int
+
+
+class BatteryCfg(Section):
+    round_trip_efficiency: float
+    min_soc: float
+    initial_soc: float
+    power_per_kwh: float
+    pack_cost_usd_per_kwh: float
+    usd_to_mad: float
+    cycle_life: int
+
+    @property
+    def wear_cost(self) -> float:
+        """Coût d'usure en DH par kWh déchargé : prix du pack / nombre de cycles (P7)."""
+        return self.pack_cost_usd_per_kwh * self.usd_to_mad / self.cycle_life
+
+
+class CommunityBatteryCfg(Section):
+    enabled: bool
+    capacity_kwh: float
+    power_kw: float
+    island_reserve_soc: float
+
+
+class TransformerCfg(Section):
+    capacity_kw: float
+    alert_ratio: float
+    lookahead_h: float
+    cfp_cooldown_steps: int
+    congestion_coefficient: float
+
+
+class MarketCfg(Section):
+    mechanism: str
+    bid_discount: float
+    seller_margin: float
+    neighbours: int
+    bilateral_rounds: int
+    consensus_rounds: int
+    consensus_step: float
+
+
+class FlexibilityCfg(Section):
+    strategy: str
+    inconvenience_dh_per_kwh: float
+    delay_cost_dh_per_kwh_h: float
+
+
+class StorageCfg(Section):
+    policy: str
+    grid_charge: bool
+
+
+class SolidarityCfg(Section):
+    mechanism: str
+    social_price_dh_per_kwh: float
+    social_quota: float
+    donation_share: float
+
+
+class TrustCfg(Section):
+    enabled: bool
+    learning_rate: float
+    threshold: float
+    tolerance: float
+    exclusion_steps: int
+    penalty_factor: float
+
+
+class CheatersCfg(Section):
+    count: int
+    kinds: list[str]
+    phantom_kw: float
+    start_hour: float
+
+
+class BlackoutCfg(Section):
+    islanding: bool
+    start_hour: float | None
+    duration_h: float
+    day: int
+    aggregator_fails: bool
+    comfort_min_soc: float
+
+
+class AggregatorCfg(Section):
+    fail_hour: float | None
+    overload_penalty: float
+
+
+class HumansCfg(Section):
+    enabled: bool
+    adhesion: float
+    reaction_delay_steps: int
+    forget_probability: float
+    player: str | None
+
+
+class ForecastingCfg(Section):
+    method: str
+    pv_error: float
+
+
+class NetworkCfg(Section):
+    loss_probability: float
+    latency_ms: float
+
+
+class RLCfg(Section):
+    alpha: float
+    gamma: float
+    epsilon_start: float
+    epsilon_min: float
+    training_episodes: int
+    soc_levels: int
+    outage_probability: float
+    outage_penalty: float
+
+
+class TariffCfg(Section):
+    name: str
+    base_dh_per_kwh: float
+    off_peak_ratio: float
+    peak_ratio: float
+    off_peak_hours: list[float]
+    peak_hours: list[float]
+    buyback_peak: float
+    buyback_off_peak: float
+    export_cap_share: float
+
+
+class EnvironmentCfg(Section):
+    grid_kgco2_per_kwh: float
+
+
+class HouseholdCfg(Section):
+    base_kwh_day: float
+    pv_probability: float
+    pv_kwp: list[float]
+    battery_probability: float
+    battery_kwh: list[float]
+    ev_probability: float
+    heater_probability: float
+    ac_kw: float
+    priority_probability: float
+    monthly_income_dh: float
+
+
+class ServiceCfg(Section):
+    base_kwh_day: float
+    pv_kwp: float
+    battery_kwh: float
+    vital_kw: float = 0.0
+
+
+class NeighborhoodCfg(Section):
+    name: str
+    columns: int
+    layout_seed: int = 7
+    buildings: dict[str, int]
+    income_shares: dict[str, float]
+
+
+class EquipmentCfg(Section):
+    pv: bool
+    battery: bool
+
+
+class ConfigurationCfg(Section):
+    code: str
+    title: str
+    shows: str
+
+
+class ScenarioCfg(Section):
+    name: str
+    title: str
+    problems: list[str]
+    summary: str
+
+
+class Settings(Section):
+    """Toute la configuration d'une simulation, validée."""
+
+    simulation: SimulationCfg
+    site: SiteCfg
+    weather: WeatherCfg
+    solar: SolarCfg
+    loads: LoadsCfg
+    appliances: AppliancesCfg
+    battery: BatteryCfg
+    community_battery: CommunityBatteryCfg
+    transformer: TransformerCfg
+    market: MarketCfg
+    flexibility: FlexibilityCfg
+    storage: StorageCfg
+    solidarity: SolidarityCfg
+    trust: TrustCfg
+    cheaters: CheatersCfg
+    blackout: BlackoutCfg
+    aggregator: AggregatorCfg
+    humans: HumansCfg
+    forecasting: ForecastingCfg
+    network: NetworkCfg
+    rl: RLCfg
+    tariff: TariffCfg
+    environment: EnvironmentCfg
+    households: dict[str, HouseholdCfg]
+    ev_home_daytime_probability: float
+    medical_fridge_probability: float
+    solidarity_volunteer_probability: float
+    services: dict[str, ServiceCfg]
+    neighborhood: NeighborhoodCfg
+    equipment: EquipmentCfg
+    configuration: ConfigurationCfg
+    scenario: ScenarioCfg
+
+    @property
+    def dt_h(self) -> float:
+        """Durée d'un pas en heures (0,25 h) : énergie (kWh) = puissance (kW) x dt_h."""
+        return self.simulation.step_minutes / 60.0
+
+    @property
+    def steps_per_day(self) -> int:
+        return 24 * 60 // self.simulation.step_minutes
+
+
+def deep_merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    """Fusionne deux dictionnaires imbriqués ; les valeurs de `extra` l'emportent."""
+    merged = copy.deepcopy(base)
+    for key, value in extra.items():
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+            merged[key] = deep_merge(merged[key], value)
+        else:
+            merged[key] = copy.deepcopy(value)
+    return merged
+
+
+@lru_cache(maxsize=64)
+def _read_yaml(path: Path) -> dict[str, Any]:
+    """Lit un YAML (mis en cache : les campagnes relisent souvent les mêmes fichiers)."""
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def available(kind: str) -> list[str]:
+    """Noms disponibles dans un sous-dossier de configs (ex. `available("scenarios")`)."""
+    return sorted(p.stem for p in (CONFIG_DIR / kind).glob("*.yaml"))
+
+
+def load_settings(
+    configuration: str = "C6",
+    scenario: str = "journee_ete_ensoleillee",
+    neighborhood: str = "petit",
+    overrides: dict[str, Any] | None = None,
+) -> Settings:
+    """Construit la configuration complète d'une simulation.
+
+    Paramètres : codes des fichiers YAML, plus des surcharges ponctuelles, par exemple
+    `{"simulation": {"seed": 3}}`.
+    """
+    merged = _read_yaml(CONFIG_DIR / "default.yaml")
+    for part in (
+        CONFIG_DIR / "tariffs" / "maroc_82_21.yaml",
+        CONFIG_DIR / "neighborhoods" / f"{neighborhood}.yaml",
+        CONFIG_DIR / "scenarios" / f"{scenario}.yaml",
+        CONFIG_DIR / "configurations" / f"{configuration}.yaml",
+    ):
+        merged = deep_merge(merged, _read_yaml(part))
+    return Settings.model_validate(deep_merge(merged, overrides or {}))

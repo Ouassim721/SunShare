@@ -1,0 +1,2 @@
+configuration: {code: C0, title: "Sans solaire", shows: "Référence de facture et de CO2"}
+equipment: {pv: false, battery: false}

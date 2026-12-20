@@ -1,0 +1,2 @@
+scenario: {name: adhesion_humaine, title: "Adhésion humaine", problems: [P10], summary: "Habitants qui suivent plus ou moins les recommandations."}
+weather: {season: ete, sky: clair, temp_offset_c: 3.0}

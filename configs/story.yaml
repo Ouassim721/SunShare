@@ -1,0 +1,130 @@
+# Mode « Histoire » : la démo de soutenance en 8 actes (§10.4).
+# Chaque acte : une configuration, une référence (pointillés), des moments clés, une phrase « problème » et une
+# phrase « solution » (`labels` change leurs étiquettes). `focus` désigne le graphique mis en évidence, `kpi` les compteurs entourés.
+scenario: histoire_soutenance
+seed: 1
+acts:
+  - number: 1
+    title: "Le quartier aujourd'hui"
+    configuration: C1
+    reference: C0
+    labels: ["À midi", "Le soir"]
+    problem: "Le soleil produit trop : la loi plafonne l'injection à 20 % et le surplus est perdu."
+    solution: "Tout le monde achète au réseau en même temps : c'est la « courbe du canard »."
+    watch: "Le compteur « Soleil perdu » qui monte à midi, puis la bosse du soir."
+    problems: [P1, P2]
+    focus: duck
+    kpi: [lost, self]
+    moments:
+      - {label: "13 h : le surplus est perdu", hour: 13}
+      - {label: "20 h : la pointe du soir", hour: 20}
+      - {label: "Fin de journée", hour: 6.75}
+  - number: 2
+    title: "On partage"
+    configuration: C4
+    reference: C1
+    labels: ["Solution", "Nouveau problème"]
+    problem: "Les voisins échangent leur soleil (flux verts) : l'énergie perdue est divisée par deux."
+    solution: "À 22 h, au tarif réduit, voitures et batteries se branchent toutes ensemble : surcharge !"
+    watch: "Les flux verts à midi, puis la jauge du transformateur à 22 h."
+    problems: [P1, P3]
+    focus: transformer
+    kpi: [shared, overload]
+    moments:
+      - {label: "13 h : les flux verts", hour: 13}
+      - {label: "22 h : l'effet rebond", hour: 22}
+      - {label: "Fin de journée", hour: 6.75}
+  - number: 3
+    title: "On se coordonne"
+    configuration: C5
+    reference: C1
+    problem: "Notre solution a créé un problème : un pic synchronisé à 22 h."
+    solution: "Le transformateur lance un appel à flexibilité (CFP) : les recharges s'étalent, la jauge reste verte."
+    watch: "Les messages CFP, PROPOSE et AGREE, puis la courbe aplatie."
+    problems: [P2, P3]
+    focus: transformer
+    kpi: [overload, moved]
+    panel: messages
+    moments:
+      - {label: "13 h : on décale vers le soleil", hour: 13}
+      - {label: "L'appel à flexibilité", event: cfp}
+      - {label: "22 h : plus de surcharge", hour: 22}
+      - {label: "Fin de journée", hour: 6.75}
+  - number: 4
+    title: "Personne n'est laissé de côté"
+    configuration: C6
+    reference: C5
+    scenario: quartier_inegal      # 40 % de foyers modestes sans panneaux : le cas étudié pour P4
+    problem: "Le marché profite surtout à ceux qui ont des panneaux : l'inégalité augmente."
+    solution: "Dons, prix social et batterie commune (flux violets) : l'effort des foyers modestes est divisé par deux."
+    watch: "Les barres par catégorie de revenu et l'indice de Gini, comparés au repère sans solidarité."
+    problems: [P4]
+    focus: bills
+    kpi: [solidarity, gini]
+    moments:
+      - {label: "13 h : les dons", hour: 13}
+      - {label: "20 h : la batterie commune", hour: 20}
+      - {label: "Fin de journée : le bilan", hour: 6.75}
+  - number: 5
+    title: "Sans espionner personne"
+    configuration: C6
+    reference: C1
+    problem: "Pour bien prévoir, il faut les courbes de consommation : elles révèlent quand on dort et quand on part."
+    solution: "Apprentissage fédéré : chaque maison apprend chez elle, seuls les paramètres du modèle circulent."
+    watch: "La précision du modèle fédéré, presque égale au centralisé, avec 0 octet de donnée brute partagée."
+    problems: [P5]
+    focus: duck
+    kpi: [raw]
+    panel: federated
+    moments:
+      - {label: "13 h", hour: 13}
+      - {label: "Fin de journée", hour: 6.75}
+  - number: 6
+    title: "Les tricheurs"
+    configuration: C6
+    reference: C1
+    overrides: {cheaters: {count: 3, start_hour: 10.0}}
+    problem: "Un marché ouvert attire des tricheurs : ils promettent de l'énergie qu'ils ne livrent pas."
+    solution: "Le compteur compare promis et livré : la réputation chute et le tricheur est écarté."
+    watch: "Les contours rouges à 10 h, puis la mention « écartée »."
+    problems: [P6]
+    focus: duck
+    kpi: [cheat]
+    moments:
+      - {label: "9 h 45 : tout va bien", hour: 9.75}
+      - {label: "10 h 15 : la triche", hour: 10.25}
+      - {label: "11 h : écartés", hour: 11}
+    variants:
+      - {label: "Avec réputation", configuration: C6, overrides: {cheaters: {count: 3, start_hour: 10.0}}}
+      - {label: "Sans réputation", configuration: C6, overrides: {cheaters: {count: 3, start_hour: 10.0}, trust: {enabled: false}}}
+  - number: 7
+    title: "Le blackout"
+    configuration: C6
+    reference: C1
+    overrides: {blackout: {start_hour: 19.0, duration_h: 6.0}}
+    problem: "À 19 h, le réseau national tombe. Un système centralisé s'arrête avec son serveur."
+    solution: "En pair à pair, le quartier devient un micro-réseau : le centre de santé et la pompe restent alimentés."
+    watch: "Les croix des charges vitales ; puis le même blackout en centralisé, serveur en panne."
+    problems: [P8, P9]
+    focus: transformer
+    kpi: [vital]
+    moments:
+      - {label: "18 h 45 : avant", hour: 18.75}
+      - {label: "19 h 30 : le blackout", hour: 19.5}
+      - {label: "23 h : on tient", hour: 23}
+      - {label: "1 h 15 : retour du courant", hour: 1.25}
+    variants:
+      - {label: "SunShare (pair à pair)", configuration: C6, overrides: {blackout: {start_hour: 19.0, duration_h: 6.0}}}
+      - {label: "Centralisé, serveur en panne", configuration: C3, overrides: {blackout: {start_hour: 19.0, duration_h: 6.0, aggregator_fails: true}}}
+  - number: 8
+    title: "À vous, Monsieur"
+    configuration: C6
+    reference: C1
+    problem: "Un humain peut-il faire mieux que son agent ?"
+    solution: "Pilotez la batterie et les appareils d'une maison ; l'agent joue la même journée, avec la même météo."
+    watch: "Votre facture face à celle de l'agent."
+    problems: [P10]
+    focus: duck
+    kpi: []
+    game: true
+    moments: []

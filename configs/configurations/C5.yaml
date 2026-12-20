@@ -1,0 +1,6 @@
+configuration: {code: C5, title: "P2P coordonné", shows: "Surcharges supprimées"}
+equipment: {pv: true, battery: true}
+storage: {policy: B2}
+flexibility: {strategy: coordonne}
+market: {mechanism: enchere}
+community_battery: {enabled: true}

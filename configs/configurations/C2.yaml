@@ -1,0 +1,3 @@
+configuration: {code: C2, title: "Batteries individuelles", shows: "Mieux, mais pas de partage"}
+equipment: {pv: true, battery: true}
+storage: {policy: B0}
