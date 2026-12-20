@@ -197,6 +197,7 @@ export interface GameScore {
   comfort_failures: number;
   sold_kwh: number;
   grid_kwh: number;
+  co2_kg: number;
 }
 
 export interface GameResult {

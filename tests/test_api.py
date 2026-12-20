@@ -114,3 +114,17 @@ def test_player_choices_matter():
     good = ["charger", "charger", "charger", "décharger", "vendre", "décharger", "attendre", "attendre"]
     good = [a.replace("é", "e") for a in good]
     assert play_game({}, good)["you"]["cost"] < play_game({}, ["attendre"] * 8)["you"]["cost"]
+
+
+def test_hoarding_energy_is_not_a_winning_trick():
+    """Garder sa batterie pleine jusqu'au matin ne suffit pas : l'énergie restante a une valeur juste."""
+    assert play_game({}, ["charger"] * 8)["winner"] == "agent"
+
+
+def test_the_winning_recipe_of_the_guide_works():
+    """La recette donnée dans docs/guide_soutenance.md bat vraiment l'agent."""
+    game = Game(Session())
+    at_three_pm = (15 - 7) * 4
+    starts = {t["id"]: min(t["latest"], max(t["earliest"], at_three_pm)) for t in game.briefing()["tasks"]}
+    recipe = ["attendre", "charger", "charger", "attendre", "vendre", "decharger", "vendre", "attendre"]
+    assert play_game(starts, recipe)["winner"] == "vous"

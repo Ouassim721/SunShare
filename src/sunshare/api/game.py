@@ -98,8 +98,12 @@ class Game:
         """Coût complet de la journée d'une maison (DH)."""
         cfg = model.settings
         stock = house.battery.energy_kwh - cfg.battery.initial_soc * house.battery.capacity_kwh
-        value = stock * cfg.tariff.base_dh_per_kwh * house.battery.one_way_efficiency
+        # Énergie restante : ce qu'elle éviterait d'acheter maintenant, moins l'usure pour la sortir.
+        # (Sans l'usure, il suffirait de garder sa batterie pleine pour « gagner ».)
+        worth = max(0.0, float(model.retail_by_step[model.total_steps - 1]) - cfg.battery.wear_cost)
+        value = stock * worth * house.battery.one_way_efficiency
         flows = model.recorder.flows
+        bought = float(flows["grid_import"][:, house.index].sum())
         return {
             "bill": round(house.ledger.bill, 2),
             "wear": round(house.battery.wear_dh, 2),
@@ -107,5 +111,6 @@ class Game:
             "cost": round(house.ledger.bill + house.battery.wear_dh - value, 2),
             "comfort_failures": house.comfort_failures,
             "sold_kwh": round(float(flows["sold"][:, house.index].sum()), 1),
-            "grid_kwh": round(float(flows["grid_import"][:, house.index].sum()), 1),
+            "grid_kwh": round(bought, 1),
+            "co2_kg": round(bought * cfg.environment.grid_kgco2_per_kwh, 1),
         }

@@ -84,9 +84,11 @@ function Result({ sim, onRestart }: { sim: Simulation; onRestart: () => void }) 
   const rows: [string, (s: typeof you) => string][] = [
     ["Facture", (s) => `${fr(s.bill, 2)} DH`],
     ["Usure de la batterie", (s) => `${fr(s.wear, 2)} DH`],
-    ["Batterie plus vide qu'au départ", (s) => `${fr(-s.stock, 2)} DH`],
+    ["Batterie, écart avec le départ", (s) => `${s.stock > 0 ? "−" : "+"}${fr(Math.abs(s.stock), 2)} DH`],
     ["Vendu aux voisins", (s) => `${fr(s.sold_kwh)} kWh`],
     ["Acheté au réseau", (s) => `${fr(s.grid_kwh)} kWh`],
+    ["CO₂ émis", (s) => `${fr(s.co2_kg)} kg`],
+    ["Confort", (s) => (s.comfort_failures ? `${s.comfort_failures} raté` : "respecté")],
   ];
   const gap = Math.abs(you.cost - agent.cost);
   return (
