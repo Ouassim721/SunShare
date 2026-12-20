@@ -63,7 +63,7 @@ Les figures sont dans `docs/images/figures/`.
 | {{ p.code }} | {{ p.problem }} | {{ p.indicator }}{% if p.unit %} ({{ p.unit }}){% endif %} | {{ fr(p.before, 2 if p.before < 10 else 0) }} | {{ fr(p.after, 2 if p.after < 10 and p.after > 0 else 0) }} | {{ etats[p.code] }} |
 {% endfor %}
 
-- **P4** : l'effort des foyers modestes baisse dans les deux quartiers étudiés, mais l'indice de Gini monte dans celui de la démo, car les foyers moyens deviennent les plus chargés.
+- **P4** : l'effort des foyers modestes baisse dans les deux quartiers étudiés, mais l'indice de Gini monte dans celui de la démo, car les foyers moyens deviennent les plus chargés. Dans le quartier inégal, la solidarité corrige une partie de l'écart créé par le marché, sans revenir au niveau d'aujourd'hui ({{ m("solidarite", "quartier_inegal", "Statu quo (C1)", "gini_effort", 2) }}).
 - **P7** : la politique apprise gagne à tous les tirages en été ; en hiver, une règle simple fait un peu mieux.
 
 ## 4. Où trouver quoi

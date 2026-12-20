@@ -76,7 +76,7 @@ Les figures sont dans `docs/images/figures/`.
 | P9 | Coût de la communication | Messages par quart d'heure | 511 | 57 | mesuré et réduit |
 | P10 | Comportement humain | Facture moyenne (DH/j) | 9,79 | 4,84 | mesuré et réduit |
 
-- **P4** : l'effort des foyers modestes baisse dans les deux quartiers étudiés, mais l'indice de Gini monte dans celui de la démo, car les foyers moyens deviennent les plus chargés.
+- **P4** : l'effort des foyers modestes baisse dans les deux quartiers étudiés, mais l'indice de Gini monte dans celui de la démo, car les foyers moyens deviennent les plus chargés. Dans le quartier inégal, la solidarité corrige une partie de l'écart créé par le marché, sans revenir au niveau d'aujourd'hui (0,12).
 - **P7** : la politique apprise gagne à tous les tirages en été ; en hiver, une règle simple fait un peu mieux.
 
 ## 4. Où trouver quoi
