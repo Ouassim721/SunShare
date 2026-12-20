@@ -71,10 +71,11 @@ def main() -> None:
     os.environ.setdefault("RAY_AIR_NEW_OUTPUT", "0")
     from ray import tune
 
-    from sunshare.experiments.runner_ray import start_ray
+    from sunshare.core.cluster import start_ray
+    from sunshare.experiments.runner_ray import WORKERS
 
     plan = yaml.safe_load((CONFIG_DIR / "experiments" / "dimensionnement.yaml").read_text(encoding="utf-8"))
-    start_ray()
+    start_ray(WORKERS)
 
     def trial(config: dict) -> None:
         tune.report(evaluate(config["kwh"], config["pv"], plan))

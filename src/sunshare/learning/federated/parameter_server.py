@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from sunshare.core.cluster import start_ray
 from sunshare.learning.federated.client import FederatedClient
 from sunshare.learning.forecasting.dataset import HouseData
 from sunshare.learning.forecasting.network import NumpyForecastNet, Weights
@@ -79,8 +80,7 @@ def run_federated(
     """
     import ray
 
-    if not ray.is_initialized():
-        ray.init(num_cpus=8, include_dashboard=False, log_to_driver=False, logging_level="ERROR")
+    start_ray(workers=8)
     remote_client = ray.remote(num_cpus=8 / max(len(houses), 8))(FederatedClient)
     clients = [remote_client.remote(h, k, slow_s if k < 2 else 0.0) for k, h in enumerate(houses)]
     results = {}

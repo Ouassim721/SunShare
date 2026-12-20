@@ -64,3 +64,31 @@ def test_sizing_trial_counts_the_equipment():
     few, many = evaluate(0, 0.5, plan), evaluate(60, 1.5, plan)
     assert many["puissance_pv_kwc"] > few["puissance_pv_kwc"]
     assert many["autonomie_pct"] > few["autonomie_pct"]
+
+
+def test_ray_start_is_retried_once(monkeypatch):
+    """Ray trop lent au premier essai : le second suffit. Une autre erreur n'est jamais masquée."""
+    import ray
+
+    from sunshare.core.cluster import start_ray
+
+    calls = []
+
+    def slow_then_ready(**_):
+        calls.append(1)
+        if len(calls) == 1:
+            raise Exception("The current node timed out during startup.")
+
+    monkeypatch.setattr(ray, "is_initialized", lambda: len(calls) >= 2)
+    monkeypatch.setattr(ray, "shutdown", lambda: None)
+    monkeypatch.setattr(ray, "init", slow_then_ready)
+    start_ray(2)
+    assert len(calls) == 2
+
+    def broken(**_):
+        raise ValueError("mauvais réglage")
+
+    monkeypatch.setattr(ray, "is_initialized", lambda: False)
+    monkeypatch.setattr(ray, "init", broken)
+    with pytest.raises(ValueError):
+        start_ray(2)

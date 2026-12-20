@@ -14,6 +14,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
+from sunshare.core.cluster import start_ray
 from sunshare.core.config import RESULTS_DIR, deep_merge
 from sunshare.core.engine import simulate
 from sunshare.metrics.summary import summarize
@@ -64,13 +65,6 @@ def first_cheat_step(model) -> int:
 def run_sequential(jobs: list[Job]) -> list[dict]:
     """Une simulation après l'autre (comme test_seq.py)."""
     return [run_job(job) for job in jobs]
-
-
-def start_ray(workers: int = WORKERS) -> None:
-    import ray
-
-    if not ray.is_initialized():
-        ray.init(num_cpus=workers, include_dashboard=False, log_to_driver=False, logging_level="ERROR")
 
 
 def run_parallel(jobs: list[Job], workers: int = WORKERS) -> list[dict]:
