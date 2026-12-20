@@ -76,7 +76,9 @@ def demo() -> None:
     if not (FRONTEND / "dist" / "index.html").exists():
         build()
     port = next(p for p in range(8000, 8020) if not _busy(p))
-    server = subprocess.Popen([str(PYTHON), "-m", "sunshare.api.server", "--port", str(port)], cwd=ROOT, env=ENV)
+    server = subprocess.Popen(
+        [str(PYTHON), "-m", "sunshare.api.server", "--port", str(port)], cwd=ROOT, env=ENV
+    )
     url = f"http://localhost:{port}"
     for _ in range(150):
         if _busy(port) or server.poll() is not None:
@@ -97,7 +99,7 @@ def replay() -> None:
 
 def experiments() -> None:
     """Régénère tous les résultats et toutes les figures (environ 6 minutes)."""
-    for name in ("runner_ray", "campaigns", "sizing_tune", "spade_demo", "plots"):
+    for name in ("campaigns", "objectives", "runner_ray", "sizing_tune", "spade_demo", "plots"):
         module(f"sunshare.experiments.{name}")
 
 

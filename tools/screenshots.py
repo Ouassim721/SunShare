@@ -9,6 +9,7 @@ docs/images/ et échoue si la page signale une erreur JavaScript : c'est aussi u
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 import time
@@ -26,11 +27,16 @@ def click(page: Page, name: str, exact: bool = False) -> None:
     page.get_by_role("button", name=name, exact=exact).first.click()
 
 
-def wait_paused(page: Page) -> None:
-    """Attend la fin de la lecture en cours (le bouton redevient « Lecture »)."""
-    page.wait_for_timeout(250)
+def wait_paused(page: Page, moment: str = "") -> None:
+    """Attend l'heure annoncée par le moment choisi (« 13 h : ... »), puis la fin de la lecture."""
+    hour = "6 h 45" if moment.startswith("Fin") else (re.match(r"\d+ h( \d+)?", moment) or [""])[0]
+    if hour:
+        script = "hour => document.querySelector('.clock')?.textContent.replace(/\\s+/g, ' ').trim() === hour"
+        page.wait_for_function(script, arg=hour, timeout=60_000)
+    else:  # « L'appel à flexibilité » : saut direct, sans heure connue d'avance
+        page.wait_for_timeout(2_500)
     page.get_by_role("button", name="Lecture", exact=True).wait_for(timeout=60_000)
-    page.wait_for_timeout(350)
+    page.wait_for_timeout(400)
 
 
 def act(page: Page, number: int, moment: str | None = None, variant: str | None = None) -> None:
@@ -41,7 +47,7 @@ def act(page: Page, number: int, moment: str | None = None, variant: str | None 
         page.wait_for_timeout(500)
     if moment:
         click(page, moment)
-        wait_paused(page)
+        wait_paused(page, moment)
 
 
 def panel(page: Page, name: str, wait: int = 500) -> None:
@@ -83,6 +89,7 @@ SHOTS = {
     "acte2_rebond": lambda p: act(p, 2, "22 h"),
     "acte3": lambda p: act(p, 3, "L'appel"),
     "acte3_nuit": lambda p: act(p, 3, "22 h"),
+    "acte4_dons": lambda p: act(p, 4, "13 h"),
     "acte4": lambda p: act(p, 4, "Fin de journée"),
     "acte5": lambda p: (act(p, 5, "13 h"), panel(p, "Apprentissage fédéré")),
     "acte6": lambda p: act(p, 6, "10 h 15"),
