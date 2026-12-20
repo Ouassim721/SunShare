@@ -1,7 +1,7 @@
 ---
 title: "Sprint 10 : démo et finitions"
 subtitle: "Le mode Histoire, en huit actes"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** La démo raconte la chaîne des problèmes en huit actes. Chaque acte montre un problème, une solution, et le problème suivant. Une page de secours fonctionne sans serveur ni connexion.
 
@@ -50,6 +50,7 @@ Les huit actes sont joués de bout en bout par les tests automatiques, et chaque
 |---|---|
 | Aller trop vite : le public ne voit pas l'essentiel | chaque acte a des moments clés, accessibles d'une touche |
 | Panne possible le jour J | page de secours dans un seul fichier |
+| On pouvait gagner en gardant la batterie pleine | l'énergie restante est comptée au tarif du moment, moins l'usure ; un test le vérifie |
 
 # Fonctions clés
 
@@ -63,7 +64,7 @@ Le joueur décide pour trois heures. L'agent joue la même maison, la même mét
 
 **La démo est-elle truquée ?** Non. Le quartier est simulé en direct ; changez la graine dans les réglages, et la journée change.
 
-**Puis-je gagner contre l'IA ?** Oui, parfois. L'agent vise le quartier et garde une réserve pour une panne ; un joueur qui ne pense qu'à sa facture peut faire mieux.
+**Puis-je gagner contre l'IA ?** Oui, avec une bonne stratégie : placer les appareils au soleil et vendre le soir. En gardant ses habitudes, on perd. L'agent décide sans connaître les prix à venir, alors qu'un joueur qui a déjà vu la journée les connaît.
 
 # Points en suspens
 

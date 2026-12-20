@@ -46,3 +46,12 @@ Règle du projet : un chiffre réel a une source ; sinon il est marqué **[HYP]*
 - **Dimensionnement** : 10 000 DH par kWc installé sur 25 ans, batterie sur 15 ans.
 
 Toutes ces valeurs se changent dans `configs/` sans toucher au code.
+
+## Emploi
+
+| Fait utilisé | Source |
+|---|---|
+| Environ 7,2 millions d'emplois dans le solaire photovoltaïque en 2024 (IRENA et OIT, *Renewable Energy and Jobs, Annual Review 2025*) | [pv magazine](https://www.pv-magazine.com/2026/01/14/solar-accounted-for-7-24-million-jobs-in-2024/), [OIT](https://www.ilo.org/publications/renewable-energy-and-jobs-annual-review-2025) |
+| Le solaire de toiture demande plus de travail que les grandes centrales | [PV Tech](https://www.pv-tech.org/solar-dominated-renewables-workforce-in-2024-irena/) |
+
+Aucun prix public fiable n'a été trouvé pour le renforcement d'un transformateur de quartier au Maroc. Le gain n'est donc pas chiffré.

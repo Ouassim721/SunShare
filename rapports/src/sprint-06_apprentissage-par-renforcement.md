@@ -1,7 +1,7 @@
 ---
 title: "Sprint 6 : apprentissage par renforcement"
 subtitle: "Une batterie qui apprend à ne pas trop travailler (P7)"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** La gestion d'une batterie est écrite comme un MDP, calculée par programmation dynamique et apprise par Q-Learning. En été, la politique apprise bat la règle de base dans {{ duel("batteries", "usure_batteries (ete)", "B3 Q-Learning", "B0 immédiate", "cout_total_dh_j") }}. En hiver, une règle simple fait un peu mieux.
 

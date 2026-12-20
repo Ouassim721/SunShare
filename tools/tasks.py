@@ -98,7 +98,7 @@ def replay() -> None:
 
 
 def experiments() -> None:
-    """Régénère tous les résultats et toutes les figures (environ 6 minutes)."""
+    """Régénère tous les résultats et toutes les figures (environ 10 minutes)."""
     for name in ("campaigns", "objectives", "runner_ray", "sizing_tune", "spade_demo", "plots"):
         module(f"sunshare.experiments.{name}")
 

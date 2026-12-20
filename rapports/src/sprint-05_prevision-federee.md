@@ -1,7 +1,7 @@
 ---
 title: "Sprint 5 : prévision fédérée"
 subtitle: "Prévoir sans voir les données des habitants (P5)"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** {{ confidentialite.maisons }} maisons apprennent ensemble un modèle de prévision sans montrer une seule courbe. L'erreur fédérée ({{ fr(previsions.loc["Réseau fédéré (synchrone)", "mae_24h_pct"], 1) }} %) est à {{ fr(previsions.loc["Réseau fédéré (synchrone)", "mae_24h_pct"] - previsions.loc["Réseau centralisé", "mae_24h_pct"], 1) }} point de l'erreur centralisée.
 

@@ -1,7 +1,7 @@
 ---
 title: "Sprint 9 : évaluation et impact"
 subtitle: "630 simulations pour vérifier neuf objectifs"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** Chaque solution est comparée à la situation sans elle, sur les mêmes journées. {{ objectifs | selectattr("verdict", "equalto", "atteint") | list | length }} objectifs sur 9 sont atteints dans tous les cas testés ; les autres le sont en partie, et nous disons pourquoi.
 
@@ -47,8 +47,9 @@ ADR-015 (rapports générés), ADR-008 (référence centralisée juste).
 | Problème | Solution |
 |---|---|
 | Une simulation de 30 jours affichait des totaux trompeurs | tous les flux sont donnés par jour |
-| Un quartier de 500 bâtiments était trop lent (69 s) | dons regroupés, distances en cache : une dizaine de secondes |
+| Un quartier de 500 bâtiments était trop lent (69 s) | dons regroupés, distances en cache : 19 s |
 | Moyennes proches et écarts-types larges | comparaison tirage par tirage |
+| Sur une machine chargée, Ray dépasse parfois les 30 s de démarrage permises, et un test échoue | second essai automatique (`core/cluster.py`) ; la panne a été provoquée pour le vérifier |
 
 # Fonctions clés
 

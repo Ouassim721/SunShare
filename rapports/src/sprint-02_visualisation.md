@@ -1,7 +1,7 @@
 ---
 title: "Sprint 2 : la visualisation"
 subtitle: "Un plan de quartier sobre, lisible d'un coup d'œil"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** L'interface montre le quartier comme un plan de ville. Une couleur a un seul sens : jaune pour le soleil, vert pour les voisins, bleu pour les batteries, violet pour la solidarité, gris pour le réseau.
 

@@ -1,7 +1,7 @@
 ---
 title: "Problèmes et solutions"
 subtitle: "SunShare : dix problèmes en chaîne, chacun montré, mesuré et résolu"
-date: 2026-12-19
+date: 2026-12-20
 outline: true
 ---
 > **L'idée en une phrase.** Un système qui résout des problèmes en crée d'autres. SunShare suit cette chaîne, de P1 à P10 : chaque solution est mesurée, puis le problème qu'elle crée est traité à son tour.
@@ -52,7 +52,7 @@ Les mesures viennent de {{ chaine[0].seeds }} tirages par variante (météo et h
 
 **Le problème réel.** Un signal de prix identique pour tous synchronise les comportements. Chacun fait le bon choix pour soi, et l'ensemble crée une nouvelle pointe. Le transformateur du quartier n'est pas fait pour cela.
 
-**Dans la simulation.** Avec un partage sans coordination (C4), la charge dépasse la capacité de 63 kW pendant {{ v("effet_rebond", "effet_rebond_22h", "C4", "surcharge_h", 2) }} h par jour.
+**Dans la simulation.** Un jour d'été moyen, la surcharge passe de {{ m("configurations", ETE, "C1", "surcharge_h", 2) }} h aujourd'hui (C1) à {{ m("configurations", ETE, "C4", "surcharge_h", 2) }} h avec un partage sans coordination (C4) : c'est bien notre solution qui la crée. Pour un test plus dur, nous ajoutons des voitures électriques : la capacité de 63 kW est alors dépassée {{ m("effet_rebond", "effet_rebond_22h", "C1", "surcharge_h", 2) }} h en C1 et {{ v("effet_rebond", "effet_rebond_22h", "C4", "surcharge_h", 2) }} h en C4.
 
 ![Acte 2, 22 h : voitures et batteries se branchent ensemble](docs/images/acte2_rebond.png "88%")
 

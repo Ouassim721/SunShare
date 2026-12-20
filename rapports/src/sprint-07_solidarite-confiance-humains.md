@@ -1,7 +1,7 @@
 ---
 title: "Sprint 7 : solidarité, confiance, humains"
 subtitle: "Partager justement (P4), écarter les tricheurs (P6), composer avec les habitants (P10)"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** Le marché seul augmente les inégalités ; la solidarité divise par plus de deux l'effort des foyers modestes. Les tricheurs sont écartés dès leur premier mensonge. Les agents font mieux que des habitants qui oublient.
 
@@ -14,6 +14,10 @@ date: 2026-12-19
 | Foyers humains et adhésion partielle (F12) | fait |
 
 # Ce qui a été construit
+
+- **Le guichet solidaire** (`solidarity/desk.py`) sert les foyers prioritaires avant l'ouverture du marché : don, prix social, batterie commune.
+- **Le compteur vérificateur** (`trust/verification.py`) compare l'énergie promise et l'énergie livrée, puis met à jour la réputation.
+- **Le foyer humain** (`agents/human_household.py`) suit ses habitudes, écoute une partie des conseils, et oublie parfois.
 
 ![Acte 4 : la solidarité en violet](docs/images/acte4_dons.png "90%")
 
@@ -33,7 +37,9 @@ ADR-009 (mesurer l'équité par le taux d'effort), ADR-014 (l'acte 4 utilise un 
 
 **Équité**, quartier inégal :
 
-{{ table("solidarite", "quartier_inegal", [("Gini de l'effort", "gini_effort", 2), ("Effort modestes (%)", "effort_modeste_pct", 1), ("Effort moyens (%)", "effort_moyen_pct", 1), ("Effort aisés (%)", "effort_aise_pct", 1), ("Coût (DH/j)", "cout_total_dh_j", 0)]) }}
+{{ table("solidarite", "quartier_inegal", [("Gini de l'effort", "gini_effort", 2), ("Effort modestes (%)", "effort_modeste_pct", 1), ("Effort moyens (%)", "effort_moyen_pct", 1), ("Effort aisés (%)", "effort_aise_pct", 1), ("Facture des producteurs (DH/j)", "facture_producteurs_dh_j", 2)]) }}
+
+**Le compromis.** La solidarité coûte aux producteurs {{ fr(m_brut("solidarite", "quartier_inegal", "Les trois (C6)", "facture_producteurs_dh_j") - m_brut("solidarite", "quartier_inegal", "Sans solidarité", "facture_producteurs_dh_j"), 2) }} DH par jour. Ils restent très loin de leur facture d'aujourd'hui : installer des panneaux reste intéressant.
 
 La batterie commune est le mécanisme le plus efficace. Les trois ensemble donnent l'effort le plus bas aux foyers modestes, qui passent même sous les foyers moyens ; le Gini remonte alors un peu.
 

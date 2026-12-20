@@ -10,7 +10,8 @@ contiennent des champs Jinja remplis depuis `experiments/results/`. Exemples :
     {{ m("triche", "tricheurs", "Avec réputation", "pertes_triche_dh_j", 1) }}      moyenne seule
     {{ code("src/sunshare/learning/federated/parameter_server.py", "federated_average") }}
 
-Un champ sans donnée arrête la génération : on n'invente jamais un résultat (§9.2).
+Un champ sans donnée arrête la génération : on n'invente jamais un résultat (§9.2). Les documents de
+`rapports/src/markdown/` (README, bilan, impact...) suivent la même règle et restent en Markdown.
 """
 
 from __future__ import annotations
@@ -69,7 +70,7 @@ def context() -> dict:
     scores = pd.read_csv(RESULTS_DIR / "forecasting" / "scores.csv").set_index("methode")
     offline = pd.read_csv(RESULTS_DIR / "rl" / "offline_scores.csv").set_index("politique")
     return {
-        "m": mean, "v": spread, "duel": campaign.duel, "table": table, "fr": fr, "code": code, "ETE": SUMMER,
+        "m": mean, "m_brut": campaign.mean, "v": spread, "duel": campaign.duel, "table": table, "fr": fr, "code": code, "ETE": SUMMER,
         "HIVER": WINTER, "objectifs": read("campaign", "objectifs.json"), "chaine": read("campaign", "chaine.json"),
         "previsions": scores, "politiques": offline, "confidentialite": read("forecasting", "privacy.json"),
         "rl": read("rl", "facts.json"), "ray": read("ray", "benchmark.json"), "spade": read("spade", "comparaison.json"),
@@ -131,7 +132,7 @@ def inline(tokens: list) -> str:
             width = t.attrs.get("title") or "100%"
             caption = inline(t.children or [])
             path = literal("/" + t.attrs["src"])
-            out.append(f"#figure(image({path}, width: {width}), caption: [{caption}])")
+            out.append(f"#figure(image({path}, width: {width}), caption: [{caption}], placement: auto)")
         else:
             raise ValueError(f"élément Markdown non prévu : {t.type}")
     return "".join(out)
@@ -199,7 +200,7 @@ def split(tokens: list, opening: str) -> list[list]:
 
 
 def table(tokens: list) -> str:
-    """Tableau sobre ; les colonnes courtes prennent leur largeur, les longues se partagent le reste."""
+    """Tableau sobre, gardé sur une seule page s'il est court ; les colonnes longues se partagent la largeur."""
     rows, aligns = [], []
     for k, t in enumerate(tokens):
         if t.type == "tr_open":
@@ -225,7 +226,7 @@ def table(tokens: list) -> str:
     size = len(widths)
     body = ", ".join(cells[size:])
     return (
-        f"#block(above: 1.1em, below: 1.3em)[#table(columns: ({', '.join(widths)},), align: ({', '.join(aligns)},), "
+        f"#block(above: 1.1em, below: 1.3em, breakable: {str(len(rows) > 14).lower()})[#table(columns: ({', '.join(widths)},), align: ({', '.join(aligns)},), "
         f"table.header({', '.join(cells[:size])}), {body})]\n\n"
     )
 
@@ -297,10 +298,23 @@ def build(source: Path, variables: dict) -> Path:
     return target
 
 
+def render_markdown(variables: dict) -> None:
+    """README, bilan et documents contenant des résultats : mêmes champs calculés, sortie en Markdown."""
+    folder = SOURCES / "markdown"
+    environment = jinja2.Environment(undefined=jinja2.StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+    for source in sorted(folder.rglob("*.md")):
+        name = source.relative_to(folder)
+        notice = f"<!-- Généré par « make report » depuis rapports/src/markdown/{name.as_posix()} : modifier ce dernier. -->\n"
+        page = environment.from_string(source.read_text(encoding="utf-8")).render(**variables)
+        (ROOT / name).write_text(notice + page.rstrip() + "\n", encoding="utf-8", newline="\n")
+        print(name)
+
+
 def main() -> None:
     wanted = sys.argv[1:]
     sources = [s for s in sorted(SOURCES.glob("*.md")) if not wanted or any(w in s.stem for w in wanted)]
     variables = context()
+    render_markdown(variables)
     for source in sources:
         target = build(source, variables)
         print(f"{target.relative_to(ROOT)}  ({target.stat().st_size / 1024:.0f} Ko)", flush=True)

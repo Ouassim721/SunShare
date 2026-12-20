@@ -1,7 +1,7 @@
 ---
 title: "Sprint 3 : agents et marché"
 subtitle: "Les voisins négocient ; le surplus de midi n'est plus perdu (P1)"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** Chaque maison est un agent. Les agents s'échangent des messages FIPA-ACL et trouvent un prix à chaque quart d'heure. Le soleil utilisé sur place passe de {{ m("configurations", ETE, "C1", "autoconsommation_pct") }} % à {{ m("configurations", ETE, "C5", "autoconsommation_pct") }} % un jour d'été.
 

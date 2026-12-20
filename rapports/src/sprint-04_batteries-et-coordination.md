@@ -1,7 +1,7 @@
 ---
 title: "Sprint 4 : batteries et coordination"
 subtitle: "La pointe du soir baisse (P2), l'effet rebond apparaît puis disparaît (P3)"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** Les batteries rendent le soir le soleil de midi. Mais un même signal de prix pousse tout le monde à recharger à 22 h. L'agent transformateur négocie des créneaux : la surcharge passe de {{ m("effet_rebond", "effet_rebond_22h", "C4", "surcharge_h", 2) }} h à {{ m("effet_rebond", "effet_rebond_22h", "C6", "surcharge_h", 2) }} h par jour.
 

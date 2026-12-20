@@ -95,7 +95,7 @@ def verdicts(c: Campaign) -> list[dict]:
     rebound, over = "effet_rebond_22h", "surcharge_h"
     clean = c.series("effet_rebond", rebound, "C6", over).max() == 0
     add("D3", "La coordination supprime les surcharges du transformateur", REACHED if clean else PARTIAL,
-        f"Surcharge : {fr(c.mean('effet_rebond', rebound, 'C4', over), 2)} h par jour avec un partage naïf (C4), "
+        f"Soirée d'été avec beaucoup de voitures électriques, surcharge : {fr(c.mean('effet_rebond', rebound, 'C4', over), 2)} h par jour avec un partage naïf (C4), "
         f"{fr(c.mean('effet_rebond', rebound, 'C6', over), 2)} h avec l'appel à flexibilité (C6).")  # fmt: skip
 
     poor, off, on = "quartier_inegal", "Sans solidarité", "Les trois (C6)"

@@ -1,7 +1,7 @@
 ---
 title: "Sprint 0 : fondations"
 subtitle: "Environnement, organisation du dépôt et premiers outils"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** Le projet s'installe entièrement dans son dossier, se lance avec une seule commande et se teste avec une autre. Les supports de cours ont été lus et reliés aux modules à construire.
 

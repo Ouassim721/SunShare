@@ -12,7 +12,7 @@ Chaque mécanisme de solidarité devient un pot commun, réparti au prorata des 
 
 ## Conséquences
 
-Mêmes quantités et mêmes prix (vérifié), moins de messages, et une journée à 500 bâtiments passe de 69 s à une dizaine de secondes.
+Mêmes quantités et mêmes prix (vérifié), moins de messages, et une journée à 500 bâtiments passe de 69 s à 19 s.
 
 ## Alternative écartée
 

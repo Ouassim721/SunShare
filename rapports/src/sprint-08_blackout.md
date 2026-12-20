@@ -1,7 +1,7 @@
 ---
 title: "Sprint 8 : blackout et résilience"
 subtitle: "Quand le réseau tombe, le quartier tient (P8)"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** Le réseau tombe à 19 h pour six heures. En pair à pair, {{ m("blackout", "blackout_soir", "C6, serveur en panne", "vital_servi_pct") }} % des besoins vitaux sont servis. Avec un serveur central en panne, {{ m("blackout", "blackout_soir", "C3, serveur en panne", "vital_servi_pct", 1) }} %.
 

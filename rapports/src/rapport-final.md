@@ -1,7 +1,7 @@
 ---
 title: "SunShare, rapport final"
 subtitle: "Un quartier solaire qui s'organise seul, sans chef et sans espionner ses habitants"
-date: 2026-12-19
+date: 2026-12-20
 outline: true
 ---
 > **En bref.** SunShare simule un quartier de Safi (Maroc) où chaque maison est un agent autonome. Les maisons échangent leur soleil, évitent de surcharger le transformateur, aident les foyers modestes et gardent le centre de santé alimenté pendant une panne. Part du soleil utilisée sur place un jour d'été : {{ m("configurations", ETE, "C1", "autoconsommation_pct") }} % aujourd'hui, {{ m("configurations", ETE, "C6", "autoconsommation_pct") }} % avec SunShare.

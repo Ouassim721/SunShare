@@ -1,7 +1,7 @@
 ---
 title: "Sprint 1 : le quartier physique"
 subtitle: "Soleil, consommation, batteries, réseau : le statu quo mesuré"
-date: 2026-12-19
+date: 2026-12-20
 ---
 > **Résumé.** Le quartier produit, consomme et échange avec le réseau, avec un bilan d'énergie exact à chaque pas. Le statu quo perd {{ m("configurations", ETE, "C1", "energie_perdue_kwh") }} kWh de soleil par jour d'été : c'est le problème de départ.
 
