@@ -1,5 +1,7 @@
 # Guide de soutenance
 
+Ce guide dit quoi montrer et dans quel ordre. Le sens de chaque élément de l'écran est expliqué dans le [guide de l'interface](guide_interface.md).
+
 Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil conducteur tient en une phrase :
 
 > « Un système qui résout des problèmes en crée d'autres. Nous allons vous montrer lesquels, et comment nous les avons traités. »

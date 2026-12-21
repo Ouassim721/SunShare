@@ -32,6 +32,8 @@ Windows 11, processeur i5-1335U (12 fils), 32 Go de mémoire, Python 3.11 et 3.1
 | 10 | mode Histoire, jeu, page hors ligne, guide | ✅ | `sprint-10` |
 | Clôture | rapports, bilan, fusion dans `main` | ✅ | `v1.0` |
 
+**21 décembre 2026, après la clôture** : guide de l'interface pour un lecteur qui ne connaît pas le projet (`rapports/src/guide-interface.md`, publié en `docs/guide_interface.md` et `rapports/2026-12-21_guide-interface.pdf`), avec seize captures annotées (`docs/images/guide/`, refaites par `make captures`).
+
 Les étiquettes désignent le commit où le contenu du sprint est complet. L'ordre des commits ne suit pas exactement celui des sprints : le moteur entier a été construit avant l'interface.
 
 ## Non réalisé, par choix

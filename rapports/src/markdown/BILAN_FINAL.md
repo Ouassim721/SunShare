@@ -70,6 +70,7 @@ Les figures sont dans `docs/images/figures/`.
 
 | Besoin | Fichier |
 |---|---|
+| Comprendre l'interface, élément par élément | `docs/guide_interface.md`, en PDF `rapports/2026-12-21_guide-interface.pdf` |
 | Préparer la soutenance | `docs/guide_soutenance.md` |
 | Rapport « Problèmes et solutions » (20 décembre 2026) | `rapports/2026-12-20_rapport-problemes-et-solutions.pdf` |
 | Rapport final (20 décembre 2026) | `rapports/2026-12-20_rapport-final.pdf` |
@@ -81,7 +82,7 @@ Les figures sont dans `docs/images/figures/`.
 
 ## 5. Ce que vous devez faire
 
-1. **Lire `docs/guide_soutenance.md`**, puis jouer les huit actes une fois en entier avec `make demo`.
+1. **Lire `docs/guide_interface.md` puis `docs/guide_soutenance.md`**, puis jouer les huit actes une fois en entier avec `make demo`.
 2. **Enregistrer une vidéo de secours** de la démo (touches Windows + Alt + R), environ 10 minutes.
 3. **Copier `demo_hors_ligne.html` sur une clé USB** : ce fichier n'est pas dans git.
 4. **Relire les hypothèses** de `docs/sources.md` : l'enseignant peut vous interroger dessus.

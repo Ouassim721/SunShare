@@ -20,6 +20,8 @@ Il faut Python 3.11 et Node 24. Sous Windows, ces commandes marchent telles quel
 
 **Sans rien installer** : ouvrez `demo_hors_ligne.html` (fabriqué par `make replay`).
 
+**Première visite ?** Le [guide de l'interface](docs/guide_interface.md) explique, captures annotées à l'appui, chaque élément de l'écran et comment jouer et lire les huit actes (en PDF : `rapports/2026-12-21_guide-interface.pdf`).
+
 ## Ce que la démo montre
 
 | Acte | Problème | Solution |
@@ -75,8 +77,8 @@ frontend/       l'interface (React, SVG)
 experiments/    les résultats mesurés
 models/         les modèles entraînés
 tests/          les tests
-docs/           architecture, sources, décisions, traçabilité, guide de soutenance
+docs/           architecture, sources, décisions, traçabilité, guides de l'interface et de soutenance
 rapports/       les rapports PDF datés
 ```
 
-Pour aller plus loin : [architecture](docs/architecture.md), [chaîne des problèmes](docs/chaine_des_problemes.md), [du cours au code](docs/tracabilite_cours.md), [sources et hypothèses](docs/sources.md), [impact](docs/impact.md), [guide de soutenance](docs/guide_soutenance.md), [glossaire](docs/glossaire.md).
+Pour aller plus loin : [guide de l'interface](docs/guide_interface.md), [architecture](docs/architecture.md), [chaîne des problèmes](docs/chaine_des_problemes.md), [du cours au code](docs/tracabilite_cours.md), [sources et hypothèses](docs/sources.md), [impact](docs/impact.md), [guide de soutenance](docs/guide_soutenance.md), [glossaire](docs/glossaire.md).
