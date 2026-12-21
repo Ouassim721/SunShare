@@ -10,6 +10,9 @@ contiennent des champs Jinja remplis depuis `experiments/results/`. Exemples :
     {{ m("triche", "tricheurs", "Avec réputation", "pertes_triche_dh_j", 1) }}      moyenne seule
     {{ code("src/sunshare/learning/federated/parameter_server.py", "federated_average") }}
 
+En-tête facultatif : `figures: fixes` garde chaque image à côté du texte qui l'explique (un guide),
+`markdown: docs/x.md` écrit aussi le texte en Markdown, avec des chemins d'images corrigés.
+
 Un champ sans donnée arrête la génération : on n'invente jamais un résultat (§9.2). Les documents de
 `rapports/src/markdown/` (README, bilan, impact...) suivent la même règle et restent en Markdown.
 """
@@ -18,6 +21,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
 import sys
 import textwrap
@@ -288,6 +292,10 @@ def build(source: Path, variables: dict) -> Path:
         outline='#outline(title: none, depth: 1, indent: 0pt)\n#v(0.6em)' if meta.get("outline") else "",
         body=blocks(MarkdownIt().enable("table").parse(markdown)),
     )  # fmt: skip
+    if meta.get("figures") == "fixes":
+        document = document.replace(", placement: auto)", ")")
+    if meta.get("markdown"):
+        markdown_copy(meta, markdown, ROOT / meta["markdown"], source)
     target = OUTPUT / f"{day.isoformat()}_{source.stem}.pdf"
     temporary = OUTPUT / f".{source.stem}.typ"
     temporary.write_text(document, encoding="utf-8")
@@ -296,6 +304,21 @@ def build(source: Path, variables: dict) -> Path:
     finally:
         temporary.unlink()
     return target
+
+
+def markdown_copy(meta: dict, markdown: str, target: Path, source: Path) -> None:
+    """Le même texte en Markdown, lisible dans l'éditeur ; les chemins partent du dossier du fichier."""
+
+    def relative(match: re.Match) -> str:
+        path = match[1]
+        if re.match(r"[a-z]+:", path) or path.startswith("#"):
+            return match[0]
+        return "](" + os.path.relpath(ROOT / path, target.parent).replace(os.sep, "/")
+
+    notice = f"<!-- Généré par « make report » depuis rapports/src/{source.name} : modifier ce dernier. -->\n"
+    page = f"# {meta['title']}\n\n*{meta['subtitle']}*\n\n" + re.sub(r"\]\(([^)\s]+)", relative, markdown)
+    target.write_text(notice + page.rstrip() + "\n", encoding="utf-8", newline="\n")
+    print(target.relative_to(ROOT))
 
 
 def render_markdown(variables: dict) -> None:
