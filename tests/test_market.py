@@ -6,6 +6,8 @@ import pytest
 
 from sunshare.communication.acl import Performative
 from sunshare.core.engine import simulate
+from sunshare.market import consensus
+from sunshare.market.consensus import trade_at_local_prices
 from sunshare.market.double_auction import clear_double_auction
 from sunshare.market.orders import Order
 
@@ -50,6 +52,39 @@ def test_every_market_shares_energy(mechanism):
     sold = model.recorder.flows["sold"]
     available = model.recorder.flows["pv"] + model.recorder.flows["discharge"]
     assert (sold <= available + 1e-9).all()  # aucun échange non couvert
+
+
+def test_consensus_pairs_agree_within_their_limits():
+    """M4 : deux prix locaux différents ; la paire s'accorde entre le minimum et le maximum de chacun."""
+    orders = [Order("a", "vente", 1.0, 0.70), Order("b", "achat", 1.0, 1.00)]
+    (trade,) = trade_at_local_prices(orders, {"a": 0.72, "b": 0.60})
+    assert trade.price == pytest.approx(0.70)  # le milieu, 0,66, serait sous le minimum du vendeur
+    (trade,) = trade_at_local_prices(orders, {"a": 0.90, "b": 0.80})
+    assert trade.price == pytest.approx(0.85)
+    too_poor = [orders[0], Order("b", "achat", 1.0, 0.65)]
+    assert trade_at_local_prices(too_poor, {"a": 0.72, "b": 0.60}) == []
+
+
+@pytest.mark.parametrize("season", ["journee_ete_ensoleillee", "journee_hiver_nuageuse"])
+def test_consensus_never_breaks_a_limit_price(monkeypatch, season):
+    """Sur une journée entière, aucun vendeur sous son minimum, aucun acheteur au-dessus de son maximum."""
+    checked = 0
+
+    def spy(orders, prices, distance):
+        nonlocal checked
+        trades = trade_at_local_prices(orders, prices, distance)
+        for t in trades:
+            asks = [o.limit_price for o in orders if (o.agent, o.side) == (t.seller, "vente")]
+            bids = [o.limit_price for o in orders if (o.agent, o.side) == (t.buyer, "achat")]
+            asks = [a for a in asks if a <= prices[t.seller]]  # ordres retenus par leur auteur
+            bids = [b for b in bids if b >= prices[t.buyer]]
+            assert max(asks) - 1e-9 <= t.price <= min(bids) + 1e-9
+            checked += 1
+        return trades
+
+    monkeypatch.setattr(consensus, "trade_at_local_prices", spy)
+    simulate("C5", season, market={"mechanism": "consensus"})
+    assert checked > 100
 
 
 def test_trades_require_a_commitment():

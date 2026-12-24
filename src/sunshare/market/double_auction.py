@@ -74,7 +74,7 @@ def _total_by_agent(orders: list[Order], quantities: dict[int, float]) -> dict[s
 def pair_neighbours(
     sellers: dict[str, float],
     buyers: dict[str, float],
-    price: float,
+    price: float | Callable[[str, str], float | None],
     distance: Callable[[str, str], float] | None = None,
     kind: str = "p2p",
 ) -> list[Trade]:
@@ -82,6 +82,9 @@ def pair_neighbours(
 
     Le prix étant uniforme, l'appariement ne change pas les factures : il sert à savoir QUI s'engage
     envers QUI (nécessaire pour la réputation, P6) et à dessiner des flux courts.
+
+    Sans prix uniforme (M4), `price` est une fonction (vendeur, acheteur) -> prix de la paire, ou None
+    si les deux ne peuvent pas s'entendre.
     """
     remaining_sale, remaining_buy = dict(sellers), dict(buyers)
     pairs = [(s, b) for s in sellers for b in buyers if s != b]
@@ -93,8 +96,9 @@ def pair_neighbours(
         if left <= EPSILON:
             break  # tout est servi : inutile de parcourir les paires éloignées
         kwh = min(remaining_sale[seller], remaining_buy[buyer])
-        if kwh > EPSILON:
-            trades.append(Trade(seller, buyer, kwh, price, kind))
+        agreed = price(seller, buyer) if callable(price) else price
+        if kwh > EPSILON and agreed is not None:
+            trades.append(Trade(seller, buyer, kwh, agreed, kind))
             remaining_sale[seller] -= kwh
             remaining_buy[buyer] -= kwh
             left -= kwh

@@ -7,6 +7,9 @@ de la tension locale ; elle « murmure » avec ses voisins et corrige.
     prix_i    <- moyenne des prix voisins + pas x tension_i
 où la tension est (demande - offre) / échelle. Si la demande domine, le prix monte, sinon il baisse.
 Après quelques tours, tous les prix sont proches : chacun décide alors seul s'il échange.
+
+Proches, mais pas égaux : il n'existe donc pas de prix commun. Chaque paire règle son échange au milieu
+de ses deux prix locaux, sans jamais sortir des limites du vendeur ni de l'acheteur.
 """
 
 from __future__ import annotations
@@ -17,9 +20,11 @@ import numpy as np
 
 from sunshare.communication.acl import Ontology, Performative
 from sunshare.market.double_auction import pair_neighbours
-from sunshare.market.orders import EPSILON, Clearing, Order
+from sunshare.market.orders import EPSILON, Clearing, Order, Trade
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from sunshare.agents.base import StepContext
     from sunshare.core.engine import NeighborhoodEngine
 
@@ -52,6 +57,30 @@ def gossip_price(
     return prices
 
 
+def trade_at_local_prices(
+    orders: list[Order], prices: dict[str, float], distance: Callable[[str, str], float] | None = None
+) -> list[Trade]:
+    """Chacun retient ses ordres acceptables à SON prix, puis chaque paire s'accorde face à face."""
+    sellers, buyers = {}, {}
+    lowest, highest = {}, {}  # prix minimal du vendeur, maximal de l'acheteur (ordre le plus exigeant)
+    for order in orders:
+        name, mine = order.agent, prices[order.agent]
+        if order.side == "vente" and order.limit_price <= mine:
+            sellers[name] = sellers.get(name, 0.0) + order.kwh
+            lowest[name] = max(lowest.get(name, order.limit_price), order.limit_price)
+        if order.side == "achat" and order.limit_price >= mine:
+            buyers[name] = buyers.get(name, 0.0) + order.kwh
+            highest[name] = min(highest.get(name, order.limit_price), order.limit_price)
+
+    def agree(seller: str, buyer: str) -> float | None:
+        if lowest[seller] > highest[buyer]:
+            return None
+        middle = (prices[seller] + prices[buyer]) / 2
+        return min(highest[buyer], max(lowest[seller], middle))
+
+    return pair_neighbours(sellers, buyers, agree, distance)
+
+
 def run_consensus(model: NeighborhoodEngine, ctx: StepContext) -> Clearing:
     """Séance de marché sans centre : prix par gossip, puis engagements directs entre voisins."""
     cfg, agents = model.settings.market, model.trading_agents
@@ -82,16 +111,10 @@ def run_consensus(model: NeighborhoodEngine, ctx: StepContext) -> Clearing:
                 content = {"prix": round(float(prices[i]), 4), "tours": cfg.consensus_rounds}
                 agent.send(agent.message(Performative.INFORM, names[j], Ontology.MARKET, content, "gossip"))
     model.bus.drain()
-    price = float(np.mean(prices))
-    sellers, buyers = {}, {}
-    for order in orders:
-        mine = prices[names.index(order.agent)]
-        if order.side == "vente" and order.limit_price <= mine:
-            sellers[order.agent] = sellers.get(order.agent, 0.0) + order.kwh
-        if order.side == "achat" and order.limit_price >= mine:
-            buyers[order.agent] = buyers.get(order.agent, 0.0) + order.kwh
-    result.trades = pair_neighbours(sellers, buyers, price, model.distance)
-    result.price = price if result.trades else None
+    local = dict(zip(names, prices.tolist(), strict=True))
+    result.trades = trade_at_local_prices(orders, local, model.distance)
+    if result.trades:  # prix moyen payé : sert à l'affichage et de repère pour le pas suivant
+        result.price = sum(t.kwh * t.price for t in result.trades) / result.traded_kwh
     for trade in result.trades:
         model.open_trades[trade.id] = trade
         seller = model.energy_agents[trade.seller]
