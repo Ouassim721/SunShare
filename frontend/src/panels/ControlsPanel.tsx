@@ -7,8 +7,9 @@ interface Catalogue {
   neighborhoods: string[];
 }
 
-/** Contrôles libres : configuration, scénario, et perturbations en direct. */
-export function ControlsPanel({ sim, onLeaveStory }: { sim: Simulation; onLeaveStory: () => void }) {
+/** Contrôles libres : configuration, scénario, et perturbations en direct.
+ *  `onStart` : une journée est lancée ; l'écran quitte l'acte et ferme ce panneau, qui cacherait le quartier. */
+export function ControlsPanel({ sim, onStart }: { sim: Simulation; onStart: () => void }) {
   const catalogue = useRest<Catalogue>("catalogue");
   const request = sim.init?.request;
   const [form, setForm] = useState({
@@ -22,7 +23,7 @@ export function ControlsPanel({ sim, onLeaveStory }: { sim: Simulation; onLeaveS
   if (!catalogue || !request) return <p className="empty">Chargement…</p>;
   const set = (key: keyof typeof form, value: string | number) => setForm({ ...form, [key]: value });
   const start = () => {
-    onLeaveStory();
+    onStart();
     sim.send({ cmd: "start", ...form, compare: form.compare || null, reference: "C1" });
   };
   const adjust = (overrides: Record<string, unknown>) => sim.send({ cmd: "adjust", overrides });

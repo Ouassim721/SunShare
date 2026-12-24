@@ -13,8 +13,9 @@ export const COLOR = {
   muted: "#666666",
   line: "#e7e7e7",
   surface: "#ffffff",
+  // Jauge du transformateur seulement, exception voulue par le §10 : « verte -> orange -> rouge ».
   good: "#0aac23",
-  warning: "#fbb315",
+  warning: "#e8690b", // orange franc : un jaune se confondrait avec le solaire
 } as const;
 
 export const FLOW: Record<FlowKind, { color: string; label: string; lane: number }> = {

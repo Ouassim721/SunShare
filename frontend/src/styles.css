@@ -7,7 +7,7 @@
   --page: #f9f9f8;
   --surface: #ffffff;
   --soft: #f1f1ef;
-  --alert: #c22f30;
+  --alert: #c22f30; /* même rouge que COLOR.alert, assombri pour rester lisible en petit texte */
   --focus: #191919;
   font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
   color: var(--ink);

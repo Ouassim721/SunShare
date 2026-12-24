@@ -471,8 +471,8 @@ def split_screen(page: Page) -> None:
     page.get_by_label("Configuration").select_option("C1")
     page.get_by_label("Écran partagé").select_option("C6")
     click(page, "Lancer cette journée")
+    page.locator(".drawer").wait_for(state="detached")  # le panneau se ferme au lancement
     page.wait_for_timeout(900)
-    page.get_by_label("Fermer le panneau").click()
     click(page, "Lecture", exact=True)
     page.wait_for_timeout(6500)
     click(page, "Pause", exact=True)
