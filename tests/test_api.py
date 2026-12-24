@@ -129,6 +129,46 @@ def test_unknown_command_is_reported():
         assert json.loads(ws.receive_text())["type"] == "error"
 
 
+@pytest.mark.parametrize("text", ["pas du json", "", "[1, 2]", "42", "null", '{"cmd": '])
+def test_malformed_message_keeps_the_connection(text):
+    with client.websocket_connect("/ws") as ws:
+        ws.send_text(text)
+        assert json.loads(ws.receive_text())["type"] == "error"
+        send(ws, "start", configuration="C1")  # la connexion sert toujours
+        receive(ws, "paused")
+
+
+@pytest.mark.parametrize("value", [0, -2, 0.1, "abc", float("inf"), float("nan")])
+def test_impossible_blackout_is_refused(value):
+    session = Session()
+    session.start("C6")
+    session.advance()
+    with pytest.raises(ValueError):
+        session.intervene("blackout", value)
+    session.advance()
+    assert session.model.grid.available
+
+
+def test_blackout_lasts_as_long_as_asked():
+    """Sans durée, celle de la configuration (6 h) ; sinon exactement la durée demandée."""
+    for value, steps in ((None, 24), (2, 8), (0.25, 1)):
+        session = Session()
+        session.start("C6")
+        session.intervene("blackout", value)
+        cut = 0
+        for _ in range(40):
+            session.advance()
+            cut += not session.model.ctx.grid_available
+        assert cut == steps
+
+
+def test_unknown_intervention_is_refused():
+    session = Session()
+    session.start("C6")
+    with pytest.raises(ValueError, match="inconnue"):
+        session.intervene("tempete")
+
+
 def play_game(starts: dict[str, int], actions: list[str]) -> dict:
     """Joue une partie complète sans interface."""
     game = Game(Session())

@@ -7,6 +7,7 @@ réglage jusqu'à l'heure affichée : l'écran reste cohérent, et l'on peut rev
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from sunshare.api.snapshot import describe, house_card, market_view, message_view, snapshot
@@ -127,12 +128,18 @@ class Session:
     # --- Interventions en direct ---------------------------------------------------------------------------
 
     def intervene(self, action: str, value: Any = None) -> None:
-        """Blackout ou panne du serveur, dès le prochain pas."""
+        """Blackout (`value` : durée en heures) ou panne du serveur, dès le prochain pas."""
+        if action == "blackout":
+            value = self.model.settings.blackout.duration_h if value is None else float(value)
+            if not math.isfinite(value) or value < self.model.clock.dt_h:
+                raise ValueError(f"un blackout dure au moins {self.model.clock.step_minutes} minutes")
+        elif action != "fail_aggregator":
+            raise ValueError(f"intervention inconnue « {action} »")
         self.interventions.append((self.model.t, action, value))
 
     def _apply(self, action: str, value: Any) -> None:
         for model in filter(None, (self.model, self.other)):
             if action == "blackout":
-                model.start_blackout(float(value or 6.0))
+                model.start_blackout(value)
             elif action == "fail_aggregator":
                 model.fail_aggregator()

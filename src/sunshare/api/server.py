@@ -92,6 +92,17 @@ class Player:
 
     # --- Commandes ---------------------------------------------------------------------------------------
 
+    async def receive(self, text: str) -> None:
+        """Décode un message ; s'il est mal formé, on le signale sans couper la connexion."""
+        try:
+            command = json.loads(text)
+        except ValueError:
+            command = None
+        if isinstance(command, dict):
+            await self.handle(command)
+        else:
+            await self.send({"type": "error", "text": "Message illisible : un objet JSON est attendu"})
+
     async def handle(self, command: dict) -> None:
         """Aiguille une commande de l'interface vers la méthode `do_<nom>`."""
         action = getattr(self, f"do_{command.pop('cmd', '')}", None)
@@ -178,7 +189,7 @@ async def websocket(socket: WebSocket) -> None:
     player = Player(socket)
     with contextlib.suppress(WebSocketDisconnect):
         while True:
-            await player.handle(json.loads(await socket.receive_text()))
+            await player.receive(await socket.receive_text())
     await player.stop()
 
 
