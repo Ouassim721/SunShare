@@ -111,10 +111,10 @@ class Player:
         await self.send_state()
 
     async def do_play(self, until: float | None = None) -> None:
-        """Lecture jusqu'à la fin de la journée, ou jusqu'à l'heure `until` (moment clé d'un acte)."""
+        """Lecture jusqu'à la fin de la simulation, ou jusqu'à l'heure `until` de la journée affichée."""
         steps = None
         if until is not None:
-            steps = self.session.model.clock.slot_of_hour(until) + 1 - self.session.model.t
+            steps = self.session.step_of_hour(until) + 1 - self.session.model.t
             if steps <= 0:  # le moment est déjà passé : on revient en arrière
                 await self.do_goto(hour=until)
                 return

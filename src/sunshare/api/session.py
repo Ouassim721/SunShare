@@ -96,16 +96,21 @@ class Session:
             result["acl"] = message_view(self.model)
         return result
 
+    def step_of_hour(self, hour: float) -> int:
+        """Pas correspondant à une heure de la journée AFFICHÉE (le dernier pas joué est t - 1)."""
+        clock = self.model.clock
+        return clock.day(max(0, self.model.t - 1)) * clock.steps_per_day + clock.slot_of_hour(hour)
+
     def goto(self, hour: float | None = None, event: str | None = None) -> dict:
-        """Avance rapide (ou retour) jusqu'à une heure, ou jusqu'au premier appel à flexibilité."""
+        """Avance rapide (ou retour) jusqu'à une heure de la journée affichée, ou jusqu'au premier appel à flexibilité."""
         if event == "cfp":
             self._rebuild()
             while not self.finished and self.model.transformer_agent.cfp_count == 0:
                 self.advance()
             return self.view()
-        target = self.model.clock.slot_of_hour(hour)
+        target = self.step_of_hour(hour)
         if target < self.model.t - 1:
-            self._rebuild()  # retour en arrière : même journée, rejouée depuis 7 h
+            self._rebuild()  # retour en arrière : même simulation, rejouée depuis le début
         while self.model.t <= target and not self.finished:
             self.advance()
         return self.view()

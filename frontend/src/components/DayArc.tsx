@@ -4,12 +4,15 @@ import type { Description, State } from "../types";
 const W = 230;
 const H = 46;
 
-/** Bandeau de la journée : soleil sur son arc, horloge, météo et tarif. Cliquer sur l'arc change l'heure. */
+/** Bandeau de la journée : soleil sur son arc, horloge, météo et tarif. Cliquer sur l'arc change l'heure.
+ *  Scénario de plusieurs jours : l'arc montre la journée en cours, et le clic reste dans cette journée. */
 export function DayArc({ description, state, onGoto }: { description: Description; state: State | null; onGoto: (hour: number) => void }) {
   const step = state?.step ?? 0;
-  const { sunrise, sunset, steps } = description;
-  const isDay = step >= sunrise && step <= sunset;
-  const toX = (s: number) => 8 + ((W - 16) * s) / (steps - 1);
+  const { sunrise, sunset, steps, steps_per_day: perDay } = description;
+  const days = Math.round(steps / perDay);
+  const slot = step % perDay; // position dans la journée : 0 = 7 h
+  const isDay = slot >= sunrise && slot <= sunset;
+  const toX = (s: number) => 8 + ((W - 16) * s) / (perDay - 1);
   const height = (s: number) => {
     const p = (s - sunrise) / Math.max(1, sunset - sunrise);
     return H - 10 - Math.sin(Math.PI * Math.min(1, Math.max(0, p))) * (H - 20);
@@ -19,20 +22,21 @@ export function DayArc({ description, state, onGoto }: { description: Descriptio
   const cloud = description.cloud[step] ?? 0;
   return (
     <div className="day">
+      {days > 1 && <div className="day-number">Jour {Math.floor(step / perDay) + 1} / {days}</div>}
       <div className="clock" aria-live="off">{hourLabel(state?.label ?? description.labels[0])}</div>
       <svg width={W} height={H} role="img" aria-label="Position du soleil ; cliquez pour changer d'heure" className="arc"
         onClick={(e) => {
           const box = e.currentTarget.getBoundingClientRect();
-          const s = Math.round(((e.clientX - box.left - 8) / (W - 16)) * (steps - 1));
-          const [h, m] = description.labels[Math.min(steps - 1, Math.max(0, s))].split(":").map(Number);
+          const s = Math.round(((e.clientX - box.left - 8) / (W - 16)) * (perDay - 1));
+          const [h, m] = description.labels[Math.min(perDay - 1, Math.max(0, s))].split(":").map(Number);
           onGoto(h + m / 60);
         }}>
         <line x1={8} x2={W - 8} y1={H - 10} y2={H - 10} stroke="#d7d7d3" />
         <path d={path} fill="none" stroke="#e3cf93" strokeWidth={1.5} />
         {isDay ? (
-          <circle cx={toX(step)} cy={height(step)} r={7} fill={COLOR.solar} stroke="#ffffff" strokeWidth={2} />
+          <circle cx={toX(slot)} cy={height(slot)} r={7} fill={COLOR.solar} stroke="#ffffff" strokeWidth={2} />
         ) : (
-          <circle cx={toX(step)} cy={H - 10} r={5} fill="#ffffff" stroke={COLOR.muted} strokeWidth={1.8} />
+          <circle cx={toX(slot)} cy={H - 10} r={5} fill="#ffffff" stroke={COLOR.muted} strokeWidth={1.8} />
         )}
       </svg>
       <div className="weather">

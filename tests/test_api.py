@@ -85,6 +85,44 @@ def test_playing_streams_steps():
         receive(ws, "paused")
 
 
+def test_goto_stays_on_the_displayed_day():
+    """Scénario de plusieurs jours : une heure désigne la journée affichée, pas la première (pas 0 à 95)."""
+    session = Session()
+    session.start("C2", overrides={"simulation": {"days": 3}})
+    one_pm = 24  # position de 13 h dans la journée, qui commence à 7 h
+
+    def shown() -> int:
+        return session.model.t - 1
+
+    while shown() < 2 * 96 + 10:  # troisième journée, 9 h 30
+        session.advance()
+    session.goto(hour=13)
+    assert shown() == 2 * 96 + one_pm  # en avant
+    session.goto(hour=8)
+    assert shown() == 2 * 96 + 4  # en arrière, toujours la troisième journée
+    session.goto(hour=6.75)
+    assert session.finished
+    session.goto(hour=13)
+    assert shown() == 2 * 96 + one_pm  # simulation terminée : on revient dans la dernière journée
+
+
+def test_play_until_stays_on_the_displayed_day():
+    with client.websocket_connect("/ws") as ws:
+        send(ws, "start", configuration="C2", overrides={"simulation": {"days": 2}})
+        receive(ws, "paused")
+        send(ws, "goto", hour=6.75)
+        receive(ws, "paused")
+        send(ws, "step")  # première heure de la deuxième journée
+        assert receive(ws, "step")["step"] == 96
+        receive(ws, "paused")
+        send(ws, "speed", value=8)
+        send(ws, "play", until=7.5)  # en avant : lecture
+        assert receive(ws, "step")["step"] == 97
+        receive(ws, "paused")
+        send(ws, "play", until=7)  # moment déjà passé : retour, sans changer de journée
+        assert receive(ws, "step")["step"] == 96
+
+
 def test_unknown_command_is_reported():
     with client.websocket_connect("/ws") as ws:
         send(ws, "nimporte_quoi")
