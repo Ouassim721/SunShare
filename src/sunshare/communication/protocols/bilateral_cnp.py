@@ -52,17 +52,17 @@ def run_bilateral_negotiation(model: NeighborhoodEngine, ctx: StepContext) -> Cl
             for neighbour in others[start : start + cfg.neighbours]:
                 content = {"kwh": missing(buyer), "max_price": limits[buyer.id]}
                 topic = f"cnp-{buyer.id}"
-                model.bus.send(buyer.message(Performative.CFP, neighbour.id, Ontology.MARKET, content, topic))
+                buyer.send(buyer.message(Performative.CFP, neighbour.id, Ontology.MARKET, content, topic))
         model.bus.drain()
         for buyer in buyers:
             needed = missing(buyer)
             for offer in sorted(buyer.proposals, key=lambda m: m.content["price"]):  # le moins cher d'abord
                 if needed <= EPSILON:
-                    model.bus.send(offer.reply(Performative.REJECT_PROPOSAL))
+                    buyer.send(offer.reply(Performative.REJECT_PROPOSAL))
                     continue
                 kwh = min(needed, offer.content["kwh"])
                 content = {"kwh": kwh, "price": offer.content["price"]}
-                model.bus.send(offer.reply(Performative.ACCEPT_PROPOSAL, content))
+                buyer.send(offer.reply(Performative.ACCEPT_PROPOSAL, content))
                 needed -= kwh
         model.bus.drain()
 

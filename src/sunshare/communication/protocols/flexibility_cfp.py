@@ -28,8 +28,8 @@ def run_flexibility_round(model: NeighborhoodEngine, ctx: StepContext) -> bool:
     model.events.add(
         ctx.step, "flexibilite", f"Appel à flexibilité : -{agent.excess_kw:.0f} kW entre {start} et {end}"
     )
-    model.bus.send(call)
+    agent.send(call)
     model.bus.drain()  # les offres arrivent
-    model.bus.send_all(agent.choose_offers())
+    agent.send_all(agent.choose_offers())
     model.bus.drain()  # REQUEST puis AGREE / REFUSE s'enchaînent
     return True

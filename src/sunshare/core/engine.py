@@ -154,7 +154,9 @@ class NeighborhoodEngine(mesa.Model):
         ]
         for agent in [*self.trading_agents, *services]:
             if agent:
-                self.bus.register(agent.id, agent.handle)
+                self.bus.register(agent.id, agent.receive)
+                if self.bus.keys:
+                    agent.signer = self.bus.keys.signer(agent.id)
         self._positions = {s.id: (s.column, s.row) for s in self.specs}
         self._distances: dict[tuple[str, str], float] = {}  # calculées une seule fois
 
@@ -195,7 +197,7 @@ class NeighborhoodEngine(mesa.Model):
         if ctx.grid_available:
             self._negotiate(ctx)
             self._execute(ctx)
-            self.bus.send_all(self.meter.verify(ctx))
+            self.meter.send_all(self.meter.verify(ctx))
             self.bus.drain()
         else:
             run_islanding(self, ctx)
@@ -245,7 +247,7 @@ class NeighborhoodEngine(mesa.Model):
             day = self.clock.day(ctx.step)
             if coordinated:
                 self.transformer_agent.start_day(day)
-                self.bus.send(self.transformer_agent.publish_forecast())
+                self.transformer_agent.send(self.transformer_agent.publish_forecast())
                 self.bus.drain()
             for house in self.buildings:
                 house.start_day(day)
@@ -323,7 +325,7 @@ class NeighborhoodEngine(mesa.Model):
         self.grid.available = False
         self.blackout_until = self.t + round(duration_h / self.clock.dt_h)
         self.events.add(self.t, "blackout", "Le réseau national est coupé : le quartier passe en mode îlot")
-        self.bus.send(self.grid_agent.announce(False))
+        self.grid_agent.send(self.grid_agent.announce(False))
         self.bus.drain()
 
     def end_blackout(self) -> None:
@@ -331,7 +333,7 @@ class NeighborhoodEngine(mesa.Model):
         self.grid.available = True
         self.blackout_until = None
         self.events.add(self.t, "blackout", "Le réseau national est rétabli")
-        self.bus.send(self.grid_agent.announce(True))
+        self.grid_agent.send(self.grid_agent.announce(True))
         self.bus.drain()
         for house in self.buildings:
             house.plan_day()

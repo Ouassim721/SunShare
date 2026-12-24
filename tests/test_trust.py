@@ -7,6 +7,7 @@ import pytest
 
 from sunshare.communication.acl import ACLMessage, Ontology, Performative
 from sunshare.core.config import load_settings
+from sunshare.core.engine import NeighborhoodEngine, simulate
 from sunshare.metrics.fairness import gini
 from sunshare.trust.reputation import ReputationRegistry
 from sunshare.trust.signatures import KeyRing
@@ -26,14 +27,46 @@ def test_message_survives_json_round_trip():
 def test_signature_detects_tampering():
     """Modifier la quantité promise ou usurper un nom invalide la signature."""
     keys, message = KeyRing("test"), make_message()
-    message.signature = keys.sign(message)
+    message.signature = keys.signer("maison_01").sign(message)
     assert keys.verify(message)
     message.content["kwh"] = 99
     assert not keys.verify(message)
     stolen = make_message()
-    stolen.signature = keys.sign(stolen)
+    stolen.signature = keys.signer("maison_01").sign(stolen)
     stolen.sender = "maison_03"
     assert not keys.verify(stolen)
+
+
+def test_impersonation_is_rejected_by_the_bus():
+    """Un tricheur qui parle au nom de maison_01 signe avec SA clé : le bus ignore le message (P6)."""
+    model = NeighborhoodEngine(load_settings("C6", "tricheurs"))
+    names = list(model.energy_agents)
+    victim, target, cheater = names[0], names[1], model.energy_agents[next(iter(model.cheaters))]
+    assert cheater.id not in (victim, target)
+    received = []
+    model.bus.handlers[target] = received.append
+
+    def commit() -> ACLMessage:
+        return ACLMessage(Performative.COMMIT, victim, target, {"trade": 1, "kwh": 1.5}, Ontology.MARKET, "c")
+
+    cheater.send(commit())  # usurpation, signée avec la clé du tricheur
+    model.bus.send(commit())  # usurpation sans signature, en s'adressant directement au bus
+    model.bus.drain()
+    assert received == []
+    assert model.bus.stats.rejected == 2
+    model.energy_agents[victim].send(commit())  # le vrai émetteur, lui, est entendu
+    model.bus.drain()
+    assert len(received) == 1
+    assert model.bus.stats.rejected == 2
+
+
+@pytest.mark.parametrize("mechanism", ["centralise", "enchere", "bilateral", "consensus"])
+def test_honest_messages_are_never_rejected(mechanism):
+    """Envois, réponses et diffusions : chaque agent signe tout ce qu'il dit, sur chaque marché et en îlot."""
+    model = simulate("C6", "blackout_soir", market={"mechanism": mechanism})
+    assert model.bus.keys is not None
+    assert model.bus.stats.total > 0
+    assert model.bus.stats.rejected == 0
 
 
 def test_reputation_drops_then_excludes():

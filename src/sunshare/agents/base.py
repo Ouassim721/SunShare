@@ -6,6 +6,7 @@ environnement) et SOCIAL (il communique par messages ACL). Ici, l'environnement 
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import TYPE_CHECKING
@@ -18,6 +19,7 @@ from sunshare.market.orders import EPSILON, Order, Trade
 
 if TYPE_CHECKING:
     from sunshare.core.engine import NeighborhoodEngine
+    from sunshare.trust.signatures import Signer
 
 
 @dataclass(frozen=True)
@@ -122,6 +124,23 @@ class SunAgent(mesa.Agent):
         super().__init__(model)
         self.id = agent_id
         self.label = label
+        self.signer: Signer | None = None  # ma clé, remise à l'inscription si la confiance est active (P6)
+
+    def send(self, message: ACLMessage) -> None:
+        """Signe avec MA clé puis expédie : un message au nom d'un autre sera rejeté par le bus (P6)."""
+        bus = self.model.bus
+        for copy in bus.unfold(message):
+            if self.signer:
+                copy.signature = self.signer.sign(copy)
+            bus.send(copy)
+
+    def send_all(self, messages: Iterable[ACLMessage]) -> None:
+        for message in messages:
+            self.send(message)
+
+    def receive(self, message: ACLMessage) -> None:
+        """Point d'entrée du bus : je réagis au message, puis j'expédie mes réponses."""
+        self.send_all(self.handle(message))
 
     def handle(self, message: ACLMessage) -> list[ACLMessage]:
         """Aiguille un message vers la bonne méthode et renvoie les réponses à expédier."""
@@ -132,7 +151,7 @@ class SunAgent(mesa.Agent):
     def message(
         self, performative: Performative, receiver: str, ontology: Ontology, content: dict, topic: str = ""
     ) -> ACLMessage:
-        """Crée un message signé de mon nom, dans une conversation propre au pas courant."""
+        """Crée un message à mon nom, dans une conversation propre au pas courant."""
         conversation = f"{topic or ontology}-{self.model.t}"
         return ACLMessage(performative, self.id, receiver, content, ontology, conversation)
 

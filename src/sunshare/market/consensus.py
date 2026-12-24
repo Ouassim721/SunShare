@@ -80,9 +80,7 @@ def run_consensus(model: NeighborhoodEngine, ctx: StepContext) -> Clearing:
         for j in np.flatnonzero(links[i]):
             if i != j:
                 content = {"prix": round(float(prices[i]), 4), "tours": cfg.consensus_rounds}
-                model.bus.send(
-                    agent.message(Performative.INFORM, names[j], Ontology.MARKET, content, "gossip")
-                )
+                agent.send(agent.message(Performative.INFORM, names[j], Ontology.MARKET, content, "gossip"))
     model.bus.drain()
     price = float(np.mean(prices))
     sellers, buyers = {}, {}
@@ -98,6 +96,6 @@ def run_consensus(model: NeighborhoodEngine, ctx: StepContext) -> Clearing:
         model.open_trades[trade.id] = trade
         seller = model.energy_agents[trade.seller]
         content = {"trade": trade.id, "kwh": trade.kwh}
-        model.bus.send(seller.message(Performative.COMMIT, trade.buyer, Ontology.MARKET, content))
+        seller.send(seller.message(Performative.COMMIT, trade.buyer, Ontology.MARKET, content))
     model.bus.drain()
     return result
