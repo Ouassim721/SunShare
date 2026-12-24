@@ -44,4 +44,4 @@ Les étiquettes désignent le commit où le contenu du sprint est complet. L'ord
 
 ## Refaire les résultats
 
-`make experiments` (environ 10 minutes), puis `make report`. Les graines sont fixées : les chiffres doivent être identiques, sauf les temps de calcul.
+`make experiments` (environ 20 minutes), puis `make report`. Les graines sont fixées : les chiffres doivent être identiques, sauf les temps de calcul.

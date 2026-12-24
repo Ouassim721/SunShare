@@ -302,7 +302,7 @@ def ray_benchmark(_: Results):
     times = np.array([facts["sequentiel_s"]] + [row["calcul_s"] for row in facts["ray"]])
     fig, ax = plt.subplots(figsize=(8, 2.7))
     bars(ax, names, times, np.zeros(len(times)), [SOFT] + [INK] * len(facts["ray"]), "s", 1)
-    ax.set_title(f"{facts['simulations']} simulations : séquentiel ou Ray (hors démarrage)")
+    ax.set_title(f"{facts['simulations']} simulations : séquentiel ou Ray (médiane, hors démarrage)")
     return fig
 
 

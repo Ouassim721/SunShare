@@ -35,16 +35,18 @@ Les fichiers `cours/test_seq.py` et `cours/test_ray.py` comparent un calcul séq
 
 # Résultats
 
-| | Temps | Accélération |
-|---|---|---|
-| Séquentiel | {{ fr(ray.sequentiel_s, 1) }} s | 1 |
+| | Temps (médiane) | Accélération | Une mesure sur deux |
+|---|---|---|---|
+| Séquentiel | {{ fr(ray.sequentiel_s, 1) }} s | 1 | |
 {% for r in ray.ray %}
-| Ray, {{ r.processus }} processus | {{ fr(r.calcul_s, 1) }} s | {{ fr(r.acceleration, 1) }} |
+| Ray, {{ r.processus }} processus | {{ fr(r.calcul_s, 1) }} s | {{ fr(r.acceleration, 1) }} | entre {{ fr(r.acceleration_q1, 1) }} et {{ fr(r.acceleration_q3, 1) }} |
 {% endfor %}
 
 ![Temps de calcul de {{ ray.simulations }} simulations](docs/images/figures/ray_benchmark.png "78%")
 
-L'accélération n'est pas proportionnelle au nombre de processus. Le processeur mélange des cœurs rapides et des cœurs économes, et Ray demande {{ fr(ray.ray[2].demarrage_s) }} s de démarrage avec huit processus. Pour un petit calcul, le séquentiel reste le meilleur choix : c'est la leçon des deux fichiers du cours.
+La vitesse d'un ordinateur portable varie d'une minute à l'autre. Chaque mesure avec Ray est donc comparée à la mesure séquentielle faite juste avant, {{ ray.repetitions }} fois par nombre de processus, une fois les données chargées. Le tableau donne la médiane, puis l'intervalle qui contient la moitié des mesures.
+
+L'accélération n'est pas proportionnelle au nombre de processus. La machine annonce {{ ray.processeurs_logiques }} processeurs logiques, mais sur un processeur courant deux d'entre eux partagent un même cœur physique : passer de quatre à huit processus ne double donc pas la vitesse. De plus, Ray demande {{ fr(ray.ray[2].demarrage_s) }} s de démarrage avec huit processus. Pour un petit calcul, le séquentiel reste le meilleur choix : c'est la leçon des deux fichiers du cours.
 
 # Problèmes rencontrés
 
