@@ -56,7 +56,7 @@ def build() -> None:
 
 def data() -> None:
     """Télécharge et prépare les données (PVGIS, UCI) ; inutile pour la démo, déjà fournie."""
-    run(PYTHON, "tools/prepare_data.py")
+    run(PYTHON, "tools/prepare_data.py", *sys.argv[2:])
 
 
 def train() -> None:
