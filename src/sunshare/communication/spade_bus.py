@@ -4,8 +4,10 @@
 (maison_01@localhost) et un comportement cyclique : recevoir un message, réagir, répondre. La logique
 est inchangée : seul le facteur diffère (voir bus.py).
 
-Serveur XMPP : Prosody dans Docker s'il écoute déjà sur le port 5222 ; sinon, le serveur intégré de
-SPADE (PyJabber) est démarré dans un processus à part, puis arrêté à la fin.
+Serveur XMPP : Prosody dans Docker s'il écoute déjà sur le port de SunShare ; sinon, le serveur intégré
+de SPADE (PyJabber) est démarré dans un processus à part, puis arrêté à la fin. Le port est 5322, et non
+le 5222 habituel : on ne se branche donc pas par erreur sur le serveur d'un autre projet. La variable
+d'environnement SUNSHARE_XMPP_PORT le change, ici comme dans docker-compose.yml.
 
 Synchronisation : le moteur Mesa tourne dans le fil principal, les agents SPADE dans une boucle
 asynchrone d'un autre fil. `drain` attend que tous les messages en vol soient traités, avec un délai
@@ -31,6 +33,7 @@ from sunshare.communication.network import ImperfectNetwork
 from sunshare.trust.signatures import KeyRing
 
 HOST = "localhost"
+PORT_VARIABLE, DEFAULT_PORT = "SUNSHARE_XMPP_PORT", 5322
 PASSWORD = "sunshare-demo"  # comptes jetables d'un serveur local, en mémoire
 
 
@@ -41,13 +44,40 @@ def port_is_open(port: int) -> bool:
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
+def xmpp_port() -> int:
+    """Port XMPP de SunShare : variable d'environnement, sinon valeur par défaut."""
+    text = os.environ.get(PORT_VARIABLE) or str(DEFAULT_PORT)
+    if not text.isdigit() or not 0 < int(text) < 65536:
+        raise ValueError(f"{PORT_VARIABLE} = « {text} » : un numéro de port est attendu")
+    return int(text)
+
+
+def speaks_xmpp(port: int) -> bool:
+    """Le programme qui écoute répond-il à une ouverture de flux XMPP ?"""
+    hello = (
+        f"<?xml version='1.0'?><stream:stream to='{HOST}' version='1.0' xmlns='jabber:client' "
+        "xmlns:stream='http://etherx.jabber.org/streams'>"
+    )
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=3) as s:
+            s.sendall(hello.encode())
+            return b"stream" in s.recv(1024)
+    except OSError:
+        return False
+
+
 class XmppServer:
     """Utilise le serveur déjà présent (Docker) ou démarre celui de SPADE."""
 
-    def __init__(self, port: int = 5222) -> None:
+    def __init__(self, port: int) -> None:
         self.port, self.process = port, None
         self.name = "Prosody (Docker) ou serveur déjà présent"
         if port_is_open(port):
+            if not speaks_xmpp(port):
+                raise ConnectionError(
+                    f"Le port {port} est pris par un programme qui n'est pas un serveur XMPP. "
+                    f"Choisissez-en un autre avec la variable {PORT_VARIABLE}."
+                )
             return
         self.name = "PyJabber (intégré à SPADE)"
         command = [sys.executable, "-m", "spade.cli", "run", "--memory", "--client_port", str(port)]
@@ -82,13 +112,14 @@ class SpadeBus(MessageBus):
         self,
         network: ImperfectNetwork,
         keys: KeyRing | None = None,
-        port: int = 5222,
+        port: int | None = None,
         timeout_s: float = 10.0,
     ) -> None:
         super().__init__(network, keys)
         logging.getLogger("slixmpp").setLevel(logging.ERROR)
-        self.server = XmppServer(port)
-        self.timeout_s, self.port = timeout_s, port
+        self.port = xmpp_port() if port is None else port
+        self.server = XmppServer(self.port)
+        self.timeout_s = timeout_s
         self.timeouts = 0  # nombre de phases interrompues par le délai
         self._behaviours: dict[str, object] = {}
         self._in_flight, self._idle = 0, threading.Condition()
