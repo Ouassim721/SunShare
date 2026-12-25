@@ -1,6 +1,9 @@
-"""Appel à flexibilité du transformateur : le Contract Net qui supprime l'effet rebond (P3).
+"""Appel à flexibilité du transformateur : un Contract Net contre l'effet rebond (P3).
 
-[Cours SMA — Contract Net, négociation un-à-plusieurs]
+Les plans coordonnés du matin (coordination/demand_response.py) évitent déjà l'essentiel du pic ; cet appel
+négocie ce qui dépasse encore. Il devient nécessaire quand le transformateur est petit.
+
+[Cours SMA — négociation un-à-plusieurs] Le Contract Net en est une forme classique, non nommée en cours.
 
     transformateur --CFP(« il me faut -15 kW entre 22 h et 23 h »)--> maisons
     maison         --PROPOSE(kW, prix) / REFUSE--> transformateur

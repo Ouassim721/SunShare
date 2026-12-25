@@ -5,7 +5,7 @@ participe à P3 (elle répond aux appels du transformateur).
 
 [Cours SMA — agent HYBRIDE = réactif + cognitif]
 - couche réactive : `settle()` (base.py) équilibre l'énergie sans réfléchir et protège le confort ;
-- couche cognitive, de type BDI :
+- couche cognitive, de type BDI (forme classique, non nommée en cours) :
     * croyances  : prévisions de production, de consommation et de prix (`Beliefs`) ;
     * désirs     : facture minimale, confort, solidarité (préférences de l'habitant) ;
     * intentions : plan des appareils et décision de batterie pour les heures à venir.

@@ -2,7 +2,7 @@
 
 Résout P3 — effet rebond. [Cours SMA — agent COGNITIF] Il a des croyances (prévision de charge), un
 but (rester sous la capacité) et il agit avant le problème : il lance un appel à flexibilité
-[Cours SMA — Contract Net] et attribue des créneaux.
+[Cours SMA — négociation un-à-plusieurs, ici sous la forme d'un Contract Net] et attribue des créneaux.
 
 Il ne voit que des puissances AGRÉGÉES et les créneaux flexibles annoncés : jamais la courbe intime
 d'un foyer (P5).

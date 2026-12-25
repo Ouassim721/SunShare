@@ -109,7 +109,7 @@ CHAIN = [
             "energie_perdue_kwh", "Énergie perdue", "kWh/j", SUMMER, ("C1", {}), ("C6", {})),
     Problem("P2", "Pointe du soir", "Batteries et usages décalés", "Tout le monde réagit en même temps",
             "pointe_soir_kw", "Pointe du soir", "kW", SUMMER, ("C1", {}), ("C6", {})),
-    Problem("P3", "Effet rebond à 22 h", "Appel à flexibilité du transformateur", "Le marché profite aux mieux équipés",
+    Problem("P3", "Effet rebond à 22 h", "Plans coordonnés et appel à flexibilité", "Le marché profite aux mieux équipés",
             "surcharge_h", "Surcharge", "h/j", "effet_rebond_22h", ("C4", {}), ("C6", {})),
     Problem("P4", "Inégalité énergétique", "Dons, prix social, batterie commune", "Prévoir exige des données intimes",
             "gini_effort", "Gini de l'effort", "", "quartier_inegal",

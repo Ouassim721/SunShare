@@ -1,6 +1,6 @@
 """Négociation bilatérale (M3) : le Contract Net Protocol entre voisins (P1).
 
-[Cours SMA / TP SPADE — Contract Net] Aucun carnet commun : chaque maison en manque interroge ses
+[Cours SMA — négociation un-à-plusieurs, ici sous la forme d'un Contract Net] Aucun carnet commun : chaque maison en manque interroge ses
 voisins les plus proches.
 
     acheteur --CFP(quantité, prix max)--> voisins

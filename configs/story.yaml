@@ -39,7 +39,7 @@ acts:
     configuration: C5
     reference: C1
     problem: "Notre solution a créé un problème : un pic synchronisé à 22 h."
-    solution: "Le transformateur lance un appel à flexibilité (CFP) : les recharges s'étalent, la jauge reste verte."
+    solution: "Les maisons coordonnent leurs plans, et le transformateur lance un appel à flexibilité (CFP) si un pic menace."
     watch: "Les messages CFP, PROPOSE et AGREE, puis la courbe aplatie."
     problems: [P2, P3]
     focus: transformer
@@ -71,7 +71,7 @@ acts:
     reference: C1
     problem: "Pour bien prévoir, il faut les courbes de consommation : elles révèlent quand on dort et quand on part."
     solution: "Apprentissage fédéré : chaque maison apprend chez elle, seuls les paramètres du modèle circulent."
-    watch: "La précision du modèle fédéré, presque égale au centralisé, avec 0 octet de donnée brute partagée."
+    watch: "La précision du modèle fédéré, presque égale au centralisé, avec 0 octet de courbe envoyée."
     problems: [P5]
     focus: duck
     kpi: [raw]

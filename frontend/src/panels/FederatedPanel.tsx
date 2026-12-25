@@ -9,7 +9,7 @@ interface Federated {
   facts: { maisons: number; tours: number; octets_bruts_centralise: number; octets_parametres_total: number; mae_centralise_validation_pct: number };
 }
 
-/** Apprentissage fédéré (P5) : presque la précision du centralisé, sans sortir une seule donnée brute. */
+/** Apprentissage fédéré (P5) : presque la précision du centralisé, sans envoyer une seule courbe. */
 export function FederatedPanel() {
   const data = useRest<Federated>("federated");
   if (!data) return <p className="empty">Chargement…</p>;
@@ -22,7 +22,7 @@ export function FederatedPanel() {
       <div>
         <div className="hero">
           <strong>0 octet</strong>
-          <span>de donnée brute partagée, contre {fr(facts.octets_bruts_centralise / 1024, 0)} Ko pour un modèle centralisé. Seuls les paramètres du réseau circulent.</span>
+          <span>de courbe de consommation envoyée, contre {fr(facts.octets_bruts_centralise / 1024, 0)} Ko pour un modèle centralisé. Seuls les paramètres du réseau circulent. Non comptés : les ordres du marché, qui révèlent la consommation des foyers sans équipement.</span>
         </div>
         <h4>Erreur du modèle fédéré, tour après tour</h4>
         <div className="panel-chart short">
@@ -43,7 +43,7 @@ export function FederatedPanel() {
             <span>{s.methode}</span>
             <div><i style={{ width: `${(100 * s.mae_24h_pct) / max}%`, background: s.methode.includes("synchrone") || s.methode.includes("fédéré") ? COLOR.ink : "#b9b9b5" }} /></div>
             <b>{fr(s.mae_24h_pct)} %</b>
-            <small>{s.octets_bruts > 0 ? "données sorties" : "rien ne sort"}</small>
+            <small>{s.octets_bruts > 0 ? "courbes envoyées" : "aucune courbe"}</small>
           </div>
         ))}
       </div>

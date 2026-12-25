@@ -1,8 +1,9 @@
 """Indicateur de vie privée (P5 ; D5) : combien de données brutes sortent des maisons ?
 
 Une donnée « brute » est une valeur de courbe de charge, de production ou de batterie d'un foyer.
-Les offres de marché (une quantité nette par pas) sont comptées à part : elles révèlent beaucoup
-moins, mais pas rien ; on l'affiche honnêtement.
+Les ordres de marché (une quantité nette par pas) sont comptés à part, et ils ne sont pas anodins : un
+foyer sans panneaux ni batterie demande exactement ce qu'il consomme, donc ses ordres révèlent sa courbe.
+Une batterie brouille davantage les pistes. « 0 octet » ne veut donc pas dire « rien à deviner ».
 """
 
 from __future__ import annotations

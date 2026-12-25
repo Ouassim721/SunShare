@@ -43,7 +43,7 @@ FRENCH = FuncFormatter(lambda value, _: f"{value:g}".replace("-", "−").replace
 CODES = {
     "C0": "C0 sans solaire", "C1": "C1 statu quo", "C2": "C2 batteries seules", "C3": "C3 agrégateur central",
     "C4": "C4 partage naïf", "C5": "C5 agents coordonnés", "C6": "C6 SunShare complet",
-    "C5 sans CFP": "C5 sans appel d'offres",
+    "C5 sans CFP": "C5 sans coordination",
 }  # fmt: skip
 
 
@@ -124,7 +124,7 @@ def d3_rebound(r: Results):
     ax = axes[0]
     for variant, color, name in (
         ("C4", GRID, "C4 sans coordination"),
-        ("C6", INK, "C6 avec appel à flexibilité"),
+        ("C6", INK, "C6 avec coordination"),
     ):
         ax.plot(r.curve("effet_rebond", "effet_rebond_22h", variant), color=color, lw=2, label=name)
     ax.axhline(63, color=ALERT, lw=1.5, ls=(0, (6, 4)))
