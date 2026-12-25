@@ -5,7 +5,7 @@ Objet physique passif [Cours SMA — objet vs agent] : il exécute, c'est l'agen
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from sunshare.core.config import BatteryCfg
 
@@ -25,17 +25,24 @@ class Battery:
     energy_kwh: float = 0.0
     charged_kwh: float = 0.0  # cumul absorbé, mesuré côté maison
     discharged_kwh: float = 0.0  # cumul fourni, mesuré côté maison
+    start_kwh: float = field(init=False)  # contenu au départ : ce que l'on a reçu, pas gagné
+
+    def __post_init__(self) -> None:
+        self.start_kwh = self.energy_kwh
 
     @classmethod
-    def create(cls, cfg: BatteryCfg, capacity_kwh: float, power_kw: float | None = None) -> Battery:
-        """Crée une batterie à partir de la configuration (puissance proportionnelle à la capacité)."""
+    def create(
+        cls, cfg: BatteryCfg, capacity_kwh: float, power_kw: float | None = None, soc: float | None = None
+    ) -> Battery:
+        """Crée une batterie d'après la configuration. Par défaut : puissance proportionnelle à la
+        capacité, et charge de départ `initial_soc`."""
         return cls(
             capacity_kwh=capacity_kwh,
             power_kw=power_kw if power_kw is not None else capacity_kwh * cfg.power_per_kwh,
             round_trip_efficiency=cfg.round_trip_efficiency,
             min_soc=cfg.min_soc,
             wear_cost=cfg.wear_cost,
-            energy_kwh=cfg.initial_soc * capacity_kwh,
+            energy_kwh=(cfg.initial_soc if soc is None else soc) * capacity_kwh,
         )
 
     @property

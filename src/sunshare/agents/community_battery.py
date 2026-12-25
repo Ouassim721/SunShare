@@ -16,8 +16,8 @@ class CommunityBatteryAgent(EnergyAgent):
 
     def __init__(self, model) -> None:
         cfg = model.settings.community_battery
-        battery = Battery.create(model.settings.battery, cfg.capacity_kwh, cfg.power_kw)
-        battery.energy_kwh = max(battery.energy_kwh, cfg.island_reserve_soc * cfg.capacity_kwh)
+        soc = max(model.settings.battery.initial_soc, cfg.island_reserve_soc)  # la réserve est déjà là
+        battery = Battery.create(model.settings.battery, cfg.capacity_kwh, cfg.power_kw, soc)
         super().__init__(model, "batterie_commune", "Batterie communautaire", battery)
         self.reserve_soc = cfg.island_reserve_soc
         self.priority_need_kwh = 0.0  # besoin moyen des foyers prioritaires par pas (appris en continu)

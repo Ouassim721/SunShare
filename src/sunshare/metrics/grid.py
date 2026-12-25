@@ -25,7 +25,10 @@ def transformer_metrics(rec: Recorder) -> dict[str, float]:
 
 
 def resilience_metrics(rec: Recorder) -> dict[str, float]:
-    """Pendant le blackout : part des besoins vitaux servis, et énergie non servie par priorité."""
+    """Pendant le blackout : part des besoins vitaux servis, et énergie non servie par priorité.
+
+    Les énergies sont par jour. `blackout_h` et `vital_heures_tenues` sont les durées de la panne elle-même.
+    """
     island = rec.island
     if not island.any():
         return {}
@@ -36,18 +39,18 @@ def resilience_metrics(rec: Recorder) -> dict[str, float]:
         "blackout_h": float(island.sum() * rec.model.clock.dt_h),
         "vital_servi_pct": float(100 * served.sum() / max(need.sum(), 1e-9)),
         "vital_heures_tenues": float(supplied.sum() * rec.model.clock.dt_h),
-        "vital_non_servi_kwh": float(rec.vital_missing.sum()),
-        "essentiel_non_servi_kwh": float(rec.essential_missing.sum()),
-        "confort_non_servi_kwh": float(rec.comfort_missing.sum()),
+        "vital_non_servi_kwh": float(rec.vital_missing.sum() / rec.days),
+        "essentiel_non_servi_kwh": float(rec.essential_missing.sum() / rec.days),
+        "confort_non_servi_kwh": float(rec.comfort_missing.sum() / rec.days),
     }
 
 
 def communication_metrics(rec: Recorder) -> dict[str, float]:
-    """Coût de la communication (P9)."""
+    """Coût de la communication (P9), par jour."""
     stats = rec.model.bus.stats
     return {
         "messages": stats.total / rec.days,
         "messages_par_pas": stats.total / max(rec.model.t, 1),
-        "messages_perdus": stats.lost,
-        "messages_rejetes": stats.rejected,
+        "messages_perdus": stats.lost / rec.days,
+        "messages_rejetes": stats.rejected / rec.days,
     }
