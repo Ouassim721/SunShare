@@ -93,7 +93,7 @@ Aucune exploration ici : on mesure la politique apprise sur des journées de tes
 
 **Pourquoi 0,9 pour gamma ?** C'est la valeur du TP. Avec une décision par heure, un dirham dans huit heures compte encore 0,43 : midi voit le soir.
 
-**Et le RL fédéré ?** Les maisons partagent leurs tables Q, pas leurs données. Le résultat est entre celui d'une maison seule et celui de l'apprentissage commun.
+**Et le RL fédéré ?** Les maisons partagent leurs tables Q, pas leurs données. Le résultat est entre celui d'une maison seule et celui de l'apprentissage commun. Il sert de comparaison : la table utilisée en C6 est celle de l'apprentissage commun, faite sur les journées de toutes les maisons réunies.
 
 # Points en suspens
 

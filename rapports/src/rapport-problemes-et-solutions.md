@@ -56,9 +56,9 @@ Les mesures viennent de {{ chaine[0].seeds }} tirages par variante (météo et h
 
 ![Acte 2, 22 h : voitures et batteries se branchent ensemble](docs/images/acte2_rebond.png "88%")
 
-**Notre solution.** Le transformateur devient un agent. Il prévoit sa charge trois heures à l'avance et lance un **appel d'offres** avant la surcharge : c'est le **Contract Net** du cours (`communication/protocols/flexibility_cfp.py`, `run_flexibility_round`). Les maisons proposent de décaler une recharge contre un petit dédommagement ; les moins chères sont retenues, puis chacune reçoit un créneau où il reste de la place (`coordination/charging_slots.py`, `allocate_slot`).
+**Notre solution.** Elle a deux étages. D'abord, les maisons **se coordonnent** : chaque matin, l'agent transformateur publie le bilan prévu du quartier, et chacune place ses appareils aux heures où la rue a du soleil en trop (`coordination/demand_response.py`, `expected_cost`). Ensuite, le transformateur prévoit sa charge trois heures à l'avance et lance un **appel d'offres** si elle approche de la limite : c'est un **Contract Net**, une forme classique de la négociation un-à-plusieurs du cours (`communication/protocols/flexibility_cfp.py`, `run_flexibility_round`). Les maisons proposent de décaler une recharge contre un petit dédommagement ; les moins chères sont retenues, puis chacune reçoit un créneau où il reste de la place (`coordination/charging_slots.py`, `allocate_slot`).
 
-**Le résultat.** La surcharge tombe à {{ m("effet_rebond", "effet_rebond_22h", "C6", "surcharge_h", 2) }} h sur tous les tirages. Sans l'appel d'offres, le même quartier reste en surcharge {{ m("effet_rebond", "effet_rebond_22h", "C5 sans CFP", "surcharge_h", 2) }} h par jour : c'est bien la négociation qui résout le problème. Coût de l'opération : {{ m("effet_rebond", "effet_rebond_22h", "C6", "flexibilite_dh", 2) }} DH de dédommagement par jour pour {{ m("effet_rebond", "effet_rebond_22h", "C6", "flexibilite_kwh", 1) }} kWh déplacés, payés par le gestionnaire du réseau (hypothèse).
+**Le résultat.** La surcharge tombe à {{ m("effet_rebond", "effet_rebond_22h", "C6", "surcharge_h", 2) }} h sur tous les tirages. Sans coordination ni appel d'offres, le même quartier reste en surcharge {{ m("effet_rebond", "effet_rebond_22h", "C5 sans CFP", "surcharge_h", 2) }} h par jour. **Attention à la lecture** : cette variante, « C5 sans CFP », retire l'appel d'offres *et* la planification coordonnée. En ne coupant que l'appel d'offres, la surcharge reste nulle avec notre transformateur de 63 kW : la planification suffit, et l'appel d'offres apporte une marge de sécurité. Il devient nécessaire avec un transformateur plus petit (mesure dans le « rapport expliqué », chapitre 6). Coût de l'opération : {{ m("effet_rebond", "effet_rebond_22h", "C6", "flexibilite_dh", 2) }} DH de dédommagement par jour pour {{ m("effet_rebond", "effet_rebond_22h", "C6", "flexibilite_kwh", 1) }} kWh déplacés, payés par le gestionnaire du réseau (hypothèse).
 
 ![Acte 3 : l'appel d'offres du transformateur et les réponses des maisons](docs/images/acte3.png "88%")
 
@@ -113,6 +113,7 @@ C'est la **négociation coopérative** du cours, à côté de la négociation co
 
 - L'erreur reste élevée (plus de 40 %) : la consommation d'**un seul** foyer est très irrégulière. C'est vrai pour toutes les méthodes.
 - Une meilleure prévision change peu la facture du quartier : {{ m("previsions", "donnees_privees", "Naïve", "facture_moyenne_dh_j", 2) }} DH par jour avec la méthode naïve, {{ m("previsions", "donnees_privees", "Fédérée", "facture_moyenne_dh_j", 2) }} en fédéré, {{ m("previsions", "donnees_privees", "Parfaite", "facture_moyenne_dh_j", 2) }} avec une prévision parfaite. Le marché corrige les erreurs chaque quart d'heure. L'intérêt du fédéré est donc la vie privée, pas l'économie.
+- Les ordres du marché parlent aussi. Un foyer sans panneaux ni batterie demande à chaque pas exactement ce qu'il consomme : le carnet d'ordres et le guichet solidaire pourraient reconstituer sa courbe. L'indicateur « données brutes » ne compte pas ces ordres.
 - Des paramètres peuvent laisser filtrer un peu d'information. La confidentialité différentielle serait l'étape suivante.
 
 # P6. Les tricheurs
@@ -157,6 +158,7 @@ La politique calculée est instructive : la maison vend son soleil directement �
 **Limites.**
 
 - En hiver, la règle B1 fait un peu mieux, à chaque tirage : {{ m("batteries", "usure_batteries (hiver)", "B1 tarif", "cout_total_dh_j", 1) }} DH par jour contre {{ m("batteries", "usure_batteries (hiver)", "B3 Q-Learning", "cout_total_dh_j", 1) }}. La politique apprise garde une réserve contre les coupures, et cette réserve a un prix.
+- La table utilisée en C6 est apprise avant la simulation, sur les journées de toutes les maisons à batterie réunies. La version fédérée existe, elle est un peu moins bonne, et ce n'est pas elle qui pilote C6.
 - Les écarts sont de quelques pour cent. L'apprentissage améliore le résultat, il ne le transforme pas.
 
 # P8. La panne du réseau

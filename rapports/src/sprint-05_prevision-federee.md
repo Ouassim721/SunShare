@@ -72,4 +72,6 @@ La maison renvoie des paramètres et un nombre d'exemples. Aucune autre méthode
 
 # Points en suspens
 
+Les ordres du marché d'un foyer sans panneaux ni batterie révèlent sa consommation ; l'indicateur de vie privée ne les compte pas.
+
 La confidentialité différentielle n'est pas réalisée.

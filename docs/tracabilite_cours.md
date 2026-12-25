@@ -1,5 +1,7 @@
 # Du cours au code
 
+Certains noms classiques ne figurent pas dans les supports de `cours/` : **Contract Net**, **CFP**, **BDI**, **enchère double** et **FedAvg**. Le cours en donne l'idée ; le tableau indique laquelle.
+
 Chaque module commence par un commentaire qui cite la notion de cours et le problème traité. Les chemins partent de `src/sunshare/`.
 
 ## Systèmes multi-agents (Présentation SMA)
@@ -9,11 +11,11 @@ Chaque module commence par un commentaire qui cite la notion de cours et le prob
 | Agent ou objet | `agents/` ou `energy/` | une batterie obéit, une maison décide |
 | Autonomie, proactivité | `agents/house.py`, `HouseAgent.start_day` | la maison planifie sa journée sans qu'on le lui demande |
 | Agent réactif | `agents/human_household.py`, `agents/critical_load.py` | habitudes et réflexes, sans anticipation |
-| Agent cognitif, BDI | `agents/base.py`, `Beliefs` ; `agents/transformer_agent.py`, `TransformerAgent.anticipate` | croyances, but, action avant le problème |
+| Agent cognitif (forme choisie : BDI) | `agents/base.py`, `Beliefs` ; `agents/transformer_agent.py`, `TransformerAgent.anticipate` | croyances, but, action avant le problème |
 | Agent hybride | `agents/house.py` et `agents/base.py`, `EnergyAgent.settle` | plan (cognitif) et équilibre à chaque pas (réactif) |
 | Speech acts, FIPA-ACL | `communication/acl.py`, `Performative`, `ACLMessage` | un message a une intention |
 | Engagement (COMMIT) | `protocols/double_auction.py` et `agents/base.py`, `EnergyAgent.on_marche_accept_proposal` | le vendeur s'engage avant de livrer |
-| Contract Net | `protocols/flexibility_cfp.py`, `protocols/bilateral_cnp.py` | CFP, PROPOSE, ACCEPT ou REJECT |
+| Négociation un-à-plusieurs (forme choisie : Contract Net) | `protocols/flexibility_cfp.py`, `protocols/bilateral_cnp.py` | CFP, PROPOSE, ACCEPT ou REJECT |
 | Tableau noir | `agents/market_agent.py`, `MarketAgent.clear` | un espace commun où l'on écrit et lit |
 | Négociation compétitive | `market/double_auction.py`, `clear_double_auction` | chacun défend son prix |
 | Négociation coopérative | `solidarity/desk.py`, `protocols/islanding.py` | un but commun |
@@ -63,14 +65,14 @@ Les agents planifient avec une prévision de la consommation de chaque maison (P
 |---|---|---|
 | Apprentissage fédéré | `learning/federated/client.py`, `FederatedClient.train` | la maison apprend sur SES données et ne renvoie que des paramètres |
 | Parameter Server : `pull` et `push` | `learning/federated/parameter_server.py`, `ParameterServer` | le serveur garde les paramètres globaux, jamais les données |
-| FedAvg | `parameter_server.py`, `federated_average` | moyenne pondérée par le nombre d'exemples de chaque maison |
+| Moyenne du Parameter Server (forme choisie : FedAvg) | `parameter_server.py`, `federated_average` | moyenne pondérée par le nombre d'exemples de chaque maison |
 | Synchrone ou asynchrone | `parameter_server.py`, `push_all` et `push_one` | asynchrone : une mise à jour périmée compte moins ; deux maisons sont ralenties exprès |
 | Ray, acteurs | `parameter_server.py`, `run_federated` | une maison par acteur, et le serveur lui-même est un acteur |
 | Local, centralisé ou fédéré | `learning/forecasting/evaluate.py`, `main` | même réseau, trois façons d'apprendre, résultats dans `experiments/results/forecasting/` |
 | Mesure de la vie privée | `metrics/privacy.py` ; `learning/forecasting/dataset.py`, `HouseData.raw_bytes` | octets de données brutes sortis des maisons : 0 en fédéré |
 | Utilisation par les agents | `learning/forecasting/service.py`, `FederatedForecaster` | en C6, chaque maison applique le modèle global à ses propres données |
 
-Dans l'interface : acte 5, panneau « Apprentissage fédéré » et compteur « Données privées partagées ».
+Dans l'interface : acte 5, panneau « Apprentissage fédéré » et compteur « Courbes privées envoyées ».
 
 ## Apprentissage par renforcement (Introduction, MDP, PD, TP)
 
@@ -86,7 +88,7 @@ Dans l'interface : acte 5, panneau « Apprentissage fédéré » et compteur « 
 | Epsilon-glouton | `q_learning.py`, `epsilon_at` | de 1 à 0,05 |
 | Apprentissage puis évaluation | `learning/rl/train.py`, `main` ; `learning/rl/q_learning.py`, `evaluate_policy` | journées de test séparées |
 | Épisodes tirés de la simulation | `learning/rl/traces.py`, `record_traces` | les heures vécues estiment P (programmation dynamique) et nourrissent le Q-Learning |
-| Politique utilisée par les maisons | `learning/rl/policy.py`, `LearnedPolicy` | en C6, la table du Q-Learning (B3) ; celle de la programmation dynamique sert de comparaison |
+| Politique utilisée par les maisons | `learning/rl/policy.py`, `LearnedPolicy` | en C6, la table du Q-Learning (B3), apprise sur les journées de toutes les maisons réunies, et non la version fédérée ; celle de la programmation dynamique sert de comparaison |
 
 Dans l'interface : panneau « Politique de batterie », boutons « Programmation dynamique » et « Q-Learning ».
 

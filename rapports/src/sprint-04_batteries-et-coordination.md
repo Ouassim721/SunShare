@@ -3,7 +3,7 @@ title: "Sprint 4 : batteries et coordination"
 subtitle: "La pointe du soir baisse (P2), l'effet rebond apparaît puis disparaît (P3)"
 date: 2026-12-20
 ---
-> **Résumé.** Les batteries rendent le soir le soleil de midi. Mais un même signal de prix pousse tout le monde à recharger à 22 h. L'agent transformateur négocie des créneaux : la surcharge passe de {{ m("effet_rebond", "effet_rebond_22h", "C4", "surcharge_h", 2) }} h à {{ m("effet_rebond", "effet_rebond_22h", "C6", "surcharge_h", 2) }} h par jour.
+> **Résumé.** Les batteries rendent le soir le soleil de midi. Mais un même signal de prix pousse tout le monde à recharger à 22 h. Les maisons coordonnent leurs plans et l'agent transformateur négocie les créneaux qui dépassent : la surcharge passe de {{ m("effet_rebond", "effet_rebond_22h", "C4", "surcharge_h", 2) }} h à {{ m("effet_rebond", "effet_rebond_22h", "C6", "surcharge_h", 2) }} h par jour.
 
 # Objectifs et statut
 
@@ -27,7 +27,7 @@ ADR-004 (journée de 7 h à 7 h, pour garder la pointe et la recharge dans le m�
 
 # Lien avec le cours
 
-**Contract Net** (cours SMA et TP SPADE) : le transformateur est le gestionnaire, les maisons sont les contractants.
+**Négociation un-à-plusieurs** (Présentation SMA), réalisée avec le protocole **Contract Net**, qui n'est pas nommé dans les supports : le transformateur est le gestionnaire, les maisons sont les contractants.
 
 | Message | De | Vers |
 |---|---|---|
@@ -43,7 +43,7 @@ ADR-004 (journée de 7 h à 7 h, pour garder la pointe et la recharge dans le m�
 
 {{ table("effet_rebond", "effet_rebond_22h", [("Surcharge (h)", "surcharge_h", 2), ("Charge maximale (%)", "charge_max_pct", 0), ("Appels lancés", "cfp_lances", 1), ("Énergie déplacée (kWh)", "flexibilite_kwh", 1)]) }}
 
-La ligne « C5 sans CFP » est un test important : mêmes agents, mêmes batteries, mais sans appel d'offres. La surcharge revient.
+La ligne « C5 sans CFP » retire deux choses à la fois : l'appel d'offres et la planification coordonnée (stratégie « tarif »). La surcharge revient, mais ce test ne dit pas laquelle des deux comptait. En ne coupant que l'appel d'offres, la surcharge reste nulle à 63 kW : la planification suffit. L'appel d'offres apporte une marge, et devient nécessaire avec un transformateur plus petit (« rapport expliqué », chapitre 6).
 
 # Problèmes rencontrés
 
