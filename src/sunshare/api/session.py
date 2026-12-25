@@ -7,6 +7,7 @@ réglage jusqu'à l'heure affichée : l'écran reste cohérent, et l'on peut rev
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from sunshare.api.snapshot import describe, house_card, market_view, message_view, snapshot
@@ -96,16 +97,21 @@ class Session:
             result["acl"] = message_view(self.model)
         return result
 
+    def step_of_hour(self, hour: float) -> int:
+        """Pas correspondant à une heure de la journée AFFICHÉE (le dernier pas joué est t - 1)."""
+        clock = self.model.clock
+        return clock.day(max(0, self.model.t - 1)) * clock.steps_per_day + clock.slot_of_hour(hour)
+
     def goto(self, hour: float | None = None, event: str | None = None) -> dict:
-        """Avance rapide (ou retour) jusqu'à une heure, ou jusqu'au premier appel à flexibilité."""
+        """Avance rapide (ou retour) jusqu'à une heure de la journée affichée, ou jusqu'au premier appel à flexibilité."""
         if event == "cfp":
             self._rebuild()
             while not self.finished and self.model.transformer_agent.cfp_count == 0:
                 self.advance()
             return self.view()
-        target = self.model.clock.slot_of_hour(hour)
+        target = self.step_of_hour(hour)
         if target < self.model.t - 1:
-            self._rebuild()  # retour en arrière : même journée, rejouée depuis 7 h
+            self._rebuild()  # retour en arrière : même simulation, rejouée depuis le début
         while self.model.t <= target and not self.finished:
             self.advance()
         return self.view()
@@ -122,12 +128,18 @@ class Session:
     # --- Interventions en direct ---------------------------------------------------------------------------
 
     def intervene(self, action: str, value: Any = None) -> None:
-        """Blackout ou panne du serveur, dès le prochain pas."""
+        """Blackout (`value` : durée en heures) ou panne du serveur, dès le prochain pas."""
+        if action == "blackout":
+            value = self.model.settings.blackout.duration_h if value is None else float(value)
+            if not math.isfinite(value) or value < self.model.clock.dt_h:
+                raise ValueError(f"un blackout dure au moins {self.model.clock.step_minutes} minutes")
+        elif action != "fail_aggregator":
+            raise ValueError(f"intervention inconnue « {action} »")
         self.interventions.append((self.model.t, action, value))
 
     def _apply(self, action: str, value: Any) -> None:
         for model in filter(None, (self.model, self.other)):
             if action == "blackout":
-                model.start_blackout(float(value or 6.0))
+                model.start_blackout(value)
             elif action == "fail_aggregator":
                 model.fail_aggregator()

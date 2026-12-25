@@ -34,6 +34,7 @@ def describe(model: NeighborhoodEngine, reference: NeighborhoodEngine) -> dict:
         "city": cfg.site.name,
         "seed": cfg.simulation.seed,
         "steps": steps,
+        "steps_per_day": model.clock.steps_per_day,
         "labels": [model.clock.label(s) for s in range(steps)],
         "columns": cfg.neighborhood.columns,
         "capacity_kw": cfg.transformer.capacity_kw,

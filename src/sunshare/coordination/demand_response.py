@@ -70,6 +70,4 @@ def expected_cost(house: HouseAgent, power_kw: float) -> np.ndarray:
 def announce_plan(house: HouseAgent, task) -> None:
     """Informe le transformateur du créneau prévu : seule la puissance flexible est révélée."""
     content = {"task": task.id, "power_kw": task.power_kw, "plan": task.plan}
-    house.model.bus.send(
-        house.message(Performative.INFORM, "transformateur", Ontology.FLEXIBILITY, content, "plans")
-    )
+    house.send(house.message(Performative.INFORM, "transformateur", Ontology.FLEXIBILITY, content, "plans"))

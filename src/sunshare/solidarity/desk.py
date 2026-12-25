@@ -56,7 +56,7 @@ class SolidarityDesk(SunAgent):
             self.model.open_trades[trade.id] = trade
             by_seller.setdefault(trade.seller, []).append((trade.id, trade.buyer, trade.kwh))
         for seller, trades in by_seller.items():
-            self.model.bus.send(
+            self.send(
                 self.message(Performative.ACCEPT_PROPOSAL, seller, Ontology.SOLIDARITY, {"trades": trades})
             )
         self.model.bus.drain()
@@ -69,7 +69,7 @@ class SolidarityDesk(SunAgent):
             if house.spec.priority and house.position.deficit > EPSILON:
                 need += house.position.deficit
                 content = {"kwh": house.position.deficit}
-                model.bus.send(house.message(Performative.REQUEST, self.id, Ontology.SOLIDARITY, content))
+                house.send(house.message(Performative.REQUEST, self.id, Ontology.SOLIDARITY, content))
         battery = model.community_battery
         if battery:
             learn_priority_need(battery, need)
@@ -88,7 +88,7 @@ class SolidarityDesk(SunAgent):
     def _offer(self, agent, kind: str, kwh: float, price: float) -> None:
         if kwh > EPSILON:
             content = {"kind": kind, "kwh": kwh, "price": price}
-            self.model.bus.send(agent.message(Performative.PROPOSE, self.id, Ontology.SOLIDARITY, content))
+            agent.send(agent.message(Performative.PROPOSE, self.id, Ontology.SOLIDARITY, content))
 
     def _allocate(self) -> list[Trade]:
         """Sert les besoins : dons d'abord, puis prix social, puis batterie ; au prorata des besoins.

@@ -13,10 +13,13 @@ import argparse
 import asyncio
 import contextlib
 import json
+import logging
+from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import ValidationError
 
 from sunshare.api import results
 from sunshare.api.game import Game
@@ -46,6 +49,18 @@ def get_bilan() -> dict:
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+def explain(error: Exception) -> str:
+    """Erreur lisible pour l'écran : ni chemin du disque, ni détail du code (gardés dans le journal)."""
+    if isinstance(error, ValidationError):
+        first = error.errors()[0]
+        return f"{'.'.join(map(str, first['loc']))} : valeur refusée ({first['msg']})"
+    if isinstance(error, OSError):
+        return f"fichier introuvable : {Path(error.filename or 'inconnu').name}"
+    if isinstance(error, ValueError):
+        return str(error)
+    return "ordre incomplet, ou impossible à ce moment"
 
 
 class Player:
@@ -92,6 +107,17 @@ class Player:
 
     # --- Commandes ---------------------------------------------------------------------------------------
 
+    async def receive(self, text: str) -> None:
+        """Décode un message ; s'il est mal formé, on le signale sans couper la connexion."""
+        try:
+            command = json.loads(text)
+        except ValueError:
+            command = None
+        if isinstance(command, dict):
+            await self.handle(command)
+        else:
+            await self.send({"type": "error", "text": "Message illisible : un objet JSON est attendu"})
+
     async def handle(self, command: dict) -> None:
         """Aiguille une commande de l'interface vers la méthode `do_<nom>`."""
         action = getattr(self, f"do_{command.pop('cmd', '')}", None)
@@ -101,7 +127,8 @@ class Player:
         try:
             await action(**command)
         except (TypeError, ValueError, KeyError, AttributeError, FileNotFoundError) as error:
-            await self.send({"type": "error", "text": f"Commande refusée : {error}"})
+            logging.getLogger(__name__).warning("Commande refusée", exc_info=error)
+            await self.send({"type": "error", "text": f"Commande refusée : {explain(error)}"})
 
     async def do_start(self, **request) -> None:
         await self.stop()
@@ -111,10 +138,10 @@ class Player:
         await self.send_state()
 
     async def do_play(self, until: float | None = None) -> None:
-        """Lecture jusqu'à la fin de la journée, ou jusqu'à l'heure `until` (moment clé d'un acte)."""
+        """Lecture jusqu'à la fin de la simulation, ou jusqu'à l'heure `until` de la journée affichée."""
         steps = None
         if until is not None:
-            steps = self.session.model.clock.slot_of_hour(until) + 1 - self.session.model.t
+            steps = self.session.step_of_hour(until) + 1 - self.session.model.t
             if steps <= 0:  # le moment est déjà passé : on revient en arrière
                 await self.do_goto(hour=until)
                 return
@@ -178,7 +205,7 @@ async def websocket(socket: WebSocket) -> None:
     player = Player(socket)
     with contextlib.suppress(WebSocketDisconnect):
         while True:
-            await player.handle(json.loads(await socket.receive_text()))
+            await player.receive(await socket.receive_text())
     await player.stop()
 
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from sunshare.experiments.campaigns import aggregate, chain_from, read_plan
-from sunshare.experiments.runner_ray import Job, run_job, run_parallel, run_sequential
+from sunshare.experiments.runner_ray import Job, benchmark, run_job, run_parallel, run_sequential
 
 
 def test_plan_covers_every_objective():
@@ -92,3 +92,15 @@ def test_ray_start_is_retried_once(monkeypatch):
     monkeypatch.setattr(ray, "init", broken)
     with pytest.raises(ValueError):
         start_ray(2)
+
+
+def test_benchmark_repeats_and_reports_the_median():
+    """Le benchmark répète ses mesures et compare des résultats identiques."""
+    facts = benchmark(copies=1, repeats=2, workers=(2,))
+    (row,) = facts["ray"]
+    assert facts["simulations"] == 5
+    assert facts["repetitions"] == 2
+    assert row["resultats_identiques"]
+    assert len(row["mesures"]) == 2
+    assert row["acceleration"] == pytest.approx(sum(row["mesures"]) / 2, abs=0.01)
+    assert 0 < row["acceleration_q1"] <= row["acceleration"] <= row["acceleration_q3"]

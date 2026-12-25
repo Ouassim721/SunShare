@@ -35,7 +35,7 @@ class AggregatorAgent(SunAgent):
                 "values": 2 * steps + 3 * len(house.tasks),
                 "quoi": "courbes de charge et de production",
             }
-            model.bus.send(house.message(Performative.INFORM, self.id, Ontology.RAW_DATA, content))
+            house.send(house.message(Performative.INFORM, self.id, Ontology.RAW_DATA, content))
         model.bus.drain()
         window = slice(self.day_start, self.day_start + steps)
         tasks = [t for h in model.buildings for t in h.tasks if not t.finished]
@@ -84,8 +84,8 @@ class AggregatorAgent(SunAgent):
             return Clearing()
         for house in model.buildings:  # télémesure en continu : charge, soleil, batterie, appareils
             content = {"values": 4, "quoi": "télémesure"}
-            model.bus.send(house.message(Performative.INFORM, self.id, Ontology.RAW_DATA, content))
-            model.bus.send(
+            house.send(house.message(Performative.INFORM, self.id, Ontology.RAW_DATA, content))
+            self.send(
                 self.message(Performative.REQUEST, house.id, Ontology.MARKET, {"consigne": "appliquer"})
             )
         model.bus.drain()

@@ -13,7 +13,7 @@ from __future__ import annotations
 import copy
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict
@@ -25,8 +25,23 @@ MODELS_DIR = ROOT / "models"
 RESULTS_DIR = ROOT / "experiments" / "results"
 
 
+# Valeurs permises. Une faute de frappe (« coordonnee ») arrête la simulation au chargement, au lieu de
+# changer son comportement en silence et de fausser les résultats.
+Season = Literal["ete", "automne", "hiver", "printemps"]
+Sky = Literal["clair", "nuageux", "mixte"]
+MarketMechanism = Literal["aucun", "centralise", "enchere", "bilateral", "consensus"]  # M0 à M4
+FlexibilityStrategy = Literal["habitude", "tarif", "coordonne", "centralise"]
+StoragePolicyName = Literal["aucune", "B0", "B1", "B2", "B3", "B3-PD", "centralise"]
+SolidarityMechanism = Literal["aucun", "prix_social", "don", "batterie", "complet"]
+CheatKind = Literal["non_livraison", "faux_surplus"]
+ForecastMethod = Literal["naif", "federe", "parfait"]
+Income = Literal["modeste", "moyen", "aise"]
+ServiceKind = Literal["commerce", "ecole", "sante", "pompe"]
+BuildingKind = Literal["maison", "commerce", "ecole", "sante", "pompe"]
+
+
 class Section(BaseModel):
-    """Section de configuration : refuse toute clé inconnue pour détecter les fautes de frappe."""
+    """Section de configuration : refuse toute clé ou valeur inconnue pour détecter les fautes de frappe."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -49,8 +64,8 @@ class SiteCfg(Section):
 
 
 class WeatherCfg(Section):
-    season: str
-    sky: str
+    season: Season
+    sky: Sky
     temp_offset_c: float
     cloud_noise: float
 
@@ -123,7 +138,7 @@ class TransformerCfg(Section):
 
 
 class MarketCfg(Section):
-    mechanism: str
+    mechanism: MarketMechanism
     bid_discount: float
     seller_margin: float
     neighbours: int
@@ -133,18 +148,18 @@ class MarketCfg(Section):
 
 
 class FlexibilityCfg(Section):
-    strategy: str
+    strategy: FlexibilityStrategy
     inconvenience_dh_per_kwh: float
     delay_cost_dh_per_kwh_h: float
 
 
 class StorageCfg(Section):
-    policy: str
+    policy: StoragePolicyName
     grid_charge: bool
 
 
 class SolidarityCfg(Section):
-    mechanism: str
+    mechanism: SolidarityMechanism
     social_price_dh_per_kwh: float
     social_quota: float
     donation_share: float
@@ -161,7 +176,7 @@ class TrustCfg(Section):
 
 class CheatersCfg(Section):
     count: int
-    kinds: list[str]
+    kinds: list[CheatKind]
     phantom_kw: float
     start_hour: float
 
@@ -189,7 +204,7 @@ class HumansCfg(Section):
 
 
 class ForecastingCfg(Section):
-    method: str
+    method: ForecastMethod
     pv_error: float
 
 
@@ -249,8 +264,8 @@ class NeighborhoodCfg(Section):
     name: str
     columns: int
     layout_seed: int = 7
-    buildings: dict[str, int]
-    income_shares: dict[str, float]
+    buildings: dict[BuildingKind, int]
+    income_shares: dict[Income, float]
 
 
 class EquipmentCfg(Section):
@@ -297,11 +312,11 @@ class Settings(Section):
     rl: RLCfg
     tariff: TariffCfg
     environment: EnvironmentCfg
-    households: dict[str, HouseholdCfg]
+    households: dict[Income, HouseholdCfg]
     ev_home_daytime_probability: float
     medical_fridge_probability: float
     solidarity_volunteer_probability: float
-    services: dict[str, ServiceCfg]
+    services: dict[ServiceKind, ServiceCfg]
     neighborhood: NeighborhoodCfg
     equipment: EquipmentCfg
     configuration: ConfigurationCfg
@@ -339,6 +354,14 @@ def available(kind: str) -> list[str]:
     return sorted(p.stem for p in (CONFIG_DIR / kind).glob("*.yaml"))
 
 
+def _named_file(kind: str, name: str, label: str) -> Path:
+    """Fichier d'un sous-dossier de configs. Seuls les noms du catalogue passent, jamais un chemin."""
+    names = available(kind)
+    if name not in names:
+        raise ValueError(f"{label} « {name} » : nom inconnu (choix possibles : {', '.join(names)})")
+    return CONFIG_DIR / kind / f"{name}.yaml"
+
+
 def load_settings(
     configuration: str = "C6",
     scenario: str = "journee_ete_ensoleillee",
@@ -353,9 +376,9 @@ def load_settings(
     merged = _read_yaml(CONFIG_DIR / "default.yaml")
     for part in (
         CONFIG_DIR / "tariffs" / "maroc_82_21.yaml",
-        CONFIG_DIR / "neighborhoods" / f"{neighborhood}.yaml",
-        CONFIG_DIR / "scenarios" / f"{scenario}.yaml",
-        CONFIG_DIR / "configurations" / f"{configuration}.yaml",
+        _named_file("neighborhoods", neighborhood, "quartier"),
+        _named_file("scenarios", scenario, "scénario"),
+        _named_file("configurations", configuration, "configuration"),
     ):
         merged = deep_merge(merged, _read_yaml(part))
     return Settings.model_validate(deep_merge(merged, overrides or {}))

@@ -7,16 +7,19 @@ Deux sources publiques (docs/sources.md) :
 
 Les fichiers produits (moins de 1 Mo) sont versionnés : la démo fonctionne donc sans Internet.
 
-Usage : python tools/prepare_data.py [--force]
+Usage : python tools/prepare_data.py [--force]     (--force : retélécharge et refait tout)
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 import urllib.request
 import zipfile
+from collections.abc import Callable
+from http.client import HTTPException
 from pathlib import Path
 
 import numpy as np
@@ -32,27 +35,73 @@ UCI_URLS = [
     "https://raw.githubusercontent.com/jbrownlee/Datasets/master/household_power_consumption.zip",
     "https://archive.ics.uci.edu/static/public/235/individual+household+electric+power+consumption.zip",
 ]
+UCI_FILE = "household_power_consumption.txt"
+HOURS_PER_YEAR = 8760
+TIMEOUT_S = 60  # sans réponse pendant ce temps, on passe à l'adresse suivante
 DAY_START_HOUR = 7  # une journée SunShare va de 7 h à 7 h (voir core/clock.py)
 
 
-def download(urls: list[str], target: Path) -> None:
-    """Télécharge la première adresse qui répond, si le fichier n'existe pas déjà."""
-    if target.exists():
+class DownloadError(Exception):
+    """Aucune adresse n'a fourni un fichier valide."""
+
+
+def check_weather(path: Path) -> None:
+    """Refuse tout ce qui n'est pas une année PVGIS complète (page de maintenance, réponse tronquée)."""
+    hourly = json.loads(path.read_text(encoding="utf-8"))["outputs"]["tmy_hourly"]
+    missing = {"time(UTC)", "G(h)", "T2m", "WS10m"} - set(hourly[0])
+    if len(hourly) != HOURS_PER_YEAR or missing:
+        raise ValueError(f"{len(hourly)} heures au lieu de {HOURS_PER_YEAR}, colonnes absentes : {missing}")
+
+
+def check_loads(path: Path) -> None:
+    """Refuse une archive illisible, abîmée, ou sans le fichier de mesures."""
+    with zipfile.ZipFile(path) as archive:
+        archive.getinfo(UCI_FILE)
+        if archive.testzip():
+            raise ValueError("archive abîmée")
+
+
+def problem(path: Path, check: Callable[[Path], None]) -> str | None:
+    """Raison pour laquelle le fichier est inutilisable, ou None s'il est valide."""
+    try:
+        check(path)
+    except (ValueError, KeyError, TypeError, IndexError, zipfile.BadZipFile) as error:
+        return f"contenu inattendu ({type(error).__name__} : {error})"
+    return None
+
+
+def download(urls: list[str], target: Path, check: Callable[[Path], None], force: bool = False) -> None:
+    """Télécharge la première adresse qui fournit un fichier VALIDE.
+
+    Un serveur en maintenance répond souvent « 200 OK » avec une page HTML : le code HTTP ne suffit pas,
+    on contrôle le contenu. Le fichier arrive sous un nom provisoire et ne prend sa place qu'une fois
+    vérifié : un échec ne laisse rien d'invalide dans le cache et n'abîme pas une version correcte.
+    """
+    if target.exists() and not force and problem(target, check) is None:
         return
     target.parent.mkdir(parents=True, exist_ok=True)
+    partial = target.with_name(target.name + ".part")
+    reasons = []
     for url in urls:
         try:
-            urllib.request.urlretrieve(url, target)
-            return
-        except OSError as error:
-            print(f"Échec pour {url} : {error}", file=sys.stderr)
-    raise SystemExit(f"Téléchargement impossible : {target.name}. Les profils synthétiques seront utilisés.")
+            with urllib.request.urlopen(url, timeout=TIMEOUT_S) as response, partial.open("wb") as file:
+                shutil.copyfileobj(response, file)
+            reason = problem(partial, check)
+            if reason is None:
+                partial.replace(target)
+                return
+        except (OSError, HTTPException) as error:
+            reason = str(error)
+        finally:
+            partial.unlink(missing_ok=True)
+        reasons.append(f"  {url}\n    {reason}")
+    raise DownloadError("\n".join(reasons))
 
 
-def prepare_weather() -> Path:
+def prepare_weather(force: bool = False) -> Path:
     """Convertit l'année type PVGIS (JSON, UTC) en un CSV compact."""
-    download([PVGIS_URL], RAW / "pvgis_tmy_safi.json")
-    hourly = json.loads((RAW / "pvgis_tmy_safi.json").read_text())["outputs"]["tmy_hourly"]
+    download([PVGIS_URL], RAW / "pvgis_tmy_safi.json", check_weather, force)
+    hourly = json.loads((RAW / "pvgis_tmy_safi.json").read_text(encoding="utf-8"))["outputs"]["tmy_hourly"]
     frame = pd.DataFrame(hourly)
     time = pd.to_datetime(frame["time(UTC)"], format="%Y%m%d:%H%M")
     result = pd.DataFrame(
@@ -70,7 +119,7 @@ def prepare_weather() -> Path:
     return target
 
 
-def prepare_loads() -> Path:
+def prepare_loads(force: bool = False) -> Path:
     """Extrait des journées réelles de consommation NON flexible au pas de 15 min.
 
     Le jeu UCI isole trois sous-compteurs (en Wh par minute) :
@@ -79,9 +128,9 @@ def prepare_loads() -> Path:
     Le chauffe-eau, la lessive et la climatisation sont simulés à part (appareils flexibles) : on
     retire donc le sous-compteur 3 en entier et les pointes du sous-compteur 2.
     """
-    download(UCI_URLS, RAW / "uci_power.zip")
+    download(UCI_URLS, RAW / "uci_power.zip", check_loads, force)
     with zipfile.ZipFile(RAW / "uci_power.zip") as archive:
-        with archive.open("household_power_consumption.txt") as stream:
+        with archive.open(UCI_FILE) as stream:
             frame = pd.read_csv(
                 stream,
                 sep=";",
@@ -118,16 +167,32 @@ def prepare_loads() -> Path:
     return target
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--force", action="store_true", help="refait les fichiers déjà produits")
+    parser.add_argument(
+        "--force", action="store_true", help="retélécharge et refait les fichiers déjà produits"
+    )
     force = parser.parse_args().force
     PROCESSED.mkdir(parents=True, exist_ok=True)
+    failures = 0
     for name, prepare in (("tmy_safi.csv", prepare_weather), ("uci_base_15min.npz", prepare_loads)):
-        if force or not (PROCESSED / name).exists():
-            path = prepare()
-            print(f"{path.relative_to(ROOT)} : {path.stat().st_size / 1024:.0f} Ko")
+        target = PROCESSED / name
+        if target.exists() and not force:
+            print(f"{name} : déjà présent, rien à faire (ajoutez --force pour le refaire)")
+            continue
+        try:
+            prepare(force)
+            print(f"{name} : {target.stat().st_size / 1024:.0f} Ko")
+        except DownloadError as error:  # l'autre source reste utile : on continue
+            failures += 1
+            outcome = (
+                "la version déjà présente est conservée"
+                if target.exists()
+                else "fichier absent, le simulateur utilisera des données synthétiques"
+            )
+            print(f"{name} : téléchargement impossible, {outcome}.\n{error}", file=sys.stderr)
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

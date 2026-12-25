@@ -55,7 +55,7 @@ Pendant un blackout de six heures avec le serveur central en panne, {{ m("blacko
 |---|---|
 | `make demo` | lance la démo |
 | `make test` | vérifie le style et lance les tests |
-| `make experiments` | refait tous les résultats et toutes les figures (environ 10 minutes) |
+| `make experiments` | refait tous les résultats et toutes les figures (environ 20 minutes) |
 | `make report` | refait les rapports PDF, ce README et le bilan |
 | `make train` | réentraîne les prévisions et les politiques de batterie |
 | `make spade` | compare SPADE (XMPP) et le bus local |

@@ -185,7 +185,7 @@ export function App() {
             {panel === "federated" && <FederatedPanel />}
             {panel === "policy" && <PolicyPanel />}
             {panel === "chain" && <ChainPanel current={act?.problems ?? []} />}
-            {panel === "controls" && <ControlsPanel key={init.request.configuration + init.request.scenario} sim={sim} onLeaveStory={() => setAct(null)} />}
+            {panel === "controls" && <ControlsPanel key={init.request.configuration + init.request.scenario} sim={sim} onStart={() => { setAct(null); setPanel(null); }} />}
           </div>
         </section>
       )}

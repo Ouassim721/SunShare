@@ -108,4 +108,4 @@ def make_storage_policy(name: str, grid_charge: bool) -> StoragePolicy:
         from sunshare.learning.rl.policy import LearnedPolicy
 
         return LearnedPolicy(name) if LearnedPolicy.available(name) else PredictiveRule()
-    return SimpleRule()  # B0, et repli sûr
+    return SimpleRule()  # B0 ou « aucune » ; « centralise » passe par l'agrégateur (voir le moteur)

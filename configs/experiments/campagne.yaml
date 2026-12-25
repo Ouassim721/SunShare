@@ -1,6 +1,7 @@
 # Campagne principale (§9.2). Chaque expérience compare des variantes sur les MÊMES graines :
 # même météo, mêmes habitudes, seule la variante change. `proves` : objectifs et problèmes concernés.
 seeds: 10
+benchmark_repeats: 10  # séquentiel contre Ray : médiane de 10 mesures appariées (runner_ray.py)
 experiments:
   configurations:
     proves: [D1, D2, P1, P2]

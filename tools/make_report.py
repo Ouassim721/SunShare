@@ -25,7 +25,7 @@ import os
 import re
 import sys
 import textwrap
-from datetime import date
+from datetime import UTC, date, datetime, time
 from pathlib import Path
 
 import jinja2
@@ -277,6 +277,19 @@ TEMPLATE = """
 MONTHS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 
+def save(target: Path, content: bytes) -> None:
+    """Écrit seulement si le contenu change : relancer la commande ne crée pas de faux changement dans git.
+
+    Pour un texte, les fins de ligne ne comptent pas : sous Windows, git les convertit lui-même.
+    """
+
+    def normal(data: bytes) -> bytes:
+        return data if target.suffix == ".pdf" else data.replace(b"\r\n", b"\n")
+
+    if not target.exists() or normal(target.read_bytes()) != normal(content):
+        target.write_bytes(content)
+
+
 def build(source: Path, variables: dict) -> Path:
     """Un fichier Markdown -> un PDF daté."""
     _, header, body = source.read_text(encoding="utf-8").split("---\n", 2)
@@ -300,7 +313,9 @@ def build(source: Path, variables: dict) -> Path:
     temporary = OUTPUT / f".{source.stem}.typ"
     temporary.write_text(document, encoding="utf-8")
     try:
-        typst.compile(str(temporary), output=str(target), root=str(ROOT))
+        # Date de fabrication = date du rapport : même contenu, même PDF, octet pour octet.
+        noon = int(datetime.combine(day, time(12), UTC).timestamp())
+        save(target, typst.compile(str(temporary), root=str(ROOT), timestamp=noon))
     finally:
         temporary.unlink()
     return target
@@ -317,7 +332,7 @@ def markdown_copy(meta: dict, markdown: str, target: Path, source: Path) -> None
 
     notice = f"<!-- Généré par « make report » depuis rapports/src/{source.name} : modifier ce dernier. -->\n"
     page = f"# {meta['title']}\n\n*{meta['subtitle']}*\n\n" + re.sub(r"\]\(([^)\s]+)", relative, markdown)
-    target.write_text(notice + page.rstrip() + "\n", encoding="utf-8", newline="\n")
+    save(target, (notice + page.rstrip() + "\n").encode("utf-8"))
     print(target.relative_to(ROOT))
 
 
@@ -329,7 +344,7 @@ def render_markdown(variables: dict) -> None:
         name = source.relative_to(folder)
         notice = f"<!-- Généré par « make report » depuis rapports/src/markdown/{name.as_posix()} : modifier ce dernier. -->\n"
         page = environment.from_string(source.read_text(encoding="utf-8")).render(**variables)
-        (ROOT / name).write_text(notice + page.rstrip() + "\n", encoding="utf-8", newline="\n")
+        save(ROOT / name, (notice + page.rstrip() + "\n").encode("utf-8"))
         print(name)
 
 

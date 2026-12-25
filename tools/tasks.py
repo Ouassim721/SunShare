@@ -56,7 +56,7 @@ def build() -> None:
 
 def data() -> None:
     """Télécharge et prépare les données (PVGIS, UCI) ; inutile pour la démo, déjà fournie."""
-    run(PYTHON, "tools/prepare_data.py")
+    run(PYTHON, "tools/prepare_data.py", *sys.argv[2:])
 
 
 def train() -> None:
@@ -98,7 +98,7 @@ def replay() -> None:
 
 
 def experiments() -> None:
-    """Régénère tous les résultats et toutes les figures (environ 10 minutes)."""
+    """Régénère tous les résultats et toutes les figures (environ 20 minutes)."""
     for name in ("campaigns", "objectives", "runner_ray", "sizing_tune", "spade_demo", "plots"):
         module(f"sunshare.experiments.{name}")
 

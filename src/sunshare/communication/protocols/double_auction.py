@@ -31,9 +31,9 @@ def run_double_auction(model: NeighborhoodEngine, ctx: StepContext) -> Clearing:
                 "price": order.limit_price,
                 "purpose": order.purpose,
             }
-            model.bus.send(agent.message(Performative.PROPOSE, "marche", Ontology.MARKET, content))
+            agent.send(agent.message(Performative.PROPOSE, "marche", Ontology.MARKET, content))
     model.bus.drain()
     result, answers = model.market.clear(ctx)
-    model.bus.send_all(answers)
+    model.market.send_all(answers)
     model.bus.drain()  # les vendeurs répondent par COMMIT (ou CANCEL)
     return result

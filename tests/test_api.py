@@ -85,10 +85,115 @@ def test_playing_streams_steps():
         receive(ws, "paused")
 
 
+def test_goto_stays_on_the_displayed_day():
+    """Scénario de plusieurs jours : une heure désigne la journée affichée, pas la première (pas 0 à 95)."""
+    session = Session()
+    session.start("C2", overrides={"simulation": {"days": 3}})
+    one_pm = 24  # position de 13 h dans la journée, qui commence à 7 h
+
+    def shown() -> int:
+        return session.model.t - 1
+
+    while shown() < 2 * 96 + 10:  # troisième journée, 9 h 30
+        session.advance()
+    session.goto(hour=13)
+    assert shown() == 2 * 96 + one_pm  # en avant
+    session.goto(hour=8)
+    assert shown() == 2 * 96 + 4  # en arrière, toujours la troisième journée
+    session.goto(hour=6.75)
+    assert session.finished
+    session.goto(hour=13)
+    assert shown() == 2 * 96 + one_pm  # simulation terminée : on revient dans la dernière journée
+
+
+def test_play_until_stays_on_the_displayed_day():
+    with client.websocket_connect("/ws") as ws:
+        send(ws, "start", configuration="C2", overrides={"simulation": {"days": 2}})
+        receive(ws, "paused")
+        send(ws, "goto", hour=6.75)
+        receive(ws, "paused")
+        send(ws, "step")  # première heure de la deuxième journée
+        assert receive(ws, "step")["step"] == 96
+        receive(ws, "paused")
+        send(ws, "speed", value=8)
+        send(ws, "play", until=7.5)  # en avant : lecture
+        assert receive(ws, "step")["step"] == 97
+        receive(ws, "paused")
+        send(ws, "play", until=7)  # moment déjà passé : retour, sans changer de journée
+        assert receive(ws, "step")["step"] == 96
+
+
 def test_unknown_command_is_reported():
     with client.websocket_connect("/ws") as ws:
         send(ws, "nimporte_quoi")
         assert json.loads(ws.receive_text())["type"] == "error"
+
+
+@pytest.mark.parametrize("text", ["pas du json", "", "[1, 2]", "42", "null", '{"cmd": '])
+def test_malformed_message_keeps_the_connection(text):
+    with client.websocket_connect("/ws") as ws:
+        ws.send_text(text)
+        assert json.loads(ws.receive_text())["type"] == "error"
+        send(ws, "start", configuration="C1")  # la connexion sert toujours
+        receive(ws, "paused")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        {"cmd": "start", "scenario": "inexistant"},
+        {"cmd": "start", "configuration": "C9"},
+        {"cmd": "start", "neighborhood": "x"},
+        {"cmd": "start", "overrides": {"flexibility": {"strategy": "coordonnee"}}},
+        {"cmd": "start", "foo": 1},
+        {"cmd": "step"},
+        {"cmd": "speed"},
+    ],
+)
+def test_errors_never_show_the_disk(command):
+    """Le message aide l'utilisateur sans révéler de chemin ni de détail du code."""
+    with client.websocket_connect("/ws") as ws:
+        ws.send_text(json.dumps(command))
+        answer = json.loads(ws.receive_text())
+    assert answer["type"] == "error"
+    for secret in ("\\", "/", ".yaml", ".py", "Errno", "NoneType", "Session.", "Player."):
+        assert secret not in answer["text"]
+
+
+def test_unknown_name_lists_the_choices():
+    with pytest.raises(ValueError, match="scénario « inexistant » : nom inconnu .*tricheurs"):
+        Session().start("C6", "inexistant")
+
+
+@pytest.mark.parametrize("value", [0, -2, 0.1, "abc", float("inf"), float("nan")])
+def test_impossible_blackout_is_refused(value):
+    session = Session()
+    session.start("C6")
+    session.advance()
+    with pytest.raises(ValueError):
+        session.intervene("blackout", value)
+    session.advance()
+    assert session.model.grid.available
+
+
+def test_blackout_lasts_as_long_as_asked():
+    """Sans durée, celle de la configuration (6 h) ; sinon exactement la durée demandée."""
+    for value, steps in ((None, 24), (2, 8), (0.25, 1)):
+        session = Session()
+        session.start("C6")
+        session.intervene("blackout", value)
+        cut = 0
+        for _ in range(40):
+            session.advance()
+            cut += not session.model.ctx.grid_available
+        assert cut == steps
+
+
+def test_unknown_intervention_is_refused():
+    session = Session()
+    session.start("C6")
+    with pytest.raises(ValueError, match="inconnue"):
+        session.intervene("tempete")
 
 
 def play_game(starts: dict[str, int], actions: list[str]) -> dict:

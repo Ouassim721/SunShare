@@ -84,12 +84,12 @@ market:
   consensus_step: 0.06
 
 flexibility:
-  strategy: habitude              # habitude | tarif (signal de prix naïf) | coordonne
+  strategy: habitude              # habitude | tarif (signal de prix naïf) | coordonne | centralise (C3)
   inconvenience_dh_per_kwh: 0.05  # [HYP] dédommagement demandé pour décaler un appareil
   delay_cost_dh_per_kwh_h: 0.01   # [HYP] + ce montant par heure de décalage
 
 storage:
-  policy: aucune                  # aucune | B0 | B1 | B2 | B3
+  policy: aucune                  # aucune | B0 | B1 | B2 | B3 | B3-PD | centralise (C3)
   grid_charge: false              # B1 : recharger sur le réseau quand le tarif est bas
 
 solidarity:
@@ -108,7 +108,7 @@ trust:
 
 cheaters:
   count: 0
-  kinds: [non_livraison, faux_surplus]
+  kinds: [non_livraison, faux_surplus]   # les deux seules triches possibles
   phantom_kw: 3.0                 # [HYP] puissance fantôme annoncée
   start_hour: 9.0
 

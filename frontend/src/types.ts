@@ -52,6 +52,7 @@ export interface Description {
   city: string;
   seed: number;
   steps: number;
+  steps_per_day: number;
   labels: string[];
   columns: number;
   capacity_kw: number;

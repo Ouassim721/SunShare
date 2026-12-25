@@ -181,9 +181,7 @@ def _peer_to_peer_round(model: NeighborhoodEngine, agents: list[EnergyAgent], ti
             for neighbour in order[asker.id][first : first + ASKED_PER_ROUND]:
                 content = {"priorite": tier, "kwh": asker.island.missing[tier]}
                 topic = f"ilot-{asker.id}"
-                model.bus.send(
-                    asker.message(Performative.REQUEST, neighbour, Ontology.ISLANDING, content, topic)
-                )
+                asker.send(asker.message(Performative.REQUEST, neighbour, Ontology.ISLANDING, content, topic))
         model.bus.drain()
 
 

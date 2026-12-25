@@ -10,12 +10,17 @@ une fonction décorée `@ray.remote`, des appels `.remote()` qui rendent des pro
 from __future__ import annotations
 
 import json
+import os
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from statistics import median, quantiles
 from typing import Any
 
+import yaml
+
 from sunshare.core.cluster import start_ray
-from sunshare.core.config import RESULTS_DIR, deep_merge
+from sunshare.core.config import CONFIG_DIR, RESULTS_DIR, deep_merge
 from sunshare.core.engine import simulate
 from sunshare.metrics.summary import summarize
 
@@ -77,44 +82,76 @@ def run_parallel(jobs: list[Job], workers: int = WORKERS) -> list[dict]:
     return ray.get(futures)  # attend et rassemble, dans l'ordre
 
 
-def benchmark(copies: int = 10) -> dict:
-    """Compare les deux versions sur le même travail ; vérifie que les résultats sont identiques."""
+def benchmark(copies: int = 10, repeats: int | None = None, workers: tuple[int, ...] = (2, 4, 8)) -> dict:
+    """Compare les deux versions sur le même travail ; vérifie que les résultats sont identiques.
+
+    La vitesse d'un portable varie d'une minute à l'autre (chaleur, autres programmes). Chaque mesure
+    Ray est donc divisée par la mesure séquentielle faite JUSTE AVANT. On répète, puis on publie la
+    médiane de ces rapports et l'intervalle qui contient la moitié d'entre eux (quartiles).
+    Les deux versions sont « chauffées » avant le chronomètre : modules et données déjà chargés.
+    """
     import ray
 
+    repeats = repeats or read_repeats()
     jobs = [
         Job("benchmark", "journee_ete_ensoleillee", c, seed, c)
         for seed in range(1, copies + 1)
         for c in ("C1", "C3", "C4", "C5", "C6")
     ]
-    start = time.perf_counter()
-    sequential = run_sequential(jobs)
-    facts: dict[str, Any] = {"simulations": len(jobs), "sequentiel_s": time.perf_counter() - start, "ray": []}
-    for workers in (2, 4, 8):
+    run_sequential(jobs)  # chauffe
+    sequential_s: list[float] = []
+    rows: list[dict[str, Any]] = []
+    for count in workers:
         start = time.perf_counter()
-        start_ray(workers)
+        start_ray(count)
         ready = time.perf_counter()
-        ray.get([ray.remote(num_cpus=1)(_warm).remote() for _ in range(workers)])  # chargement des modules
+        ray.get([ray.remote(num_cpus=1)(_warm).remote() for _ in range(count)])
         warm = time.perf_counter()
-        parallel = run_parallel(jobs, workers)
-        done = time.perf_counter()
-        same = all(
-            a["cout_total_dh_j"] == b["cout_total_dh_j"] for a, b in zip(sequential, parallel, strict=True)
-        )
-        facts["ray"].append(
+        run_parallel(jobs, count)  # chauffe
+        parallel_s, pairs, same = [], [], True
+        for _ in range(repeats):
+            one, expected = _timed(run_sequential, jobs)
+            many, obtained = _timed(run_parallel, jobs, count)
+            sequential_s.append(one)
+            parallel_s.append(many)
+            pairs.append(one / many)
+            same &= all(
+                a["cout_total_dh_j"] == b["cout_total_dh_j"] for a, b in zip(expected, obtained, strict=True)
+            )
+        low, middle, high = quantiles(pairs, n=4, method="inclusive")
+        rows.append(
             {
-                "processus": workers,
+                "processus": count,
                 "demarrage_s": warm - start,
                 "dont_ray_init_s": ready - start,
-                "calcul_s": done - warm,
-                "acceleration": facts["sequentiel_s"] / (done - warm),
+                "calcul_s": median(parallel_s),
+                "acceleration": middle,
+                "acceleration_q1": low,
+                "acceleration_q3": high,
+                "mesures": [round(pair, 2) for pair in pairs],
                 "resultats_identiques": same,
             }
         )
         ray.shutdown()
-    folder = RESULTS_DIR / "ray"
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "benchmark.json").write_text(json.dumps(facts, indent=2), encoding="utf-8")
-    return facts
+    return {
+        "simulations": len(jobs),
+        "repetitions": repeats,
+        "processeurs_logiques": os.cpu_count(),
+        "sequentiel_s": median(sequential_s),
+        "ray": rows,
+    }
+
+
+def read_repeats() -> int:
+    """Nombre de répétitions du benchmark (configs/experiments/campagne.yaml)."""
+    plan = yaml.safe_load((CONFIG_DIR / "experiments" / "campagne.yaml").read_text(encoding="utf-8"))
+    return plan["benchmark_repeats"]
+
+
+def _timed(function: Callable[..., list[dict]], *arguments: Any) -> tuple[float, list[dict]]:
+    start = time.perf_counter()
+    result = function(*arguments)
+    return time.perf_counter() - start, result
 
 
 def _warm() -> bool:
@@ -125,10 +162,17 @@ def _warm() -> bool:
 
 def main() -> None:
     facts = benchmark()
-    print(f"{facts['simulations']} simulations en séquentiel : {facts['sequentiel_s']:.1f} s")
+    folder = RESULTS_DIR / "ray"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "benchmark.json").write_text(json.dumps(facts, indent=2), encoding="utf-8")
+    print(
+        f"{facts['simulations']} simulations en séquentiel : {facts['sequentiel_s']:.1f} s "
+        f"(médiane, {facts['repetitions']} répétitions)"
+    )
     for row in facts["ray"]:
         print(
-            f"Ray, {row['processus']} processus : {row['calcul_s']:.1f} s (x {row['acceleration']:.1f}), "
+            f"Ray, {row['processus']} processus : {row['calcul_s']:.1f} s (x {row['acceleration']:.1f}, "
+            f"de {row['acceleration_q1']:.1f} à {row['acceleration_q3']:.1f}), "
             f"démarrage {row['demarrage_s']:.1f} s, résultats identiques : {row['resultats_identiques']}"
         )
 

@@ -8,7 +8,7 @@ Docker peut être arrêté le jour de la démo.
 
 ## Décision
 
-`SpadeBus` utilise le port 5222 s'il répond (Prosody) ; sinon il lance PyJabber dans un processus séparé, fermé à la fin.
+`SpadeBus` utilise le port 5322 s'il répond (Prosody) ; sinon il lance PyJabber dans un processus séparé, fermé à la fin. Ce port est propre à SunShare : le 5222 habituel peut être occupé par le serveur d'un autre projet. La variable `SUNSHARE_XMPP_PORT` permet d'en changer.
 
 ## Conséquences
 

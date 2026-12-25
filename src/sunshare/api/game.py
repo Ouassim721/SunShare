@@ -12,6 +12,7 @@ from sunshare.api.session import Session, build
 from sunshare.core.config import load_settings
 from sunshare.core.engine import NeighborhoodEngine
 from sunshare.core.neighborhood import build_neighborhood
+from sunshare.metrics.economics import stored_energy_value
 
 SCENARIO, SEED, ROUND_STEPS = "defiez_ia", 1, 12
 
@@ -97,11 +98,7 @@ class Game:
     def _cost(model: NeighborhoodEngine, house) -> dict:
         """Coût complet de la journée d'une maison (DH)."""
         cfg = model.settings
-        stock = house.battery.energy_kwh - cfg.battery.initial_soc * house.battery.capacity_kwh
-        # Énergie restante : ce qu'elle éviterait d'acheter maintenant, moins l'usure pour la sortir.
-        # (Sans l'usure, il suffirait de garder sa batterie pleine pour « gagner ».)
-        worth = max(0.0, float(model.retail_by_step[model.total_steps - 1]) - cfg.battery.wear_cost)
-        value = stock * worth * house.battery.one_way_efficiency
+        value = stored_energy_value(model, house.battery)
         flows = model.recorder.flows
         bought = float(flows["grid_import"][:, house.index].sum())
         return {
