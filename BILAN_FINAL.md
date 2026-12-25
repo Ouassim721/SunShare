@@ -55,7 +55,7 @@ Plan B sans serveur : double-cliquez sur `demo_hors_ligne.html` (actes 1 à 7 ; 
 | D4 | La solidarité réduit les inégalités sans ruiner les producteurs | **partiellement atteint** | Quartier inégal : Gini de l'effort 0,29 → 0,21 (baisse dans 9 tirages sur 10) ; effort des foyers modestes 3,1 → 1,2 % du revenu. Mais dans le quartier de la démo, le Gini monte : 0,20 → 0,25. |
 | D5 | Le fédéré prédit presque aussi bien que le centralisé | **atteint** | Erreur à 24 h : 42,2 % en fédéré, 41,9 % en centralisé, 43,7 % chacun pour soi. Aucun octet de courbe ne sort des maisons. |
 | D6 | La réputation neutralise les tricheurs | **atteint** | Pertes des voisins honnêtes : 40,3 → 0,0 DH par jour. |
-| D7 | La politique de batterie apprise bat les règles simples | **partiellement atteint** | Été : 134,8 DH par jour contre 139,1 pour la meilleure règle (B1), gagnant dans 5 tirages sur 5. Hiver : 205,0 contre 203,3, gagnant dans 0 tirages sur 5. |
+| D7 | La politique de batterie apprise bat les règles simples | **partiellement atteint** | Été : 135,3 DH par jour contre 140,1 pour la meilleure règle (B1), gagnant dans 5 tirages sur 5. Hiver : 205,2 contre 203,6, gagnant dans 0 tirages sur 5. |
 | D8 | Pendant un blackout, le pair à pair garde les charges vitales | **atteint** | Serveur central en panne : 100 % des besoins vitaux servis en pair à pair (pire tirage), 5,6 % en centralisé. |
 | D9 | Les agents font mieux que des foyers gérés à la main | **atteint** | Facture moyenne : 9,79 DH par jour sans conseil, 6,59 si 60 % des conseils sont suivis, 4,84 avec les agents (humains suivant tout : 4,81). |
 
