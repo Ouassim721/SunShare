@@ -13,10 +13,13 @@ import argparse
 import asyncio
 import contextlib
 import json
+import logging
+from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import ValidationError
 
 from sunshare.api import results
 from sunshare.api.game import Game
@@ -46,6 +49,18 @@ def get_bilan() -> dict:
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+def explain(error: Exception) -> str:
+    """Erreur lisible pour l'écran : ni chemin du disque, ni détail du code (gardés dans le journal)."""
+    if isinstance(error, ValidationError):
+        first = error.errors()[0]
+        return f"{'.'.join(map(str, first['loc']))} : valeur refusée ({first['msg']})"
+    if isinstance(error, OSError):
+        return f"fichier introuvable : {Path(error.filename or 'inconnu').name}"
+    if isinstance(error, ValueError):
+        return str(error)
+    return "ordre incomplet, ou impossible à ce moment"
 
 
 class Player:
@@ -112,7 +127,8 @@ class Player:
         try:
             await action(**command)
         except (TypeError, ValueError, KeyError, AttributeError, FileNotFoundError) as error:
-            await self.send({"type": "error", "text": f"Commande refusée : {error}"})
+            logging.getLogger(__name__).warning("Commande refusée", exc_info=error)
+            await self.send({"type": "error", "text": f"Commande refusée : {explain(error)}"})
 
     async def do_start(self, **request) -> None:
         await self.stop()

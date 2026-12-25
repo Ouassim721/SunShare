@@ -138,6 +138,33 @@ def test_malformed_message_keeps_the_connection(text):
         receive(ws, "paused")
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        {"cmd": "start", "scenario": "inexistant"},
+        {"cmd": "start", "configuration": "C9"},
+        {"cmd": "start", "neighborhood": "x"},
+        {"cmd": "start", "overrides": {"flexibility": {"strategy": "coordonnee"}}},
+        {"cmd": "start", "foo": 1},
+        {"cmd": "step"},
+        {"cmd": "speed"},
+    ],
+)
+def test_errors_never_show_the_disk(command):
+    """Le message aide l'utilisateur sans révéler de chemin ni de détail du code."""
+    with client.websocket_connect("/ws") as ws:
+        ws.send_text(json.dumps(command))
+        answer = json.loads(ws.receive_text())
+    assert answer["type"] == "error"
+    for secret in ("\\", "/", ".yaml", ".py", "Errno", "NoneType", "Session.", "Player."):
+        assert secret not in answer["text"]
+
+
+def test_unknown_name_lists_the_choices():
+    with pytest.raises(ValueError, match="scénario « inexistant » : nom inconnu .*tricheurs"):
+        Session().start("C6", "inexistant")
+
+
 @pytest.mark.parametrize("value", [0, -2, 0.1, "abc", float("inf"), float("nan")])
 def test_impossible_blackout_is_refused(value):
     session = Session()

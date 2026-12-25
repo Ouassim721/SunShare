@@ -38,6 +38,14 @@ def test_unknown_value_is_refused(section, key, typo):
     assert "Input should be" in str(error.value)
 
 
+@pytest.mark.parametrize("name", ["inexistant", "../default", "../scenarios/tricheurs", ""])
+def test_only_catalogue_names_are_read(name):
+    """Un nom n'est jamais un chemin : on ne sort pas du dossier des configurations."""
+    for arguments in ({"configuration": name}, {"scenario": name}, {"neighborhood": name}):
+        with pytest.raises(ValueError, match="nom inconnu"):
+            load_settings(**arguments)
+
+
 @pytest.mark.parametrize("configuration", available("configurations"))
 def test_every_provided_file_is_valid(configuration):
     for scenario in available("scenarios"):

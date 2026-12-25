@@ -354,6 +354,14 @@ def available(kind: str) -> list[str]:
     return sorted(p.stem for p in (CONFIG_DIR / kind).glob("*.yaml"))
 
 
+def _named_file(kind: str, name: str, label: str) -> Path:
+    """Fichier d'un sous-dossier de configs. Seuls les noms du catalogue passent, jamais un chemin."""
+    names = available(kind)
+    if name not in names:
+        raise ValueError(f"{label} « {name} » : nom inconnu (choix possibles : {', '.join(names)})")
+    return CONFIG_DIR / kind / f"{name}.yaml"
+
+
 def load_settings(
     configuration: str = "C6",
     scenario: str = "journee_ete_ensoleillee",
@@ -368,9 +376,9 @@ def load_settings(
     merged = _read_yaml(CONFIG_DIR / "default.yaml")
     for part in (
         CONFIG_DIR / "tariffs" / "maroc_82_21.yaml",
-        CONFIG_DIR / "neighborhoods" / f"{neighborhood}.yaml",
-        CONFIG_DIR / "scenarios" / f"{scenario}.yaml",
-        CONFIG_DIR / "configurations" / f"{configuration}.yaml",
+        _named_file("neighborhoods", neighborhood, "quartier"),
+        _named_file("scenarios", scenario, "scénario"),
+        _named_file("configurations", configuration, "configuration"),
     ):
         merged = deep_merge(merged, _read_yaml(part))
     return Settings.model_validate(deep_merge(merged, overrides or {}))
