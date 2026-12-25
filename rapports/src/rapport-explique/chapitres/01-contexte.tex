@@ -1,0 +1,88 @@
+\chapter{Le point de départ : du soleil gâché}
+\label{chap:contexte}
+
+\section{Ce qui était demandé}
+
+Le module s'appelle « Intelligence Artificielle Distribuée ». Le cahier des charges demandait donc un projet où l'intelligence n'est pas dans un seul gros programme, mais répartie entre plusieurs entités qui interagissent. Il fixait aussi trois exigences :
+\begin{itemize}
+  \item que l'on comprenne \textbf{d'un coup d'œil} qui produit, qui consomme et qui échange ;
+  \item que l'on résolve de \textbf{vrais problèmes}, y compris ceux que nos solutions créent ;
+  \item que ce soit \textbf{simple à présenter}, comme une histoire en actes.
+\end{itemize}
+Et une règle qui change tout : aucun chiffre inventé. Une valeur réelle a une source ; sinon, on écrit que c'est une hypothèse.
+
+\section{Le problème réel : la courbe du canard}
+
+Un panneau solaire produit quand il y a du soleil, pas quand on en a besoin. La figure~\ref{fig:journee} montre notre quartier pendant une journée d'été, dans la situation d'aujourd'hui.
+
+\fig{0.9}{x_journee}{Une journée d'été simulée dans la situation actuelle (configuration C1, un tirage).}{journee}
+
+\begin{lecture}[figure~\ref{fig:journee}]
+L'axe du bas va de 7 h à 7 h le lendemain. La bosse jaune est la production de tous les toits, le trait noir ce que le quartier consomme. Entre 9 h et 17 h environ, le jaune passe au-dessus du noir : il y a trop de soleil. Le trait rouge en pointillés montre ce qui est perdu. À partir de 17 h, c'est l'inverse : la consommation grimpe pendant que le soleil descend. (« C1 » est le code de la situation actuelle, et « un tirage » veut dire une seule journée simulée.)
+\end{lecture}
+
+Si on retire la production de la consommation, il reste ce que le quartier demande vraiment au réseau. Cette courbe a un ventre creux à midi et un long cou qui se dresse le soir. 
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.5cm,y=0.85cm]
+  \draw[gris,->] (0,0)--(24.8,0) node[note,right]{heure}; \draw[gris,->] (0,-0.6)--(0,3.6);
+  \foreach \x/\h in {0/7 h,5/12 h,11/18 h,15/22 h,24/7 h} \node[note,below] at (\x,-0.65) {\h};
+  \fill[batterie!12] plot[smooth] coordinates {(0,1.5)(2,1.1)(4,0.1)(6,-0.35)(8,-0.1)(10,1.2)(11.5,2.7)(13,3.2)(15,2.2)(18,1.2)(21,0.9)(24,1.4)}--(24,0)--(0,0)--cycle;
+  \draw[titre,line width=1.6pt] plot[smooth] coordinates {(0,1.5)(2,1.1)(4,0.1)(6,-0.35)(8,-0.1)(10,1.2)(11.5,2.7)(13,3.2)(15,2.2)(18,1.2)(21,0.9)(24,1.4)};
+  \node[note,text=black] at (6,0.75) {le \textbf{ventre}\\(le soleil suffit)}; \node[note,text=black] at (17.6,2.9) {le \textbf{cou}\\(tout le monde rentre)};
+  \draw[gris!60] (15.2,2.9)--(13.7,3.05);
+\end{tikzpicture}
+\caption{L'anatomie du canard (schéma illustratif) : puissance demandée au réseau pendant une journée.}
+\label{fig:anatomie}
+\end{figure}
+
+Les gens du métier ont trouvé qu'elle ressemblait à un canard, et le nom est resté.
+
+\begin{definition}{courbe du canard}
+Forme de la \emph{demande nette} (consommation moins production solaire) sur une journée : creux à midi, montée brutale en soirée. Notre but est de l'\textbf{aplatir}.
+\end{definition}
+
+\begin{lecture}[figure~\ref{fig:anatomie}]
+La hauteur est ce que le quartier demande au réseau. Quand la courbe passe sous zéro, il en \emph{renvoie}. La vraie mesure de notre quartier est à la figure~\ref{fig:canard}.
+\end{lecture}
+
+\section{Pourquoi le soleil de midi est-il « perdu » ?}
+
+On pourrait se dire : si la maison produit trop, elle n'a qu'à revendre au réseau. Au Maroc, la loi 82-21 le permet, mais dans une limite : \textbf{20\,\% de la production annuelle}\footnote{Loi 82-21, en vigueur depuis juin 2026. Sources : Médias24, Fidal et Solar Perspective, liens dans \code{docs/sources.md}.}. Au-delà, le surplus n'a pas d'acheteur. L'onduleur, l'appareil qui convertit le courant des panneaux, réduit alors la production. On dit que l'énergie est \emph{écrêtée}, et c'est ce que l'on appelle « soleil perdu ».
+
+Un détail compte : ce surplus est racheté 0,18 à 0,21 DH le kilowattheure\footnote{Décision ANRE n° 04/26 (TelQuel, Hespress), pour la moyenne tension et au-dessus. On l'applique aux maisons par hypothèse, car leur tarif n'est pas publié.}, alors que l'électricité achetée au réseau coûte autour de 1,07 DH\footnote{Tarif domestique de l'ONEE, tranche de 101 à 200 kWh par mois : 1,0732 DH/kWh.}. (Un kilowattheure, kWh, est une quantité d'énergie ; on l'explique au chapitre suivant.) Entre les deux, il y a un grand écart. C'est dans cet écart que le vendeur et l'acheteur peuvent \textbf{gagner tous les deux} en traitant directement entre eux.
+
+Un jour d'été, \res{ete.C1.energie_perdue_kwh.0}\,kWh sont perdus dans notre quartier de 28 bâtiments, et seulement \res{ete.C1.autoconsommation_pct.0}\,\% du soleil est utilisé sur place.
+
+\begin{piege}[ce que dit la loi]
+La loi 82-21 autorise à vendre une partie de son surplus \textbf{au réseau}. Elle ne prévoit \textbf{pas} la vente \textbf{entre voisins}. SunShare montre donc ce que l'on gagnerait \emph{si} le cadre le permettait. C'est un démonstrateur, pas un produit prêt à installer. Il faut le dire dès le début à la soutenance.
+\end{piege}
+
+\section{Pourquoi est-ce un problème d'IA \emph{distribuée} ?}
+
+On aurait pu mettre un gros ordinateur au centre, lui envoyer toutes les données et le laisser décider. On l'a d'ailleurs fait, pour comparer : c'est la configuration C3, qu'on retrouvera souvent. Mais quatre raisons poussent à distribuer.
+
+\begin{description}
+  \item[Les décideurs sont indépendants] Chaque famille a sa facture, son confort et ses valeurs. Personne n'a envie qu'un serveur décide de l'heure de sa lessive.
+  \item[Les données sont privées] Une courbe de consommation raconte une vie : l'heure du réveil, les absences, les invités.
+  \item[Un centre est fragile] S'il tombe, tout s'arrête, et une panne arrive rarement au bon moment.
+  \item[Le nombre grandit] Des décisions à prendre tous les quarts d'heure, pour des dizaines puis des centaines de foyers.
+\end{description}
+
+\begin{rappel}[les murs du modèle centralisé]
+Le cours \emph{Présentation SMA} cite les limites du centralisé : le mur des données (volume et \textbf{confidentialité}), le mur du calcul, et le mur de la latence, où il range aussi la \textbf{tolérance aux pannes}. Nos raisons sont surtout la confidentialité et les pannes. Le volume de calcul, lui, n'est pas un problème à 28 bâtiments : inutile de le prétendre.
+\end{rappel}
+
+\section{À qui cela peut-il servir ?}
+
+\begin{itemize}
+  \item \textbf{Aux foyers} : une facture plus basse, y compris pour ceux qui n'ont pas de panneaux.
+  \item \textbf{Au gestionnaire du réseau} : moins de pointes, donc un transformateur que l'on n'a pas besoin de remplacer tout de suite.
+  \item \textbf{Au climat} : moins d'électricité achetée au réseau, qui émet environ 565\,g de CO\textsubscript{2} par kWh au Maroc (LowCarbonPower, 2025).
+  \item \textbf{À ceux qui écrivent les règles} : on peut tester une règle de partage dans la simulation avant de l'imposer à de vraies personnes.
+\end{itemize}
+
+\begin{enbref}
+Le soleil produit à midi, on consomme le soir. La revente au réseau est plafonnée, donc une partie est perdue. Partager entre voisins semble évident, et c'est un problème distribué par nature : des décideurs indépendants, des données privées et un centre fragile.
+\end{enbref}

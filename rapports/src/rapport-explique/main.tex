@@ -1,0 +1,91 @@
+% ============================================================
+%  SunShare, raconté de A à Z : fichier principal
+%  Fabriqué par : python tools/make_explained_report.py
+%  Modèle : modele_rapport/ (style-rapport.sty est une copie, non modifiée)
+% ============================================================
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{style-rapport}
+\frenchsetup{og=«,fg=»}       % espaces insécables dans les guillemets
+\usepackage{float}             % [H] : une figure reste collée à son explication
+\tcbset{encadre/.append style={unbreakable}}  % un encadré n'est jamais coupé en deux pages
+\setcounter{tocdepth}{1}
+\newenvironment{lecturetab}[1]{\renewcommand{\nomlecture}{Comment lire ce tableau}\begin{lecture}[#1]}{\end{lecture}}
+\usetikzlibrary{babel,calc}  % babel : sinon « ; » et « : » du français cassent TikZ
+
+% \res{clef} : un chiffre de experiments/results/ (genere/chiffres.tex)
+\input{genere/chiffres}
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname
+  \else\PackageError{sunshare}{Chiffre inconnu : #1}{}\fi}
+% \fig{largeur}{fichier}{légende}{étiquette}
+\newcommand{\fig}[4]{\begin{figure}[H]\centering
+  \includegraphics[width=#1\linewidth]{#2}\caption{#3}\label{fig:#4}\end{figure}}
+% \tab{fichier généré}{légende} ; étiquette tab:fichier
+\newcommand{\tab}[2]{\begin{table}[H]\centering\small
+  \input{genere/tab-#1}\caption{#2}\label{tab:#1}\end{table}}
+
+% Couleurs de l'interface : une couleur, un sens
+\definecolor{solaire}{HTML}{EDA100} \definecolor{voisins}{HTML}{008300}
+\definecolor{batterie}{HTML}{2A78D6} \definecolor{solidaire}{HTML}{4A3AA7}
+\definecolor{alerte}{HTML}{DC3C3D} \definecolor{reseau}{HTML}{7A7A78}
+\tikzset{
+  petit/.style={bloc,minimum width=2cm,minimum height=0.85cm,font=\sffamily\footnotesize},
+  acteur/.style={bloc,minimum width=3.2cm,minimum height=0.8cm},
+  vie/.style={draw=gris!60,densely dashed},
+  msg/.style={font=\sffamily\footnotesize,above,inner sep=2pt},
+  note/.style={font=\sffamily\footnotesize,text=gris,align=center},
+  rond/.style={circle,draw=titre,fill=nuitfond,line width=0.9pt,minimum size=9mm,inner sep=1pt,
+    font=\sffamily\footnotesize}}
+% \envoi{y}{x départ}{x arrivée}{message} : une flèche dans un diagramme de conversation
+\newcommand{\envoi}[4]{\draw[fleche] (#2,#1)--node[msg]{#4}(#3,#1);}
+
+% --- Page de garde ------------------------------------------
+\titrerapport{SunShare, raconté de A à Z}
+\soustitrerapport{Un quartier solaire qui s'organise sans chef}
+\accroche{Des maisons qui se vendent leur soleil, négocient, s'entraident et
+  tiennent pendant une panne : pourquoi on l'a fait, comment ça marche, et ce
+  que ça vaut vraiment.}
+\projet{Projet d'Intelligence Artificielle Distribuée -- Master SDA}
+\module{Systèmes multi-agents, architectures distribuées, apprentissage par renforcement}
+\presentation{Ce document s'adresse à quelqu'un qui part de zéro. Il raconte le
+  projet comme on l'expliquerait à un camarade : ce n'est pas le rapport
+  officiel, c'est celui qu'on lit pour comprendre.}
+\mention{Rédigé le \today{} par Ouassim Derja et Badreddine Benhila.
+  Encadrant : Saif Islam Bouderba.}
+\piedrapport{SunShare, raconté de A à Z}
+
+\schemagarde{\begin{tikzpicture}[node distance=7mm]
+  \node[bloc,draw=solaire] (a) {Soleil\\de midi};
+  \node[bloc,right=of a] (b) {Maisons\\agents};
+  \node[bloc,draw=voisins,right=of b] (c) {Marché entre\\voisins};
+  \node[bloc,right=of c] (d) {Créneaux\\négociés};
+  \node[blocsortie,right=of d] (e) {Soirée\\sereine};
+  \draw[fleche] (a)--(b); \draw[fleche] (b)--(c);
+  \draw[fleche] (c)--(d); \draw[fleche] (d)--(e);
+  \draw[accent,line width=0.8pt,decorate,decoration={brace,mirror,amplitude=6pt}]
+    ([yshift=-3mm]b.south west)--([yshift=-3mm]d.south east)
+    node[midway,below=8pt,font=\sffamily\footnotesize]
+    {Des messages entre égaux, \textbf{sans chef central}};
+\end{tikzpicture}}
+
+\begin{document}
+\pagedegarde
+\tableofcontents
+\input{chapitres/introduction}
+\input{chapitres/01-contexte}
+\input{chapitres/02-bases}
+\input{chapitres/03-journee}
+\input{chapitres/04-messages}
+\input{chapitres/05-marche}
+\input{chapitres/06-rebond}
+\input{chapitres/07-solidarite}
+\input{chapitres/08-vie-privee}
+\input{chapitres/09-triche}
+\input{chapitres/10-batterie}
+\input{chapitres/11-blackout}
+\input{chapitres/12-messages-humains}
+\input{chapitres/13-architectures}
+\input{chapitres/14-resultats}
+\input{chapitres/15-interface}
+\input{chapitres/16-revision}
+\input{chapitres/conclusion}
+\end{document}

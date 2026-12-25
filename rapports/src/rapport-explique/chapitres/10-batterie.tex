@@ -1,0 +1,271 @@
+\chapter{P7 : la batterie qui apprend}
+\label{chap:batterie}
+
+C'est le chapitre le plus long, et sans doute celui sur lequel tu auras le plus de questions. On va monter marche par marche. Si une formule te bloque, lis l'exemple chiffré juste après : c'est la même chose.
+
+\section{Le problème : une batterie n'est pas gratuite}
+
+Chaque fois qu'une batterie se vide, elle vieillit un peu. Combien ça coûte ? Une batterie domestique vaut environ 283\,\$ par kWh de capacité (NREL, 2024). On suppose 6\,000 cycles de vie et 9,3\,DH pour un dollar (hypothèses) :
+\[ \text{usure} = \frac{283 \times 9{,}3}{6\,000} \approx 0{,}44\text{ DH par kWh sorti}. \]
+
+Ce n'est pas rien : la nuit, le réseau vend le kWh à 0,79\,DH. Une batterie qui travaille tout le temps peut faire \emph{perdre} de l'argent.
+
+\begin{definition}{cycle}
+Une charge et une décharge complètes. Deux demi-décharges comptent pour un cycle.
+\end{definition}
+
+La question devient donc : à chaque instant, faut-il charger, décharger, vendre ou attendre ? Le bon choix dépend de \emph{plus tard}. Vendre maintenant, c'est peut-être manquer ce soir.
+
+\section{L'apprentissage par renforcement, en une boucle}
+
+\begin{definition}{apprentissage par renforcement (RL)}
+Un agent apprend \textbf{en essayant}. Il observe une situation, agit, reçoit une \textbf{récompense} (bonne ou mauvaise note), et ajuste peu à peu sa façon de faire. Personne ne lui donne la bonne réponse.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[bloc,minimum width=4.4cm,minimum height=1.4cm] (a) at (0,0) {\textbf{Agent}\\la batterie de la maison};
+  \node[blocsortie,minimum width=4.4cm,minimum height=1.4cm] (e) at (8.6,0) {\textbf{Environnement}\\soleil, prix, consommation};
+  \draw[fleche,line width=1.2pt] ([yshift=3.5mm]a.east)--node[msg]{action : charger}([yshift=3.5mm]e.west);
+  \draw[fleche,draw=vert] (e.south)--++(0,-0.75)-|node[msg,pos=0.25]{nouvel état : 60\,\%, 14 h, soleil fort, prix bas}([xshift=-4mm]a.south);
+  \draw[fleche,draw=accent] ([xshift=6mm]e.south)--++(0,-1.5)-|node[msg,pos=0.25]{récompense : $-$0,12 DH}([xshift=-10mm]a.south);
+\end{tikzpicture}
+\caption{La boucle agent--environnement (valeurs inventées).}
+\label{fig:boucle}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:boucle}]
+On tourne dans cette boucle à chaque décision. L'agent n'a que deux retours : la nouvelle situation, et une note. La note peut être mauvaise \emph{maintenant} (stocker rapporte moins que vendre) et bonne plus tard. Tout le problème est là.
+\end{lecture}
+
+\begin{rappel}[récompense ou valeur ?]
+\emph{1\_Introduction} oppose les deux : la récompense répond à « qu'est-ce qui est bien maintenant ? », la valeur à « qu'est-ce qui est bien à long terme ? ». L'exemple du cours est le café : retourner au bon café connu (\textbf{exploitation}) ou en essayer un nouveau (\textbf{exploration}) ?
+\end{rappel}
+
+\section{Écrire le problème : le MDP}
+
+\begin{definition}{MDP (processus de décision markovien)}
+La fiche d'identité d'un problème de décision, en cinq lettres $(S, A, P, R, \gamma)$ : les \textbf{états}, les \textbf{actions}, les \textbf{probabilités de transition}, la \textbf{récompense}, et le \textbf{facteur d'actualisation}.
+\end{definition}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Lettre & Question & Pour notre batterie (\code{learning/rl/mdp.py})\\
+\midrule
+$S$ & où en suis-je ? & niveau de batterie (10 paliers) $\times$ heure (24) $\times$ soleil (faible, moyen, fort) $\times$ prix (bas, moyen, haut) = \res{rl.etats.0} états\\
+$A$ & que puis-je faire ? & charger, décharger pour la maison, vendre aux voisins, attendre\\
+$P$ & que va-t-il se passer ? & le niveau suit la physique ; le soleil et le prix de l'heure suivante suivent les fréquences vues en simulation\\
+$R$ & est-ce que c'était bien ? & ventes $-$ achats $-$ usure $-$ risque de manquer d'énergie essentielle pendant une coupure\\
+$\gamma$ & combien vaut plus tard ? & 0,9 par heure\\
+\bottomrule
+\end{tabularx}
+\caption{Le MDP de la batterie.}
+\label{tab:mdp}
+\end{table}
+
+\begin{piege}[« état » a deux sens dans ce projet]
+L'\textbf{état de charge} (SOC) est le niveau de la batterie. L'\textbf{état} du MDP est la \emph{situation complète} : niveau, heure, soleil et prix. Le premier n'est qu'un quart du second.
+\end{piege}
+
+\subsection{La propriété de Markov, ou pourquoi l'heure est dans l'état}
+
+\begin{definition}{propriété de Markov}
+L'état présent suffit pour prévoir la suite. Savoir \emph{comment} on y est arrivé n'apporte rien de plus.
+\end{definition}
+
+Imagine qu'on oublie l'heure. État : « batterie à moitié pleine, pas de soleil ». Que va-t-il se passer ? S'il est 6 h, le soleil arrive. S'il est 20 h, il faudra attendre dix heures. Même état, deux futurs opposés : la propriété est fausse. En ajoutant l'heure, on la rend (à peu près) vraie.
+
+\begin{rappel}[enrichir l'état]
+\emph{2\_MDP} donne le même conseil avec la météo : si le temps d'aujourd'hui ne suffit pas à prédire demain, « on enrichit l'état avec la saison ». Et il précise que c'est « une hypothèse sur la représentation de l'état, pas une affirmation que le passé n'a jamais d'influence ». Chez nous, la saison manque dans l'état. On en reparlera : c'est peut-être une clé de notre échec en hiver.
+\end{rappel}
+
+\subsection{Gamma : jusqu'où voit l'agent ?}
+
+$\gamma = 0{,}9$ veut dire : un dirham gagné dans une heure en vaut 0,90 aujourd'hui ; dans deux heures, 0,81 ; dans huit heures, 0,43. C'est de l'impatience, réglable.
+
+\fig{0.84}{x_gamma}{Ce que vaut aujourd'hui un dirham gagné plus tard (calcul direct de $0{,}9^n$).}{gamma}
+
+\begin{lecture}[figure~\ref{fig:gamma}]
+En noir, une décision par heure. En rouge, une décision par quart d'heure avec le même 0,9 : comme on multiplie quatre fois plus souvent, un dirham dans huit heures ne vaut plus que 0,03. L'agent devient \textbf{myope} : à midi, il ne voit plus le soir.
+\end{lecture}
+
+Faisons parler les chiffres. Il est 13 h, tu as 1\,kWh de soleil en trop. Tu peux le vendre tout de suite, disons 0,40\,DH. Ou le stocker pour 19 h. Après les pertes, il en ressort 0,85\,kWh, qui évite d'acheter à 1,51\,DH, moins 0,44 d'usure :
+\[ 0{,}85 \times (1{,}51 - 0{,}44) = 0{,}91 \text{ DH, mais dans six heures.} \]
+\begin{itemize}
+  \item Une décision par heure : $0{,}91 \times 0{,}9^{6} = 0{,}48$. C'est mieux que 0,40 : \textbf{on stocke}.
+  \item Une décision par quart d'heure : $0{,}91 \times 0{,}9^{24} = 0{,}07$. On vend, et on n'a plus rien le soir.
+\end{itemize}
+
+Et si l'on attend 16 h pour charger ? $0{,}91 \times 0{,}9^{3} = 0{,}66$. Encore mieux ! Plus on charge \emph{tard}, moins on attend sa récompense. Garde ça en tête, tu vas le retrouver sur une carte dans quelques pages.
+
+\begin{choix}[une décision par heure]
+On a gardé $\gamma = 0{,}9$, la valeur du TP, et on a changé le rythme : une décision par heure (ADR-011). L'autre solution était de rapprocher $\gamma$ de 1. Attention à un détail : la politique est \emph{apprise} heure par heure, mais la maison la \emph{consulte} tous les quarts d'heure, avec le niveau, le soleil et le prix du moment.
+\end{choix}
+
+\section{Première méthode : calculer (programmation dynamique)}
+
+Supposons qu'on connaisse tout : les probabilités et les récompenses. Alors, pas besoin d'essayer. On peut \emph{calculer} la meilleure décision.
+
+\begin{definition}{politique, valeur, Q}
+Une \textbf{politique} $\pi$ est un mode d'emploi : pour chaque état, quelle action. La \textbf{valeur} $V(s)$ d'un état est tout ce qu'on peut espérer gagner à partir de lui. $Q(s,a)$ est la même chose, en imposant la première action $a$.
+\end{definition}
+
+\begin{definition}{équation de Bellman}
+La valeur d'aujourd'hui, c'est la récompense d'aujourd'hui, plus la valeur de demain, un peu réduite :
+\[ V^*(s) = \max_a \Big[ R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)\, V^*(s') \Big]. \]
+\end{definition}
+
+Lis-la tout haut : « le mieux que je puisse avoir ici, c'est le meilleur choix d'action, en comptant ce que je gagne tout de suite \emph{et} la valeur de l'endroit où j'arrive ». La somme sert à faire une moyenne quand l'avenir est incertain.
+
+Il y a un cercle vicieux : pour connaître $V$ ici, il faut $V$ là-bas. On s'en sort en recommençant plusieurs fois.
+
+\begin{rappel}[l'exemple à refaire à la main]
+\emph{3\_PD} utilise un petit graphe : de A, on va en B ou C (coût 1) ; de B, on sort avec $+10$ ; de C, on sort avec $+3$ ou on va en B (coût 1). On part de $V=0$ partout. \textbf{Tour 1} : $V(A)=-1$, $V(B)=10$, $V(C)=3$. \textbf{Tour 2} : $V(A)=-1+0{,}9\times10=8$, $V(C)=\max(3,\ -1+0{,}9\times 10)=8$. \textbf{Tour 3} : plus rien ne bouge, c'est fini. On a trouvé que, même depuis C, il vaut mieux passer par B. C'est \emph{Value Iteration}.
+\end{rappel}
+
+\begin{description}
+  \item[Value Iteration] On applique l'équation à tous les états, encore et encore, jusqu'à ce que $V$ ne bouge presque plus. Pour notre batterie : \res{rl.iterations_valeur.0} tours.
+  \item[Policy Iteration] On part d'un mode d'emploi quelconque (chez nous : toujours attendre). On l'\textbf{évalue}, on l'\textbf{améliore}, et on recommence tant qu'il change. Pour notre batterie : \res{rl.iterations_politique.0} tours, mais chaque tour est bien plus long.
+\end{description}
+
+Les deux donnent la même politique, sur \res{rl.accord_vi_pi_pct.0}\,\% des états rencontrés. C'est rassurant : deux chemins différents, une seule réponse.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+  \node[bloc,minimum width=2.9cm] (i) {Politique\\de départ};
+  \node[bloc,minimum width=3.3cm,right=of i] (e) {\textbf{Évaluer}\\que vaut-elle ?};
+  \node[bloc,minimum width=3.3cm,right=of e] (m) {\textbf{Améliorer}\\y a-t-il mieux ?};
+  \node[blocsortie,minimum width=2.7cm,right=of m] (o) {Politique\\optimale};
+  \draw[fleche] (i)--(e); \draw[fleche] (e)--(m); \draw[fleche] (m)--node[msg]{non}(o);
+  \draw[fleche] (m.south)--++(0,-0.6)-|node[msg,pos=0.25,below]{oui : on recommence}(e.south);
+\end{tikzpicture}
+\caption{Policy Iteration.}
+\label{fig:pi}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:pi}]
+C'est un aller-retour : juger, corriger, juger, corriger. Value Iteration fait les deux dans le même calcul, grâce au $\max$ de l'équation de Bellman.
+\end{lecture}
+
+\begin{piege}[« programmation dynamique » n'a rien d'une appli qui bouge]
+Le nom est trompeur. Ici, « programmation » veut dire « planification », et la méthode est un \textbf{calcul} fait une fois, avant la simulation. L'agent n'essaie rien.
+\end{piege}
+
+\section{Deuxième méthode : apprendre (Q-Learning)}
+
+Dans la vraie vie, une maison ne connaît pas les probabilités. Elle n'a que son expérience. Le \textbf{Q-Learning} s'en contente. Il remplit un grand tableau, la \textbf{table Q} : une ligne par état, une colonne par action, et dans chaque case une note, « combien ça rapporte de faire ça ici ». Au début, tout est à zéro.
+
+Après chaque heure vécue, on corrige \emph{une} case :
+\[ Q(s,a) \leftarrow Q(s,a) + \alpha \Big[ \underbrace{r + \gamma \max_{a'} Q(s',a')}_{\text{ce que je viens de constater}} - \underbrace{Q(s,a)}_{\text{ce que je croyais}} \Big]. \]
+
+\begin{definition}{taux d'apprentissage $\alpha$}
+La confiance accordée à la dernière expérience. Avec $\alpha = 0{,}1$, on corrige un dixième de l'erreur. Trop grand : on change d'avis au moindre coup de chance. Trop petit : on n'apprend jamais.
+\end{definition}
+
+\subsection{Une mise à jour, pas à pas}
+
+Des valeurs inventées, pour suivre. Il est 14 h, batterie à 40\,\%, soleil fort, prix bas : c'est l'état $s$. L'agent choisit $a$ = « vendre ». La table croyait que ça valait $Q(s,a) = 0{,}10$.
+
+\begin{enumerate}
+  \item \textbf{Il agit et reçoit sa note} : $r = 0{,}30$\,DH.
+  \item \textbf{Il regarde où il arrive} : 15 h, batterie à 30\,\%. Dans cette ligne du tableau, la meilleure case vaut $0{,}50$.
+  \item \textbf{Il calcule ce qu'il vient de constater} : $0{,}30 + 0{,}9 \times 0{,}50 = 0{,}75$.
+  \item \textbf{Il mesure sa surprise} : $0{,}75 - 0{,}10 = 0{,}65$. C'était bien mieux que prévu !
+  \item \textbf{Il corrige un dixième de l'erreur} : $0{,}10 + 0{,}1 \times 0{,}65 = \mathbf{0{,}165}$.
+\end{enumerate}
+
+Une seule expérience ne change presque rien. Mais on en fait des centaines de milliers : \res{rl.episodes.0} \textbf{épisodes} de 48 heures chacun.
+
+\begin{definition}{épisode}
+Une « partie » d'apprentissage. Ici : 48 heures d'une maison tirée au sort, en commençant à une heure et un niveau de batterie au hasard.
+\end{definition}
+
+\subsection{Explorer ou exploiter ?}
+
+Si l'agent fait toujours ce qu'il croit le meilleur, il ne découvrira jamais mieux. On utilise la règle \textbf{epsilon-gloutonne} : avec une probabilité $\varepsilon$, il agit au hasard ; sinon, il prend la meilleure case. Au début $\varepsilon = 1$ (il essaie tout), puis il descend jusqu'à 0,05.
+
+\fig{0.99}{x_apprentissage}{L'apprentissage, en trois courbes.}{apprentissage}
+
+\begin{lecture}[figure~\ref{fig:apprentissage}]
+\textbf{À gauche}, Value Iteration : le plus grand changement de $V$ fond à chaque tour (chaque graduation verticale divise par dix). \textbf{Au milieu}, la part de hasard du Q-Learning : elle baisse, puis reste à 5\,\%. \textbf{À droite}, son gain moyen. Il est négatif, car c'est une facture : \emph{monter vers zéro, c'est progresser}. Le gris est la mesure brute, le bleu sa moyenne.
+\end{lecture}
+
+\begin{rappel}[le TP Pierre--Feuille--Ciseaux]
+\emph{TP-QL-Spade} utilise la même formule, $\alpha = 0{,}1$, $\gamma = 0{,}9$, $\varepsilon$ de 1 à 0,05, et sépare l'apprentissage de l'évaluation (« désactivez l'exploration en fixant epsilon à zéro »). SunShare fait pareil, avec \res{rl.etats.0} états au lieu de 4. L'état du TP est le dernier coup de l'adversaire ; le nôtre est la situation de la batterie. La formule ne change pas.
+\end{rappel}
+
+\begin{piege}[calculer ou apprendre : ne les confonds pas]
+\textbf{Programmation dynamique} : je connais les règles du monde, je calcule. \textbf{Q-Learning} : je ne les connais pas, j'essaie. La première sert de \textbf{comparaison} dans SunShare ; c'est la table du \textbf{Q-Learning} que les maisons de C6 consultent (politique B3). L'interface montre les deux cartes, et celle qui s'affiche d'abord est celle de la programmation dynamique : ne dis pas que c'est celle qui pilote.
+\end{piege}
+
+\section{Ce que la batterie a compris}
+
+\fig{0.99}{d7_politiques}{Les deux politiques, pour la situation de soleil et de prix la plus typique de chaque heure.}{politiques}
+
+\begin{lecture}[figure~\ref{fig:politiques}]
+Chaque colonne est une heure, chaque ligne un niveau de batterie (vide en bas, pleine en haut). La couleur est l'action choisie. \textbf{À gauche} (calculée) : de 11 h à 15 h, pas de charge, la maison vend son soleil en direct ; de 16 h à 18 h, elle charge (bleu) ; ensuite, elle vend (vert) ; presque vide, elle attend. \textbf{À droite} (apprise) : les grandes lignes sont là, avec du bruit.
+\end{lecture}
+
+Tu reconnais la colonne bleue de 16 h ? C'est notre petit calcul de tout à l'heure : charger tard, c'est attendre moins longtemps sa récompense. \textbf{Personne n'a écrit cette règle.} Elle sort de l'équation.
+
+Pourquoi la carte de droite est-elle brouillonne ? Les deux cartes ne choisissent la même action que dans \res{rl.accord_ql_pd_pct.0}\,\% des cas. Ça paraît catastrophique. Mais dans beaucoup de cases, deux actions se valent (« décharger » quand la maison n'a besoin de rien, c'est attendre). Si l'on regarde plutôt ce que coûte la différence, le Q-Learning choisit une action optimale, ou presque, dans \res{rl.ql_quasi_optimal_pct.0}\,\% des cas.
+
+\tab{politiques}{Les politiques sur des journées jamais vues. C'est un coût : plus proche de zéro, mieux c'est.}
+
+\begin{piege}[comment le Q-Learning peut-il battre « l'optimum » ?]
+Dans ce tableau, il fait très légèrement mieux que la programmation dynamique. Ce n'est pas une erreur. Elle est optimale pour le \emph{modèle} que nous avons estimé, avec seulement dix niveaux de batterie et trois niveaux de soleil. La réalité est plus fine que ce modèle.
+\end{piege}
+
+\section{Et dans le quartier complet ?}
+
+On remet la politique dans les maisons (C6) et on simule 30 jours, \res{batete.tirages} tirages par saison.
+
+\fig{0.99}{d7_batteries}{Coût total du quartier par jour, usure comprise, selon la politique (30 jours, \res{batete.tirages} tirages).}{d7}
+
+\begin{lecture}[figure~\ref{fig:d7}]
+Plus la barre est courte, mieux c'est. Le nombre écrit dans la barre est la part due à l'usure. En été, le Q-Learning (B3) est le meilleur. En hiver, la barre la plus courte est celle de B1, une règle toute simple.
+\end{lecture}
+
+\begin{table}[H]\centering\small
+\begin{subtable}{\linewidth}\input{genere/tab-batete}\caption{Été}\end{subtable}\\[3mm]
+\begin{subtable}{\linewidth}\input{genere/tab-bathiver}\caption{Hiver}\end{subtable}
+\caption{Les cinq politiques de batterie dans le quartier (mêmes données que la figure~\ref{fig:d7}).}
+\label{tab:batteries}
+\end{table}
+
+\begin{important}{D7 n'est que partiellement atteint}
+\textbf{Été} : la politique apprise coûte \res{batete.B3QLearning.cout_total_dh_j.1}\,DH par jour, contre \res{batete.B1tarif.cout_total_dh_j.1} pour la meilleure règle simple (B1). Elle gagne dans \res{duel.ete.QL.B1} tirages. \textbf{Hiver} : \res{bathiver.B3QLearning.cout_total_dh_j.1} contre \res{bathiver.B1tarif.cout_total_dh_j.1}. Elle gagne dans \res{duel.hiver.QL.B1} tirages. Autrement dit, elle perd à chaque fois.
+\end{important}
+
+Pourquoi perd-elle en hiver ? On a deux pistes, qu'on n'a \textbf{pas} vérifiées séparément. La première : sa récompense contient une petite prime pour garder une réserve en cas de coupure, et cette réserve ne rapporte rien les jours sans coupure (en hiver, elle fait bien moins de cycles que B1). La seconde : une \textbf{seule} table a été apprise pour les quatre saisons mélangées, et la saison n'est pas dans l'état. Une table par saison serait le premier essai à faire.
+
+\begin{piege}[les écarts sont petits]
+On parle de quelques pour cent. Le Q-Learning améliore un système qui marche déjà ; il ne le transforme pas. Et il n'est \textbf{pas « l'IA de SunShare »} : il pilote seulement les batteries \emph{des maisons}. Le marché est une enchère, le transformateur suit un protocole, la réputation est une moyenne mobile, et la batterie commune suit ses propres règles.
+\end{piege}
+
+\section{Et le RL fédéré ?}
+
+On peut aussi partager les \emph{tables Q} au lieu des courbes, avec la même idée de moyenne qu'au chapitre~\ref{chap:vieprivee}. On l'a fait : le résultat se place entre une maison qui apprend seule et l'apprentissage commun (tableau~\ref{tab:politiques}).
+
+\begin{piege}[la table utilisée en C6 n'est pas la version fédérée]
+Il faut le dire clairement. Les maisons de C6 consultent la table « Q-Learning » tout court, apprise \textbf{avant} la simulation, sur les journées de \emph{toutes} les maisons à batterie \textbf{mises ensemble}. Le « 0 octet partagé » de l'acte 5 concerne la prévision de consommation, pas l'apprentissage de cette table. Dans un vrai quartier, il faudrait utiliser la version fédérée, un peu moins bonne.
+\end{piege}
+
+\section{À toi de jouer}
+
+Une mise à jour de Q, avec une mauvaise surprise cette fois.
+\begin{description}
+  \item[$Q(s,a) = 0{,}50$, récompense $r = -0{,}20$, meilleure case suivante $0{,}40$. Nouvelle valeur ?] Constaté : $-0{,}20+0{,}9\times0{,}40 = 0{,}16$. Surprise : $0{,}16-0{,}50 = -0{,}34$. Nouvelle valeur : $0{,}50-0{,}034 = 0{,}466$. L'agent y croit un peu moins.
+  \item[Avec $\varepsilon = 0$ dès le début, que se passerait-il ?] L'agent risquerait de répéter la première action qui a l'air correcte, sans jamais découvrir mieux.
+  \item[Pourquoi remettre l'exploration à zéro pendant l'évaluation ?] Pour noter ce qu'il a appris, pas ses coups de dés.
+\end{description}
+
+\begin{enbref}
+Chaque kWh sorti d'une batterie coûte 0,44\,DH d'usure. On écrit le problème comme un \textbf{MDP}, avec l'heure dans l'état. La \textbf{programmation dynamique} calcule la meilleure politique quand on connaît les probabilités ; le \textbf{Q-Learning} l'apprend en essayant. C'est la table du Q-Learning qui pilote C6. Elle gagne en été, elle perd de peu en hiver : D7 est partiellement atteint.
+\end{enbref}
+
+Une batterie ménagée, c'est aussi une réserve. Voyons ce qu'elle vaut le jour où tout s'éteint.

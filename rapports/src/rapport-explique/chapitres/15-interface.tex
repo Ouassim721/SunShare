@@ -1,0 +1,129 @@
+\chapter{Voir le quartier vivre : l'interface et la démo}
+\label{chap:interface}
+
+Tu connais maintenant tout le système. Reste à le montrer. L'interface a une règle : on doit comprendre \textbf{d'un coup d'œil}.
+
+\section{Lancer le projet}
+
+Dans un terminal ouvert dans le dossier du projet (dans PowerShell, écris \code{.\make} au lieu de \code{make}) :
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Commande & Ce qu'elle fait\\
+\midrule
+\code{make setup} & installe tout dans le dossier du projet (une seule fois ; il faut Python 3.11 et Node 24)\\
+\code{make demo} & lance la démo et ouvre \code{http://localhost:8000}\\
+\code{make test} & vérifie le code\\
+\code{make experiments} & refait tous les résultats et les figures (environ 20 minutes)\\
+\code{make train} & réentraîne les prévisions et la politique de batterie\\
+\code{make spade} & rejoue une partie de la journée avec SPADE et compare\\
+\code{make report} & refait les rapports PDF\\
+\code{make replay} & fabrique la page de secours \code{demo_hors_ligne.html}\\
+\bottomrule
+\end{tabularx}
+\caption{Les commandes utiles.}
+\label{tab:commandes}
+\end{table}
+
+\begin{piege}[le plan B n'est pas dans le dépôt]
+\code{demo_hors_ligne.html} fonctionne sans serveur et sans Internet, pour les actes 1 à 7. Mais ce fichier n'est \textbf{pas dans git} : fabrique-le avec \code{make replay} et copie-le sur une clé USB \emph{avant} la soutenance. L'acte 8 (le jeu) a besoin du serveur.
+\end{piege}
+
+\section{Lire l'écran}
+
+\fig{0.99}{g_plan}{L'écran pendant l'acte 3, découpé en huit zones.}{plan}
+
+\begin{lecture}[figure~\ref{fig:plan}]
+(1) L'heure, le soleil, le prix. (2) L'acte en cours et ses moments clés. (3) Des compteurs cumulés depuis 7 h. (4) Le quartier. (5) Trois graphiques, jamais plus : le canard, le transformateur, l'effort par revenu. (6) La légende. (7) Des panneaux pour creuser. (8) Le dernier événement. Un encadré \textbf{noir} veut dire « regarde ici ».
+\end{lecture}
+
+Une couleur n'a qu'un seul sens, partout, y compris dans les courbes de ce rapport :
+
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+\textcolor{solaire}{$\blacksquare$} soleil & \textcolor{voisins}{$\blacksquare$} voisins & \textcolor{batterie}{$\blacksquare$} batterie &
+\textcolor{solidaire}{$\blacksquare$} solidarité & \textcolor{reseau}{$\blacksquare$} réseau & \textcolor{alerte}{$\blacksquare$} alerte
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.52\linewidth}\centering\includegraphics[width=\linewidth]{g_noeuds}\caption{Les équipements communs}\end{subfigure}\\[2mm]
+\begin{subfigure}{0.86\linewidth}\centering\includegraphics[width=\linewidth]{g_fiche}\caption{La fiche d'une maison}\end{subfigure}
+\caption{Deux détails de l'écran.}
+\label{fig:details}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:details}]
+\textbf{En haut}, pendant l'appel d'offres : (1) réseau national, (2 à 5) charge et état du transformateur, (6) son étiquette CFP, (7) la batterie commune, (8 et 9) les réponses des maisons, (10) l'énergie de la batterie. \textbf{En bas}, un clic sur une maison ouvre sa fiche : (1) sa décision en une phrase, (2) ses comptes du jour, (3 et 4) sa journée et sa batterie, (5) ses appareils, (6) ses échanges, (7) ses derniers messages FIPA-ACL.
+\end{lecture}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{g_marche}\\[3mm]
+\includegraphics[width=0.94\linewidth]{g_messages}
+\caption{Deux panneaux : le carnet d'ordres à 13 h, et l'inspecteur de messages à 19 h 15.}
+\label{fig:panneaux}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:panneaux}]
+\textbf{En haut}, tu reconnais les deux escaliers du chapitre~\ref{chap:marche}, avec de vrais ordres : ventes en jaune, achats en noir, prix d'équilibre en pointillés. \textbf{En bas}, tous les messages d'un même quart d'heure, avec leur performatif. C'est la preuve qu'il y a une vraie conversation derrière les dessins.
+\end{lecture}
+
+\section{Les huit actes, comme on les raconte}
+
+La démo suit la chaîne des problèmes. Même journée, même météo d'un acte à l'autre (sauf l'acte 4) : seule l'organisation change.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.5cm}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Acte & Titre & Config. & Ce qu'on montre & Figure\\
+\midrule
+1 & Le quartier aujourd'hui & C1 & 13 h : panneaux barrés, soleil perdu. 20 h : la pointe. & \ref{fig:actes12}a, \ref{fig:acte1soir}\\
+2 & On partage & C4 & 13 h : lignes vertes. 22 h : jauge rouge, « on a créé un problème ». & \ref{fig:actes12}b, \ref{fig:rebond22}\\
+3 & On se coordonne & C5 & L'appel d'offres, puis 22 h avec une jauge verte. & \ref{fig:acte3}\\
+4 & Personne n'est laissé de côté & C6 & Lignes violettes, effort des modestes. \textbf{Autre quartier.} & \ref{fig:acte4}\\
+5 & Sans espionner personne & C6 & Panneau « Apprentissage fédéré », 0 octet. & \ref{fig:acte5}\\
+6 & Les tricheurs & C6 & 10 h 15 puis 11 h. Essayer « Sans réputation ». & \ref{fig:acte6}\\
+7 & Le blackout & C6 & 23 h, puis la variante centralisée. & \ref{fig:acte7}\\
+8 & À vous & C6 & Le jeu contre l'agent. & \ref{fig:acte8}\\
+\bottomrule
+\end{tabularx}
+\caption{La démo, acte par acte (\code{configs/story.yaml}).}
+\label{tab:actes}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth]{acte1_soir}
+\caption{Acte 1, 20 h : la pointe du soir, aujourd'hui.}
+\label{fig:acte1soir}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:acte1soir}]
+Presque toutes les maisons sont grises : elles achètent. Le premier graphique montre le cou du canard. Dans \emph{cette} journée, le transformateur dépasse même sa capacité : le scénario de la démo a beaucoup de voitures électriques.
+\end{lecture}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{g_federe}
+\caption{Acte 5 : le panneau « Apprentissage fédéré ».}
+\label{fig:acte5}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:acte5}]
+« 0 octet » compte les courbes envoyées. Souviens-toi de la nuance du chapitre~\ref{chap:vieprivee} : les ordres du marché, eux, ne sont pas comptés ici.
+\end{lecture}
+
+\begin{piege}[les chiffres de l'écran ne sont pas ceux du rapport]
+L'écran montre \textbf{une} journée. Ce rapport donne des \textbf{moyennes} sur plusieurs tirages. Si le prof te montre un écart, ce n'est pas une erreur. Et la démo n'est pas une vidéo : le quartier est simulé en direct. Change la graine dans les Contrôles, et la journée change.
+\end{piege}
+
+\textbf{Trois conseils pour le jour J.} Répète surtout les actes 2, 3 et 7, ce sont les plus parlants. Annonce toi-même D4 et D7 avant qu'on te les demande. Et utilise le clavier : \emph{N} pour l'acte suivant, la flèche droite pour le moment clé suivant, \emph{Espace} pour la pause.
+
+\begin{enbref}
+\code{make demo}, et huit actes qui suivent la chaîne des problèmes. Une couleur, un sens. Un encadré noir, « regarde ici ». Un clic sur une maison, et elle explique sa décision en français.
+\end{enbref}

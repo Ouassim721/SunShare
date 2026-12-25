@@ -1,0 +1,158 @@
+\chapter{Réviser : du cours au projet, questions et glossaire}
+\label{chap:revision}
+
+Ce chapitre ne raconte plus rien de neuf. C'est ta boîte à outils pour réviser.
+
+\section{Du cours au projet}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.1cm}@{}}
+\toprule
+Notion & Fichier du cours & Dans SunShare & Chap.\\
+\midrule
+Limites du centralisé & \emph{Présentation SMA} & agrégateur C3, \code{agents/aggregator.py} & \ref{chap:contexte}, \ref{chap:blackout}\\
+Agent ou objet & \emph{Présentation SMA} & \code{agents/} ou \code{energy/} & \ref{chap:bases}\\
+Réactif, cognitif, hybride & \emph{Présentation SMA} & foyer humain, transformateur, maison & \ref{chap:bases}\\
+Actes de langage, FIPA-ACL & \emph{Présentation SMA} & \code{communication/acl.py} & \ref{chap:messages}\\
+Engagement, confiance & \emph{Présentation SMA} & COMMIT, \code{trust/} & \ref{chap:triche}\\
+Tableau noir & \emph{Présentation SMA} & \code{agents/market_agent.py} & \ref{chap:messages}, \ref{chap:marche}\\
+Négociation compétitive & \emph{Présentation SMA} & \code{market/double_auction.py} & \ref{chap:marche}\\
+Négociation coopérative & \emph{Présentation SMA} & \code{solidarity/desk.py}, \code{protocols/islanding.py} & \ref{chap:solidarite}, \ref{chap:blackout}\\
+Négociation un-à-plusieurs & \emph{Présentation SMA} & \code{protocols/flexibility_cfp.py} & \ref{chap:rebond}\\
+Mesa, SPADE, Ray & \emph{Architectures} & \code{core/engine.py}, \code{communication/spade_bus.py}, \code{experiments/runner_ray.py} & \ref{chap:architectures}\\
+Client-serveur, P2P & \emph{Architectures} & C3 ; îlotage & \ref{chap:architectures}\\
+Gossip & \emph{Architectures} & \code{market/consensus.py} & \ref{chap:cout}\\
+Parameter Server, synchrone ou asynchrone & \emph{Architectures} & \code{learning/federated/} & \ref{chap:vieprivee}\\
+Séquentiel ou Ray & \code{test_seq.py}, \code{test_ray.py} & \code{experiments/runner_ray.py} & \ref{chap:architectures}\\
+Exploration, exploitation & \emph{1\_Introduction} & \code{learning/rl/q_learning.py} & \ref{chap:batterie}\\
+MDP, Markov, Bellman & \emph{2\_MDP} & \code{learning/rl/mdp.py} & \ref{chap:batterie}\\
+Value et Policy Iteration & \emph{3\_PD} & \code{learning/rl/dynamic_programming.py} & \ref{chap:batterie}\\
+Q-Learning & \emph{TP-QL-Spade} & \code{learning/rl/q_learning.py} & \ref{chap:batterie}\\
+\bottomrule
+\end{tabularx}
+\caption{Où retrouver chaque notion du module.}
+\label{tab:cours}
+\end{table}
+
+\begin{piege}[ce qui n'est pas nommé dans les supports]
+En relisant les fichiers du dossier \code{cours/}, on n'a pas trouvé les mots \textbf{Contract Net}, \textbf{CFP}, \textbf{BDI}, \textbf{enchère double} ni \textbf{FedAvg}. Le cours donne les idées (négociation un-à-plusieurs, agent cognitif avec représentations et buts, moyenne du Parameter Server), et ces noms sont les versions classiques qu'on a choisies. Peut-être ont-ils été cités à l'oral. Dans le doute, présente-les comme des compléments, pas comme « vus en cours ».
+\end{piege}
+
+\section{Les questions que le prof pourrait poser}
+
+\begin{description}
+  \item[Pourquoi des agents ? Un serveur central ferait mieux.] Oui, un peu : \res{ete.C3.cout_total_dh_j.0}\,DH par jour d'été pour le quartier contre \res{ete.C6.cout_total_dh_j.0}, et on l'a mesuré. Mais il a besoin de toutes les courbes privées, et il s'arrête avec son serveur. On paie quelques dirhams pour la vie privée et la robustesse.
+  \item[Où est l'intelligence, exactement ?] À quatre endroits : le plan de journée des maisons, l'anticipation de l'agent transformateur, la prévision fédérée et la politique de batterie apprise. Et surtout dans leurs interactions : personne n'a programmé « aplatis la courbe ».
+  \item[Le Q-Learning gère-t-il tout le quartier ?] Non, seulement la batterie de chaque maison équipée. Le marché est une enchère, la réputation est une moyenne mobile, l'îlotage suit des priorités.
+  \item[Votre carnet d'ordres n'est-il pas un chef caché ?] Non : il applique une règle publique à des annonces volontaires. Il ne commande personne et ne connaît pas les appareils. Mais c'est un point commun, et on l'assume. Le marché sans aucun point commun existe (consensus) ; il envoie \res{marches.Consensus.messages_par_pas.0} messages par quart d'heure au lieu de \res{marches.Encheredouble.messages_par_pas.0}.
+  \item[Quelle différence entre votre programmation dynamique et votre Q-Learning ?] La première connaît les probabilités et calcule. Le second ne les connaît pas et apprend en essayant. Ils obtiennent presque le même gain. C'est le second que les maisons utilisent.
+  \item[Pourquoi l'heure est-elle dans l'état ?] Pour la propriété de Markov. « Batterie à moitié, pas de soleil » n'annonce pas la même suite à 6 h et à 20 h.
+  \item[Pourquoi gamma = 0,9 ?] C'est la valeur du TP. Avec une décision par heure, un dirham dans huit heures compte encore 0,43 : midi voit le soir. Par quart d'heure, il ne compterait plus que 0,03.
+  \item[Le Q-Learning bat-il les règles simples ?] En été, à chaque tirage. En hiver, la règle B1 fait un peu mieux, à chaque tirage aussi.
+  \item[Votre système est-il vraiment privé ?] Aucune courbe n'est envoyée. Mais les ordres du marché d'un foyer sans panneaux ni batterie révèlent sa consommation, et la confidentialité différentielle n'est pas réalisée. C'est mieux que le centralisé, ce n'est pas parfait.
+  \item[Le fédéré fait-il gagner de l'argent ?] Non, on l'a mesuré : la facture ne change pas. Il sert à la vie privée.
+  \item[Est-ce l'appel d'offres qui supprime la surcharge ?] Avec notre transformateur, la planification coordonnée suffit ; l'appel d'offres apporte une marge. Avec un transformateur plus petit, il devient indispensable.
+  \item[Utilisez-vous vraiment SPADE ?] Oui, avec \code{make spade}. Mêmes messages et mêmes échanges qu'avec le bus local. Les grandes campagnes utilisent le bus local, bien plus rapide.
+  \item[Que se passe-t-il si des messages se perdent ?] Avec 20\,\% de pertes, la journée coûte plus cher (\res{pannes.20perdus.cout_total_dh_j.0}\,DH au lieu de \res{pannes.0perdus.cout_total_dh_j.0}), mais tous les services sont rendus.
+  \item[Vos données sont-elles marocaines ?] Le soleil, oui. Le tarif de base aussi, mais sa variation selon l'heure est une hypothèse. Les courbes de consommation viennent d'un foyer français, faute de données marocaines publiques.
+  \item[Est-ce légal ?] La vente au réseau, oui, dans la limite de 20\,\%. La vente entre voisins n'est pas prévue. SunShare montre ce qu'on y gagnerait.
+  \item[Est-ce que ça passe à l'échelle ?] Le projet indique une vingtaine de secondes pour simuler une journée de 500 bâtiments (ADR-016 ; on ne l'a pas remesuré pour ce rapport). Au-delà, il faudrait un marché par quartier.
+  \item[Qu'est-ce qui marche le moins bien ?] L'indice d'équité, qui monte dans un des deux quartiers, et l'apprentissage en hiver.
+\end{description}
+
+\section{Vrai ou faux ? Les pièges en une page}
+
+Cache la colonne de droite et teste-toi.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.4cm}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Affirmation & & Pourquoi\\
+\midrule
+C3 est une version de SunShare. & Faux & C'est la référence centralisée.\\
+La batterie d'une maison est un agent. & Faux & C'est un objet ; la maison décide.\\
+La batterie commune est un agent. & Vrai & Elle a son propre programme.\\
+Le Parameter Server voit les courbes. & Faux & Il ne reçoit que des paramètres.\\
+LightGBM tourne dans les maisons. & Faux & C'est un point de comparaison.\\
+C6 utilise la carte de la programmation dynamique. & Faux & Celle du Q-Learning.\\
+SunShare envoie moins de messages que le centralisé. & Faux & À peu près autant ; plus pendant un blackout.\\
+On peut baisser la pointe sans consommer moins. & Vrai & kW n'est pas kWh : on étale.\\
+Aider les modestes fait toujours baisser le Gini. & Faux & Il peut monter (quartier de la démo).\\
+Ray fait avancer la simulation. & Faux & C'est Mesa.\\
+SPADE change les décisions des agents. & Faux & Il ne change que le transport.\\
+Sans îlotage, les panneaux aident pendant une panne. & Faux & L'onduleur se coupe, sauf avec sa propre batterie.\\
+\bottomrule
+\end{tabularx}
+\caption{Douze affirmations à savoir corriger.}
+\label{tab:vraifaux}
+\end{table}
+
+\section{Glossaire}
+
+\begin{description}[itemsep=2pt]
+  \item[Adhésion] Part des conseils qu'un habitant suit réellement.
+  \item[ADR] \emph{Architecture Decision Record} : une page qui explique une décision du projet et l'alternative écartée. Il y en a 16 dans \code{docs/decisions/}.
+  \item[Agent] Programme autonome qui perçoit, décide et agit pour atteindre un but, et communique par messages.
+  \item[Agrégateur] Serveur central qui décide pour tout le quartier (C3 seulement).
+  \item[Alpha] Taux d'apprentissage : part de l'erreur corrigée à chaque mise à jour (0,1).
+  \item[Anti-îlotage] Sécurité qui coupe un onduleur ordinaire quand le réseau tombe.
+  \item[Autoconsommation] Part du soleil produit dans le quartier et utilisée dans le quartier.
+  \item[BDI] Modèle d'agent : croyances, désirs, intentions.
+  \item[Bellman (équation de)] Valeur d'un état = récompense immédiate + valeur réduite de la suite.
+  \item[Blackout] Panne du réseau national.
+  \item[Carnet d'ordres] Liste commune des offres et des demandes ; c'est notre tableau noir.
+  \item[CFP] \emph{Call For Proposals} : appel d'offres, premier message du Contract Net.
+  \item[COMMIT] Message par lequel un vendeur s'engage à livrer.
+  \item[Confidentialité différentielle] Bruit ajouté aux paramètres pour mieux protéger les données. Non réalisée ici.
+  \item[Contract Net] Protocole d'appel d'offres : appel, propositions, choix, exécution.
+  \item[Courbe du canard] Demande au réseau sur une journée : creux à midi, montée le soir.
+  \item[Cycle] Une charge et une décharge complètes d'une batterie.
+  \item[Donnée brute] Valeur mesurée directement chez l'habitant.
+  \item[Écrêtage] Production solaire réduite parce que personne ne peut la prendre : c'est le « soleil perdu ».
+  \item[Effet rebond] Nouvelle pointe créée quand tous réagissent au même signal.
+  \item[Enchère double] Marché où vendeurs et acheteurs annoncent leur prix, avec un prix unique au milieu.
+  \item[Épisode] Une partie d'apprentissage (48 heures ici).
+  \item[Epsilon-glouton] Agir au hasard avec une probabilité epsilon, sinon choisir la meilleure action connue.
+  \item[État] Dans un MDP, la situation complète : niveau, heure, soleil, prix.
+  \item[FedAvg] Moyenne des modèles reçus, pondérée par le nombre d'exemples.
+  \item[Fédéré (apprentissage)] Apprendre ensemble sans partager les données : le modèle voyage, pas les courbes.
+  \item[FIPA-ACL] Norme de messages entre agents, avec une intention explicite.
+  \item[Flexibilité] Possibilité de décaler un usage sans gêner l'habitant.
+  \item[Gamma] Facteur d'actualisation : poids du futur dans la décision (0,9 par heure).
+  \item[Gini] Indice d'inégalité : 0 si tout le monde est égal, proche de 1 si tout est concentré.
+  \item[Gossip] Information qui circule de voisin en voisin.
+  \item[Graine, tirage] Nombre de départ du hasard, et la journée qui en sort.
+  \item[Heures creuses, pleines, de pointe] 22 h--7 h, 7 h--18 h, 18 h--22 h, du moins cher au plus cher.
+  \item[HMAC] Signature d'un message avec une clé secrète : prouve qui parle, ne cache rien.
+  \item[Îlotage] Le quartier se détache du réseau et vit seul.
+  \item[kW] Puissance, un débit. \textbf{kWh} : énergie, une quantité. \textbf{kWc} : puissance maximale d'un panneau.
+  \item[LightGBM, LSTM] Deux méthodes de prévision, utilisées seulement comme points de comparaison.
+  \item[Loi 82-21] Loi marocaine sur l'autoproduction ; l'excédent vendu est limité à 20\,\% de la production annuelle.
+  \item[Markov (propriété de)] L'état présent suffit pour prévoir la suite.
+  \item[MDP] Problème de décision décrit par états, actions, transitions, récompenses et gamma.
+  \item[Mesa] Bibliothèque Python qui fait avancer la simulation.
+  \item[Onduleur] Appareil qui convertit le courant des panneaux pour la maison.
+  \item[Ontologie] Vocabulaire commun d'une conversation (marché, flexibilité, îlotage...).
+  \item[Pair à pair (P2P)] Les participants se parlent directement, sans serveur central.
+  \item[Parameter Server] Serveur qui garde les paramètres d'un modèle et en fait la moyenne.
+  \item[Performatif] Mot qui dit l'intention d'un message : proposer, refuser, s'engager...
+  \item[Point unique de défaillance] Élément dont la panne arrête tout.
+  \item[Politique] Mode d'emploi : pour chaque état, quelle action.
+  \item[Programmation dynamique] Calcul de la meilleure politique quand le modèle est connu.
+  \item[Prosommateur] Foyer qui produit et consomme.
+  \item[Q (table)] Tableau des notes de chaque action dans chaque état.
+  \item[Q-Learning] Apprentissage de la table Q par essais et corrections.
+  \item[Ray, Ray Tune] Calcul en parallèle, et recherche des meilleurs réglages.
+  \item[Récompense] Note reçue après une action.
+  \item[Rendement] Part de l'énergie stockée qu'on récupère (85\,\% à l'aller-retour).
+  \item[Réputation] Score de 0 à 1 qui suit la part livrée ; sous 0,60, exclusion.
+  \item[SMA] Système multi-agents.
+  \item[SOC] \emph{State of charge} : niveau de la batterie, de 0 à 100\,\%.
+  \item[SPADE, XMPP] Bibliothèque d'agents Python, et son protocole de messagerie.
+  \item[Tableau noir] Espace commun où les agents écrivent et lisent.
+  \item[Taux d'effort] Part du revenu dépensée en électricité.
+  \item[Transformateur] Boîtier qui relie le quartier au réseau ; 63\,kW ici.
+  \item[Value Iteration, Policy Iteration] Deux algorithmes de programmation dynamique.
+\end{description}

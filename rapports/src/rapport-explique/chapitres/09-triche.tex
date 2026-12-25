@@ -1,0 +1,130 @@
+\chapter{P6 : et si quelqu'un triche ?}
+\label{chap:triche}
+
+Un marché ouvert, sans chef, où chacun est payé pour ce qu'il promet. Combien de temps avant que quelqu'un promette sans livrer ?
+
+\section{Deux façons de tricher}
+
+On a programmé nous-mêmes des maisons malhonnêtes (\code{agents/cheater.py}), pour voir.
+
+\begin{description}
+  \item[La non-livraison] La maison annonce 3\,kW de plus que ce qu'elle a. Elle s'engage, encaisse, et ne livre pas tout.
+  \item[Le faux surplus] Elle annonce une quantité énorme (9\,kW fantômes) pour faire \textbf{chuter le prix}, puis se rétracte une fois le prix fixé.
+\end{description}
+
+La deuxième est plus vicieuse : elle ne vole personne directement, elle fausse le marché pour tout le monde. Pour être sûres d'être choisies, ces maisons vendent en plus au prix le plus bas possible.
+
+\begin{piege}[l'agent tricheur n'est pas un bug]
+Il fait partie de l'expérience, comme un crash-test. En temps normal, il n'y a aucun tricheur. On en injecte trois dans le scénario \code{tricheurs} et dans l'acte 6 de la démo. Ces triches sont simples : des tricheurs qui s'entendraient entre eux, ou qui tricheraient rarement, seraient plus durs à attraper. On ne les a pas étudiés.
+\end{piege}
+
+\section{Trois défenses qui s'enchaînent}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm]
+  \node[bloc,minimum width=3cm,minimum height=1.5cm] (a) {\textbf{COMMIT}\\« je livre\\1 kWh »};
+  \node[bloc,minimum width=3cm,minimum height=1.5cm,right=of a] (b) {\textbf{Compteur}\\livré : 0 kWh};
+  \node[bloc,minimum width=3cm,minimum height=1.5cm,right=of b] (c) {\textbf{Réputation}\\elle chute};
+  \node[bloc,draw=alerte,fill=rougefond,minimum width=3cm,minimum height=1.5cm,right=of c] (d) {\textbf{Exclusion}\\plus de vente\\pendant 12 h};
+  \foreach \a/\b in {a/b,b/c,c/d} \draw[fleche] (\a)--(\b);
+  \node[note,below=3mm of b] {l'acheteur ne paie que\\ce qui est livré, et reçoit\\une pénalité du vendeur};
+  \node[note,below=3mm of d] {puis 24 h, 48 h...\\à chaque récidive};
+\end{tikzpicture}
+\caption{De la promesse à l'exclusion (dossier \code{trust/}).}
+\label{fig:confiance}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:confiance}]
+La chaîne part du COMMIT : sans engagement écrit, il n'y aurait rien à vérifier. C'est la raison d'être de ce message, qui paraissait superflu au chapitre~\ref{chap:marche}.
+\end{lecture}
+
+\subsection{L'engagement et le compteur}
+
+\begin{definition}{engagement}
+Une promesse ferme, envoyée par le message COMMIT, que l'agent est tenu d'honorer. Le \textbf{compteur intelligent} (\code{agents/smart_meter.py}) mesure ce qui sort de la maison et compare : promis contre livré. Il tolère 2\,\% d'écart, car aucune mesure n'est parfaite.
+\end{definition}
+
+\subsection{La réputation, calculée à la main}
+
+\begin{definition}{réputation}
+Un score entre 0 et 1, qui commence à 1 et suit la part livrée :
+\[ r \leftarrow r + 0{,}30 \times (\text{part livrée} - r). \]
+Sous 0,60, la maison ne peut plus vendre.
+\end{definition}
+
+La maison T ne livre rien (part livrée : 0).
+\begin{itemize}
+  \item Première fois : $r = 1 + 0{,}30\times(0-1) = 0{,}70$. Encore au-dessus de 0,60.
+  \item Deuxième fois : $r = 0{,}70 + 0{,}30\times(0-0{,}70) = 0{,}49$. \textbf{Exclue.}
+\end{itemize}
+
+Deux grosses tromperies suffisent, soit une demi-heure. Et une maison honnête qui a eu \emph{un seul} problème ?
+
+\fig{0.86}{x_reputation}{Quatre comportements face à la règle de réputation (schéma illustratif : comportements inventés, vraie formule).}{reputation}
+
+\begin{lecture}[figure~\ref{fig:reputation}]
+Le bleu rate une livraison, descend à 0,70, puis remonte doucement en étant honnête : il n'est jamais exclu. Le jaune ne livre toujours que la moitié : il tient quelques tours, puis passe sous la ligne. Une erreur se pardonne, une habitude non.
+\end{lecture}
+
+Au retour, la maison exclue est « à l'essai » : son score repart juste au seuil. À la prochaine tromperie, elle ressort aussitôt, deux fois plus longtemps.
+
+\begin{rappel}[la rupture de confiance]
+\emph{Présentation SMA}, à propos de COMMIT : A « crée une obligation interne », et « si A échoue, B peut réagir (perte de confiance, sanctions, etc.) ». Le cours donne l'idée ; SunShare y met un compteur et une formule. Le cours cite aussi la \textbf{sécurité} parmi les défis de l'IA distribuée : plus il y a de participants, plus il y a de portes à surveiller.
+\end{rappel}
+
+\subsection{Et si on se fait passer pour un autre ?}
+
+Un tricheur pourrait envoyer un faux message « de la part de la maison 4 ». Chaque agent \textbf{signe} donc ses messages avec une clé secrète qu'il est seul à avoir (méthode \textbf{HMAC}, \code{trust/signatures.py}). C'est comme un cachet de cire : on ne lit pas le message plus difficilement, mais on voit tout de suite s'il est faux.
+
+\begin{piege}[signer n'est pas chiffrer]
+La signature prouve \emph{qui} parle. Elle ne cache pas \emph{ce qui} est dit. Un message signé reste lisible.
+\end{piege}
+
+\section{Résultats}
+
+\tab{triche}{Trois tricheurs à partir de 9 h (28 bâtiments, été, moyenne de \res{triche.tirages} tirages). « Sans réputation » est C6 avec la confiance désactivée.}
+
+
+Sans défense, les voisins honnêtes perdent \res{triche.Sansreputation.pertes_triche_dh_j.1}\,DH par jour. Avec, \res{triche.Avecreputation.pertes_triche_dh_j.1}. Le dernier tricheur est écarté en moyenne \res{triche.Avecreputation.detection_pas.1} quart d'heure après le début de la triche, et aucun innocent n'est exclu. D6 est atteint.
+
+\fig{0.92}{d6_triche}{Pertes des voisins et soleil utilisé, avec et sans réputation (mêmes données).}{d6}
+
+\begin{lecture}[figure~\ref{fig:d6}]
+À gauche, l'argent perdu disparaît. À droite, un détail honnête : avec réputation, on n'utilise pas tout à fait autant de soleil que « sans tricheur », parce que les maisons exclues ne vendent plus rien, même leur vrai soleil. Le coût du quartier le confirme : \res{triche.Avecreputation.cout_total_dh_j.0}\,DH par jour, contre \res{triche.Sanstricheur.cout_total_dh_j.0} s'il n'y avait pas eu de tricheur, et \res{triche.Sansreputation.cout_total_dh_j.0} sans défense.
+\end{lecture}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.8\linewidth}\centering\includegraphics[width=\linewidth]{acte6}\caption{10 h 15 : la triche commence}\end{subfigure}\\[2mm]
+\begin{subfigure}{0.8\linewidth}\centering\includegraphics[width=\linewidth]{acte6_exclus}\caption{11 h : les trois sont écartés}\end{subfigure}
+\caption{L'acte 6 de la démo (les tricheurs y commencent à 10 h).}
+\label{fig:acte6}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:acte6}]
+Le rouge ne sert qu'aux alertes : contour rouge et étiquette « triche », puis « écartée ». Le compteur « Pertes dues à la triche » reste presque à zéro.
+\end{lecture}
+
+\begin{piege}[« pertes : 0 » a une explication]
+Avec la confiance activée, l'acheteur ne paie que ce qui est \emph{livré}. La perte directe est donc nulle par construction, dès la première tromperie. La réputation ajoute autre chose : elle écarte le vendeur, ce qui protège aussi le \emph{prix}, et elle évite que l'acheteur doive racheter au réseau en urgence.
+\end{piege}
+
+\begin{choix}[pourquoi pas une exclusion définitive ?]
+Parce qu'un compteur en panne ferait passer une famille honnête pour une tricheuse. L'exclusion est temporaire et double à chaque récidive. Malgré cela, il faudrait un \textbf{recours humain} dans la vraie vie : c'est une limite qu'on assume.
+\end{choix}
+
+\section{À toi de jouer}
+
+Prends la formule de réputation, avec un vendeur neuf ($r=1$).
+\begin{description}
+  \item[Il livre la moitié, deux fois de suite. Où en est-il ?] $1+0{,}30\times(0{,}5-1) = 0{,}85$, puis $0{,}85+0{,}30\times(0{,}5-0{,}85) = 0{,}745$. Toujours autorisé, mais sur une mauvaise pente.
+  \item[Il promet 2\,kWh et en livre 1,99. Est-il signalé ?] Non : il manque 0,5\,\%, sous la tolérance de 2\,\%.
+  \item[Pourquoi ne pas l'exclure dès la première erreur ?] Une panne arrive à tout le monde. Avec le seuil à 0,60, une seule livraison totalement ratée laisse le score à 0,70.
+\end{description}
+
+\begin{enbref}
+Le \textbf{COMMIT} crée une promesse, le \textbf{compteur} la vérifie, la \textbf{réputation} s'en souvient, l'\textbf{exclusion} protège les autres. Deux tromperies complètes suffisent pour être écarté. Une erreur isolée est pardonnée.
+\end{enbref}
+
+Le marché est maintenant sûr, donc très utilisé. Les batteries achètent et vendent sans arrêt. Et elles s'usent.

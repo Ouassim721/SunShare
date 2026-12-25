@@ -1,0 +1,115 @@
+\chapter{P9 et P10 : trop de messages, et trop d'humains}
+\label{chap:cout}
+
+Deux problèmes très différents dans ce chapitre. L'un vient des machines, l'autre de nous.
+
+\section{P9 : la facture des bavardages}
+
+Quand il n'y a pas de chef, il faut discuter. Pendant le blackout, les agents échangent en moyenne \res{blackout.C6.messages_par_pas.0} messages par quart d'heure sur la journée, contre \res{ete.C6.messages_par_pas.0} un jour normal (C6, été).
+
+\fig{0.86}{x_messages}{Messages échangés, quart d'heure par quart d'heure (C6, un tirage).}{messages}
+
+\begin{lecture}[figure~\ref{fig:messages}]
+Au début de la panne, il fait encore un peu jour : on demande du vital, de l'essentiel \emph{et} du confort, d'où le pic. Dès que le soleil est couché, plus personne ne peut offrir de confort, donc plus personne n'en demande. Cette petite règle a fait chuter le trafic de nuit.
+\end{lecture}
+
+Est-ce grave ? Pour 28 maisons, non. Mais chaque message prend du temps, du réseau et de l'énergie, et leur nombre grandit vite avec le nombre d'agents.
+
+\begin{rappel}[le réseau, goulot d'étranglement]
+\emph{Présentation SMA}, dans les défis de l'IA distribuée : « Le réseau devient souvent le nouveau goulot d'étranglement. Il faut minimiser les données échangées. » C'est mot pour mot notre P9.
+\end{rappel}
+
+\subsection{Cinq marchés sur le même quartier}
+
+On a donc construit cinq marchés différents, et on a compté.
+
+\begin{description}
+  \item[Sans marché] Personne n'échange. Aucun bavardage, beaucoup de gâchis.
+  \item[Enchère double] Notre choix : un carnet commun (chapitre~\ref{chap:marche}).
+  \item[Contract Net bilatéral] Chaque acheteur interroge ses six voisins les plus proches, puis six autres.
+  \item[Consensus (\emph{gossip})] Aucun point commun du tout. Chaque maison a son idée du prix, la murmure à ses voisins, corrige, recommence douze fois.
+  \item[Centralisé (C3)] Un serveur collecte tout et décide.
+\end{description}
+
+\begin{definition}{gossip (bavardage)}
+Une information qui se propage de voisin en voisin, comme une rumeur. À la fin, tout le monde a \emph{à peu près} la même, sans que personne ne l'ait annoncée à tous.
+\end{definition}
+
+\tab{marches}{Cinq marchés, un jour d'été (28 bâtiments, \res{marches.tirages} tirages). Seul le marché change : tout le reste est celui de C5, sauf la dernière ligne qui est C3.}
+
+\fig{0.84}{p9_marches}{Performance contre bavardage.}{p9}
+
+\begin{lecture}[figure~\ref{fig:p9}]
+Le meilleur coin est \textbf{en haut à gauche} : beaucoup de soleil utilisé, peu de messages. Attention, l'axe du bas est \textbf{logarithmique} : chaque graduation multiplie par dix. Le point rouge est le centralisé : le meilleur en performance, mais le seul qui collecte des données privées. L'enchère double est juste derrière, avec 0\,Ko collecté.
+\end{lecture}
+
+Le carnet commun demande \res{calcul.messages_rapport.0} fois moins de messages que la négociation entre voisins, et il utilise mieux le soleil. Pourquoi \emph{mieux} ? Parce qu'en bilatéral, une maison n'interroge que quelques voisins, et peut rater le vendeur du bout de la rue.
+
+\begin{piege}[plus décentralisé ne veut pas dire meilleur]
+Le consensus est le plus « pur » : aucun point commun. Il est aussi le plus bavard (\res{marches.Consensus.messages_par_pas.0} messages par quart d'heure), et pas plus efficace. Décentraliser est un moyen, pas un but. On cherche le bon dosage.
+\end{piege}
+
+\begin{piege}[quel « centralisé » a peu de messages ?]
+C3 envoie environ autant de messages que l'enchère (\res{marches.CentraliseC3.messages_par_pas.0} contre \res{marches.Encheredouble.messages_par_pas.0}). Le nombre de messages n'est donc \textbf{pas} notre avantage sur le centralisé. Nos avantages sont la vie privée et la résistance aux pannes.
+\end{piege}
+
+\subsection{Et si des messages se perdent ?}
+
+\tab{pannes}{Que coûte un mauvais réseau ? (C6, été, \res{pannes.tirages} tirages.)}
+
+Avec un message sur cinq perdu, la journée coûte \res{pannes.20perdus.cout_total_dh_j.0}\,DH au lieu de \res{pannes.0perdus.cout_total_dh_j.0}. C'est cher. Mais le confort reste à \res{pannes.20perdus.confort_respecte_pct.0}\,\% : toutes les voitures sont chargées, toutes les douches sont chaudes. Les replis sûrs du chapitre~\ref{chap:messages} font leur travail. Le système \textbf{se dégrade doucement}, il ne s'écroule pas.
+
+\section{P10 : et l'humain, dans tout ça ?}
+
+On pourrait se passer d'agents. Une application dirait : « lance ta machine à 14 h ». Le problème, tu le connais : tu lis la notification, tu te dis « oui, tout à l'heure », et tu oublies.
+
+\begin{definition}{adhésion}
+La part des conseils réellement suivis. À 30\,\%, un habitant suit un conseil sur trois environ.
+\end{definition}
+
+On a donc simulé des humains (\code{agents/human_household.py}). Ils ont leurs habitudes, suivent une partie des conseils, avec \textbf{une heure de retard}, et \textbf{oublient} un appareil 15 fois sur 100 (hypothèses). Leur batterie suit le réglage d'usine (B0), sauf s'ils ont accepté l'application ce jour-là.
+
+\tab{humains}{Le même quartier, géré par des humains plus ou moins dociles, ou par des agents (été, \res{humains.tirages} tirages).}
+
+\fig{0.9}{d9_humains}{Facture et pointe du soir, selon la part de conseils suivis (mêmes données).}{d9}
+
+\begin{lecture}[figure~\ref{fig:d9}]
+De haut en bas, les humains deviennent de plus en plus dociles, et tout s'améliore. La dernière barre, ce sont les agents. Regarde bien les deux dernières : elles sont presque égales.
+\end{lecture}
+
+\begin{important}{L'agent n'est pas plus intelligent, il est régulier}
+Un humain qui suivrait \emph{tous} les conseils paierait \res{humains.Humains100.facture_moyenne_dh_j.2}\,DH par jour, et les agents \res{humains.Agents.facture_moyenne_dh_j.2}. L'agent ne bat pas l'humain parfait. Il bat l'humain \textbf{réel} : \res{humains.Humains60.facture_moyenne_dh_j.2}\,DH s'il suit 60\,\% des conseils, \res{humains.Humains0.facture_moyenne_dh_j.2} s'il n'en suit aucun. Sa force, c'est de ne jamais oublier.
+\end{important}
+
+\begin{piege}[de quels agents parle-t-on ?]
+Dans ce tableau, la ligne « Agents » est la configuration \textbf{C5}, pas C6. C'est voulu : les humains (configuration H) utilisent les mêmes outils que C5, sans solidarité ni batterie apprise. Sinon, on comparerait deux choses à la fois.
+\end{piege}
+
+\begin{choix}[jusqu'où l'agent peut-il décider à ma place ?]
+Il agit seulement dans la fenêtre de confort fixée par l'habitant : eau chaude à 19 h, voiture prête à 7 h. Une maison peut toujours répondre REFUSE. Et chaque maison explique sa décision en une phrase, par exemple « j'achète 0,50 kWh à Maison 4 à 0,62 DH/kWh au lieu de 1,07 au réseau ». Un système qu'on ne comprend pas, on finit par le débrancher.
+\end{choix}
+
+\section{« Défiez l'IA » : à ton tour}
+
+L'acte 8 de la démo te donne les commandes d'une maison. Tu choisis l'heure de tes appareils, puis, toutes les trois heures, ce que fait ta batterie : charger, décharger, vendre ou attendre. Pendant ce temps, l'agent joue \textbf{la même maison, avec la même météo}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{acte8}
+\caption{Le résultat d'une partie.}
+\label{fig:acte8}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:acte8}]
+La ligne qui compte est la dernière, le \textbf{coût de la journée} : facture, plus usure de la batterie, moins la valeur de l'énergie qui reste dedans. Sans ce dernier terme, il suffirait de finir avec une batterie vide pour paraître économe.
+\end{lecture}
+
+Peut-on gagner ? Oui. Un joueur qui ne touche à rien (habitudes, batterie en attente) paie \res{jeu.passif.vous}\,DH, contre \res{jeu.passif.agent} pour l'agent. Mais voici une recette gagnante, à \res{jeu.recette.vous}\,DH : tous les appareils vers 15 h quand c'est permis, puis \emph{attendre, charger, charger, attendre, vendre, décharger, vendre, attendre}.
+
+\begin{piege}[battre l'agent ne prouve pas qu'il est nul]
+Cette recette profite à quelqu'un qui a \emph{déjà} vu la journée. L'agent, lui, décide sans connaître les prix à venir, et sa politique vise une bonne \textbf{moyenne} sur beaucoup de journées, pas la perfection sur celui-là. C'est toute la différence entre réviser tout le programme et connaître le sujet la veille.
+\end{piege}
+
+\begin{enbref}
+Se passer de chef coûte des messages. Le \textbf{carnet commun} est le bon dosage : \res{calcul.messages_rapport.0} fois moins de messages que la discussion entre voisins, sans collecter de courbes. Côté humains, l'agent fait jeu égal avec un habitant parfait, et beaucoup mieux qu'un habitant normal, parce qu'il n'oublie jamais.
+\end{enbref}
