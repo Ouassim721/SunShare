@@ -10,7 +10,7 @@
 | 1 | mesurer juste : A2 ✅, A12 ✅, A14 ✅ | ✅ | `v2-lot-1` |
 | 1 bis | tenir sans chef : A10 ✅ | ✅ | `v2-lot-1bis` |
 | 2 | socle de l'interface : A5 ✅, A6 ✅, A8 ✅ | ✅ | `v2-lot-2` |
-| 3 | convaincre : A1, A9 | à faire | |
+| 3 | convaincre : A1 ✅, A9 ✅ | ✅ | `v2-lot-3` |
 | 4 | comprendre : A7, A11, bouton de panne de A10 | à faire | |
 | 5 | guider : A4 | à faire | |
 | 6 | le quartier en 3D : A3 | à faire | |

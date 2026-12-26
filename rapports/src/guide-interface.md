@@ -280,9 +280,23 @@ Toutes les définitions que montrent les mots soulignés en pointillés.
 
 # L'espace Preuves
 
-![SunShare face à quatre concurrents, un jour d'été](docs/images/guide/preuves.png "100%")
+![Le verdict, critère par critère, un jour d'été](docs/images/guide/preuves.png "100%")
 
-Une phrase donne la conclusion. Dessous, chaque ligne est un critère, chaque colonne un concurrent : la valeur, puis « SunShare gagne », « SunShare perd » ou « égalité ». **Égalité** veut dire que l'écart est trop petit pour être établi sur {{ chaine[0].seeds }} journées. Les défaites sont affichées comme le reste. Le niveau Expert ajoute l'écart, son intervalle de confiance, le résultat du test et la taille de l'effet. Deux boutons choisissent l'été ou l'hiver. En bas de page, le verdict des neuf objectifs du projet.
+La question du projet : **pourquoi une IA distribuée ?** La page y répond de haut en bas.
+
+**1. Le verdict.** Une phrase donne la conclusion face au concurrent le plus fort, l'IA centralisée. Dans le tableau, chaque ligne est un critère, chaque colonne un concurrent : sa valeur, puis ce que fait SunShare face à lui, « gagne », « perd » ou « égalité ». **Égalité** veut dire qu'aucune différence n'est établie sur {{ chaine[0].seeds }} journées. Deux boutons choisissent la saison, deux autres l'ordre : par importance, ou par écart mesuré. La dernière colonne, la limite théorique, est un repère : un chef qui connaîtrait l'avenir. Au niveau Expert s'ajoutent la raison de chaque critère, l'écart, son intervalle, le test et la taille de l'effet.
+
+**2. La même journée, cinq quartiers.** La puissance au transformateur et le coût depuis 7 h, avec leur intervalle de confiance. SunShare est en trait fort ; les autres sont en gris, reconnaissables à leur motif et à leur nom au bout du trait. Cinq situations : été, hiver, nœud central en panne, blackout, un message sur cinq perdu. Le survol donne toutes les valeurs.
+
+**3. D'où vient le gain ?** Une cascade descend de « Aujourd'hui » à « SunShare », brique par brique. Une brique sans effet établi est dessinée en pointillés, une brique nuisible en rouge, avec le mot.
+
+**4. Et si ça tourne mal ?** Trois courbes : quand des messages se perdent, et quand le nœud le plus important tombe, selon l'heure.
+
+**5. Ce que l'IA distribuée perd.** Un bloc toujours ouvert.
+
+**6. Pourquoi ?** Une carte par cause, avec le chiffre qui la prouve. « Voir dans le quartier » lance la scène dans le Laboratoire, côte à côte avec le concurrent.
+
+En bas de page, le verdict des neuf objectifs du projet.
 
 # L'espace Laboratoire
 
@@ -434,7 +448,7 @@ L'acte 8 est un jeu, **« Défiez l'IA »** : vous gérez la maison 1 pendant un
 
 ![Le bilan de la démonstration](docs/images/guide/bilan.png "70%")
 
-Le bouton **Bilan** compare trois quartiers sur la même journée : aujourd'hui (C1), le partage naïf (C4) et SunShare (C6, colonne grisée). La dernière ligne reprend la question de l'acte 7, un soir de blackout. Ces valeurs viennent d'une seule journée simulée ; les moyennes sur plusieurs météos sont dans l'espace Preuves.
+Le bouton **Bilan** résume l'espace Preuves, un jour d'été : aujourd'hui, l'IA centralisée et SunShare (colonne grisée). Ce sont des moyennes sur {{ chaine[0].seeds }} météos : elles diffèrent donc de la journée que l'on vient de voir.
 
 # En cas de problème
 

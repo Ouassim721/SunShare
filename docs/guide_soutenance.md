@@ -100,6 +100,9 @@ Pas encore pour la vente entre voisins. Nous supposons un cadre d'autoconsommati
 **Votre carnet d'ordres n'est-il pas un point unique de défaillance ?**
 Plus maintenant. Si son hôte tombe, les maisons négocient entre voisines, puis élisent un remplaçant : algorithme de Bully, puis vote à la majorité pour ne jamais avoir deux carnets. Le marché reprend au quart d'heure suivant, et la journée coûte presque le même prix. Il faut pouvoir joindre plus de la moitié des maisons.
 
+**Qu'est-ce qui fait vraiment gagner SunShare ?**
+Nous avons simulé les 32 combinaisons de cinq briques et calculé la part de chacune (valeur de Shapley). La première est la coordination des appareils avec le transformateur, la deuxième les échanges entre voisins. La batterie qui apprend compte peu, et la prévision fédérée ne change pas le coût : elle sert à la vie privée. Tout est dans l'espace Preuves.
+
 **Que se passe-t-il si des messages se perdent ?**
 Le quartier continue. Avec 5 % de messages perdus, il coûte un peu plus cher ; aucun service n'est interrompu. Chaque phase a un délai maximal et un repli sûr : acheter au réseau.
 
