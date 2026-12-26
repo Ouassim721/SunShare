@@ -1,0 +1,22 @@
+[
+  {
+    "transport": "Bus local",
+    "pas": 8,
+    "messages": 503,
+    "echanges": 201,
+    "kwh_echanges": 44.1098,
+    "ms_par_message": 0.024,
+    "secondes": 0.01,
+    "delais_depasses": 0
+  },
+  {
+    "transport": "SPADE (XMPP)",
+    "pas": 8,
+    "messages": 503,
+    "echanges": 201,
+    "kwh_echanges": 44.1098,
+    "ms_par_message": 1.714,
+    "secondes": 0.86,
+    "delais_depasses": 0
+  }
+]

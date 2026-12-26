@@ -1,0 +1,56 @@
+[
+ {
+  "code": "D1",
+  "goal": "Le partage augmente l'usage local du soleil",
+  "verdict": "atteint",
+  "proof": "Soleil utilisé sur place en été : 38 % (C1) → 95 % (C6) ; en hiver : 45 → 100 %. Mieux que C1 dans 10 tirages sur 10."
+ },
+ {
+  "code": "D2",
+  "goal": "Batteries et usages décalés aplatissent la pointe du soir",
+  "verdict": "atteint",
+  "proof": "Pointe du soir en été : 53,8 → 2,2 kW ; en hiver : 56,5 → 15,9 kW."
+ },
+ {
+  "code": "D3",
+  "goal": "La coordination supprime les surcharges du transformateur",
+  "verdict": "atteint",
+  "proof": "Soirée d'été avec beaucoup de voitures électriques, surcharge : 1,13 h par jour avec un partage naïf (C4), 0,00 h avec la coordination (C6)."
+ },
+ {
+  "code": "D4",
+  "goal": "La solidarité réduit les inégalités sans ruiner les producteurs",
+  "verdict": "partiellement atteint",
+  "proof": "Quartier inégal : Gini de l'effort 0,29 → 0,21 (baisse dans 9 tirages sur 10) ; effort des foyers modestes 3,1 → 1,2 % du revenu. Mais dans le quartier de la démo, le Gini monte : 0,20 → 0,25."
+ },
+ {
+  "code": "D5",
+  "goal": "Le fédéré prédit presque aussi bien que le centralisé",
+  "verdict": "atteint",
+  "proof": "Erreur à 24 h : 42,2 % en fédéré, 41,9 % en centralisé, 43,7 % chacun pour soi. Aucun octet de courbe ne sort des maisons."
+ },
+ {
+  "code": "D6",
+  "goal": "La réputation neutralise les tricheurs",
+  "verdict": "atteint",
+  "proof": "Pertes des voisins honnêtes : 40,3 → 0,0 DH par jour."
+ },
+ {
+  "code": "D7",
+  "goal": "La politique de batterie apprise bat les règles simples",
+  "verdict": "partiellement atteint",
+  "proof": "Été : 135,3 DH par jour contre 140,1 pour la meilleure règle (B1), gagnant dans 5 tirages sur 5. Hiver : 205,2 contre 203,6, gagnant dans 0 tirages sur 5."
+ },
+ {
+  "code": "D8",
+  "goal": "Pendant un blackout, le pair à pair garde les charges vitales",
+  "verdict": "atteint",
+  "proof": "Serveur central en panne : 100 % des besoins vitaux servis en pair à pair (pire tirage), 5,6 % en centralisé."
+ },
+ {
+  "code": "D9",
+  "goal": "Les agents font mieux que des foyers gérés à la main",
+  "verdict": "atteint",
+  "proof": "Facture moyenne : 9,79 DH par jour sans conseil, 6,59 si 60 % des conseils sont suivis, 4,84 avec les agents (humains suivant tout : 4,81)."
+ }
+]

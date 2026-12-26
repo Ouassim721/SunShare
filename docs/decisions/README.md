@@ -18,3 +18,4 @@
 | [ADR-014](ADR-014-le-mode-histoire-rejoue-la-meme-journee.md) | Le mode Histoire rejoue la même journée |
 | [ADR-015](ADR-015-les-rapports-sont-generes-jamais-saisis.md) | Les rapports sont générés, jamais saisis |
 | [ADR-016](ADR-016-les-dons-sont-regroupes-par-seance.md) | Les dons sont regroupés par séance |
+| [ADR-017](ADR-017-une-copie-figee-des-resultats-avant.md) | Une copie figée des résultats avant la version 2 |
