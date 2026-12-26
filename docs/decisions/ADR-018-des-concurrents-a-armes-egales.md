@@ -16,8 +16,9 @@ SunShare (C6) était comparé à un optimiseur central (C3) qui lit la consommat
 | Limite théorique | C3 | tout, avenir compris : ce n'est pas un concurrent |
 
 - **C2I** : même table de batterie que C6, prévision apprise sur ses seules journées, appareils planifiés sans annonce. Ni marché, ni batterie commune, ni message.
-- **C3R** : même programme linéaire que C3, mais sur des prévisions. Il refait un plan complet chaque heure (`aggregator.replan_every_h`). À chaque quart d'heure, il remplace la prévision du pas en cours par la mesure et recalcule les batteries. Le plan va jusqu'à la fin de la journée (7 h), comme celui de C3 : toutes les échéances des appareils tombent avant.
-- **Modèle du centre** : LightGBM, choisi sur la période de validation et non sur celle de test.
+- **C3R** : même programme linéaire que C3, mais sur des prévisions. À chaque quart d'heure (`aggregator.replan_every_h`), il refait un plan complet, remplace la prévision du pas en cours par la mesure et recalcule les batteries. Le plan va jusqu'à la fin de la journée (7 h), comme celui de C3 : toutes les échéances des appareils tombent avant.
+- **Réglage du centre** : le meilleur de six (trois prévisions, plan par heure ou par quart d'heure), choisi sur des graines que les comparaisons n'utilisent jamais (expérience `reglages_centralise`). Le cahier proposait un plan par heure et le meilleur modèle appris ; la prévision naïve et un plan par quart d'heure donnent un adversaire plus fort. LightGBM prévoit mieux chaque foyer, mais pas le total du quartier, le seul qui compte pour le centre.
+- **Messages perdus** : la télémesure, les créneaux et les consignes de C3R passent par le même réseau imparfait que les ordres de C6. Sans télémesure, le centre garde sa prévision ; sans consigne, la maison applique une règle simple et ne participe pas au partage de ce pas. Suivre le dernier plan reçu a été essayé : c'était plus cher.
 - **Bulletin météo** : le même pour tous, publié le matin. C'est la seule information sur l'avenir.
 - **Pannes symétriques** : on coupe le nœud le plus chargé, l'agrégateur (`aggregator.fail_hour`) ou le carnet d'ordres (`market.fail_hour`).
 
@@ -25,14 +26,21 @@ SunShare (C6) était comparé à un optimiseur central (C3) qui lit la consommat
 
 `tests/test_competitors.py` change la météo et la consommation futures : aucune décision déjà prise par C2I, C3R ou C6 ne bouge, alors que celles de C3 changent. Avec une prévision parfaite, C3R retrouve le coût de C3 à 2 % près.
 
-**Face à l'IA centralisée réaliste, SunShare fait jeu égal en été et perd en hiver** sur le coût (`experiments/results/campaign/summary.csv`, expérience `concurrents`). Ce résultat défavorable est publié. SunShare reprend l'avantage quand le nœud le plus chargé tombe en panne, mais sa propre panne reste coûteuse tant que A10 n'est pas faite. Son intérêt se défend donc sur la vie privée, les pannes et l'équité.
+Les mesures sont dans `experiments/results/campaign/summary.csv`, y compris celles qui sont défavorables à SunShare :
+
+- **Coût, tout va bien** (`concurrents`) : l'IA centralisée fait un peu mieux en été et nettement mieux en hiver.
+- **Nœud le plus chargé en panne** (`concurrents`) : SunShare coûte moins cher dans tous les tirages, mais sa propre panne reste coûteuse tant que A10 n'est pas faite.
+- **Messages perdus** (`concurrents_messages`) : SunShare résiste mieux en été, pas en hiver.
+- **D'où vient le gain sur l'IA isolée ?** `C6 sans batterie commune` a le même équipement que C2I : l'essentiel de l'écart vient des échanges, le reste de la batterie commune.
+- **Bulletin météo dont l'erreur change au fil des heures** (`concurrents_bulletin`, `forecasting.pv_error_hours`) : les conclusions ne changent pas.
+
+Contre une IA centralisée bien réglée, SunShare ne se défend donc pas sur le coût d'une journée normale, mais sur la vie privée, les pannes et l'effort des foyers modestes.
 
 ## Limites
 
-- C2I n'a pas la batterie commune : une partie de son retard vient de l'équipement, pas du manque d'échanges. La mesure brique par brique (A9) les séparera.
-- L'erreur du bulletin météo est constante sur la journée. Un système réel, central ou non, pourrait l'apprendre dès le matin ; aucun ne le fait ici.
-- Les consignes du serveur central ne passent pas par le réseau imparfait : C3 et C3R ne souffrent pas des messages perdus. À corriger avant de comparer les architectures sur ce point.
-- Le meilleur modèle foyer par foyer n'est pas forcément le meilleur pour le total du quartier : l'expérience `reglages_centralise` compare plusieurs prévisions et un plan refait chaque quart d'heure.
+- C3, la limite théorique, ignore toujours les messages perdus : c'est une borne, pas un concurrent.
+- Pendant un blackout, la répartition décidée par le serveur central ne subit pas les pertes de messages, alors que l'entraide en pair à pair les subit. Aucune expérience ne combine les deux.
+- Le serveur central connaît le niveau des batteries et les appareils en marche même quand une télémesure se perd : son état réel serait en retard d'un quart d'heure. C'est un léger avantage pour l'adversaire.
 
 ## Alternative écartée
 
