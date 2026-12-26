@@ -49,15 +49,17 @@ En relisant les fichiers du dossier \code{cours/}, on n'a pas trouvé les mots \
   \item[Quelle différence entre votre programmation dynamique et votre Q-Learning ?] La première connaît les probabilités et calcule. Le second ne les connaît pas et apprend en essayant. Ils obtiennent presque le même gain. C'est le second que les maisons utilisent.
   \item[Pourquoi l'heure est-elle dans l'état ?] Pour la propriété de Markov. « Batterie à moitié, pas de soleil » n'annonce pas la même suite à 6 h et à 20 h.
   \item[Pourquoi gamma = 0,9 ?] C'est la valeur du TP. Avec une décision par heure, un dirham dans huit heures compte encore 0,43 : midi voit le soir. Par quart d'heure, il ne compterait plus que 0,03.
-  \item[Le Q-Learning bat-il les règles simples ?] En été, à chaque tirage. En hiver, la règle B1 fait un peu mieux, à chaque tirage aussi.
+  \item[Le Q-Learning bat-il les règles simples ?] En été, à chaque tirage. En hiver, la règle B1 fait un peu mieux, à chaque tirage aussi. On a cherché pourquoi : la prime pour garder une réserve explique une partie de l'écart ; une table apprise seulement sur l'hiver ne règle rien.
   \item[Votre système est-il vraiment privé ?] Aucune courbe n'est envoyée. Mais les ordres du marché d'un foyer sans panneaux ni batterie révèlent sa consommation, et la confidentialité différentielle n'est pas réalisée. C'est mieux que le centralisé, ce n'est pas parfait.
   \item[Le fédéré fait-il gagner de l'argent ?] Non, on l'a mesuré : la facture ne change pas. Il sert à la vie privée.
   \item[Est-ce l'appel d'offres qui supprime la surcharge ?] Avec notre transformateur, la planification coordonnée suffit ; l'appel d'offres apporte une marge. Avec un transformateur plus petit, il devient indispensable.
   \item[Utilisez-vous vraiment SPADE ?] Oui, avec \code{make spade}. Mêmes messages et mêmes échanges qu'avec le bus local. Les grandes campagnes utilisent le bus local, bien plus rapide.
   \item[Que se passe-t-il si des messages se perdent ?] Avec 20\,\% de pertes, la journée coûte plus cher (\res{pannes.20perdus.cout_total_dh_j.0}\,DH au lieu de \res{pannes.0perdus.cout_total_dh_j.0}), mais tous les services sont rendus.
   \item[Vos données sont-elles marocaines ?] Le soleil, oui. Le tarif de base aussi, mais sa variation selon l'heure est une hypothèse. Les courbes de consommation viennent d'un foyer français, faute de données marocaines publiques.
+  \item[Et si votre carnet d'ordres tombe en panne ?] On l'a testé. Le marché s'arrête et la journée d'été coûte \res{panne.ete.Carnetdes7h.cout_total_dh_j.0}\,DH au lieu de \res{panne.ete.Sanspanne.cout_total_dh_j.0}. Mais aucun service n'est coupé, et l'entraide pendant un blackout marche toujours, car elle n'utilise pas le carnet.
+  \item[Combien de temps tenez-vous sans réseau ?] Six heures sans problème, même en hiver nuageux. Pour 24 heures d'hiver nuageux, on ne sert plus que \res{reserve.hivernuageux24h.60.vital_servi_pct.0}\,\% des besoins vitaux.
   \item[Est-ce légal ?] La vente au réseau, oui, dans la limite de 20\,\%. La vente entre voisins n'est pas prévue. SunShare montre ce qu'on y gagnerait.
-  \item[Est-ce que ça passe à l'échelle ?] Le projet indique une vingtaine de secondes pour simuler une journée de 500 bâtiments (ADR-016 ; on ne l'a pas remesuré pour ce rapport). Au-delà, il faudrait un marché par quartier.
+  \item[Est-ce que ça passe à l'échelle ?] Oui, jusqu'à 500 bâtiments : une journée se simule en \res{echelle.500.duree_s.0} secondes (médiane de \res{echelle.repetitions} mesures sur notre ordinateur), contre \res{echelle.28.duree_s.1} seconde pour 28 bâtiments. Au-delà, il faudrait un marché par quartier.
   \item[Qu'est-ce qui marche le moins bien ?] L'indice d'équité, qui monte dans un des deux quartiers, et l'apprentissage en hiver.
 \end{description}
 

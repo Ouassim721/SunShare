@@ -132,7 +132,7 @@ Ce sont des \textbf{points de comparaison}. \textbf{LightGBM} combine beaucoup d
 
 \section{Quatre choses à dire honnêtement}
 
-\textbf{1. Plus de 40\,\% d'erreur, c'est beaucoup.} Oui, mais on prévoit \emph{un seul} foyer, heure par heure. Même la meilleure méthode, avec toutes les données, n'y échappe pas. À l'échelle du quartier, les erreurs se compensent.
+\textbf{1. Plus de 40\,\% d'erreur, c'est beaucoup.} Oui, mais on prévoit \emph{un seul} foyer, heure par heure. Même la meilleure méthode, avec toutes les données, n'y échappe pas. À l'échelle du quartier, les erreurs se compensent en partie, et on l'a mesuré : dans le quartier simulé en été, le modèle fédéré se trompe de \res{precision.ete.federe.un_foyer_pct.0}\,\% pour un foyer seul, mais de \res{precision.ete.federe.quartier_pct.0}\,\% pour la somme des foyers (en hiver, \res{precision.hiver.federe.un_foyer_pct.0} et \res{precision.hiver.federe.quartier_pct.0}\,\%).
 
 \textbf{2. Une meilleure prévision ne fait pas baisser la facture.} On l'a mesuré (été, C6, \res{prev.tirages} tirages) : \res{prev.Naive.facture_moyenne_dh_j.2}\,DH par jour avec la prévision naïve, \res{prev.Federee.facture_moyenne_dh_j.2} avec la fédérée, \res{prev.Parfaite.facture_moyenne_dh_j.2} avec une prévision \emph{parfaite}. Autrement dit : aucune différence utile. Pourquoi ? Parce que le marché corrige les erreurs tous les quarts d'heure. L'intérêt du fédéré est donc la \textbf{vie privée}, pas l'économie.
 

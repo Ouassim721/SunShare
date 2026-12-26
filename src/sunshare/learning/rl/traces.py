@@ -39,7 +39,9 @@ def hourly(values: np.ndarray) -> np.ndarray:
     return values.reshape(-1, 4).mean(axis=1)
 
 
-def record_traces(seed: int, season: str, days: int, neighborhood: str = "petit") -> Traces:
+def record_traces(
+    seed: int, season: str, days: int, neighborhood: str = "petit", overrides: dict | None = None
+) -> Traces:
     """Simule un quartier C5 et extrait les heures de chaque maison équipée d'une batterie."""
     from sunshare.core.engine import simulate
 
@@ -49,6 +51,7 @@ def record_traces(seed: int, season: str, days: int, neighborhood: str = "petit"
         neighborhood,
         simulation={"seed": seed, "days": days},
         weather={"season": season, "sky": "mixte"},
+        **(overrides or {}),
     )
     rec, share = model.recorder, model.settings.loads.essential_share
     cap = model.settings.tariff.export_cap_share

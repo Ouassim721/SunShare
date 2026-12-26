@@ -79,7 +79,7 @@ L'état présent suffit pour prévoir la suite. Savoir \emph{comment} on y est a
 Imagine qu'on oublie l'heure. État : « batterie à moitié pleine, pas de soleil ». Que va-t-il se passer ? S'il est 6 h, le soleil arrive. S'il est 20 h, il faudra attendre dix heures. Même état, deux futurs opposés : la propriété est fausse. En ajoutant l'heure, on la rend (à peu près) vraie.
 
 \begin{rappel}[enrichir l'état]
-\emph{2\_MDP} donne le même conseil avec la météo : si le temps d'aujourd'hui ne suffit pas à prédire demain, « on enrichit l'état avec la saison ». Et il précise que c'est « une hypothèse sur la représentation de l'état, pas une affirmation que le passé n'a jamais d'influence ». Chez nous, la saison manque dans l'état. On en reparlera : c'est peut-être une clé de notre échec en hiver.
+\emph{2\_MDP} donne le même conseil avec la météo : si le temps d'aujourd'hui ne suffit pas à prédire demain, « on enrichit l'état avec la saison ». Et il précise que c'est « une hypothèse sur la représentation de l'état, pas une affirmation que le passé n'a jamais d'influence ». Chez nous, la saison manque dans l'état. On a cru que c'était la clé de notre échec en hiver ; le test, plus loin, dit que non.
 \end{rappel}
 
 \subsection{Gamma : jusqu'où voit l'agent ?}
@@ -241,7 +241,23 @@ Plus la barre est courte, mieux c'est. Le nombre écrit dans la barre est la par
 \textbf{Été} : la politique apprise coûte \res{batete.B3QLearning.cout_total_dh_j.1}\,DH par jour, contre \res{batete.B1tarif.cout_total_dh_j.1} pour la meilleure règle simple (B1). Elle gagne dans \res{duel.ete.QL.B1} tirages. \textbf{Hiver} : \res{bathiver.B3QLearning.cout_total_dh_j.1} contre \res{bathiver.B1tarif.cout_total_dh_j.1}. Elle gagne dans \res{duel.hiver.QL.B1} tirages. Autrement dit, elle perd à chaque fois.
 \end{important}
 
-Pourquoi perd-elle en hiver ? On a deux pistes, qu'on n'a \textbf{pas} vérifiées séparément. La première : sa récompense contient une petite prime pour garder une réserve en cas de coupure, et cette réserve ne rapporte rien les jours sans coupure (en hiver, elle fait bien moins de cycles que B1). La seconde : une \textbf{seule} table a été apprise pour les quatre saisons mélangées, et la saison n'est pas dans l'état. Une table par saison serait le premier essai à faire.
+\subsection{Pourquoi perd-elle en hiver ? Deux pistes, testées une par une}
+
+\textbf{Piste 1 : la prime de réserve.} La récompense contient une petite prime pour garder de l'énergie en cas de coupure. Les jours sans coupure, cette réserve ne rapporte rien. \textbf{Piste 2 : la table unique.} Une seule table a été apprise pour les quatre saisons mélangées, et la saison n'est pas dans l'état.
+
+On a réappris la table en ne changeant qu'une chose à la fois. Attention à un piège : une table « de saison » voit quatre fois moins de journées que la table commune. On en a donc appris une autre avec \emph{autant} de journées (« plus de jours »).
+
+\tab{causes}{Six tables réapprises, comparées à la règle B1 et à la table fédérée (C6, 30 jours, \res{causes.tirages} tirages par saison). « Commune, avec prime » est la table de SunShare.}
+
+\begin{lecturetab}{tableau~\ref{tab:causes}}
+Regarde la colonne « Coût, hiver ». \textbf{La piste 1 est confirmée, en partie} : sans la prime, la table commune gagne \res{duel.causes.hiver.communesansprime.communeavecprime.ecart.1}\,DH par jour, dans \res{duel.causes.hiver.communesansprime.communeavecprime} tirages. L'écart avec B1 passe de \res{duel.causes.hiver.communeavecprime.B1tarif.ecart.1} à \res{duel.causes.hiver.communesansprime.B1tarif.ecart.1}\,DH. \textbf{La piste 2 ne l'est pas} : à prime égale, la table d'hiver fait moins bien, même avec autant de journées (\res{causes.hiver.desaisonplusdejoursavecprime.cout_total_dh_j.1} contre \res{causes.hiver.communeavecprime.cout_total_dh_j.1}\,DH) ; sans prime, elle fait à peu près pareil.
+\end{lecturetab}
+
+Aucune de ces tables ne bat vraiment B1 en hiver : la meilleure ne gagne que dans \res{duel.causes.hiver.desaisonplusdejourssansprime.B1tarif} tirages. Une partie de l'écart reste donc \textbf{inexpliquée}. Et la prime n'est pas une erreur : c'est le prix d'une réserve pour les jours de panne. Notre intuition (« il suffit d'une table par saison ») était fausse, et on ne le savait pas avant de mesurer.
+
+\subsection{Et si le prix des batteries change ?}
+
+L'usure vient du prix d'achat. On a refait la comparaison avec des batteries à moitié prix, puis 50\,\% plus chères (\res{prix.jours} jours, \res{causes.tirages} tirages par saison), en gardant la même table. En été, elle bat B1 dans tous les cas : de \res{duel.prix.50.ete.tabledudepot.B1tarif.ecart.1}\,DH par jour à moitié prix, de \res{duel.prix.150.ete.tabledudepot.B1tarif.ecart.1} seulement si le prix monte. En hiver, B1 reste devant en moyenne dans les trois cas. Le verdict ne dépend donc pas du prix exact. Réapprendre la table pour chaque prix n'aide pas toujours : à moitié prix, la nouvelle table fait même moins bien que l'ancienne.
 
 \begin{piege}[les écarts sont petits]
 On parle de quelques pour cent. Le Q-Learning améliore un système qui marche déjà ; il ne le transforme pas. Et il n'est \textbf{pas « l'IA de SunShare »} : il pilote seulement les batteries \emph{des maisons}. Le marché est une enchère, le transformateur suit un protocole, la réputation est une moyenne mobile, et la batterie commune suit ses propres règles.
@@ -252,7 +268,7 @@ On parle de quelques pour cent. Le Q-Learning améliore un système qui marche d
 On peut aussi partager les \emph{tables Q} au lieu des courbes, avec la même idée de moyenne qu'au chapitre~\ref{chap:vieprivee}. On l'a fait : le résultat se place entre une maison qui apprend seule et l'apprentissage commun (tableau~\ref{tab:politiques}).
 
 \begin{piege}[la table utilisée en C6 n'est pas la version fédérée]
-Il faut le dire clairement. Les maisons de C6 consultent la table « Q-Learning » tout court, apprise \textbf{avant} la simulation, sur les journées de \emph{toutes} les maisons à batterie \textbf{mises ensemble}. Le « 0 octet partagé » de l'acte 5 concerne la prévision de consommation, pas l'apprentissage de cette table. Dans un vrai quartier, il faudrait utiliser la version fédérée, un peu moins bonne.
+Il faut le dire clairement. Les maisons de C6 consultent la table « Q-Learning » tout court, apprise \textbf{avant} la simulation, sur les journées de \emph{toutes} les maisons à batterie \textbf{mises ensemble}. Le « 0 octet partagé » de l'acte 5 concerne la prévision de consommation, pas l'apprentissage de cette table. Dans un vrai quartier, il faudrait utiliser la version fédérée. On l'a essayée dans le quartier complet (tableau~\ref{tab:causes}) : elle coûte \res{duel.causes.ete.federeeavecprime.communeavecprime.ecart.1}\,DH de plus par jour en été, où elle bat encore B1, et \res{duel.causes.hiver.federeeavecprime.communeavecprime.ecart.1}\,DH de plus en hiver. La vie privée a donc un coût ici.
 \end{piege}
 
 \section{À toi de jouer}

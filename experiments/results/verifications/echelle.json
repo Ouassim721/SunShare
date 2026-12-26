@@ -1,0 +1,26 @@
+{
+ "repetitions": 5,
+ "lignes": [
+  {
+   "batiments": 28,
+   "duree_s": 0.38,
+   "min_s": 0.36,
+   "max_s": 0.47,
+   "messages_par_pas": 80.8
+  },
+  {
+   "batiments": 40,
+   "duree_s": 0.6,
+   "min_s": 0.49,
+   "max_s": 0.62,
+   "messages_par_pas": 120.4
+  },
+  {
+   "batiments": 500,
+   "duree_s": 9.03,
+   "min_s": 8.56,
+   "max_s": 11.37,
+   "messages_par_pas": 1473.8
+  }
+ ]
+}

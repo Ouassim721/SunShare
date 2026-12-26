@@ -79,8 +79,14 @@ Deux escaliers. Le jaune monte : chaque marche est un vendeur, de plus en plus c
 \textbf{Qui y gagne ?} Driss paie 0,395 au lieu de 1,07 : sur 0,6\,kWh, il économise 0,41\,DH en un quart d'heure. Amina touche 0,395 au lieu de 0,18. Chadia n'a rien vendu, et c'est normal : sa batterie servira mieux ce soir.
 
 \begin{choix}[un prix unique, et pas chacun le sien]
-On aurait pu laisser chaque paire négocier son prix. Deux inconvénients : il faut beaucoup plus de messages, et deux voisins paieraient des prix différents au même moment, ce qui serait dur à justifier. Avec un prix unique, mentir rapporte peu : un ordre isolé fait rarement bouger le prix. On a testé cinq marchés, et l'enchère double est le meilleur compromis (ADR-007, chiffres au chapitre~\ref{chap:cout}).
+On aurait pu laisser chaque paire négocier son prix. Deux inconvénients : il faut beaucoup plus de messages, et deux voisins paieraient des prix différents au même moment, ce qui serait dur à justifier. Avec un prix unique, mentir sur son prix ne rapporte pas à une maison (mesure ci-dessous). On a testé cinq marchés, et l'enchère double est le meilleur compromis (ADR-007, chiffres au chapitre~\ref{chap:cout}).
 \end{choix}
+
+\begin{important}{Et si une maison ment sur son prix limite ?}
+On croyait qu'un ordre isolé faisait rarement bouger le prix. On a vérifié, et c'est \textbf{faux}. On a rejoué toutes les séances de \res{mensonge.tirages} journées d'été en changeant le prix d'\emph{un seul} agent : 10\,\% plus cher s'il vend, 10\,\% moins cher s'il achète. Le prix bouge dans \res{mensonge.10.prix_bouge_pct.0}\,\% des essais.
+
+Mentir toute la journée ne paie pourtant pas pour une maison : elle perd en moyenne \res{mensonge.10.perte_maisons_dh_j.2}\,DH par jour, parce qu'elle rate des échanges. L'exception est la \textbf{batterie commune}. Elle est si grosse qu'elle fait souvent le prix : en demandant 40\,\% de plus, elle gagnerait \res{mensonge.40.gain_commune_dh_j.1}\,DH de plus par jour. Dans SunShare, elle suit une règle publique et ne ment pas. Mais un gros vendeur privé pourrait le faire : il faudrait le surveiller.
+\end{important}
 
 \begin{piege}[le prix local n'est pas « le prix du soleil »]
 Il change toutes les 15 minutes. S'il y a beaucoup de soleil et peu d'acheteurs, il descend vers 0,18. S'il y a plus d'acheteurs que de soleil, il monte. C'est voulu : un prix bas à midi dit « c'est le moment de lancer la machine à laver ».

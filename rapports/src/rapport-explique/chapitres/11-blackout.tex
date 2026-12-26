@@ -127,7 +127,7 @@ Cherche les croix : ce sont les besoins vitaux. En haut, ils tiennent. En bas, i
 \begin{piege}[deux nuances à connaître]
 \textbf{« C6, serveur en panne »} donne le même résultat que « C6 », et c'est normal : C6 n'a pas d'agrégateur, il n'y a donc rien à faire tomber. Cette ligne montre l'\emph{absence} de point fragile, elle ne simule pas une vraie panne chez nous.
 
-\textbf{En temps normal, SunShare a quand même un point commun} : le carnet d'ordres. On n'a pas testé sa panne. D'après le code, le marché s'arrêterait et chacun rachèterait au réseau : on perdrait de l'argent, pas la lumière.
+\textbf{En temps normal, SunShare a quand même des points communs} : le carnet d'ordres, le guichet solidaire et l'agent transformateur. La section~\ref{sec:pannes} les fait tomber un par un.
 \end{piege}
 
 \begin{choix}[pourquoi ne pas laisser chacun garder sa batterie ?]
@@ -135,6 +135,35 @@ C'est ce que font C2 et C5 (chacun pour soi, sans îlotage), et on voit le résu
 \end{choix}
 
 L'entraide n'est pas gratuite pour autant : elle est comptée au prix social, 0,30\,DH le kWh, pour que personne ne fasse de profit sur une crise, et que personne ne soit perdant non plus.
+
+\section{Et si c'est \emph{notre} service commun qui tombe ?}
+\label{sec:pannes}
+
+On a rendu un agent muet et sourd : il ne reçoit plus rien et n'envoie plus rien. Personne n'est prévenu, personne ne le remplace.
+
+\tab{pannesagents}{Panne d'un service commun (C6, un jour d'été, \res{panne.tirages} tirages). La dernière ligne est la situation actuelle.}
+
+\begin{lecturetab}{tableau~\ref{tab:pannesagents}}
+La panne la plus chère est celle du \textbf{carnet d'ordres} : s'il tombe dès 7 h, la journée coûte \res{panne.ete.Carnetdes7h.cout_total_dh_j.0}\,DH au lieu de \res{panne.ete.Sanspanne.cout_total_dh_j.0}. C'est encore moins que la situation actuelle (\res{panne.ete.C1sanspanne.cout_total_dh_j.0}). S'il tombe à 18 h, le soleil est déjà partagé et la perte est bien plus petite. Sans le \textbf{guichet}, c'est l'effort des foyers modestes qui double.
+\end{lecturetab}
+
+\textbf{La lumière, elle, ne s'éteint jamais.} Le confort reste à \res{panne.ete.Carnetdes7h.confort_respecte_pct.0}\,\% dans tous les cas. Et si le réseau tombe à 19 h alors que le carnet est mort depuis le matin, \res{panne.blackout.Carnetdes7h.vital_servi_pct.0}\,\% des besoins vitaux sont servis : l'entraide ne passe pas par lui.
+
+\begin{piege}[le cas gênant : l'agent transformateur]
+Avec beaucoup de voitures électriques (scénario \code{effet_rebond_22h}), tout dépend de l'heure. S'il tombe à 18 h, il a déjà publié sa prévision : les maisons gardent leur plan, et il n'y a pas de surcharge. S'il tombe \textbf{avant 7 h}, les maisons font leur plan sans savoir ce que fera le quartier, et la surcharge \textbf{revient} : \res{panne.rebond.Transformateurdes7h.surcharge_h.2}\,h par jour, avec une charge maximale de \res{panne.rebond.Transformateurdes7h.charge_max_pct.0}\,\%. Pas de coupure dans la simulation, mais un transformateur qui souffre.
+\end{piege}
+
+La conclusion doit donc être nuancée. Pour les besoins vitaux, SunShare n'a pas de point unique de défaillance. Pour l'\emph{argent}, le carnet en est un : il faudrait pouvoir élire un remplaçant. Ce n'est pas réalisé.
+
+\section{Et un blackout plus dur ?}
+
+Le test du début est facile : l'été, un ciel clair, six heures. On a donc essayé l'hiver nuageux et une panne de 24 heures, avec plusieurs tailles de batterie commune.
+
+\tab{reserve}{Part des besoins vitaux servis (\%), selon la panne et la taille de la batterie commune (C6, \res{panne.tirages} tirages).}
+
+\begin{important}{Le « \res{blackout.C6.vital_servi_pct.0}\,\% » a des conditions}
+Avec nos 60\,kWh, tout le vital est servi pendant six heures, même en hiver, et pendant 24 heures en été. Mais pour \textbf{24 heures d'hiver nuageux}, on tombe à \res{reserve.hivernuageux24h.60.vital_servi_pct.0}\,\% en moyenne, et à \res{reserve.hivernuageux24h.60.vital_servi_pire_pct.0}\,\% dans le pire tirage. L'entraide partage l'énergie, elle n'en fabrique pas. En hiver, une partie du besoin \emph{essentiel} manque aussi dès six heures de panne (\res{reserve.hivernuageux6h.60.essentiel_manquant_kwh.0}\,kWh).
+\end{important}
 
 \section{À toi de jouer}
 
@@ -147,7 +176,7 @@ Un voisin a encore 3\,kWh utiles dans sa batterie, et il en garde 2 pour ses pro
 \end{description}
 
 \begin{enbref}
-Sans \textbf{îlotage}, des panneaux ne servent à rien pendant une panne. En îlot, on oublie les prix : vital, puis essentiel, puis confort. En pair à pair, \res{blackout.C6.vital_servi_pct.0}\,\% des besoins vitaux sont servis, sans serveur. Le centralisé y arrive aussi, tant que son serveur est debout. D8 est atteint, avec un matériel d'îlotage supposé installé.
+Sans \textbf{îlotage}, des panneaux ne servent à rien pendant une panne. En îlot, on oublie les prix : vital, puis essentiel, puis confort. En pair à pair, \res{blackout.C6.vital_servi_pct.0}\,\% des besoins vitaux sont servis, sans serveur. Le centralisé y arrive aussi, tant que son serveur est debout. D8 est atteint pour une panne de six heures, avec un matériel d'îlotage supposé installé ; une panne de 24 heures en hiver nuageux dépasse nos réserves. Si le carnet d'ordres tombe, on perd de l'argent, pas la lumière.
 \end{enbref}
 
 Il y a un prix à payer pour se passer de chef. On l'entend déjà : ça parle beaucoup.

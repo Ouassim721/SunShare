@@ -191,6 +191,96 @@ def measures(c: Campaign) -> dict[str, str]:
     return out
 
 
+FAILURES = {  # scénario des pannes d'agents -> début de clé
+    "journee_ete_ensoleillee": "ete", "journee_hiver_nuageuse": "hiver", "effet_rebond_22h": "rebond",
+    "blackout_soir": "blackout",
+}  # fmt: skip
+
+
+def verified() -> dict[str, str]:
+    """Mesures de `sunshare.experiments.verifications`, citables comme celles de la campagne."""
+    out: dict[str, str] = {}
+
+    def put(prefix: str, line: dict, skip: tuple[str, ...]) -> None:
+        for key, value in line.items():
+            if key not in skip and value is not None and not key.endswith("_std"):
+                out.update({f"{prefix}.{key}.{d}": tex(fr(value, d)) for d in range(4)})
+
+    lines = read("verifications", "pannes.json")["lignes"]
+    out["panne.tirages"] = str(lines[0]["tirages"])
+    for line in lines:
+        put(f"panne.{FAILURES[line['scenario']]}.{slug(line['panne'])}", line, ("scenario", "panne"))
+    for line in read("verifications", "reserve.json")["lignes"]:
+        put(f"reserve.{slug(line['condition'])}.{line['kwh']}", line, ("condition", "kwh"))
+    for line in read("verifications", "prevision.json")["lignes"]:
+        put(f"precision.{line['saison']}.{line['methode']}", line, ("saison", "methode"))
+    lying = read("verifications", "mensonge.json")
+    out["mensonge.tirages"] = str(lying["tirages"])
+    for line in lying["lignes"]:
+        put(f"mensonge.{line['mensonge_pct']}", line | {"perte_maisons_dh_j": -line["gain_maisons_dh_j"]}, ())
+    scale = read("verifications", "echelle.json")
+    out["echelle.repetitions"] = str(scale["repetitions"])
+    for line in scale["lignes"]:
+        put(f"echelle.{line['batiments']}", line, ())
+
+    causes = read("verifications", "hiver.json")
+    out["causes.tirages"] = str(causes["lignes"][0]["tirages"])
+    for line in causes["lignes"]:
+        put(f"causes.{line['saison']}.{slug(line['table'])}", line, ("saison", "table"))
+    prices = read("verifications", "prix_batterie.json")
+    out["prix.jours"] = str(prices["jours"])
+    for line in prices["lignes"]:
+        name = f"prix.{round(100 * line['prix'])}.{line['saison']}.{slug(line['politique'])}"
+        put(name, line, ("prix", "saison", "politique"))
+    for line in prices["tailles"]:
+        put(f"prix.{round(100 * line['prix'])}.taille.{line['kwh']}", line, ("prix", "kwh"))
+    for prefix, duels in (("causes", causes["duels"]), ("prix", prices["duels"])):
+        for d in duels:
+            where = f"{round(100 * d['prix'])}.{d['saison']}" if "prix" in d else d["saison"]
+            name = f"duel.{prefix}.{where}.{slug(d['politique'])}.{slug(d['contre'])}"
+            out[name] = f"{d['gagnes']} sur {d['tirages']}"
+            put(name, {"ecart": abs(d["ecart_moyen"])}, ())
+    return out
+
+
+def verified_tables() -> dict[str, str]:
+    """Tableaux tirés des mêmes mesures."""
+    lines = [
+        x
+        for x in read("verifications", "pannes.json")["lignes"]
+        if x["scenario"] == "journee_ete_ensoleillee"
+    ]
+    columns = [("Coût du quartier (DH/j)", "cout_total_dh_j", 0), ("Soleil perdu (kWh)", "energie_perdue_kwh", 0),
+               ("Effort modestes (%)", "effort_modeste_pct", 1), ("Confort respecté (%)", "confort_respecte_pct", 0)]  # fmt: skip
+    wide = r"@{}l" + r">{\centering\arraybackslash}X" * len(columns) + "@{}"
+    result = {
+        "pannesagents": tabular(wide, [""] + [tex(t) for t, _, _ in columns], [
+            [tex(x["panne"])] + [tex(fr(x[key], digits)) for _, key, digits in columns] for x in lines])
+    }  # fmt: skip
+    cells = pd.DataFrame(read("verifications", "reserve.json")["lignes"])
+    grid = cells.pivot(index="kwh", columns="condition", values="vital_servi_pct")[
+        list(cells["condition"].unique())
+    ]
+    result["reserve"] = tabular(
+        r"@{}l" + r">{\centering\arraybackslash}X" * grid.shape[1] + "@{}",
+        ["Batterie commune"] + [tex(c[0].upper() + c[1:]) for c in grid.columns],
+        [
+            [rf"{kwh}\,kWh"] + [tex(fr(v)) for v in row]
+            for kwh, row in zip(grid.index, grid.to_numpy(), strict=True)
+        ],
+    )
+    causes = pd.DataFrame(read("verifications", "hiver.json")["lignes"])
+    cost = causes.pivot(index="table", columns="saison", values="cout_total_dh_j")
+    cycles = causes.pivot(index="table", columns="saison", values="cycles_par_jour")
+    result["causes"] = tabular(
+        r"@{}l" + r">{\centering\arraybackslash}X" * 4 + "@{}",
+        ["Table utilisée", "Coût, été (DH/j)", "Coût, hiver (DH/j)", "Cycles, été", "Cycles, hiver"],
+        [[tex(t[0].upper() + t[1:])] + [tex(fr(cost.loc[t, s], 1)) for s in ("ete", "hiver")]
+         + [tex(fr(cycles.loc[t, s], 2)) for s in ("ete", "hiver")] for t in causes["table"].unique()],
+    )  # fmt: skip
+    return result
+
+
 CAPACITIES_KW = (30, 35, 40, 45, 50, 63)
 CHECK_SEEDS = 10
 
@@ -813,7 +903,7 @@ def copy_images() -> None:
 def write_generated() -> None:
     campaign = Campaign()
     values, extra = lived_examples()
-    values |= measures(campaign)
+    values |= measures(campaign) | verified()
     used = {
         key
         for path in [*sorted((FOLDER / "chapitres").glob("*.tex")), FOLDER / "main.tex"]
@@ -826,7 +916,7 @@ def write_generated() -> None:
     lines = ["% Généré par tools/make_explained_report.py : ne pas modifier."]
     lines += [rf"\expandafter\def\csname res@{key}\endcsname{{{values[key]}}}" for key in sorted(used)]
     (GENERATED / "chiffres.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    for name, body in (tables(campaign) | extra).items():
+    for name, body in (tables(campaign) | verified_tables() | extra).items():
         (GENERATED / f"tab-{name}.tex").write_text(body, encoding="utf-8")
     print(f"{len(used)} chiffres cités, tous lus dans experiments/results/")
 
