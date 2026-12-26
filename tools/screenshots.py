@@ -1,12 +1,12 @@
 """Captures de l'interface, acte par acte, pour le README, les rapports et le guide de l'interface.
 
-    python tools/screenshots.py [--only acte1 guide/plan] [--size 1600x900]
+    python tools/screenshots.py [--only acte1 guide/plan] [--size 1600x900] [--out docs/images/avant_v2]
 
 Les captures `guide/...` sont deux fois plus fines, recadrées sur une zone et numérotées : les numéros
 sont posés d'après la position réelle des éléments dans la page, puis expliqués dans le guide.
 
 Le script démarre son propre serveur, pilote un vrai Chrome (Playwright), enregistre les images dans
-docs/images/ et échoue si la page signale une erreur JavaScript : c'est aussi un test de bout en bout.
+docs/images/ (ou dans --out) et échoue si la page signale une erreur JavaScript : c'est aussi un test de bout en bout.
 """
 
 from __future__ import annotations
@@ -480,11 +480,14 @@ def split_screen(page: Page) -> None:
 
 
 def main() -> int:
+    global IMAGES
     parser = argparse.ArgumentParser(description="Captures de l'interface")
     parser.add_argument("--only", nargs="*", default=list(SHOTS) + list(GUIDE))
     parser.add_argument("--size", default="1600x900")
     parser.add_argument("--port", type=int, default=PORT)
+    parser.add_argument("--out", type=Path, default=IMAGES, help="dossier des images")
     args = parser.parse_args()
+    IMAGES = args.out.resolve()
     width, height = map(int, args.size.split("x"))
     (IMAGES / "guide").mkdir(parents=True, exist_ok=True)
     url = f"http://127.0.0.1:{args.port}"
