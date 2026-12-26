@@ -84,7 +84,7 @@ def context() -> dict:
         "HIVER": WINTER, "objectifs": read("campaign", "objectifs.json"), "chaine": read("campaign", "chaine.json"),
         "previsions": scores, "politiques": offline, "confidentialite": read("forecasting", "privacy.json"),
         "rl": read("rl", "facts.json"), "ray": read("ray", "benchmark.json"), "spade": read("spade", "comparaison.json"),
-        "taille": read("sizing", "sizing.json"), "verif": checked,
+        "taille": read("sizing", "sizing.json"), "verif": checked, "durees": read("durees.json"),
     }  # fmt: skip
 
 

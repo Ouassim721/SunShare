@@ -8,6 +8,7 @@ Le script fonctionne avec n'importe quel Python 3.11+ : il se relance dans l'env
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import socket
@@ -97,18 +98,28 @@ def replay() -> None:
     run(PYTHON, "tools/make_replay.py")
 
 
+EXPERIMENTS = (
+    "campaigns", "objectives", "comparisons", "sensitivity", "runner_ray", "sizing_tune", "verifications",
+    "spade_demo", "plots",
+)  # fmt: skip
+
+
 def experiments() -> None:
-    """Régénère tous les résultats et toutes les figures (environ 20 minutes)."""
-    for name in (
-        "campaigns",
-        "objectives",
-        "runner_ray",
-        "sizing_tune",
-        "verifications",
-        "spade_demo",
-        "plots",
-    ):
+    """Régénère tous les résultats et toutes les figures ; `--rapide` vérifie la chaîne en moins de 10 min."""
+    folder = ROOT / "experiments" / "results"
+    if "--rapide" in sys.argv:  # dossier à part : les résultats publiés ne bougent pas
+        ENV["SUNSHARE_RAPIDE"] = "1"
+        published, folder = folder, ROOT / "experiments" / "rapide"
+        for name in ("forecasting", "rl"):  # écrits par `make train`, seulement lus ici
+            shutil.copytree(published / name, folder / name, dirs_exist_ok=True)
+    durations = {}
+    for name in EXPERIMENTS:
+        start = time.perf_counter()
         module(f"sunshare.experiments.{name}")
+        durations[name] = round(time.perf_counter() - start)
+    facts = {"etapes_s": durations, "total_min": round(sum(durations.values()) / 60)}
+    (folder / "durees.json").write_text(json.dumps(facts, indent=1), encoding="utf-8")
+    print(f"\nExpériences terminées en {facts['total_min']} min : {durations}")
 
 
 def report() -> None:

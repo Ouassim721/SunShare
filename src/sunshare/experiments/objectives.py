@@ -3,8 +3,8 @@
     python -m sunshare.experiments.objectives    ->  experiments/results/campaign/objectifs.json
 
 Chaque variante est simulée sur les MÊMES graines (même météo, mêmes habitudes). On peut donc comparer
-graine par graine : « 10 sur 10 » veut dire que la solution gagne à chaque tirage. C'est plus parlant,
-et plus juste, que de comparer deux moyennes dont les écarts-types se recouvrent.
+graine par graine. Un avantage est ÉTABLI si l'intervalle de confiance à 95 % de l'écart exclut zéro et si le
+test de Wilcoxon, corrigé pour l'ensemble des tests de ce module (Holm), est sous 5 % (statistics.py, ADR-019).
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from decimal import ROUND_HALF_UP, Decimal
 import pandas as pd
 
 from sunshare.core.config import RESULTS_DIR
+from sunshare.experiments.statistics import WIN, Comparison, compare, correct_family
 
 CAMPAIGN = RESULTS_DIR / "campaign"
 SUMMER, WINTER = "journee_ete_ensoleillee", "journee_hiver_nuageuse"
@@ -44,6 +45,14 @@ class Campaign:
             raise KeyError(f"{key} n'est pas mesuré dans {experience}/{scenario}/{variant}")
         return values
 
+    def scenarios(self, experience: str) -> list[str]:
+        """Scénarios d'une expérience."""
+        return list(self.runs.loc[experience].index.unique(level="scenario"))
+
+    def compare(self, experience: str, scenario: str, first: str, second: str, key: str) -> Comparison:
+        """Écart apparié entre deux variantes."""
+        return compare(*(self.series(experience, scenario, v, key) for v in (first, second)))
+
     def mean(self, *where: str) -> float:
         return float(self.series(*where).mean())
 
@@ -64,12 +73,33 @@ class Campaign:
         return f"{won} tirages sur {total}"
 
 
+_SOLIDARITY, _HUMANS = ("Les trois (C6)", "Sans solidarité"), "adhesion_humaine"
+# Avantages à établir pour chaque objectif : (expérience, scénario, solution, référence, indicateur, petit = mieux).
+# D5 compare des modèles et non des tirages ; D8 exige 100 % des besoins vitaux au pire tirage.
+TESTS: dict[str, list[tuple[str, str, str, str, str, bool]]] = {
+    "D1": [("configurations", s, "C6", "C1", "autoconsommation_pct", False) for s in (SUMMER, WINTER)],
+    "D2": [("configurations", s, "C6", "C1", "pointe_soir_kw", True) for s in (SUMMER, WINTER)],
+    "D3": [("effet_rebond", "effet_rebond_22h", "C6", "C4", "surcharge_h", True)],
+    "D4": [("solidarite", q, *_SOLIDARITY, "gini_effort", True) for q in ("quartier_inegal", "histoire_soutenance")]
+    + [("solidarite", "quartier_inegal", "Les trois (C6)", "Statu quo (C1)", "facture_producteurs_dh_j", True)],
+    "D6": [("triche", "tricheurs", "Avec réputation", "Sans réputation", "pertes_triche_dh_j", True)],
+    "D7": [("batteries", f"usure_batteries ({season})", "B3 Q-Learning", rule, "cout_total_dh_j", True)
+           for season in ("ete", "hiver") for rule in ("B0 immédiate", "B1 tarif", "B2 prévision")],
+    "D9": [("humains", _HUMANS, "Agents", f"Humains {p} %", "facture_moyenne_dh_j", True) for p in (0, 30, 60)],
+}  # fmt: skip
+
+
 def verdicts(c: Campaign) -> list[dict]:
     """Une ligne par objectif : verdict (règle écrite dans le code) et preuve chiffrée."""
 
-    def always(*args, **kwargs) -> bool:
-        won, total = c.wins(*args, **kwargs)
-        return won == total
+    tests = {test: c.compare(*test[:5]) for tests in TESTS.values() for test in tests}
+    results = correct_family({"|".join(map(str, test)): result for test, result in tests.items()})
+
+    def shown(code: str) -> list[bool]:
+        """Les avantages prévus pour cet objectif sont-ils établis, un par un ?"""
+        return [
+            results["|".join(map(str, test))].verdict(low_is_better=test[5]) == WIN for test in TESTS[code]
+        ]
 
     rows = []
 
@@ -77,16 +107,14 @@ def verdicts(c: Campaign) -> list[dict]:
         rows.append({"code": code, "goal": goal, "verdict": verdict, "proof": proof})
 
     use = "autoconsommation_pct"
-    ok = [always("configurations", s, "C6", "C1", use, low=False) for s in (SUMMER, WINTER)]
-    add("D1", "Le partage augmente l'usage local du soleil", REACHED if all(ok) else PARTIAL,
+    add("D1", "Le partage augmente l'usage local du soleil", REACHED if all(shown("D1")) else PARTIAL,
         f"Soleil utilisé sur place en été : {fr(c.mean('configurations', SUMMER, 'C1', use))} % (C1) "
         f"→ {fr(c.mean('configurations', SUMMER, 'C6', use))} % (C6) ; en hiver : "
         f"{fr(c.mean('configurations', WINTER, 'C1', use))} → {fr(c.mean('configurations', WINTER, 'C6', use))} %. "
         f"Mieux que C1 dans {c.duel('configurations', SUMMER, 'C6', 'C1', use, low=False)}.")  # fmt: skip
 
     peak = "pointe_soir_kw"
-    ok = [always("configurations", s, "C6", "C1", peak) for s in (SUMMER, WINTER)]
-    add("D2", "Batteries et usages décalés aplatissent la pointe du soir", REACHED if all(ok) else PARTIAL,
+    add("D2", "Batteries et usages décalés aplatissent la pointe du soir", REACHED if all(shown("D2")) else PARTIAL,
         f"Pointe du soir en été : {fr(c.mean('configurations', SUMMER, 'C1', peak), 1)} → "
         f"{fr(c.mean('configurations', SUMMER, 'C6', peak), 1)} kW ; en hiver : "
         f"{fr(c.mean('configurations', WINTER, 'C1', peak), 1)} → "
@@ -94,19 +122,17 @@ def verdicts(c: Campaign) -> list[dict]:
 
     rebound, over = "effet_rebond_22h", "surcharge_h"
     clean = c.series("effet_rebond", rebound, "C6", over).max() == 0
-    add("D3", "La coordination supprime les surcharges du transformateur", REACHED if clean else PARTIAL,
+    add("D3", "La coordination supprime les surcharges du transformateur", REACHED if clean and all(shown("D3")) else PARTIAL,
         f"Soirée d'été avec beaucoup de voitures électriques, surcharge : {fr(c.mean('effet_rebond', rebound, 'C4', over), 2)} h par jour avec un partage naïf (C4), "
         f"{fr(c.mean('effet_rebond', rebound, 'C6', over), 2)} h avec la coordination (C6).")  # fmt: skip
 
     poor, off, on = "quartier_inegal", "Sans solidarité", "Les trois (C6)"
     demo, gini, effort = "histoire_soutenance", "gini_effort", "effort_modeste_pct"
-    everywhere = all(always("solidarite", q, on, off, gini) for q in (poor, demo))
     somewhere = any(
         c.mean("solidarite", q, on, gini) < c.mean("solidarite", q, off, gini) for q in (poor, demo)
     )
-    unharmed = always("solidarite", poor, on, "Statu quo (C1)", "facture_producteurs_dh_j")
     add("D4", "La solidarité réduit les inégalités sans ruiner les producteurs",
-        REACHED if everywhere and unharmed else PARTIAL if somewhere else MISSED,
+        REACHED if all(shown("D4")) else PARTIAL if somewhere else MISSED,
         f"Quartier inégal : Gini de l'effort {fr(c.mean('solidarite', poor, off, gini), 2)} → "
         f"{fr(c.mean('solidarite', poor, on, gini), 2)} (baisse dans {c.duel('solidarite', poor, on, off, gini)}) ; "
         f"effort des foyers modestes {fr(c.mean('solidarite', poor, off, effort), 1)} → "
@@ -121,14 +147,12 @@ def verdicts(c: Campaign) -> list[dict]:
 
     loss = "pertes_triche_dh_j"
     before, after = (c.mean("triche", "tricheurs", v, loss) for v in ("Sans réputation", "Avec réputation"))
-    add("D6", "La réputation neutralise les tricheurs", REACHED if after < 0.05 * before else PARTIAL,
+    add("D6", "La réputation neutralise les tricheurs", REACHED if after < 0.05 * before and all(shown("D6")) else PARTIAL,
         f"Pertes des voisins honnêtes : {fr(before, 1)} → {fr(after, 1)} DH par jour.")  # fmt: skip
 
     cost, hot, cold = "cout_total_dh_j", "usure_batteries (ete)", "usure_batteries (hiver)"
-    rules, learned = ("B0 immédiate", "B1 tarif", "B2 prévision"), "B3 Q-Learning"
-    best_hot = all(always("batteries", hot, learned, r, cost) for r in rules)
-    best_cold = all(always("batteries", cold, learned, r, cost) for r in rules)
-    add("D7", "La politique de batterie apprise bat les règles simples", REACHED if best_hot and best_cold else PARTIAL,
+    learned = "B3 Q-Learning"
+    add("D7", "La politique de batterie apprise bat les règles simples", REACHED if all(shown("D7")) else PARTIAL,
         f"Été : {fr(c.mean('batteries', hot, learned, cost), 1)} DH par jour contre "
         f"{fr(c.mean('batteries', hot, 'B1 tarif', cost), 1)} pour la meilleure règle (B1), gagnant dans "
         f"{c.duel('batteries', hot, learned, 'B1 tarif', cost)}. Hiver : "
@@ -145,9 +169,7 @@ def verdicts(c: Campaign) -> list[dict]:
     life, bill = "adhesion_humaine", "facture_moyenne_dh_j"
     people = [f"Humains {p} %" for p in (0, 30, 60, 100)]
     means = {v: c.mean("humains", life, v, bill) for v in (*people, "Agents")}
-    strict = all(always("humains", life, "Agents", p, bill) for p in people)
-    usual = all(always("humains", life, "Agents", p, bill) for p in people[:3])
-    add("D9", "Les agents font mieux que des foyers gérés à la main", REACHED if strict or usual else PARTIAL,
+    add("D9", "Les agents font mieux que des foyers gérés à la main", REACHED if all(shown("D9")) else PARTIAL,
         f"Facture moyenne : {fr(means['Humains 0 %'], 2)} DH par jour sans conseil, "
         f"{fr(means['Humains 60 %'], 2)} si 60 % des conseils sont suivis, {fr(means['Agents'], 2)} avec les agents "
         f"(humains suivant tout : {fr(means['Humains 100 %'], 2)}).")  # fmt: skip

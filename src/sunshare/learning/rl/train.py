@@ -13,14 +13,15 @@ import numpy as np
 import pandas as pd
 
 from sunshare.agents.base import Action
-from sunshare.core.config import MODELS_DIR, RESULTS_DIR, load_settings
+from sunshare.core.config import MODELS_DIR, QUICK, RESULTS_DIR, load_settings
 from sunshare.learning.rl.dynamic_programming import policy_iteration, value_iteration
 from sunshare.learning.rl.mdp import ACTIONS, BatteryMDP, Economics
 from sunshare.learning.rl.policy import FILES
 from sunshare.learning.rl.q_learning import evaluate_policy, federated_q_learning, train_q_learning
 from sunshare.learning.rl.traces import Traces, collect
 
-TRAIN_SEEDS, TEST_SEEDS = range(101, 107), range(201, 204)  # journées d'apprentissage et de test séparées
+# Journées d'apprentissage et de test séparées. Passage rapide : un tiers des journées, pour vérifier la chaîne.
+TRAIN_SEEDS, TEST_SEEDS = range(101, 103 if QUICK else 107), range(201, 204)
 
 
 def simple_rule(shape: tuple) -> np.ndarray:

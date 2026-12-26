@@ -4,7 +4,7 @@
 
 Sorties (experiments/results/campaign/) :
 - runs.csv     : une ligne par simulation, tous les indicateurs ;
-- summary.csv  : moyenne et écart-type par variante ;
+- summary.csv  : moyenne, écart-type et intervalle de confiance à 95 % (_bas, _haut) par variante ;
 - courbes.json : journée moyenne du transformateur (« le canard ») ;
 - chaine.json  : la chaîne des problèmes P1 à P10, avant et après chaque solution (lue par l'interface).
 Aucun chiffre des rapports n'est saisi à la main : tout vient de ces fichiers.
@@ -20,8 +20,9 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from sunshare.core.config import CONFIG_DIR, RESULTS_DIR, deep_merge
-from sunshare.experiments.runner_ray import Job, run_parallel
+from sunshare.core.config import CONFIG_DIR, QUICK, RESULTS_DIR, deep_merge
+from sunshare.experiments.runner_ray import Job, run_resumable
+from sunshare.experiments.statistics import mean_interval
 
 FOLDER = RESULTS_DIR / "campaign"
 KEYS = ["experience", "scenario", "variante"]
@@ -37,6 +38,9 @@ def read_plan(quick: bool = False) -> list[Job]:
             for season in spec.get("seasons", [None]):
                 for variant, settings in spec["variants"].items():
                     overrides = {k: v for k, v in settings.items() if k != "configuration"}
+                    if "days" in spec:
+                        days = min(spec["days"], 2) if quick else spec["days"]
+                        overrides = deep_merge(overrides, {"simulation": {"days": days}})
                     label = scenario
                     if season:
                         overrides = deep_merge(overrides, {"weather": {"season": season}})
@@ -46,8 +50,16 @@ def read_plan(quick: bool = False) -> list[Job]:
                         job = Job(name, scenario, variant, seed, settings["configuration"], overrides)
                         job.label = label
                         jobs.append(job)
-    # Les simulations d'un mois d'abord : Ray répartit mieux le travail quand les petites finissent.
+    # Les simulations de plusieurs jours d'abord : Ray répartit mieux le travail quand les petites finissent.
     return sorted(jobs, key=lambda job: job.experiment != "batteries")
+
+
+def run_once_each(jobs: list[Job]) -> list[dict]:
+    """Les expériences partagent des journées (C6 en été, par exemple) : simulées une fois, nommées plusieurs."""
+    labels = (
+        {"experience": j.experiment, "scenario": j.label or j.scenario, "variante": j.variant} for j in jobs
+    )
+    return [row | label for row, label in zip(run_resumable(jobs), labels, strict=True)]
 
 
 def aggregate(rows: list[dict]) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
@@ -61,6 +73,13 @@ def aggregate(rows: list[dict]) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     numeric = [c for c in frame.columns if c not in (*KEYS, "graine")]
     grouped = frame.groupby(KEYS, sort=False)[numeric]
     summary = grouped.mean().join(grouped.std(ddof=1).add_suffix("_std"))
+    bounds = {name: mean_interval(group.to_numpy(float)) for name, group in grouped}
+    for k, suffix in enumerate(("_bas", "_haut")):
+        table = pd.DataFrame.from_dict(
+            {name: b[k] for name, b in bounds.items()}, orient="index", columns=numeric
+        )
+        table.index = pd.MultiIndex.from_tuples(table.index, names=KEYS)
+        summary = summary.join(table.add_suffix(suffix))
     summary.insert(0, "graines", frame.groupby(KEYS, sort=False).size())
     return frame, summary.reset_index(), curves
 
@@ -105,12 +124,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Campagne d'expériences SunShare")
     parser.add_argument("--quick", action="store_true", help="2 graines seulement (vérification)")
     args = parser.parse_args()
-    jobs = read_plan(args.quick)
+    jobs = read_plan(args.quick or QUICK)
     start = time.perf_counter()
     print(f"{len(jobs)} simulations avec Ray...", flush=True)
-    rows = run_parallel(jobs)
-    for row, job in zip(rows, jobs, strict=True):
-        row["scenario"] = job.label
+    rows = run_once_each(jobs)
     frame, summary, curves = aggregate(rows)
     FOLDER.mkdir(parents=True, exist_ok=True)
     frame.round(4).to_csv(FOLDER / "runs.csv", index=False)

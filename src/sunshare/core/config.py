@@ -11,6 +11,7 @@ Ordre de fusion (le dernier l'emporte) :
 from __future__ import annotations
 
 import copy
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
@@ -22,7 +23,10 @@ ROOT = Path(__file__).resolve().parents[3]
 CONFIG_DIR = ROOT / "configs"
 DATA_DIR = ROOT / "data"
 MODELS_DIR = ROOT / "models"
-RESULTS_DIR = ROOT / "experiments" / "results"
+# Passage rapide (`make experiments --rapide`) : peu de tirages, dans un dossier à part. Il vérifie que toute
+# la chaîne fonctionne, sans jamais toucher aux résultats publiés.
+QUICK = os.environ.get("SUNSHARE_RAPIDE") == "1"
+RESULTS_DIR = ROOT / "experiments" / ("rapide" if QUICK else "results")
 
 
 # Valeurs permises. Une faute de frappe (« coordonnee ») arrête la simulation au chargement, au lieu de

@@ -1,0 +1,38 @@
+# Robustesse aux hypothèses (experiments/sensitivity.py, ADR-019) : que devient la conclusion si nos valeurs
+# [HYP] sont fausses ? On tire des « mondes » où elles varient toutes ensemble dans une plage plausible.
+mondes: 200                  # hypercube latin : chaque plage est parcourue régulièrement
+first_seed: 301              # un tirage de météo par monde, jamais utilisé ailleurs
+scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
+reference: C6
+concurrents: [C1, C2I, C3R]
+indicateurs: [cout_total_dh_j, effort_modeste_pct, pointe_jour_kw]
+# mode : valeur (remplace), facteur (multiplie le réglage), ajout (s'ajoute). `*` = chaque catégorie de foyer.
+hypotheses:
+  erreur_meteo:      {nom: Erreur du bulletin météo, chemins: [forecasting.pv_error], mode: valeur, plage: [0.05, 0.25], raison: "d'un ciel stable à un ciel changeant ; 0,12 par défaut"}
+  nuages:            {nom: Variabilité des nuages, chemins: [weather.cloud_noise], mode: valeur, plage: [0.05, 0.30], raison: "du tiers au double de la valeur par défaut"}
+  temperature:       {nom: Température, chemins: [weather.temp_offset_c], mode: valeur, plage: [-1.0, 3.0], raison: "l'année type est passée ; le climat se réchauffe"}
+  inclinaison:       {nom: Inclinaison des panneaux, chemins: [solar.tilt_deg], mode: valeur, plage: [15, 45], raison: "du toit presque plat au toit très penché"}
+  horaires:          {nom: Décalage des horaires, chemins: [loads.activity_shift_minutes], mode: valeur, plage: [15, 90], entier: true, raison: "de foyers très semblables à très différents"}
+  habitudes:         {nom: Dispersion des habitudes, chemins: [appliances.habit_jitter_minutes], mode: valeur, plage: [15, 120], entier: true, raison: "du quart d'heure à deux heures"}
+  lessives:          {nom: Fréquence des lessives, chemins: [appliances.washer_probability], mode: valeur, plage: [0.3, 0.9], raison: "de deux à six par semaine"}
+  consommation:      {nom: Consommation des foyers, chemins: [households.*.base_kwh_day], mode: facteur, plage: [0.7, 1.3], raison: "niveau estimé, sans courbe marocaine publique"}
+  climatisation:     {nom: Puissance de climatisation, chemins: [households.*.ac_kw], mode: facteur, plage: [0.5, 1.5], raison: "équipement mal connu"}
+  seuil_clim:        {nom: Température de mise en route, chemins: [loads.ac_threshold_c, loads.ac_full_c], mode: ajout, plage: [-2, 2], raison: "le confort varie d'un foyer à l'autre"}
+  toits_solaires:    {nom: Part de toits solaires, chemins: [households.*.pv_probability], mode: facteur, plage: [0.5, 1.5], max: 1.0, raison: "de deux fois moins à une fois et demie plus"}
+  batteries:         {nom: Part de foyers avec batterie, chemins: [households.*.battery_probability], mode: facteur, plage: [0.5, 1.5], max: 1.0, raison: "même incertitude que les toits"}
+  voitures:          {nom: Part de voitures électriques, chemins: [households.*.ev_probability], mode: facteur, plage: [0.0, 1.5], max: 1.0, raison: "encore rares au Maroc : zéro est plausible"}
+  trajets:           {nom: Énergie d'une recharge, chemins: [appliances.voiture.steps, appliances.voiture_jour.steps], mode: valeur, plage: [6, 14], entier: true, raison: "de 30 à 70 km par jour environ"}
+  chauffe_eau:       {nom: Part de chauffe-eau électriques, chemins: [households.*.heater_probability], mode: facteur, plage: [0.3, 1.2], max: 1.0, raison: "beaucoup de foyers utilisent le gaz"}
+  prix_batterie:     {nom: Prix des batteries, chemins: [battery.pack_cost_usd_per_kwh], mode: facteur, plage: [0.5, 1.5], raison: "prix sourcé, mais américain et en baisse rapide"}
+  duree_batterie:    {nom: Durée de vie des batteries, chemins: [battery.cycle_life], mode: valeur, plage: [4000, 8000], entier: true, raison: "plage courante des fiches techniques LFP"}
+  batterie_commune:  {nom: Taille de la batterie commune, chemins: [community_battery.capacity_kwh, community_battery.power_kw], mode: facteur, plage: [0.5, 1.5], raison: "de 30 à 90 kWh"}
+  reserve:           {nom: Réserve pour blackout, chemins: [community_battery.island_reserve_soc], mode: valeur, plage: [0.10, 0.50], raison: "de presque rien à la moitié"}
+  transformateur:    {nom: Capacité du transformateur, chemins: [transformer.capacity_kw], mode: valeur, plage: [50, 100], raison: "calibres courants : 50, 63 et 100 kVA"}
+  heures_creuses:    {nom: Tarif des heures creuses, chemins: [tariff.off_peak_ratio], mode: valeur, plage: [0.60, 0.95], raison: "d'un signal fort à presque aucun signal"}
+  heures_pointe:     {nom: Tarif des heures de pointe, chemins: [tariff.peak_ratio], mode: valeur, plage: [1.05, 1.60], raison: "le tarif domestique marocain n'est pas horaire par défaut"}
+  rachat:            {nom: Prix de rachat du surplus, chemins: [tariff.buyback_peak, tariff.buyback_off_peak], mode: facteur, plage: [0.5, 2.0], raison: "tarif basse tension non publié"}
+  remise:            {nom: Remise demandée par l'acheteur, chemins: [market.bid_discount], mode: valeur, plage: [0.0, 0.10], raison: "comportement inconnu"}
+  marge:             {nom: Marge du vendeur, chemins: [market.seller_margin], mode: valeur, plage: [0.0, 0.30], raison: "comportement inconnu"}
+  prix_social:       {nom: Prix social, chemins: [solidarity.social_price_dh_per_kwh], mode: valeur, plage: [0.20, 0.50], raison: "entre le rachat et la moitié du tarif"}
+  part_sociale:      {nom: Part vendue au prix social, chemins: [solidarity.social_quota], mode: valeur, plage: [0.05, 0.30], raison: "choix politique"}
+  dons:              {nom: Part donnée, chemins: [solidarity.donation_share], mode: valeur, plage: [0.0, 0.20], raison: "de personne à un cinquième du surplus"}

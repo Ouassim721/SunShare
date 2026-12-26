@@ -11,6 +11,7 @@ data/raw/
 # Les petits fichiers dérivés de data/processed sont versionnés (ADR-003) : la démo doit tourner hors ligne.
 # Sorties lourdes
 experiments/results/**/raw/
+experiments/rapide/
 ray_results/
 frontend/dist/
 logs/

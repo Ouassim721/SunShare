@@ -1,6 +1,6 @@
 # Vérifications : ce que le rapport expliqué affirmait sans l'avoir mesuré (experiments/verifications.py).
 seeds: 10                    # tirages des journées simples
-workers: 6                   # processus en parallèle : la machine reste utilisable
+workers: 4                   # processus en parallèle : la machine reste utilisable
 pannes:                      # un agent de service devient muet et sourd à partir d'une heure donnée
   scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse, effet_rebond_22h, blackout_soir]
   variants:

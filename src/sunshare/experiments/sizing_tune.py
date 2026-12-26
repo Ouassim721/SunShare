@@ -16,7 +16,7 @@ import time
 import numpy as np
 import yaml
 
-from sunshare.core.config import CONFIG_DIR, RESULTS_DIR, load_settings
+from sunshare.core.config import CONFIG_DIR, QUICK, RESULTS_DIR, load_settings
 from sunshare.core.engine import NeighborhoodEngine, simulate
 from sunshare.metrics.summary import summarize
 
@@ -75,6 +75,8 @@ def main() -> None:
     from sunshare.experiments.runner_ray import WORKERS
 
     plan = yaml.safe_load((CONFIG_DIR / "experiments" / "dimensionnement.yaml").read_text(encoding="utf-8"))
+    if QUICK:
+        plan |= {"seeds": 1, "community_battery_kwh": [30, 60], "pv_rate": [1.0]}
     start_ray(WORKERS)
 
     def trial(config: dict) -> None:

@@ -1,0 +1,46 @@
+# Comparaisons appariées publiées (experiments/comparisons.py, ADR-019).
+confiance: 0.95              # intervalle de confiance de la moyenne des écarts
+seuil: 0.05                  # valeur p maximale, après correction de Holm
+reechantillonnages: 10000    # tirages du bootstrap
+indicateurs:                 # sens : bas = le plus petit est le meilleur
+  vital_servi_pct:      {nom: Besoins vitaux servis, unite: "%", sens: haut}
+  cout_total_dh_j:      {nom: Coût total du quartier, unite: DH/j, sens: bas}
+  facture_moyenne_dh_j: {nom: Facture moyenne d'un foyer, unite: DH/j, sens: bas}
+  effort_modeste_pct:   {nom: Part du revenu des foyers modestes, unite: "%", sens: bas}
+  donnees_brutes_ko:    {nom: Données brutes sorties des maisons, unite: Ko/j, sens: bas}
+  energie_perdue_kwh:   {nom: Énergie solaire perdue, unite: kWh/j, sens: bas}
+  pointe_jour_kw:       {nom: Pointe sur 24 h, unite: kW, sens: bas}
+  surcharge_h:          {nom: Surcharge du transformateur, unite: h/j, sens: bas}
+  co2_kg_j:             {nom: CO₂ du quartier, unite: kg/j, sens: bas}
+  messages_par_pas:     {nom: Messages par quart d'heure, unite: "", sens: bas}
+# Une famille = tout ce qui est présenté ensemble : la correction de Holm porte sur la famille entière.
+# Paires : [variante jugée, variante de comparaison].
+familles:
+  concurrents:
+    experience: concurrents
+    paires: [[C6, C1], [C6, C2], [C6, C2I], [C6, C3R]]
+    indicateurs: [cout_total_dh_j, facture_moyenne_dh_j, effort_modeste_pct, donnees_brutes_ko, energie_perdue_kwh, pointe_jour_kw, surcharge_h, co2_kg_j, messages_par_pas]
+  pannes:
+    experience: concurrents
+    paires: [["C6, carnet en panne", "C3R, serveur en panne"], ["C6, carnet en panne", C2I]]
+    indicateurs: [cout_total_dh_j, effort_modeste_pct, energie_perdue_kwh]
+  equipement_egal:
+    experience: concurrents
+    paires: [[C6 sans batterie commune, C2I], [C6, C6 sans batterie commune]]
+    indicateurs: [cout_total_dh_j, effort_modeste_pct]
+  prix_de_la_decentralisation:
+    experience: concurrents
+    paires: [[C6, C3], [C3R, C3]]
+    indicateurs: [cout_total_dh_j]
+  blackout:
+    experience: concurrents_blackout
+    paires: [[C6, C1], [C6, C2I], [C6, C3R], [C6, "C3R, serveur en panne"]]
+    indicateurs: [vital_servi_pct]
+  messages_perdus:
+    experience: concurrents_messages
+    paires: [["C6, 5 % perdus", "C3R, 5 % perdus"], ["C6, 20 % perdus", "C3R, 20 % perdus"]]
+    indicateurs: [cout_total_dh_j]
+  bulletin_variable:
+    experience: concurrents_bulletin
+    paires: [[C6, C2I], [C6, C3R]]
+    indicateurs: [cout_total_dh_j]

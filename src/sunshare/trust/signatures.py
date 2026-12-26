@@ -11,7 +11,6 @@ L'agent ne reçoit que son `Signer` (sa propre clé) ; le bus garde le `KeyRing`
 
 from __future__ import annotations
 
-import hashlib
 import hmac
 
 from sunshare.communication.acl import ACLMessage
@@ -19,7 +18,7 @@ from sunshare.communication.acl import ACLMessage
 
 def _hmac_of(key: bytes, message: ACLMessage) -> str:
     """Signature tronquée à 16 caractères, suffisant pour la démo."""
-    return hmac.new(key, message.signed_text().encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+    return hmac.digest(key, message.signed_text().encode("utf-8"), "sha256").hex()[:16]
 
 
 class Signer:
@@ -40,7 +39,7 @@ class KeyRing:
 
     def key_of(self, agent_id: str) -> bytes:
         """Clé propre à l'agent, dérivée d'un secret maître (évite de stocker une table)."""
-        return hmac.new(self._master, agent_id.encode("utf-8"), hashlib.sha256).digest()
+        return hmac.digest(self._master, agent_id.encode("utf-8"), "sha256")
 
     def signer(self, agent_id: str) -> Signer:
         """Remet à un agent de quoi signer en son nom, et seulement en son nom."""

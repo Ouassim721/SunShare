@@ -1,6 +1,6 @@
 # Campagne principale (§9.2). Chaque expérience compare des variantes sur les MÊMES graines :
 # même météo, mêmes habitudes, seule la variante change. `proves` : objectifs et problèmes concernés.
-seeds: 10
+seeds: 30
 benchmark_repeats: 10  # séquentiel contre Ray : médiane de 10 mesures appariées (runner_ray.py)
 experiments:
   configurations:
@@ -86,7 +86,7 @@ experiments:
       20 % perdus: {configuration: C6, network: {loss_probability: 0.20}}
   batteries:
     proves: [D7, P7]
-    seeds: 5
+    days: 10                 # 30 tirages de 10 jours valent mieux que 5 tirages d'un mois : 30 météos indépendantes
     scenarios: [usure_batteries]
     seasons: [ete, hiver]
     variants:

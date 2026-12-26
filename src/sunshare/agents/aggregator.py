@@ -73,7 +73,8 @@ class AggregatorAgent(SunAgent):
         if not (self.alive and self.replans):
             return
         every = max(1, round(self.model.settings.aggregator.replan_every_h / ctx.dt_h))
-        if (ctx.step - self.day_start) % every == 0:
+        waiting = any(not t.finished for h in self.model.buildings for t in h.tasks)
+        if waiting and (ctx.step - self.day_start) % every == 0:  # sans appareil à placer, `correct` suffit
             self._optimize(ctx.step)
 
     def correct(self, ctx: StepContext) -> None:

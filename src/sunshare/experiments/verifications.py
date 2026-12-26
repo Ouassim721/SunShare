@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from sunshare.core.config import CONFIG_DIR, RESULTS_DIR, load_settings
+from sunshare.core.config import CONFIG_DIR, QUICK, RESULTS_DIR, load_settings
 from sunshare.core.engine import NeighborhoodEngine, simulate
 from sunshare.learning.rl.mdp import BatteryMDP, Economics
 from sunshare.learning.rl.policy import LearnedPolicy
@@ -50,7 +50,13 @@ class Trial:
 
 
 def read_plan() -> dict[str, Any]:
-    return yaml.safe_load((CONFIG_DIR / "experiments" / "verifications.yaml").read_text(encoding="utf-8"))
+    plan = yaml.safe_load((CONFIG_DIR / "experiments" / "verifications.yaml").read_text(encoding="utf-8"))
+    if QUICK:  # moins de tirages, mêmes parties
+        plan["seeds"] = 2
+        plan["hiver"] |= {"seeds": 2, "seasons": ["hiver"], "extra_seeds": [107, 108]}
+        plan["prix_batterie"] |= {"seeds": 2, "multipliers": [1.0], "community_battery_kwh": [60]}
+        plan["echelle"] |= {"repeats": 1, "neighborhoods": ["petit"]}
+    return plan
 
 
 def silence(model: NeighborhoodEngine, agent_id: str) -> None:
