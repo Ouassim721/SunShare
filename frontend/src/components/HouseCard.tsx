@@ -24,7 +24,6 @@ export function HouseCard({ card, description, live, step, onClose }: Props) {
     card.income && `Revenus ${INCOME[card.income].toLowerCase()}`,
     card.pv_kwp > 0 && `${fr(card.pv_kwp)} kWc`,
     card.battery_kwh > 0 && `batterie ${fr(card.battery_kwh, 0)} kWh`,
-    card.priority && "foyer prioritaire",
   ].filter(Boolean);
   return (
     <aside className="house-card" aria-label={`Fiche : ${card.label}`}>

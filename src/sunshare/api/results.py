@@ -135,6 +135,7 @@ BILAN = [
     ("energie_perdue_kwh", "Énergie solaire perdue", "kWh/j", 1),
     ("autoconsommation_pct", "Soleil utilisé dans le quartier", "%", 0),
     ("pointe_soir_kw", "Pointe du soir au transformateur", "kW", 1),
+    ("pointe_jour_kw", "Pointe sur 24 h au transformateur", "kW", 1),
     ("surcharge_h", "Surcharge du transformateur", "h/j", 2),
     ("facture_moyenne_dh_j", "Facture moyenne d'un foyer", "DH/j", 2),
     ("effort_modeste_pct", "Part du revenu des foyers modestes", "%", 2),

@@ -23,6 +23,14 @@ experiments:
       C5 sans CFP: {configuration: C5, flexibility: {strategy: tarif}}
       C5: {configuration: C5}
       C6: {configuration: C6}
+  # La pointe s'était déplacée à 22 h : le transformateur choisit parmi les heures de même prix (A14, ADR-022).
+  lissage:
+    proves: [D2, P2, P3]
+    scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
+    variants:
+      C5: {configuration: C5}
+      C6 sans lissage: {configuration: C6, flexibility: {smoothing_dh_per_kwh: null}}
+      C6: {configuration: C6}
   solidarite:
     proves: [D4, P4]
     scenarios: [quartier_inegal, histoire_soutenance]
@@ -32,6 +40,7 @@ experiments:
       Prix social: {configuration: C6, solidarity: {mechanism: prix_social}}
       Don: {configuration: C6, solidarity: {mechanism: don}}
       Batterie commune: {configuration: C6, solidarity: {mechanism: batterie}}
+      Liste fixe (version 1): {configuration: C6, solidarity: {effort_threshold_pct: null, social_quota: 0.15, donation_share: 0.10}}
       Les trois (C6): {configuration: C6}
   previsions:
     proves: [D5, P5]

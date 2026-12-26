@@ -109,7 +109,7 @@ export function MapLegend() {
       <span className="sep" />
       <span><b style={{ background: "#fdf1c9" }} />produit plus qu'elle ne consomme</span>
       <span><b style={{ background: "#ececea" }} />achète</span>
-      <span><b style={{ background: "#fff", borderColor: COLOR.solidarity }} />foyer prioritaire</span>
+      <span><b style={{ background: "#fff", borderColor: COLOR.solidarity }} />foyer modeste</span>
       <span><svg width="11" height="11" aria-hidden><path d="M5.5 1v9M1 5.5h9" stroke={COLOR.ink} strokeWidth="2.6" strokeLinecap="round" /></svg>besoin vital</span>
     </div>
   );

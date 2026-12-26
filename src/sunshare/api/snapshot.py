@@ -55,7 +55,7 @@ def describe(model: NeighborhoodEngine, reference: NeighborhoodEngine) -> dict:
                 "column": s.column,
                 "row": s.row,
                 "income": s.income,
-                "priority": s.priority,
+                "priority": s.income == "modeste",  # servi en premier par la batterie commune
                 "vital": s.kind in ("sante", "pompe") or s.medical,
                 "pv_kwp": round(s.pv_kwp, 1),
                 "battery_kwh": round(s.battery_kwh, 1) if model.energy_agents[s.id].battery else 0,
@@ -281,7 +281,7 @@ def house_card(model: NeighborhoodEngine, agent_id: str) -> dict | None:
         "label": house.label,
         "agent": type(house).__name__,
         "income": spec.income,
-        "priority": spec.priority,
+        "priority": spec.income == "modeste",
         "pv_kwp": round(spec.pv_kwp, 1),
         "battery_kwh": round(house.battery.capacity_kwh, 1) if house.battery else 0,
         "pv": _round(rec.flows["pv"][done, i] / dt, 2),

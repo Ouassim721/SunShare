@@ -156,6 +156,7 @@ class FlexibilityCfg(Section):
     strategy: FlexibilityStrategy
     inconvenience_dh_per_kwh: float
     delay_cost_dh_per_kwh_h: float
+    smoothing_dh_per_kwh: float | None  # None : pas de lissage
 
 
 class StorageCfg(Section):
@@ -167,6 +168,8 @@ class SolidarityCfg(Section):
     mechanism: SolidarityMechanism
     social_price_dh_per_kwh: float
     social_quota: float
+    effort_threshold_pct: float | None  # None : foyers aidés selon une liste fixe
+    battery_share_others: float
     donation_share: float
 
 
@@ -227,6 +230,9 @@ class RLCfg(Section):
     epsilon_min: float
     training_episodes: int
     soc_levels: int
+    alpha_min: float
+    alpha_half_visits: float
+    outlook_edges: list[float]
     outage_probability: float
     outage_penalty: float
 

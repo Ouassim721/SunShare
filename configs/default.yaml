@@ -88,6 +88,7 @@ flexibility:
   strategy: habitude              # habitude | tarif (signal de prix naïf) | isole (C2I) | coordonne | centralise (C3, C3R)
   inconvenience_dh_per_kwh: 0.05  # [HYP] dédommagement demandé pour décaler un appareil
   delay_cost_dh_per_kwh_h: 0.01   # [HYP] + ce montant par heure que dure la plage surchargée
+  smoothing_dh_per_kwh: null      # lissage (C6) : écart de prix qu'un foyer juge négligeable ; null : pas de lissage
 
 storage:
   policy: aucune                  # aucune | B0 | B1 | B2 | B3 | B3-PD | centralise (C3, C3R)
@@ -96,8 +97,10 @@ storage:
 solidarity:
   mechanism: aucun                # aucun | prix_social | don | batterie | complet
   social_price_dh_per_kwh: 0.30   # [HYP]
-  social_quota: 0.15              # [HYP] part du surplus vendue au prix social
-  donation_share: 0.10            # [HYP] part du surplus donnée par une maison volontaire
+  social_quota: 0.30              # [HYP] part du surplus vendue au prix social
+  donation_share: 0.50            # [HYP] part du surplus donnée par une maison volontaire
+  effort_threshold_pct: 1.5       # [HYP] un foyer dont l'électricité dépasse cette part du revenu est aidé, les autres contribuent ; null : liste fixe (version 1)
+  battery_share_others: 0.50      # [HYP] part du besoin que la batterie commune couvre pour un foyer aidé non modeste
 
 trust:
   enabled: false
@@ -143,12 +146,15 @@ network:
   latency_ms: 0.0
 
 rl:
-  alpha: 0.1                      # comme le TP
-  gamma: 0.9                      # comme le TP (par pas de décision d'UNE HEURE)
+  alpha: 0.1                      # comme le TP, au début
+  alpha_min: 0.001                # le pas d'apprentissage diminue à chaque visite d'une case...
+  alpha_half_visits: 300          # ... et vaut la moitié du départ après 300 visites
+  gamma: 0.99                     # par décision d'UNE HEURE ; 0,9 (TP) rend l'agent myope (ADR-020)
   epsilon_start: 1.0
   epsilon_min: 0.05
-  training_episodes: 40000        # épisodes de 48 h
+  training_episodes: 240000       # épisodes de 24 h
   soc_levels: 10
+  outlook_edges: []               # soleil annoncé pour 24 h (kWh/kWc) ajouté à l'état ; essayé, sans gain (ADR-020)
   outage_probability: 0.001       # [HYP] risque de coupure par heure (~9 par an)
   outage_penalty: 20.0            # [HYP] DH par kWh essentiel non couvert
 

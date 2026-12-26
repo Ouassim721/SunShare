@@ -34,5 +34,7 @@ hypotheses:
   remise:            {nom: Remise demandée par l'acheteur, chemins: [market.bid_discount], mode: valeur, plage: [0.0, 0.10], raison: "comportement inconnu"}
   marge:             {nom: Marge du vendeur, chemins: [market.seller_margin], mode: valeur, plage: [0.0, 0.30], raison: "comportement inconnu"}
   prix_social:       {nom: Prix social, chemins: [solidarity.social_price_dh_per_kwh], mode: valeur, plage: [0.20, 0.50], raison: "entre le rachat et la moitié du tarif"}
-  part_sociale:      {nom: Part vendue au prix social, chemins: [solidarity.social_quota], mode: valeur, plage: [0.05, 0.30], raison: "choix politique"}
-  dons:              {nom: Part donnée, chemins: [solidarity.donation_share], mode: valeur, plage: [0.0, 0.20], raison: "de personne à un cinquième du surplus"}
+  part_sociale:      {nom: Part vendue au prix social, chemins: [solidarity.social_quota], mode: valeur, plage: [0.10, 0.50], raison: "choix politique"}
+  dons:              {nom: Part donnée, chemins: [solidarity.donation_share], mode: valeur, plage: [0.0, 0.70], raison: "de rien aux deux tiers du surplus d'un volontaire"}
+  seuil_effort:      {nom: Seuil d'effort qui donne droit à l'aide, chemins: [solidarity.effort_threshold_pct], mode: valeur, plage: [1.0, 2.5], raison: "choix politique"}
+  part_batterie:     {nom: Batterie commune ouverte aux non modestes, chemins: [solidarity.battery_share_others], mode: valeur, plage: [0.0, 1.0], raison: "de fermée à ouverte sans limite"}

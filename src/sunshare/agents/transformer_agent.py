@@ -14,7 +14,7 @@ import numpy as np
 
 from sunshare.agents.base import StepContext, SunAgent
 from sunshare.communication.acl import BROADCAST, ACLMessage, Ontology, Performative
-from sunshare.coordination.charging_slots import allocate_slot
+from sunshare.coordination.charging_slots import allocate_slot, smooth_slot
 from sunshare.core.config import TransformerCfg
 
 
@@ -99,6 +99,8 @@ class TransformerAgent(SunAgent):
     def on_flexibilite_request(self, message: ACLMessage) -> list[ACLMessage]:
         """Attribue un créneau au pas le moins chargé (remplissage de vallée), ou refuse."""
         data = message.content
+        if "slots" in data:
+            return [self._smooth(message)]
         previous = self.plans.pop(data["task"], None)
         limit = self.cfg.alert_ratio * self.cfg.capacity_kw
         plan = allocate_slot(
@@ -111,3 +113,17 @@ class TransformerAgent(SunAgent):
             return [message.reply(Performative.REFUSE, {"task": data["task"]})]
         self.plans[data["task"]] = (data["power_kw"], plan)
         return [message.reply(Performative.AGREE, {"task": data["task"], "plan": plan})]
+
+    def _smooth(self, message: ACLMessage) -> ACLMessage:
+        """Lissage : le foyer propose des heures qui se valent, on lui donne la moins chargée.
+
+        L'appel à flexibilité ne part qu'au-dessus du seuil d'alerte : un pic à 46 kW sur 63 passait inaperçu.
+        """
+        data = message.content
+        self.plans.pop(data["task"], None)
+        chosen = smooth_slot(self.forecast(), data["steps"], data["slots"], data["interruptible"])
+        if chosen is None:
+            return message.reply(Performative.REFUSE, {"task": data["task"]})
+        plan = sorted(data["kept"] + chosen)
+        self.plans[data["task"]] = (data["power_kw"], plan)
+        return message.reply(Performative.AGREE, {"task": data["task"], "plan": plan, "smoothing": True})

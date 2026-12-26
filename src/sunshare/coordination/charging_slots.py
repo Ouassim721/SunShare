@@ -10,6 +10,16 @@ from __future__ import annotations
 import numpy as np
 
 
+def smooth_slot(
+    forecast_kw: np.ndarray, steps: int, slots: list[int], interruptible: bool
+) -> list[int] | None:
+    """Choisit les pas les moins chargés parmi `slots`, des pas équivalents pour le foyer (lissage)."""
+    reachable = np.full(len(forecast_kw), np.inf)
+    reachable[slots] = forecast_kw[slots]
+    plan = allocate_slot(reachable, 0.0, steps, slots[0], slots[-1] + 1, interruptible, np.inf)
+    return plan if plan and np.isfinite(reachable[plan]).all() else None
+
+
 def allocate_slot(
     forecast_kw: np.ndarray,
     power_kw: float,

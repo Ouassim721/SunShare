@@ -162,17 +162,17 @@ def mixed(by_season: dict[str, Traces]) -> Traces:
     ])  # fmt: skip
 
 
-def learn(job: tuple[Traces, float, float, bool]) -> Table:
-    """Même recette que learning/rl/train.py ; paramètres : usure, prime de réserve, fédéré ou non."""
+def learn(job: tuple[Traces, float, float, bool, dict[str, Any]]) -> Table:
+    """Même recette que learning/rl/train.py ; paramètres : usure, prime de réserve, fédéré ou non, réglages."""
     from sunshare.learning.rl.dynamic_programming import value_iteration
     from sunshare.learning.rl.q_learning import federated_q_learning, train_q_learning
     from sunshare.learning.rl.train import only_house
 
-    traces, wear, outage, federated = job
+    traces, wear, outage, federated, changes = job
     settings = load_settings("C6", "usure_batteries")
-    cfg = settings.rl
+    cfg = settings.rl.model_copy(update=changes)
     eco = replace(Economics.from_settings(settings), wear_cost=wear, outage_cost=outage)
-    mdp = BatteryMDP(traces, eco, cfg.soc_levels)
+    mdp = BatteryMDP(traces, eco, cfg.soc_levels, cfg.outlook_edges)
     planned = value_iteration(mdp, cfg.gamma).policy.reshape(mdp.shape)
     if federated:
         private = [only_house(traces, h) for h in np.unique(traces.house)]
@@ -184,7 +184,10 @@ def learn(job: tuple[Traces, float, float, bool]) -> Table:
 
 
 def winter(plan: dict[str, Any]) -> dict[str, Any]:
-    """Deux pistes, séparées : la prime de réserve, et la table unique pour les quatre saisons.
+    """Une cause à la fois : on retire ou on ajoute un seul choix à la table du dépôt (ADR-020).
+
+    Pistes : la prime de réserve, une table par saison, le soleil annoncé dans l'état, gamma, et la valeur
+    d'un kWh vendu (tarif du réseau évité au quartier, ou prix local encaissé par la maison).
 
     Une table « de saison » voit quatre fois moins de journées que la table commune. Pour ne pas confondre
     la saison et la quantité de données, une seconde version reçoit autant de journées que la commune.
@@ -194,17 +197,24 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
     with ProcessPoolExecutor(plan["workers"]) as pool:
         by_season = traces_by_season(pool)
         everything = mixed(by_season)
-        jobs = {("commune", "avec prime"): (everything, eco.wear_cost, eco.outage_cost, False),
-                ("commune", "sans prime"): (everything, eco.wear_cost, 0.0, False),
-                ("fédérée", "avec prime"): (everything, eco.wear_cost, eco.outage_cost, True)}  # fmt: skip
+        jobs = {("commune", "avec prime"): (everything, eco.wear_cost, eco.outage_cost, False, {}),
+                ("commune", "sans prime"): (everything, eco.wear_cost, 0.0, False, {}),
+                ("fédérée", "avec prime"): (everything, eco.wear_cost, eco.outage_cost, True, {})}  # fmt: skip
+        selfish = replace(everything, sale_value=everything.price)
+        for name, traces, changes in (
+            ("gamma 0,9", everything, {"gamma": cfg["short_gamma"]}),
+            ("vente au prix local", selfish, {}),
+            ("avec soleil annoncé", everything, {"outlook_edges": cfg["outlook_edges"]}),
+        ):
+            jobs["commune", name] = (traces, eco.wear_cost, eco.outage_cost, False, changes)
         first, last = cfg["extra_seeds"]
         for season in cfg["seasons"]:
             more = pool.map(_trace, [(seed, season, {}) for seed in range(first, last + 1)])
             long = concatenate([by_season[season], *more])
-            jobs[season, "longue, avec prime"] = (long, eco.wear_cost, eco.outage_cost, False)
-            jobs[season, "longue, sans prime"] = (long, eco.wear_cost, 0.0, False)
-            jobs[season, "avec prime"] = (by_season[season], eco.wear_cost, eco.outage_cost, False)
-            jobs[season, "sans prime"] = (by_season[season], eco.wear_cost, 0.0, False)
+            jobs[season, "longue, avec prime"] = (long, eco.wear_cost, eco.outage_cost, False, {})
+            jobs[season, "longue, sans prime"] = (long, eco.wear_cost, 0.0, False, {})
+            jobs[season, "avec prime"] = (by_season[season], eco.wear_cost, eco.outage_cost, False, {})
+            jobs[season, "sans prime"] = (by_season[season], eco.wear_cost, 0.0, False, {})
         tables = dict(zip(jobs, pool.map(learn, jobs.values()), strict=True))
     same = float((tables["commune", "avec prime"][0] == LearnedPolicy("B3").policy).mean())
     trials = []
@@ -213,6 +223,9 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
             "B1 tarif": None,
             "commune, avec prime": tables["commune", "avec prime"],
             "commune, sans prime": tables["commune", "sans prime"],
+            "commune, gamma 0,9": tables["commune", "gamma 0,9"],
+            "commune, vente au prix local": tables["commune", "vente au prix local"],
+            "commune, avec soleil annoncé": tables["commune", "avec soleil annoncé"],
             "de saison, avec prime": tables[season, "avec prime"],
             "de saison, sans prime": tables[season, "sans prime"],
             "de saison, plus de jours, avec prime": tables[season, "longue, avec prime"],
@@ -221,7 +234,9 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
         }
         for name, table in choices.items():
             for seed in range(1, cfg["seeds"] + 1):
-                overrides = {"simulation": {"seed": seed}, "weather": {"season": season}}
+                overrides = {"simulation": {"seed": seed, "days": cfg["days"]}, "weather": {"season": season}}
+                if name == "commune, avec soleil annoncé":
+                    overrides["rl"] = {"outlook_edges": cfg["outlook_edges"]}
                 if table is None:
                     overrides["storage"] = {"policy": "B1"}
                 labels = {"saison": season, "table": name, "graine": seed}
@@ -234,6 +249,7 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
             duels += wins(frame, ["saison"], "table", name, "B1 tarif", "cout_total_dh_j")
         if name not in ("B1 tarif", "commune, avec prime"):
             duels += wins(frame, ["saison"], "table", name, "commune, avec prime", "cout_total_dh_j")
+    context, versus = winter_context(plan)
     return {
         "table_du_depot_reproduite": same,
         "heures_par_table": {
@@ -243,7 +259,29 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
         },
         "lignes": means(frame, ["saison", "table"], keys),
         "duels": duels,
+        "contexte": context,
+        "duels_contexte": versus,
     }
+
+
+def winter_context(plan: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Même table, mêmes jours : le duel contre B1 dépend-il du reste de la version 2 ?
+
+    On retire le lissage de la nuit (ADR-022), puis l'aide selon l'effort (ADR-021), un seul à la fois.
+    """
+    cfg = plan["hiver"]
+    trials = [
+        Trial({"saison": season, "contexte": context, "politique": name, "graine": seed}, "C6", "usure_batteries",
+              changes | {"simulation": {"seed": seed, "days": cfg["days"]}, "weather": {"season": season},
+                         "storage": {"policy": policy}})
+        for season in cfg["seasons"]
+        for context, changes in cfg["contexts"].items()
+        for name, policy in (("B1 tarif", "B1"), ("B3 Q-Learning", "B3"))
+        for seed in range(1, cfg["seeds"] + 1)
+    ]  # fmt: skip
+    frame = run_all(trials, plan["workers"])
+    duels = wins(frame, ["saison", "contexte"], "politique", "B3 Q-Learning", "B1 tarif", "cout_total_dh_j")
+    return means(frame, ["saison", "contexte", "politique"], ["cout_total_dh_j", "cycles_par_jour"]), duels
 
 
 # --- 3. Sensibilité au prix des batteries (P7, F16) ------------------------------------------------------------
@@ -274,7 +312,7 @@ def battery_price(plan: dict[str, Any]) -> dict[str, Any]:
     pack, outage = base.battery.pack_cost_usd_per_kwh, Economics.from_settings(base).outage_cost
     price_of = {m: {"battery": {"pack_cost_usd_per_kwh": pack * m}} for m in cfg["multipliers"]}
     with ProcessPoolExecutor(plan["workers"]) as pool:
-        jobs = [(mixed(traces_by_season(pool, price_of[m])), base.battery.wear_cost * m, outage, False)
+        jobs = [(mixed(traces_by_season(pool, price_of[m])), base.battery.wear_cost * m, outage, False, {})
                 for m in cfg["multipliers"]]  # fmt: skip
         tables = dict(zip(cfg["multipliers"], pool.map(learn, jobs), strict=True))
         sizes = [(m, k, s, seed) for m in cfg["multipliers"] for k in cfg["community_battery_kwh"]

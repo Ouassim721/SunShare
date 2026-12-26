@@ -154,10 +154,7 @@ def d4_fairness(r: Results):
         axes[0].errorbar(x + (k - 1) * 0.27, mean, yerr=std, fmt="none", ecolor=INK, elinewidth=0.9)
     axes[0].set_xticks(
         x,
-        [
-            n.replace(" (C1)", "\n(C1)").replace("Sans ", "Sans\n").replace("Batterie ", "Batterie\n")
-            for n in names
-        ],
+        [n.replace(" (", "\n(").replace("Sans ", "Sans\n").replace("Batterie ", "Batterie\n") for n in names],
     )
     axes[0].grid(axis="x", visible=False)
     axes[0].set_ylabel("% du revenu")

@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
+from sunshare.coordination.charging_slots import smooth_slot
+from sunshare.coordination.demand_response import equal_slots
+from sunshare.core.config import load_settings
 from sunshare.core.engine import simulate
+from sunshare.energy.appliances import FlexibleTask
 from sunshare.metrics.summary import summarize
+from sunshare.solidarity.targeting import request_kwh, request_weight, share_by_weight
 
 SUMMER, REBOUND = "journee_ete_ensoleillee", "effet_rebond_22h"
 
@@ -86,3 +92,58 @@ def test_p10_comfort_and_adhesion(metrics):
     ]
     assert bills[0] > bills[1] > bills[2] > metrics("C5", "adhesion_humaine")["facture_moyenne_dh_j"]
     assert metrics("C5", "adhesion_humaine")["confort_respecte_pct"] == 100
+
+
+def test_smoothing_spreads_the_night_at_no_cost():
+    """A14 : la pointe ne se déplace plus à 22 h, et les foyers ne paient pas plus cher."""
+    without = summarize(simulate("C6", "journee_ete_ensoleillee", flexibility={"smoothing_dh_per_kwh": None}))
+    smooth = summarize(simulate("C6", "journee_ete_ensoleillee"))
+    c5 = summarize(simulate("C5", "journee_ete_ensoleillee"))
+    assert smooth["pointe_jour_kw"] < 0.7 * without["pointe_jour_kw"]
+    assert smooth["pointe_jour_kw"] <= c5["pointe_jour_kw"]
+    assert smooth["cout_total_dh_j"] <= 1.02 * without["cout_total_dh_j"]
+    assert smooth["confort_respecte_pct"] == 100
+
+
+def test_equal_slots_only_offers_hours_of_the_same_price():
+    task = FlexibleTask("t", "m", "voiture", 3.7, 2, 0, 6, 0, True, plan=[1, 2])
+    cost = np.array([1.0, 0.2, 0.8, 0.8, 0.805, 1.2])
+    assert equal_slots(task, cost, 0.01) == ([1], [2, 3, 4])
+    assert equal_slots(task, np.array([1.0, 0.2, 0.8, 0.9, 1.0, 1.2]), 0.01) is None  # aucun choix
+
+
+def test_smooth_slot_keeps_a_wash_in_one_piece():
+    load = np.array([5.0, 1.0, 9.0, 2.0, 2.0, 3.0])
+    assert smooth_slot(load, 2, [0, 1, 2, 3, 4, 5], interruptible=False) == [3, 4]
+    assert smooth_slot(load, 2, [0, 1, 2, 3, 4, 5], interruptible=True) == [1, 3]
+    assert smooth_slot(load, 2, [0, 2, 4], interruptible=False) is None  # jamais deux pas qui se suivent
+
+
+def test_help_follows_the_real_effort():
+    """P4 : plus l'effort est grand et le revenu petit, plus le poids est grand ; jamais plus que le besoin."""
+    settings = load_settings("C6")
+    assert request_weight(4.0, "modeste", settings) > request_weight(4.0, "moyen", settings)
+    assert request_weight(4.0, "modeste", settings) > request_weight(2.0, "modeste", settings)
+    shares = share_by_weight(3.0, {"a": 1.0, "b": 5.0}, {"a": 10.0, "b": 1.0})
+    assert shares == pytest.approx({"a": 1.0, "b": 2.0})
+    assert sum(share_by_weight(9.0, {"a": 1.0, "b": 5.0}, {"a": 1.0, "b": 1.0}).values()) == pytest.approx(
+        6.0
+    )
+
+
+def test_income_and_bill_stay_at_home():
+    """Le guichet reçoit un pourcentage arrondi et une tranche, jamais un revenu ni une facture."""
+    model = simulate("C6", "quartier_inegal")
+    asks = [m for m in model.bus.history if m.receiver == "solidarite" and m.performative == "REQUEST"]
+    assert asks and all(set(m.content) == {"kwh", "effort_pct", "tranche"} for m in asks)
+
+
+def test_own_battery_comes_before_help():
+    """L'aide coûte moins cher que l'usure : sans cette règle, elle récompenserait la passivité."""
+    model = simulate("C6", "journee_ete_ensoleillee")
+    house = next(h for h in model.buildings if h.battery and h.spec.is_household)
+    house.load_kwh, house.pv_kwh, house.position.deficit = 0.2, 0.0, 0.2
+    house.battery.energy_kwh = house.battery.capacity_kwh
+    assert request_kwh(house, 0.25) == 0
+    house.battery.energy_kwh = house.battery.min_soc * house.battery.capacity_kwh
+    assert request_kwh(house, 0.25) == pytest.approx(0.2)

@@ -11,9 +11,16 @@ pannes:                      # un agent de service devient muet et sourd à part
     Transformateur dès 7 h: {agent: transformateur, hour: 7}
     Transformateur à 18 h: {agent: transformateur, hour: 18}
 hiver:                       # pourquoi le Q-Learning perd-il en hiver ? une cause à la fois (D7)
-  seeds: 5                   # comme la campagne « batteries » : 30 jours par tirage
+  seeds: 10
+  days: 10                   # comme la campagne « batteries »
+  short_gamma: 0.9           # valeur du TP
+  outlook_edges: [3.0, 5.0]  # soleil annoncé pour 24 h, en kWh par kWc : faible, moyen, fort
   seasons: [ete, hiver]
   extra_seeds: [107, 124]    # tirages ajoutés : autant de journées d'une saison que la table commune en a en tout
+  contexts:                  # le même duel, en retirant une nouveauté de la version 2 à la fois
+    Version 2: {}
+    Sans lissage: {flexibility: {smoothing_dh_per_kwh: null}}
+    Aide de la version 1: {solidarity: {effort_threshold_pct: null, social_quota: 0.15, donation_share: 0.10}}
 prix_batterie:               # sensibilité au prix des batteries (1 = NREL 2024)
   seeds: 5
   days: 10

@@ -8,7 +8,8 @@ Quatre stratégies :
 - tarif     : chacun choisit seul l'heure la moins chère du tarif public (C4) -> tous à 22 h pile ;
 - isole     : chacun vise son propre soleil puis l'heure la moins chère, sans parler à personne (C2I) ;
 - coordonne : on vise les heures où le QUARTIER a du soleil en trop, puis le transformateur
-              négocie les créneaux restants (C5, C6).
+              négocie les créneaux restants (C5, C6). Avec le lissage (C6), il choisit aussi parmi les
+              heures qui coûtent le même prix au foyer : la pointe ne se déplace plus à 22 h.
 """
 
 from __future__ import annotations
@@ -36,9 +37,15 @@ def plan_tasks(house: HouseAgent, strategy: str) -> None:
             task.plan = task.cheapest_plan(expected_cost(house, task.power_kw), now)
             task.reason = "heure la moins chère pour moi"
         elif strategy == "coordonne":
-            task.plan = task.cheapest_plan(expected_cost(house, task.power_kw), now)
+            cost = expected_cost(house, task.power_kw)
+            task.plan = task.cheapest_plan(cost, now)
             task.reason = "heure la moins chère pour le quartier"
-            announce_plan(house, task)
+            tolerance = house.model.settings.flexibility.smoothing_dh_per_kwh
+            choice = None if tolerance is None else equal_slots(task, cost, tolerance)
+            if choice:
+                ask_smoothing(house, task, *choice)
+            else:
+                announce_plan(house, task)
         elif strategy == "habitude":
             task.plan = task.habit_plan(now)
             task.reason = "habitude"
@@ -69,6 +76,35 @@ def expected_cost(house: HouseAgent, power_kw: float) -> np.ndarray:
     sunniest = max(street_surplus.max(), 1e-9)
     cost[now : now + horizon] = blended - 0.08 * street_surplus / sunniest
     return cost
+
+
+def equal_slots(task, cost: np.ndarray, tolerance: float) -> tuple[list[int], list[int]] | None:
+    """Sépare le plan le moins cher en (pas à garder, pas possibles au même prix pour le reste).
+
+    La nuit, toutes les heures creuses se valent : sans accord, chacun prend la première, 22 h (P3).
+    None : le foyer n'a pas le choix, ou un appareil d'une traite serait coupé en deux.
+    """
+    end = min(task.deadline, len(cost))
+    if not task.plan or task.plan[-1] >= end:
+        return None
+    worst = max(cost[s] for s in task.plan)
+    kept = [s for s in task.plan if cost[s] < worst - tolerance]
+    if kept and not task.interruptible:
+        return None
+    slots = [s for s in range(task.plan[0], end) if abs(cost[s] - worst) <= tolerance]
+    return (kept, slots) if len(slots) > len(task.plan) - len(kept) else None
+
+
+def ask_smoothing(house: HouseAgent, task, kept: list[int], slots: list[int]) -> None:
+    """Laisse le transformateur choisir parmi des heures équivalentes : gratuit pour le foyer.
+
+    Sans réponse (panne, message perdu), le plan du foyer reste valable.
+    """
+    content = {
+        "task": task.id, "power_kw": task.power_kw, "steps": task.remaining - len(kept),
+        "kept": kept, "slots": slots, "interruptible": task.interruptible,
+    }  # fmt: skip
+    house.send(house.message(Performative.REQUEST, "transformateur", Ontology.FLEXIBILITY, content, "plans"))
 
 
 def announce_plan(house: HouseAgent, task) -> None:

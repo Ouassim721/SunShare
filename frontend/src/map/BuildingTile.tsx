@@ -34,7 +34,7 @@ export const BuildingTile = memo(function BuildingTile(p: Props) {
   const cheating = state?.cheater && (state.excluded || (state.reputation ?? 1) < 0.995);
   const border = threatened || cheating ? COLOR.alert : info.priority ? COLOR.solidarity : p.selected ? COLOR.ink : "#d7d7d3";
   const strong = threatened || cheating || p.selected;
-  const name = `${info.label}${info.vital ? ", charge vitale" : ""}${info.priority ? ", foyer prioritaire" : ""}`;
+  const name = `${info.label}${info.vital ? ", charge vitale" : ""}${info.priority ? ", foyer modeste" : ""}`;
   return (
     <g
       className="tile"

@@ -1,8 +1,8 @@
-"""SolidarityDesk : le guichet qui met en relation donateurs et foyers prioritaires (P4).
+"""SolidarityDesk : le guichet qui met en relation donateurs et foyers aidés (P4).
 
-[Cours SMA — tableau noir + négociation coopérative] Les foyers prioritaires déposent une demande
+[Cours SMA — tableau noir + négociation coopérative] Les foyers dont l'effort est trop élevé déposent une demande
 (REQUEST), les producteurs une offre (PROPOSE) ; le guichet répartit au prorata des besoins, avec
-une règle publique et identique pour tous (transparence, §11.2).
+une règle publique et identique pour tous (transparence, §11.2) : voir targeting.py.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from sunshare.market.orders import EPSILON, Trade
 from sunshare.solidarity.community_battery_policy import battery_support_kwh, learn_priority_need
 from sunshare.solidarity.donation import donation_kwh
 from sunshare.solidarity.social_price import social_kwh
+from sunshare.solidarity.targeting import needs_help, request_kwh, request_weight, share_by_weight
 
 if TYPE_CHECKING:
     from sunshare.core.engine import NeighborhoodEngine
@@ -36,10 +37,16 @@ class SolidarityDesk(SunAgent):
         super().__init__(model, "solidarite", "Guichet solidaire")
         self.tools = MECHANISMS[model.settings.solidarity.mechanism]
         self.needs: dict[str, float] = {}
+        self.weights: dict[str, float] = {}
+        self.battery_share: dict[str, float] = {}  # part du besoin que la batterie commune peut couvrir
         self.offers: list[tuple[str, str, float, float]] = []  # (vendeur, type, kWh, prix)
 
     def on_solidarite_request(self, message: ACLMessage) -> None:
-        self.needs[message.sender] = message.content["kwh"]
+        data, cfg = message.content, self.model.settings
+        self.needs[message.sender] = data["kwh"]
+        self.weights[message.sender] = request_weight(data["effort_pct"], data["tranche"], cfg)
+        first = cfg.solidarity.effort_threshold_pct is None or data["tranche"] == "modeste"
+        self.battery_share[message.sender] = 1.0 if first else cfg.solidarity.battery_share_others
 
     def on_solidarite_propose(self, message: ACLMessage) -> None:
         data = message.content
@@ -62,19 +69,25 @@ class SolidarityDesk(SunAgent):
         self.model.bus.drain()
 
     def _collect(self) -> None:
-        """Les foyers prioritaires demandent ; les producteurs et la batterie proposent."""
+        """Les foyers à l'effort élevé demandent ; les autres producteurs et la batterie proposent."""
         model, cfg = self.model, self.model.settings.solidarity
         need = 0.0
+        helped = {house.id for house in model.buildings if needs_help(house)}
         for house in model.buildings:
-            if house.spec.priority and house.position.deficit > EPSILON:
-                need += house.position.deficit
-                content = {"kwh": house.position.deficit}
+            asked = request_kwh(house, model.clock.dt_h) if house.id in helped else 0.0
+            if asked > EPSILON:
+                need += asked
+                content = {
+                    "kwh": asked,
+                    "effort_pct": round(house.effort_pct(), 1),
+                    "tranche": house.spec.income,
+                }
                 house.send(house.message(Performative.REQUEST, self.id, Ontology.SOLIDARITY, content))
         battery = model.community_battery
         if battery:
             learn_priority_need(battery, need)
         for house in model.buildings:
-            if house.spec.priority or not model.trust.is_trusted(house.id, model.t):
+            if house.id in helped or not model.trust.is_trusted(house.id, model.t):
                 continue
             if "don" in self.tools:
                 self._offer(house, "don", donation_kwh(house, cfg.donation_share), 0.0)
@@ -91,7 +104,7 @@ class SolidarityDesk(SunAgent):
             agent.send(agent.message(Performative.PROPOSE, self.id, Ontology.SOLIDARITY, content))
 
     def _allocate(self) -> list[Trade]:
-        """Sert les besoins : dons d'abord, puis prix social, puis batterie ; au prorata des besoins.
+        """Sert les besoins : dons d'abord, puis prix social, puis batterie ; au prorata de besoin x poids.
 
         Chaque mécanisme est traité comme un pot commun : les offres y sont versées dans l'ordre, puis
         réparties. On évite ainsi un engagement par couple (donateur, foyer) : moins de messages (P9).
@@ -100,7 +113,10 @@ class SolidarityDesk(SunAgent):
         agents = self.model.energy_agents
         for tool in ("don", "social", "batterie_solidaire"):
             offers = [(seller, kwh, price) for seller, kind, kwh, price in self.offers if kind == tool]
-            total = sum(self.needs.values())
+            needs = dict(self.needs)
+            if tool == "batterie_solidaire":
+                needs = {buyer: need * self.battery_share[buyer] for buyer, need in needs.items()}
+            total = sum(needs.values())
             given = min(sum(kwh for _, kwh, _ in offers), total)
             left, givers = given, {}
             for seller, kwh, _ in offers:
@@ -113,7 +129,7 @@ class SolidarityDesk(SunAgent):
                     trades += self._store_donation(seller, kwh - part)
             if given <= EPSILON:
                 continue
-            receivers = {buyer: given * need / total for buyer, need in self.needs.items() if need > 0}
+            receivers = share_by_weight(given, needs, self.weights)
             for buyer, part in receivers.items():
                 self.needs[buyer] -= part
                 agents[buyer].position.deficit -= part

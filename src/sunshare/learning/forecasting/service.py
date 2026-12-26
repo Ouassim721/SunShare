@@ -42,6 +42,7 @@ class Forecaster:
         self.steps = model.clock.steps_per_day
         self.offset = HISTORY_DAYS * self.steps  # position du pas 0 dans l'historique
         self.pv_forecast_kw = self._weather_service()
+        self.outlook_kwh_per_kwp = self._outlook()
 
     def _weather_service(self) -> np.ndarray:
         """Prévision solaire : service météo public simulé, avec une erreur relative.
@@ -58,6 +59,17 @@ class Forecaster:
             for t in range(1, error.shape[1]):
                 error[0, t] = keep * error[0, t - 1] + shocks[t]
         return np.clip(self.model.pv_kw * (1 + error), 0, None)
+
+    def _outlook(self) -> np.ndarray:
+        """Soleil annoncé pour les 24 h qui suivent chaque pas (kWh par kWc installé), le même pour tous.
+
+        Le bulletin couvre aujourd'hui et demain. Le dernier jour simulé n'a pas de lendemain : on suppose
+        alors que demain ressemblera à aujourd'hui.
+        """
+        installed = max(sum(s.pv_kwp for s in self.model.specs), 1e-9)
+        ratio = self.pv_forecast_kw.sum(axis=0) / installed * self.model.clock.dt_h
+        total = np.r_[0.0, np.cumsum(np.r_[ratio, ratio[-self.steps :]])]
+        return total[self.steps : -1] - total[: len(ratio)]
 
     def load(self, index: int, start: int, count: int) -> np.ndarray:
         """Charge non flexible prévue (kW) pour `count` pas à partir de `start` (une journée au plus)."""

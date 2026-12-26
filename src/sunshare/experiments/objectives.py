@@ -78,7 +78,8 @@ _SOLIDARITY, _HUMANS = ("Les trois (C6)", "Sans solidarité"), "adhesion_humaine
 # D5 compare des modèles et non des tirages ; D8 exige 100 % des besoins vitaux au pire tirage.
 TESTS: dict[str, list[tuple[str, str, str, str, str, bool]]] = {
     "D1": [("configurations", s, "C6", "C1", "autoconsommation_pct", False) for s in (SUMMER, WINTER)],
-    "D2": [("configurations", s, "C6", "C1", "pointe_soir_kw", True) for s in (SUMMER, WINTER)],
+    "D2": [("configurations", s, "C6", "C1", peak, True)
+           for s in (SUMMER, WINTER) for peak in ("pointe_soir_kw", "pointe_jour_kw")],
     "D3": [("effet_rebond", "effet_rebond_22h", "C6", "C4", "surcharge_h", True)],
     "D4": [("solidarite", q, *_SOLIDARITY, "gini_effort", True) for q in ("quartier_inegal", "histoire_soutenance")]
     + [("solidarite", "quartier_inegal", "Les trois (C6)", "Statu quo (C1)", "facture_producteurs_dh_j", True)],
@@ -113,12 +114,14 @@ def verdicts(c: Campaign) -> list[dict]:
         f"{fr(c.mean('configurations', WINTER, 'C1', use))} → {fr(c.mean('configurations', WINTER, 'C6', use))} %. "
         f"Mieux que C1 dans {c.duel('configurations', SUMMER, 'C6', 'C1', use, low=False)}.")  # fmt: skip
 
-    peak = "pointe_soir_kw"
+    peak, whole_day = "pointe_soir_kw", "pointe_jour_kw"
     add("D2", "Batteries et usages décalés aplatissent la pointe du soir", REACHED if all(shown("D2")) else PARTIAL,
         f"Pointe du soir en été : {fr(c.mean('configurations', SUMMER, 'C1', peak), 1)} → "
         f"{fr(c.mean('configurations', SUMMER, 'C6', peak), 1)} kW ; en hiver : "
         f"{fr(c.mean('configurations', WINTER, 'C1', peak), 1)} → "
-        f"{fr(c.mean('configurations', WINTER, 'C6', peak), 1)} kW.")  # fmt: skip
+        f"{fr(c.mean('configurations', WINTER, 'C6', peak), 1)} kW. Pointe sur 24 h : "
+        f"{fr(c.mean('configurations', SUMMER, 'C1', whole_day), 1)} → {fr(c.mean('configurations', SUMMER, 'C6', whole_day), 1)} kW en été, "
+        f"{fr(c.mean('configurations', WINTER, 'C1', whole_day), 1)} → {fr(c.mean('configurations', WINTER, 'C6', whole_day), 1)} kW en hiver.")  # fmt: skip
 
     rebound, over = "effet_rebond_22h", "surcharge_h"
     clean = c.series("effet_rebond", rebound, "C6", over).max() == 0
@@ -136,8 +139,10 @@ def verdicts(c: Campaign) -> list[dict]:
         f"Quartier inégal : Gini de l'effort {fr(c.mean('solidarite', poor, off, gini), 2)} → "
         f"{fr(c.mean('solidarite', poor, on, gini), 2)} (baisse dans {c.duel('solidarite', poor, on, off, gini)}) ; "
         f"effort des foyers modestes {fr(c.mean('solidarite', poor, off, effort), 1)} → "
-        f"{fr(c.mean('solidarite', poor, on, effort), 1)} % du revenu. Mais dans le quartier de la démo, le Gini monte : "
-        f"{fr(c.mean('solidarite', demo, off, gini), 2)} → {fr(c.mean('solidarite', demo, on, gini), 2)}.")  # fmt: skip
+        f"{fr(c.mean('solidarite', poor, on, effort), 1)} % du revenu. Quartier de la démo : Gini "
+        f"{fr(c.mean('solidarite', demo, off, gini), 3)} → {fr(c.mean('solidarite', demo, on, gini), 3)} "
+        f"(baisse dans {c.duel('solidarite', demo, on, off, gini)}), effort des modestes "
+        f"{fr(c.mean('solidarite', demo, off, effort), 1)} → {fr(c.mean('solidarite', demo, on, effort), 1)} %.")  # fmt: skip
 
     scores = pd.read_csv(RESULTS_DIR / "forecasting" / "scores.csv").set_index("methode")["mae_24h_pct"]
     fed, central = scores["Réseau fédéré (synchrone)"], scores["Réseau centralisé"]

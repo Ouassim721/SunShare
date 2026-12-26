@@ -44,6 +44,7 @@ class HouseAgent(EnergyAgent):
         self.tasks: list[FlexibleTask] = []
         self.completed: list[FlexibleTask] = []
         self.comfort_failures = 0
+        self._habit_dh: float | None = None  # coût d'une journée ordinaire au tarif du réseau
         self.base_kwh = 0.0
         self.flex_kwh = 0.0
         self.moved_tasks: dict[str, float] = {}  # tâche -> prix de flexibilité accepté (DH/kWh)
@@ -91,6 +92,19 @@ class HouseAgent(EnergyAgent):
                 self.comfort_failures += 1  # eau froide, voiture non chargée...
                 task.done_steps = task.steps_needed  # abandon : l'usage n'a plus de sens
         self.tasks = [t for t in self.tasks if not t.finished]
+
+    def effort_pct(self) -> float:
+        """Part de MA tranche de revenu dépensée en électricité : habitude d'hier, corrigée par la journée (P4).
+
+        Calculée chez moi : le guichet reçoit ce pourcentage arrondi, jamais mon revenu ni ma facture.
+        """
+        model = self.model
+        if self._habit_dh is None:
+            steps = model.clock.steps_per_day
+            yesterday = model.history_kw[self.index, -(steps + model.total_steps) :][:steps]
+            self._habit_dh = float(yesterday @ model.retail_by_step[:steps]) * model.clock.dt_h
+        days = 1 + model.t / model.clock.steps_per_day
+        return 100 * max(0.0, self._habit_dh + self.ledger.bill) / days / (self.spec.income_dh / 30)
 
     # ------------------------------------------------------------------ 2. Marché (P1)
 
@@ -182,7 +196,10 @@ class HouseAgent(EnergyAgent):
     def on_flexibilite_agree(self, message: ACLMessage) -> None:
         """Créneau accordé : j'adopte le nouveau plan et je suis dédommagé."""
         for task in self.tasks:
-            if task.id == message.content["task"]:
+            if task.id == message.content["task"] and message.content.get("smoothing"):
+                task.plan = list(message.content["plan"])  # même prix pour moi : aucun dédommagement
+                task.reason = "heure la moins chargée, au même prix"
+            elif task.id == message.content["task"]:
                 moved = len(set(task.plan) - set(message.content["plan"]))
                 task.plan = list(message.content["plan"])
                 task.reason = "créneau négocié avec le transformateur"

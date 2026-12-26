@@ -7,6 +7,8 @@ indicateurs:                 # sens : bas = le plus petit est le meilleur
   cout_total_dh_j:      {nom: Coût total du quartier, unite: DH/j, sens: bas}
   facture_moyenne_dh_j: {nom: Facture moyenne d'un foyer, unite: DH/j, sens: bas}
   effort_modeste_pct:   {nom: Part du revenu des foyers modestes, unite: "%", sens: bas}
+  effort_moyen_pct:     {nom: Part du revenu des foyers moyens, unite: "%", sens: bas}
+  gini_effort:          {nom: Inégalité de l'effort (Gini), unite: "", sens: bas}
   donnees_brutes_ko:    {nom: Données brutes sorties des maisons, unite: Ko/j, sens: bas}
   energie_perdue_kwh:   {nom: Énergie solaire perdue, unite: kWh/j, sens: bas}
   pointe_jour_kw:       {nom: Pointe sur 24 h, unite: kW, sens: bas}
@@ -43,4 +45,17 @@ familles:
   bulletin_variable:
     experience: concurrents_bulletin
     paires: [[C6, C2I], [C6, C3R]]
+    indicateurs: [cout_total_dh_j]
+  # Les points faibles corrigés par A14 : pointe déplacée, équité, batterie apprise en hiver.
+  lissage:
+    experience: lissage
+    paires: [[C6, C5], [C6, C6 sans lissage]]
+    indicateurs: [pointe_jour_kw, cout_total_dh_j]
+  equite:
+    experience: solidarite
+    paires: [[Les trois (C6), Sans solidarité], [Les trois (C6), Liste fixe (version 1)]]
+    indicateurs: [gini_effort, effort_modeste_pct, effort_moyen_pct, cout_total_dh_j]
+  batterie_apprise:
+    experience: batteries
+    paires: [[B3 Q-Learning, B1 tarif], [B3 Q-Learning, B3 prog. dynamique]]
     indicateurs: [cout_total_dh_j]

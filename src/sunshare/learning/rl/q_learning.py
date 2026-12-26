@@ -2,14 +2,16 @@
 
 [TP Q-Learning] Mise à jour après chaque heure vécue :
     Q(s,a) <- Q(s,a) + alpha x [ r + gamma x max_a' Q(s',a') - Q(s,a) ]
-avec alpha = 0,1 et gamma = 0,9 (valeurs du TP), et une exploration epsilon-gloutonne décroissante :
-epsilon passe de 1 (tout essayer) à 0,05 (surtout exploiter).
+avec une exploration epsilon-gloutonne décroissante : epsilon passe de 1 (tout essayer) à 0,05 (surtout
+exploiter). alpha part de 0,1 (valeur du TP) et diminue à chaque visite d'une case : les premières
+expériences comptent beaucoup, les suivantes affinent la moyenne (condition de convergence du Q-Learning).
 
-Épisode = 48 h d'une maison tirée au sort, à partir d'une heure et d'un niveau de batterie aléatoires.
+Épisode = 24 h d'une maison tirée au sort, à partir d'une heure et d'un niveau de batterie aléatoires.
 """
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -17,18 +19,16 @@ import numpy as np
 from sunshare.core.config import RLCfg
 from sunshare.learning.rl.mdp import (
     ACTIONS,
-    N_HOURS,
-    N_PRICE,
-    N_SUN,
     Economics,
+    between_levels,
     hour_outcome,
-    price_level,
+    observed_state,
     soc_level,
-    sun_level,
+    table_shape,
 )
 from sunshare.learning.rl.traces import Traces
 
-EPISODE_HOURS = 48
+EPISODE_HOURS = 24
 BATCH = 256  # épisodes joués côte à côte : même algorithme, beaucoup plus rapide qu'un par un
 
 
@@ -36,7 +36,7 @@ BATCH = 256  # épisodes joués côte à côte : même algorithme, beaucoup plus
 class QResult:
     """Table Q apprise, nombre de visites et courbe d'apprentissage."""
 
-    q: np.ndarray  # [soc, heure, soleil, prix, action]
+    q: np.ndarray  # [soc, heure, soleil, prix, (soleil annoncé,) action]
     visits: np.ndarray
     curve: list[float] = field(default_factory=list)  # gain moyen par jour, par lot d'épisodes
 
@@ -61,27 +61,32 @@ def train_q_learning(
     l'apprentissage (donc de la décroissance d'epsilon) que représente cet appel.
     """
     rng, levels = np.random.default_rng(seed), cfg.soc_levels
-    shape = (levels, N_HOURS, N_SUN, N_PRICE, len(ACTIONS))
+    shape = (*table_shape(levels, cfg.outlook_edges), len(ACTIONS))
     q = np.zeros(shape) if start_q is None else start_q.copy()
     visits, curve = np.zeros(shape, dtype=np.int64), []
-    sun, price = sun_level(traces.sun), price_level(traces.price)
+    observed = observed_state(traces, cfg.outlook_edges)
     starts = np.flatnonzero(_remaining_hours(traces.has_next) >= EPISODE_HOURS)
     for first in range(0, episodes, BATCH):
         epsilon = epsilon_at(progress[0] + (progress[1] - progress[0]) * first / episodes, cfg)
         rows, soc = rng.choice(starts, BATCH), rng.uniform(eco.min_soc, 1.0, BATCH)
         total = 0.0
         for _ in range(EPISODE_HOURS):
-            state = (soc_level(soc, levels), traces.hour[rows], sun[rows], price[rows])
+            low, high, share = between_levels(soc, levels)
+            level = np.where(rng.random(BATCH) < share, high, low)  # au hasard entre les deux niveaux voisins
+            state = (level, *(part[rows] for part in observed))
             explore = rng.random(BATCH) < epsilon
             action = np.where(explore, rng.integers(len(ACTIONS), size=BATCH), q[state].argmax(axis=-1))
             reward, new_soc = _play(action, soc, traces, rows, eco)
             rows = rows + 1
-            next_state = (soc_level(new_soc, levels), traces.hour[rows], sun[rows], price[rows])
-            target = reward + cfg.gamma * q[next_state].max(axis=-1)
+            after = [part[rows] for part in observed]
+            low, high, share = between_levels(new_soc, levels)  # valeur d'arrivée : moyenne des deux voisins
+            value = (1 - share) * q[(low, *after)].max(axis=-1) + share * q[(high, *after)].max(axis=-1)
+            target = reward + cfg.gamma * value
             index = (*state, action)
             # Mise à jour du TP pour chaque transition vécue (moyennée si deux épisodes du lot
             # sont dans la même case au même moment).
-            np.add.at(q, index, cfg.alpha * (target - q[index]) / _duplicates(index, shape))
+            alpha = np.maximum(cfg.alpha_min, cfg.alpha / (1 + visits[index] / cfg.alpha_half_visits))
+            np.add.at(q, index, alpha * (target - q[index]) / _duplicates(index, shape))
             np.add.at(visits, index, 1)
             soc, total = new_soc, total + reward.sum()
         curve.append(float(total / BATCH / (EPISODE_HOURS / 24)))
@@ -143,16 +148,16 @@ def federated_q_learning(
 
 
 def evaluate_policy(
-    policy: np.ndarray, traces: Traces, eco: Economics, soc0: float = 0.3
+    policy: np.ndarray, traces: Traces, eco: Economics, soc0: float = 0.3, outlook_edges: Sequence[float] = ()
 ) -> dict[str, float]:
     """Phase d'ÉVALUATION : la politique est suivie sans exploration, maison par maison."""
     levels = policy.shape[0]
-    sun, price = sun_level(traces.sun), price_level(traces.price)
+    observed = observed_state(traces, outlook_edges)
     rows = np.flatnonzero(np.r_[True, ~traces.has_next[:-1]])  # première heure de chaque maison
     length = int(_remaining_hours(traces.has_next)[rows].min())
     soc, gain, discharged = np.full(len(rows), soc0), 0.0, 0.0
     for _ in range(length):
-        action = policy[soc_level(soc, levels), traces.hour[rows], sun[rows], price[rows]]
+        action = policy[(soc_level(soc, levels), *(part[rows] for part in observed))]
         reward, new_soc = _play(action, soc, traces, rows, eco)
         gain += reward.sum()
         discharged += np.maximum(0, soc - new_soc).sum() * eco.one_way_efficiency

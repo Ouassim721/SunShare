@@ -21,3 +21,6 @@
 | [ADR-017](ADR-017-une-copie-figee-des-resultats-avant.md) | Une copie figée des résultats avant la version 2 |
 | [ADR-018](ADR-018-des-concurrents-a-armes-egales.md) | Des concurrents à armes égales |
 | [ADR-019](ADR-019-quand-un-ecart-est-il-etabli.md) | Quand un écart est-il établi ? |
+| [ADR-020](ADR-020-la-batterie-apprend-pour-le-quartier.md) | La batterie apprend pour le quartier, et voit plus loin |
+| [ADR-021](ADR-021-aider-selon-l-effort-reel.md) | Aider selon l'effort réel |
+| [ADR-022](ADR-022-lisser-la-nuit-au-meme-prix.md) | Lisser la nuit, au même prix |

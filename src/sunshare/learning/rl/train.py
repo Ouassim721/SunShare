@@ -44,7 +44,7 @@ def main() -> dict:
     train, test = collect(TRAIN_SEEDS), collect(TEST_SEEDS)
     print(f"{len(train)} heures d'apprentissage, {len(test)} heures de test", flush=True)
 
-    mdp = BatteryMDP(train, eco, cfg.soc_levels)
+    mdp = BatteryMDP(train, eco, cfg.soc_levels, cfg.outlook_edges)
     by_value, by_policy = value_iteration(mdp, cfg.gamma), policy_iteration(mdp, cfg.gamma)
     same = float((by_value.policy == by_policy.policy)[mdp.observed].mean())
     print(f"Value Iteration : {len(by_value.deltas)} itérations ; Policy Iteration : {len(by_policy.deltas)}")
