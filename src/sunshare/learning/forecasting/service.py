@@ -6,7 +6,8 @@ PROPRES DONNÉES le modèle global reçu du Parameter Server. Aucune courbe ne s
 - naïf       : demain ressemble à hier (référence obligatoire) ;
 - local      : chaque maison n'apprend que sur ses propres journées (IA isolée, C2I) ;
 - fédéré     : petit réseau de neurones entraîné par FedAvg (models/federated_forecaster.npz) ;
-- centralisé : meilleur modèle entraîné sur les données de TOUS les foyers (IA centralisée, C3R) ;
+- centralisé : LightGBM entraîné sur les données de TOUS les foyers ; essayé pour C3R, mais la prévision
+               naïve prévoit mieux le TOTAL du quartier (campagne, expérience reglages_centralise) ;
 - parfait    : connaît l'avenir ; réservé à la limite théorique C3.
 
 Bulletin météo : le même pour tous, publié une fois le matin (`pv_forecast_kw`). C'est la seule information
@@ -43,10 +44,19 @@ class Forecaster:
         self.pv_forecast_kw = self._weather_service()
 
     def _weather_service(self) -> np.ndarray:
-        """Prévision solaire : service météo public simulé, avec une erreur relative par jour."""
+        """Prévision solaire : service météo public simulé, avec une erreur relative.
+
+        Par défaut, l'erreur est la même toute la journée. Avec `pv_error_hours`, elle a la même ampleur mais
+        dérive au fil des heures (processus autorégressif) : l'observer le matin ne dit plus tout du soir.
+        """
         cfg = self.model.settings
         rng = rng_for(cfg.simulation.seed, "prevision_meteo")
         error = rng.normal(0, cfg.forecasting.pv_error, (1, cfg.simulation.days)).repeat(self.steps, axis=1)
+        if cfg.forecasting.pv_error_hours is not None:
+            keep = float(np.exp(-cfg.dt_h / cfg.forecasting.pv_error_hours))
+            shocks = rng.normal(0, cfg.forecasting.pv_error * np.sqrt(1 - keep**2), error.shape[1])
+            for t in range(1, error.shape[1]):
+                error[0, t] = keep * error[0, t - 1] + shocks[t]
         return np.clip(self.model.pv_kw * (1 + error), 0, None)
 
     def load(self, index: int, start: int, count: int) -> np.ndarray:

@@ -41,7 +41,8 @@ def read_plan(quick: bool = False) -> list[Job]:
                     if season:
                         overrides = deep_merge(overrides, {"weather": {"season": season}})
                         label = f"{scenario} ({season})"
-                    for seed in range(1, seeds + 1):
+                    first = spec.get("first_seed", 1)  # graines à part pour RÉGLER, jamais pour comparer
+                    for seed in range(first, first + seeds):
                         job = Job(name, scenario, variant, seed, settings["configuration"], overrides)
                         job.label = label
                         jobs.append(job)

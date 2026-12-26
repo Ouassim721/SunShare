@@ -111,6 +111,7 @@ experiments:
       C3: {configuration: C3}
       C3R, serveur en panne: {configuration: C3R, aggregator: {fail_hour: 12.0}}
       C6, carnet en panne: {configuration: C6, market: {fail_hour: 12.0}}
+      C6 sans batterie commune: {configuration: C6, community_battery: {enabled: false}}  # même équipement que C2I
   concurrents_blackout:
     proves: [D8, P8]
     scenarios: [blackout_soir]
@@ -121,13 +122,33 @@ experiments:
       C3R: {configuration: C3R}
       C6: {configuration: C6}
       C3R, serveur en panne: {configuration: C3R, blackout: {aggregator_fails: true}}
-  # Le concurrent central est-il bien réglé ? Autres prévisions, et un nouveau plan chaque quart d'heure.
-  reglages_centralise:
-    proves: [D5]
+  # Mêmes messages perdus pour les deux architectures : télémesure et consignes d'un côté, ordres de l'autre.
+  concurrents_messages:
+    proves: [P9]
     scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
     variants:
-      Prévision centralisée: {configuration: C3R}
-      Prévision naïve: {configuration: C3R, forecasting: {method: naif}}
-      Prévision fédérée: {configuration: C3R, forecasting: {method: federe}}
-      Prévision parfaite: {configuration: C3R, forecasting: {method: parfait}}
-      Plan chaque quart d'heure: {configuration: C3R, aggregator: {replan_every_h: 0.25}}
+      C3R, 5 % perdus: {configuration: C3R, network: {loss_probability: 0.05}}
+      C6, 5 % perdus: {configuration: C6, network: {loss_probability: 0.05}}
+      C3R, 20 % perdus: {configuration: C3R, network: {loss_probability: 0.20}}
+      C6, 20 % perdus: {configuration: C6, network: {loss_probability: 0.20}}
+  # La conclusion tient-elle si l'erreur du bulletin météo change au fil des heures ?
+  concurrents_bulletin:
+    proves: [P2]
+    scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
+    variants:
+      C2I: {configuration: C2I, forecasting: {pv_error_hours: 3.0}}
+      C3R: {configuration: C3R, forecasting: {pv_error_hours: 3.0}}
+      C6: {configuration: C6, forecasting: {pv_error_hours: 3.0}}
+  # Réglage du concurrent central, sur des graines que les comparaisons n'utilisent jamais.
+  reglages_centralise:
+    proves: [D5]
+    seeds: 8
+    first_seed: 201
+    scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
+    variants:
+      Naïve, plan par quart d'heure: {configuration: C3R}
+      Naïve, plan par heure: {configuration: C3R, aggregator: {replan_every_h: 1.0}}
+      LightGBM, plan par quart d'heure: {configuration: C3R, forecasting: {method: centralise}}
+      LightGBM, plan par heure: {configuration: C3R, forecasting: {method: centralise}, aggregator: {replan_every_h: 1.0}}
+      Fédérée, plan par quart d'heure: {configuration: C3R, forecasting: {method: federe}}
+      Fédérée, plan par heure: {configuration: C3R, forecasting: {method: federe}, aggregator: {replan_every_h: 1.0}}

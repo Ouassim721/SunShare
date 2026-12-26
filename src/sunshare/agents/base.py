@@ -173,6 +173,7 @@ class EnergyAgent(SunAgent):
         self.proposals: list[ACLMessage] = []  # offres reçues en négociation bilatérale (M3)
         self.on_sale_kwh = 0.0  # stock encore disponible pendant une négociation bilatérale
         self.ask_price = 0.0  # prix minimal pendant cette négociation
+        self.command: StorageDecision | None = None  # consigne reçue de l'IA centralisée (C3R)
         self.island: IslandState | None = None  # rempli seulement pendant un blackout
 
     def begin_step(self) -> None:
@@ -295,6 +296,13 @@ class EnergyAgent(SunAgent):
         price = self.ask_price + 0.4 * (highest - self.ask_price)  # je demande 40 % du gain possible
         kwh = min(self.on_sale_kwh, message.content["kwh"])
         return [message.reply(Performative.PROPOSE, {"kwh": kwh, "price": round(price, 4)})]
+
+    def on_marche_request(self, message: ACLMessage) -> None:
+        """L'IA centralisée m'envoie sa consigne de batterie : j'obéis (C3R)."""
+        if "action" in message.content:
+            data = message.content
+            limit = float("inf") if data["kwh"] is None else data["kwh"]
+            self.command = StorageDecision(Action(data["action"]), limit, data["reseau"], "consigne centrale")
 
     def on_marche_propose(self, message: ACLMessage) -> None:
         self.proposals.append(message)

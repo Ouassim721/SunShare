@@ -128,6 +128,13 @@ class HouseAgent(EnergyAgent):
         if "net_kw" in message.content:
             self.beliefs.street_net_kw = message.content["net_kw"]
 
+    def on_flexibilite_request(self, message: ACLMessage) -> None:
+        """L'IA centralisée impose des créneaux à mes appareils (C3R)."""
+        for task in self.tasks:
+            if task.id in message.content.get("plans", {}):
+                task.plan = list(message.content["plans"][task.id])
+                task.reason = "décidé par l'agrégateur"
+
     def accepts_control(self, task: FlexibleTask) -> bool:
         """Préférence de l'habitant : l'agent a-t-il le droit de déplacer cet appareil ?"""
         return task.interruptible or task.done_steps == 0

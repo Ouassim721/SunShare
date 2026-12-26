@@ -43,15 +43,17 @@ def solve_day(
     buyback: np.ndarray,
     batteries: dict[str, Battery],
     tasks: list[FlexibleTask],
+    refine: bool = True,
     **limits,
 ) -> CentralPlan:
     """Planifie la journée en deux temps, car un appareil est allumé ou éteint, jamais « à moitié ».
 
     1. le LP choisit les créneaux des appareils (puissances fractionnaires), que l'on arrondit ;
-    2. créneaux fixés, un second LP recalcule les consignes EXACTES des batteries.
+    2. créneaux fixés, un second LP recalcule les consignes EXACTES des batteries (inutile avec
+       `refine=False`, quand l'appelant les recalcule lui-même après avoir mesuré).
     """
     draft = _solve(start, load_kwh, pv_kwh, retail, buyback, batteries, tasks, **limits)
-    if not draft.success or not tasks:
+    if not draft.success or not tasks or not refine:
         return draft
     fixed_load = load_kwh.copy()
     for task in tasks:

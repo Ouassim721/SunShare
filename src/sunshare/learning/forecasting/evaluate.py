@@ -4,7 +4,7 @@
 
 Écrit experiments/results/forecasting/{scores.csv, rounds.csv, privacy.json}, le modèle fédéré
 models/federated_forecaster.npz utilisé par la configuration C6, et les modèles de ses concurrents :
-models/local_forecasters.npz (IA isolée, C2I) et models/central_forecaster.json.gz (IA centralisée, C3R).
+models/local_forecasters.npz (IA isolée, C2I) et models/central_forecaster.json.gz (essayé pour l'IA centralisée, C3R).
 Avec --concurrents, seuls ces deux derniers fichiers sont refaits.
 """
 

@@ -208,6 +208,7 @@ class HumansCfg(Section):
 class ForecastingCfg(Section):
     method: ForecastMethod
     pv_error: float
+    pv_error_hours: float | None
 
 
 class NetworkCfg(Section):

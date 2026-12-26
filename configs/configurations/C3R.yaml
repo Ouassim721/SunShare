@@ -4,6 +4,7 @@ storage: {policy: centralise}
 flexibility: {strategy: centralise}
 market: {mechanism: centralise}
 community_battery: {enabled: true}
-forecasting: {method: centralise}
-aggregator: {replan_every_h: 1.0}
+# Le meilleur des six réglages essayés sur des graines à part (expérience reglages_centralise, ADR-018).
+forecasting: {method: naif}
+aggregator: {replan_every_h: 0.25}
 blackout: {islanding: true}
