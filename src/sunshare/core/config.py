@@ -1,7 +1,7 @@
 """Chargement et validation de la configuration (YAML -> objets typés).
 
 Rôle : aucune constante magique dans le code ; tout vient de `configs/` (§13.8).
-Une simulation est décrite par une CONFIGURATION (C0..C6, H : ce que le quartier sait faire)
+Une simulation est décrite par une CONFIGURATION (C0..C6, C2I, C3R, H : ce que le quartier sait faire)
 et un SCÉNARIO (météo, tricheurs, blackout... : ce qui lui arrive).
 
 Ordre de fusion (le dernier l'emporte) :
@@ -30,11 +30,11 @@ RESULTS_DIR = ROOT / "experiments" / "results"
 Season = Literal["ete", "automne", "hiver", "printemps"]
 Sky = Literal["clair", "nuageux", "mixte"]
 MarketMechanism = Literal["aucun", "centralise", "enchere", "bilateral", "consensus"]  # M0 à M4
-FlexibilityStrategy = Literal["habitude", "tarif", "coordonne", "centralise"]
+FlexibilityStrategy = Literal["habitude", "tarif", "isole", "coordonne", "centralise"]
 StoragePolicyName = Literal["aucune", "B0", "B1", "B2", "B3", "B3-PD", "centralise"]
 SolidarityMechanism = Literal["aucun", "prix_social", "don", "batterie", "complet"]
 CheatKind = Literal["non_livraison", "faux_surplus"]
-ForecastMethod = Literal["naif", "federe", "parfait"]
+ForecastMethod = Literal["naif", "local", "federe", "centralise", "parfait"]
 Income = Literal["modeste", "moyen", "aise"]
 ServiceKind = Literal["commerce", "ecole", "sante", "pompe"]
 BuildingKind = Literal["maison", "commerce", "ecole", "sante", "pompe"]
@@ -145,6 +145,7 @@ class MarketCfg(Section):
     bilateral_rounds: int
     consensus_rounds: int
     consensus_step: float
+    fail_hour: float | None
 
 
 class FlexibilityCfg(Section):
@@ -193,6 +194,7 @@ class BlackoutCfg(Section):
 class AggregatorCfg(Section):
     fail_hour: float | None
     overload_penalty: float
+    replan_every_h: float | None
 
 
 class HumansCfg(Section):

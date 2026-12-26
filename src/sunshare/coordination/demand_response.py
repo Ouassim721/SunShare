@@ -3,9 +3,10 @@
 Résout P2 — pointe du soir : on déplace les usages vers le soleil de midi ou vers la nuit.
 Crée P3 — effet rebond, quand tout le monde suit naïvement le même signal de prix (stratégie « tarif »).
 
-Trois stratégies :
+Quatre stratégies :
 - habitude  : chacun fait comme d'habitude (C0 à C2) ;
 - tarif     : chacun choisit seul l'heure la moins chère du tarif public (C4) -> tous à 22 h pile ;
+- isole     : chacun vise son propre soleil puis l'heure la moins chère, sans parler à personne (C2I) ;
 - coordonne : on vise les heures où le QUARTIER a du soleil en trop, puis le transformateur
               négocie les créneaux restants (C5, C6).
 """
@@ -31,6 +32,9 @@ def plan_tasks(house: HouseAgent, strategy: str) -> None:
         if strategy == "tarif":
             task.plan = task.cheapest_plan(house.model.retail_by_step, now)
             task.reason = "tarif réduit"
+        elif strategy == "isole":  # aucun bilan du quartier n'a été reçu : seul mon toit compte
+            task.plan = task.cheapest_plan(expected_cost(house, task.power_kw), now)
+            task.reason = "heure la moins chère pour moi"
         elif strategy == "coordonne":
             task.plan = task.cheapest_plan(expected_cost(house, task.power_kw), now)
             task.reason = "heure la moins chère pour le quartier"

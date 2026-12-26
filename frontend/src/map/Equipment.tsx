@@ -85,7 +85,7 @@ export function CommunityBattery({ layout, description, state }: { layout: Layou
   );
 }
 
-/** Serveur central : n'existe que dans la configuration C3. */
+/** Serveur central : n'existe que dans les configurations C3 et C3R. */
 export function CentralServer({ layout, state }: { layout: Layout; state: State | null }) {
   if (state?.server === null || state?.server === undefined) return null;
   const alive = state.server;

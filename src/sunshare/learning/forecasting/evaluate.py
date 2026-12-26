@@ -1,13 +1,16 @@
 """Comparaison honnête des prévisions : naïf, GBM, LSTM, local, centralisé, fédéré (F8 ; D5).
 
-    python -m sunshare.learning.forecasting.evaluate
+    python -m sunshare.learning.forecasting.evaluate [--concurrents]
 
-Écrit experiments/results/forecasting/{scores.csv, rounds.csv, privacy.json} et le modèle fédéré
-models/federated_forecaster.npz utilisé par la configuration C6.
+Écrit experiments/results/forecasting/{scores.csv, rounds.csv, privacy.json}, le modèle fédéré
+models/federated_forecaster.npz utilisé par la configuration C6, et les modèles de ses concurrents :
+models/local_forecasters.npz (IA isolée, C2I) et models/central_forecaster.json.gz (IA centralisée, C3R).
+Avec --concurrents, seuls ces deux derniers fichiers sont refaits.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import time
 from collections.abc import Callable
@@ -15,11 +18,12 @@ from collections.abc import Callable
 import numpy as np
 import pandas as pd
 
-from sunshare.core.config import MODELS_DIR, RESULTS_DIR
+from sunshare.core.config import MODELS_DIR, RESULTS_DIR, load_settings
 from sunshare.learning.federated.parameter_server import run_federated
 from sunshare.learning.forecasting.baselines import weekly_mean, yesterday
 from sunshare.learning.forecasting.dataset import HouseData, build_federated_dataset, pool
 from sunshare.learning.forecasting.network import NumpyForecastNet, weights_bytes
+from sunshare.learning.forecasting.service import CENTRAL_FILE, LOCAL_FILE
 
 EPOCHS_CENTRAL, EPOCHS_LOCAL = 5, 2  # les meilleurs sur la période de VALIDATION (testés : 2, 5, 12)
 
@@ -51,6 +55,24 @@ def train_net(inputs: np.ndarray, targets: np.ndarray, epochs: int) -> NumpyFore
     net = NumpyForecastNet()
     net.train(inputs, targets, epochs, np.random.default_rng(0))
     return net
+
+
+def save_competitors(houses: list[HouseData], local: list[NumpyForecastNet], central) -> None:
+    """Range les modèles des concurrents de SunShare : un réseau par foyer, et le meilleur modèle central."""
+    weights = {f"{h.name}-{k}": w.astype(np.float32) for h, net in zip(houses, local, strict=True)
+               for k, w in enumerate(net.weights)}  # fmt: skip
+    place = load_settings("C2I").neighborhood.name
+    np.savez_compressed(MODELS_DIR / LOCAL_FILE, quartier=np.array(place), **weights)
+    central.save(MODELS_DIR / CENTRAL_FILE)
+
+
+def train_competitors() -> None:
+    """Entraîne seulement les modèles des concurrents."""
+    from sunshare.learning.forecasting.gbm import CentralGBM
+
+    houses = build_federated_dataset()
+    local = [train_net(h.inputs["train"], h.targets["train"], EPOCHS_LOCAL) for h in houses]
+    save_competitors(houses, local, CentralGBM().fit(*pool(houses, "train")))
 
 
 def main(rounds: int = 20) -> pd.DataFrame:
@@ -102,6 +124,8 @@ def main(rounds: int = 20) -> pd.DataFrame:
     seconds = time.perf_counter() - start
     add("LSTM centralisé", "centralisé", raw, lambda h, r: lstm.predict(h, "test"), seconds)
 
+    save_competitors(houses, local, gbm)
+
     folder = RESULTS_DIR / "forecasting"
     folder.mkdir(parents=True, exist_ok=True)
     table = pd.DataFrame(results)
@@ -124,4 +148,9 @@ def main(rounds: int = 20) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Entraînement et comparaison des prévisions")
+    parser.add_argument("--concurrents", action="store_true", help="seulement les modèles de C2I et C3R")
+    if parser.parse_args().concurrents:
+        train_competitors()
+    else:
+        main()

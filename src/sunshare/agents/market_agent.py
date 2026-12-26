@@ -19,6 +19,17 @@ class MarketAgent(SunAgent):
     def __init__(self, model) -> None:
         super().__init__(model, "marche", "Carnet d'ordres")
         self.board: list[Order] = []  # le tableau noir du pas courant
+        self.alive = True
+
+    def fail(self, step: int) -> None:
+        """Le carnet tombe : il ne reçoit et n'envoie plus rien. Personne n'est prévenu, personne ne le relaie."""
+        self.alive = False
+        self.model.bus.handlers.pop(self.id, None)
+        self.model.events.add(step, "info", "Le carnet d'ordres est en panne : plus d'échanges marchands")
+
+    def send(self, message: ACLMessage) -> None:
+        if self.alive:
+            super().send(message)
 
     def on_marche_propose(self, message: ACLMessage) -> list[ACLMessage]:
         """Inscrit un ordre au tableau, sauf si le vendeur est exclu pour triche (P6)."""

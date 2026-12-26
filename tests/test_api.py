@@ -33,7 +33,7 @@ def receive(ws, kind: str) -> dict:
 
 def test_rest_endpoints():
     assert len(client.get("/api/story").json()["acts"]) == 8
-    assert len(client.get("/api/catalogue").json()["configurations"]) == 8
+    assert len(client.get("/api/catalogue").json()["configurations"]) == 10
     assert client.get("/api/federated").json()["available"]
     assert client.get("/api/policy").json()["available"]
 

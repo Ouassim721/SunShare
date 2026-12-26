@@ -64,8 +64,8 @@ export function ControlsPanel({ sim, onStart }: { sim: Simulation; onStart: () =
       <div className="form">
         <h4>Perturber la journée en cours</h4>
         <button onClick={() => { sim.send({ cmd: "intervene", action: "blackout", value: 6 }); sim.send({ cmd: "step" }); }}>Couper le réseau national pendant 6 h</button>
-        <button disabled={!hasServer} title={hasServer ? "" : "Seule la configuration C3 a un serveur central"}
-          onClick={() => { sim.send({ cmd: "intervene", action: "fail_aggregator" }); sim.send({ cmd: "step" }); }}>Couper le serveur central (C3)</button>
+        <button disabled={!hasServer} title={hasServer ? "" : "Seules les configurations C3 et C3R ont un serveur central"}
+          onClick={() => { sim.send({ cmd: "intervene", action: "fail_aggregator" }); sim.send({ cmd: "step" }); }}>Couper le serveur central</button>
         <button onClick={() => adjust({ cheaters: { count: overrides.cheaters?.count ? 0 : 3, start_hour: 10 } })}>
           {overrides.cheaters?.count ? "Retirer les tricheurs" : "Injecter 3 tricheurs (à partir de 10 h)"}
         </button>

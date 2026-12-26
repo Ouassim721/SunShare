@@ -96,7 +96,9 @@ Dans l'interface : panneau « Politique de batterie », boutons « Programmation
 
 | Configuration | Architecture illustrée |
 |---|---|
-| C3 | client-serveur |
+| C2I | agents isolés, sans communication : la même IA, sans distribution |
+| C3R | client-serveur réaliste : le serveur voit tout, mais doit prévoir |
+| C3 | client-serveur idéal : limite théorique, il connaît l'avenir |
 | C4 | P2P sans coordination |
 | C5 | P2P, tableau noir, Contract Net |
 | C6 | tout ce qui précède, plus apprentissage fédéré (Parameter Server), batterie pilotée par Q-Learning, confiance et coopération |

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from sunshare.core.config import available
 from sunshare.experiments.campaigns import aggregate, chain_from, read_plan
 from sunshare.experiments.runner_ray import Job, benchmark, run_job, run_parallel, run_sequential
 
@@ -11,7 +12,7 @@ from sunshare.experiments.runner_ray import Job, benchmark, run_job, run_paralle
 def test_plan_covers_every_objective():
     """La campagne teste chaque configuration et utilise assez de graines."""
     jobs = read_plan()
-    assert {j.configuration for j in jobs} == {"C0", "C1", "C2", "C3", "C4", "C5", "C6", "H"}
+    assert {j.configuration for j in jobs} == set(available("configurations"))
     assert min(len({j.seed for j in jobs if j.experiment == e}) for e in {j.experiment for j in jobs}) >= 5
 
 

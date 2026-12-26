@@ -42,6 +42,7 @@ plt.rcParams.update(
 FRENCH = FuncFormatter(lambda value, _: f"{value:g}".replace("-", "−").replace(".", ","))
 CODES = {
     "C0": "C0 sans solaire", "C1": "C1 statu quo", "C2": "C2 batteries seules", "C3": "C3 agrégateur central",
+    "C2I": "C2I IA isolée", "C3R": "C3R IA centralisée",
     "C4": "C4 partage naïf", "C5": "C5 agents coordonnés", "C6": "C6 SunShare complet",
     "C5 sans CFP": "C5 sans coordination",
 }  # fmt: skip

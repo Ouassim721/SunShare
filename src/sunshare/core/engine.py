@@ -254,6 +254,8 @@ class NeighborhoodEngine(mesa.Model):
             self.bus.drain()  # les plans annoncés arrivent au transformateur
             if self.aggregator:
                 self.aggregator.start_day(day)
+        elif self.aggregator and ctx.grid_available:
+            self.aggregator.replan(ctx)
         if coordinated and ctx.grid_available:
             run_flexibility_round(self, ctx)
 
@@ -262,6 +264,8 @@ class NeighborhoodEngine(mesa.Model):
             house.perceive(ctx)
         self.street_net_kwh = sum(h.pv_kwh - h.load_kwh for h in self.buildings)
         if ctx.grid_available:
+            if self.aggregator:
+                self.aggregator.correct(ctx)
             for agent in self.trading_agents:
                 agent.decide_storage(ctx)
                 agent.compute_position(ctx)
@@ -315,6 +319,9 @@ class NeighborhoodEngine(mesa.Model):
                 self.fail_aggregator()
         if agg.fail_hour is not None and day == 0 and slot == self.clock.slot_of_hour(agg.fail_hour):
             self.fail_aggregator()
+        market_hour = self.settings.market.fail_hour
+        if market_hour is not None and day == 0 and slot == self.clock.slot_of_hour(market_hour):
+            self.fail_market()
         if self.blackout_until is not None and self.t >= self.blackout_until:
             self.end_blackout()
 
@@ -343,6 +350,11 @@ class NeighborhoodEngine(mesa.Model):
         """Panne du serveur central (sans effet en P2P : il n'y en a pas)."""
         if self.aggregator and self.aggregator.alive:
             self.aggregator.fail(self.t)
+
+    def fail_market(self) -> None:
+        """Panne du carnet d'ordres, le nœud le plus chargé du pair à pair (sans effet s'il n'y en a pas)."""
+        if self.settings.market.mechanism == "enchere" and self.market.alive:
+            self.market.fail(self.t)
 
     @property
     def coordination_mode(self) -> str:

@@ -95,3 +95,39 @@ experiments:
       B2 prévision: {configuration: C6, storage: {policy: B2}}
       B3 Q-Learning: {configuration: C6, storage: {policy: B3}}
       B3 prog. dynamique: {configuration: C6, storage: {policy: B3-PD}}
+  # --- Version 2 : SunShare face à des concurrents à armes égales (A2, ADR-018) ---
+  # C2I : la même IA dans chaque maison, sans échange. C3R : un chef qui voit tout mais doit prévoir.
+  # C3 connaît l'avenir : c'est une limite théorique, pas un concurrent.
+  # Panne : on coupe à midi le nœud le plus chargé de chaque architecture.
+  concurrents:
+    proves: [D1]
+    scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
+    variants:
+      C1: {configuration: C1}
+      C2: {configuration: C2}
+      C2I: {configuration: C2I}
+      C3R: {configuration: C3R}
+      C6: {configuration: C6}
+      C3: {configuration: C3}
+      C3R, serveur en panne: {configuration: C3R, aggregator: {fail_hour: 12.0}}
+      C6, carnet en panne: {configuration: C6, market: {fail_hour: 12.0}}
+  concurrents_blackout:
+    proves: [D8, P8]
+    scenarios: [blackout_soir]
+    variants:
+      C1: {configuration: C1}
+      C2: {configuration: C2}
+      C2I: {configuration: C2I}
+      C3R: {configuration: C3R}
+      C6: {configuration: C6}
+      C3R, serveur en panne: {configuration: C3R, blackout: {aggregator_fails: true}}
+  # Le concurrent central est-il bien réglé ? Autres prévisions, et un nouveau plan chaque quart d'heure.
+  reglages_centralise:
+    proves: [D5]
+    scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
+    variants:
+      Prévision centralisée: {configuration: C3R}
+      Prévision naïve: {configuration: C3R, forecasting: {method: naif}}
+      Prévision fédérée: {configuration: C3R, forecasting: {method: federe}}
+      Prévision parfaite: {configuration: C3R, forecasting: {method: parfait}}
+      Plan chaque quart d'heure: {configuration: C3R, aggregator: {replan_every_h: 0.25}}

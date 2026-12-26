@@ -82,14 +82,15 @@ market:
   bilateral_rounds: 2
   consensus_rounds: 12
   consensus_step: 0.06
+  fail_hour: null                 # panne du carnet d'ordres (nœud le plus chargé du pair à pair)
 
 flexibility:
-  strategy: habitude              # habitude | tarif (signal de prix naïf) | coordonne | centralise (C3)
+  strategy: habitude              # habitude | tarif (signal de prix naïf) | isole (C2I) | coordonne | centralise (C3, C3R)
   inconvenience_dh_per_kwh: 0.05  # [HYP] dédommagement demandé pour décaler un appareil
   delay_cost_dh_per_kwh_h: 0.01   # [HYP] + ce montant par heure que dure la plage surchargée
 
 storage:
-  policy: aucune                  # aucune | B0 | B1 | B2 | B3 | B3-PD | centralise (C3)
+  policy: aucune                  # aucune | B0 | B1 | B2 | B3 | B3-PD | centralise (C3, C3R)
   grid_charge: false              # B1 : recharger sur le réseau quand le tarif est bas
 
 solidarity:
@@ -123,6 +124,7 @@ blackout:
 aggregator:
   fail_hour: null                 # panne du serveur central (hors blackout)
   overload_penalty: 20.0          # DH/kWh dans la programmation linéaire
+  replan_every_h: null            # null : un seul plan par jour (C3) ; 1.0 : nouveau plan chaque heure (C3R)
 
 humans:
   enabled: false
@@ -132,7 +134,7 @@ humans:
   player: null                    # maison pilotée par une personne réelle (Défiez l'IA)
 
 forecasting:
-  method: naif                    # naif | federe | parfait
+  method: naif                    # naif | local (C2I) | federe (C6) | centralise (C3R) | parfait (C3)
   pv_error: 0.12                  # [HYP] erreur relative de la prévision météo
 
 network:

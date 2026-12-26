@@ -5,6 +5,10 @@ Deux modèles : un pour le prochain quart d'heure, un pour les 24 heures (l'hori
 
 from __future__ import annotations
 
+import gzip
+import json
+from pathlib import Path
+
 import numpy as np
 
 from sunshare.learning.forecasting.features import HOURS, RECENT_STEPS
@@ -40,7 +44,21 @@ class CentralGBM:
         self.next_day = lgb.train(PARAMETERS, hourly, 250)
         return self
 
+    def save(self, path: Path) -> None:
+        """Texte compressé ; date fixe dans l'en-tête, pour que le même modèle donne le même fichier."""
+        text = json.dumps([self.next_step.model_to_string(), self.next_day.model_to_string()])
+        path.write_bytes(gzip.compress(text.encode("utf-8"), mtime=0))
+
+    @classmethod
+    def load(cls, path: Path) -> CentralGBM:
+        import lightgbm as lgb
+
+        model = cls()
+        texts = json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
+        model.next_step, model.next_day = (lgb.Booster(model_str=text) for text in texts)
+        return model
+
     def predict(self, inputs: np.ndarray) -> np.ndarray:
-        first = self.next_step.predict(inputs)
-        day = self.next_day.predict(_hourly_rows(inputs)).reshape(HOURS, -1).T
+        first = self.next_step.predict(inputs, num_threads=1)  # peu de lignes : un seul fil suffit
+        day = self.next_day.predict(_hourly_rows(inputs), num_threads=1).reshape(HOURS, -1).T
         return np.clip(np.column_stack([first, day]), 0, None)
