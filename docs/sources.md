@@ -42,7 +42,7 @@ Règle du projet : un chiffre réel a une source ; sinon il est marqué **[HYP]*
 - **Batterie** : 6 000 cycles, soit 0,44 DH d'usure par kWh sorti (283 × 9,3 / 6 000).
 - **Foyers** : 40 % modestes (4 000 DH par mois), 35 % moyens (10 000), 25 % aisés (25 000) ; taux d'équipement plus élevé chez les plus aisés.
 - **Solidarité** : prix social de 0,30 DH/kWh, 15 % du surplus au prix social, 10 % en don volontaire.
-- **Flexibilité** : dédommagement de 0,05 DH/kWh déplacé, plus 0,01 par heure de décalage. Il est payé par le gestionnaire du réseau, qui évite ainsi une surcharge.
+- **Flexibilité** : dédommagement de 0,05 DH/kWh déplacé, plus 0,01 par heure que dure la plage surchargée, le tout multiplié par la patience du foyer (0,5 à 1,5). Il est payé par le gestionnaire du réseau, qui évite ainsi une surcharge.
 - **Dimensionnement** : 10 000 DH par kWc installé sur 25 ans, batterie sur 15 ans.
 
 Toutes ces valeurs se changent dans `configs/` sans toucher au code.

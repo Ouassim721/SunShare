@@ -1,0 +1,137 @@
+\chapter{Les mots à connaître avant de commencer}
+\label{chap:bases}
+
+Deux familles de mots reviennent partout : ceux de l'électricité et ceux des agents. On les pose ici une fois pour toutes.
+
+\section{Le vocabulaire de l'électricité}
+
+\subsection{kW et kWh : le débit et la quantité}
+
+Pense à un robinet. Le \textbf{kilowatt (kW)} est le débit : à quelle vitesse l'eau coule en ce moment. Le \textbf{kilowattheure (kWh)} est la quantité : combien d'eau il y a dans le seau à la fin.
+
+\[ \text{énergie (kWh)} = \text{puissance (kW)} \times \text{durée (h)} \]
+
+Une voiture branchée à 3,7\,kW pendant 2\,h\,30 reçoit $3{,}7 \times 2{,}5 = 9{,}25$\,kWh. Dans SunShare, tout avance par quarts d'heure : un appareil de 2\,kW consomme donc $2 \times 0{,}25 = 0{,}5$\,kWh à chaque pas.
+
+\begin{piege}[kW ou kWh ?]
+Le transformateur a une limite en \textbf{kW} : il se moque de l'énergie totale de la journée, il craint que tout le monde consomme \emph{en même temps}. La facture se compte en \textbf{kWh}. On peut donc baisser la pointe sans consommer un kWh de moins : il suffit d'étaler. Tout le chapitre~\ref{chap:rebond} repose sur cette différence.
+\end{piege}
+
+\subsection{Les acteurs physiques}
+
+\begin{description}
+  \item[Prosommateur] Contraction de « producteur » et « consommateur » : un foyer qui a des panneaux et qui consomme aussi.
+  \item[Transformateur] Le boîtier qui relie le quartier au réseau national. Le nôtre supporte 63\,kW (hypothèse). Au-delà, il chauffe et s'use : c'est une \emph{surcharge}.
+  \item[SOC (\emph{state of charge})] Le niveau de la batterie, de 0 à 100\,\%. On ne descend jamais sous 10\,\%, pour ne pas l'abîmer.
+  \item[Rendement] On ne récupère pas tout ce qu'on stocke : 85\,\% à l'aller-retour. Stocker 10\,kWh en rend 8,5 (valeur NREL, 2025).
+  \item[Usure] Chaque kWh sorti rapproche la batterie de sa fin de vie. On l'estime à 0,44\,DH par kWh (calcul au chapitre~\ref{chap:batterie}).
+  \item[Autoconsommation] La part du soleil produit dans le quartier qui est utilisée dans le quartier.
+  \item[Appareil flexible] Un appareil dont on peut choisir l'heure sans gêner personne : chauffe-eau, lave-linge, voiture électrique, pompe. La télévision, elle, n'attend pas.
+\end{description}
+
+\subsection{Trois prix selon l'heure}
+
+Dans la simulation, le prix du réseau change au cours de la journée (tableau~\ref{tab:tarif}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Période & Horaires & Prix d'achat au réseau (DH/kWh)\\
+\midrule
+Heures creuses & 22 h -- 7 h & 0,79\\
+Heures pleines & 7 h -- 18 h & 1,07\\
+Heures de pointe & 18 h -- 22 h & 1,51\\
+\bottomrule
+\end{tabular}
+\caption{Tarif utilisé dans toutes les configurations. Il part du tarif domestique de l'ONEE (1,0732 DH/kWh).}
+\label{tab:tarif}
+\end{table}
+
+\begin{choix}[le même tarif pour tout le monde]
+En réalité, le tarif domestique marocain ne varie pas selon l'heure par défaut. On a appliqué au tarif domestique les rapports de prix de la moyenne tension : c'est une \textbf{hypothèse}. L'important est d'utiliser le même tarif de C0 à C6. Sinon, on ne saurait pas si un gain vient des agents ou du changement de prix (décision ADR-006).
+\end{choix}
+
+\section{Le vocabulaire des agents}
+
+\subsection{Un agent n'est pas un objet}
+
+\begin{definition}{agent}
+Un programme \textbf{autonome} : il perçoit son environnement, décide lui-même et agit pour atteindre un but, même si personne ne l'appelle. Il communique avec les autres par des messages.
+\end{definition}
+
+Une batterie est un \textbf{objet}. Elle sait se charger et se décharger, elle refuse de descendre trop bas, mais elle ne prend jamais l'initiative. La maison est un \textbf{agent} : à 7 h, elle fait son plan de la journée elle-même.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[bloc,draw=batterie,fill=white,minimum width=5.4cm,minimum height=2.9cm,align=center] (o) at (0,0)
+    {\textbf{Objet : la batterie}\\[3pt] « On me demande,\\ je fais. »\\[3pt] \code{energy/battery.py}};
+  \node[blocsortie,minimum width=7.2cm,minimum height=2.9cm,align=center] (a) at (8.2,0)
+    {\textbf{Agent : la maison}\\[3pt] « Je regarde, je prévois, je choisis\\ et je négocie. »\\[3pt] \code{agents/house.py}};
+  \draw[fleche] ([yshift=3mm]a.west)--node[msg]{charge !}([yshift=3mm]o.east);
+  \draw[fleche] ([yshift=-3mm]o.east)--node[msg,below]{niveau}([yshift=-3mm]a.west);
+\end{tikzpicture}
+\caption{La maison décide, la batterie exécute.}
+\label{fig:objet}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:objet}]
+L'ordre « charge ! » ne va que dans un sens. La batterie répond par son niveau, elle ne lance jamais la conversation.
+\end{lecture}
+
+\begin{rappel}[agents et objets dans le cours]
+\emph{Présentation SMA} : « Si personne ne demande la valeur d'un attribut ou n'active une méthode de l'objet, alors il ne se passe rien », alors que l'agent est \textbf{proactif}. Un système multi-agents y est défini par un environnement, des objets passifs, des agents, et des relations entre eux. C'est exactement le découpage du code : le dossier \code{energy/} contient les objets, le dossier \code{agents/} contient ce qui décide.
+\end{rappel}
+
+\begin{piege}[la batterie d'une maison et la batterie commune]
+La batterie \textbf{d'une maison} est un objet : c'est la maison qui décide. La batterie \textbf{commune} du quartier n'appartient à aucune maison ; on lui a donc donné son propre agent, qui choisit quand acheter et à qui vendre (\code{agents/community_battery.py}). Même technologie, deux statuts différents.
+\end{piege}
+
+\subsection{Réactif, cognitif, hybride}
+
+\begin{description}
+  \item[Agent réactif] Il réagit, sans réfléchir à l'avance. Si ça arrive, je fais ça. Exemple : notre foyer humain simulé, qui suit ses habitudes.
+  \item[Agent cognitif] Il a une représentation du monde, un but et un plan. Exemple : l'agent transformateur, qui voit venir une surcharge trois heures avant.
+  \item[Agent hybride] Les deux à la fois. C'est notre maison : elle planifie sa journée, mais garde des réflexes pour que la lumière reste allumée quoi qu'il arrive.
+\end{description}
+
+La partie cognitive de la maison suit le modèle \textbf{BDI}, pour \emph{Beliefs, Desires, Intentions} : ce que je crois, ce que je veux, ce que je décide de faire.
+
+(Le sigle BDI n'est pas dans nos supports de cours ; il précise ce que \emph{Présentation SMA} appelle une représentation « du monde » et « de soi (buts) ».)
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm]
+  \node[bloc,minimum width=4.4cm,minimum height=1.7cm] (b) {\textbf{Croyances}\\soleil et consommation\\prévus, dernier prix};
+  \node[bloc,minimum width=4.2cm,minimum height=1.7cm,right=of b] (d) {\textbf{Désirs}\\payer peu, eau chaude\\à 19 h, solidarité};
+  \node[bloc,minimum width=4.4cm,minimum height=1.7cm,right=of d] (i) {\textbf{Intentions}\\lessive à 14 h, charger\\la batterie à 16 h};
+  \draw[fleche] (b)--(d); \draw[fleche] (d)--(i);
+  \node[bloc,draw=accent,fill=white,minimum width=14cm,minimum height=1.1cm,below=9mm of d] (r)
+    {\textbf{Réflexes} : servir la consommation, stocker plutôt que perdre, sinon acheter au réseau};
+  \draw[fleche] (i.south)--(i.south|-r.north);
+  \node[note,left=1mm of b,rotate=90,anchor=south] {cognitif};
+  \node[note,left=1mm of r,rotate=90,anchor=south] {réactif};
+\end{tikzpicture}
+\caption{La maison est un agent hybride : elle réfléchit en haut, elle réagit en bas.}
+\label{fig:bdi}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:bdi}]
+Le haut tourne au ralenti : le plan des appareils se fait surtout une fois par jour. Le bas tourne à chaque quart d'heure et ne discute pas. Si le plan était mauvais, ou si un message s'est perdu, la couche du bas garantit quand même que la maison a du courant, tant que le réseau est là.
+\end{lecture}
+
+\section{À toi de jouer}
+
+Cache les réponses, et essaie d'abord.
+\begin{description}
+  \item[Quatre chauffe-eau de 1,5\,kW tournent en même temps pendant 2 heures. Quelle puissance ? Quelle énergie ?] Puissance : $4\times1{,}5 = 6$\,kW. Énergie : $6\times2 = 12$\,kWh.
+  \item[Et s'ils tournent l'un après l'autre ?] Toujours 12\,kWh, mais jamais plus de 1,5\,kW à la fois. À tarif égal, la facture ne change pas ; le transformateur, lui, respire.
+  \item[Un panneau solaire est-il un agent ?] Non, c'est un objet : il produit quand il y a du soleil, il ne choisit rien.
+  \item[Un détecteur de fumée qui sonne : réactif ou cognitif ?] Réactif. Il y a de la fumée, il sonne. Il ne prévoit pas les incendies.
+  \item[Une maison peut-elle être « réactive » et « cognitive » ?] Oui, c'est ce qu'on appelle hybride : un plan le matin, des réflexes toute la journée.
+\end{description}
+
+\begin{enbref}
+Le kW est un débit, le kWh une quantité ; le transformateur craint le premier, la facture compte le second. Un objet obéit, un agent décide. Nos maisons sont des agents \textbf{hybrides} : un plan (BDI) au-dessus, des réflexes en dessous.
+\end{enbref}

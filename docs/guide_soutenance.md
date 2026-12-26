@@ -35,8 +35,9 @@ Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil c
 
 ### Acte 3. On se coordonne (2 min)
 **Faire** : « L'appel à flexibilité », puis 22 h. Ouvrir le panneau Messages.
-**Dire** : « Le transformateur est un agent. Il voit venir la surcharge et lance un appel d'offres : c'est le Contract Net du cours. Les maisons proposent ou refusent. La jauge reste verte. »
+**Dire** : « Le transformateur est un agent. Il voit venir la surcharge et lance un appel d'offres : c'est un Contract Net, la négociation un-à-plusieurs du cours. Les maisons proposent ou refusent. La jauge reste verte. »
 **Montrer** : les bulles CFP, PROPOSE, REFUSE.
+**Ne pas dire** : « c'est l'appel d'offres qui supprime la surcharge ». Avec 63 kW, les plans coordonnés suffisent ; l'appel d'offres ajoute une marge et devient nécessaire avec un transformateur plus petit.
 
 ### Acte 4. Personne n'est laissé de côté (2 min)
 **Faire** : 13 h, puis fin de journée.
@@ -45,7 +46,8 @@ Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil c
 
 ### Acte 5. Sans espionner personne (1 min)
 **Faire** : le panneau « Apprentissage fédéré » s'ouvre.
-**Dire** : « Chaque maison apprend chez elle et n'envoie que les paramètres de son modèle. Nous prévoyons presque aussi bien qu'avec toutes les données, et aucune courbe ne sort. »
+**Dire** : « Chaque maison apprend chez elle et n'envoie que les paramètres de son modèle. Nous prévoyons presque aussi bien qu'avec toutes les données, et aucune courbe n'est envoyée. »
+**Préciser si on le demande** : les ordres du marché d'un foyer sans panneaux ni batterie révèlent sa consommation. « 0 octet » ne les compte pas.
 
 ### Acte 6. Les tricheurs (1 min)
 **Faire** : 10 h 15, puis 11 h. Essayer « Sans réputation ».
@@ -76,6 +78,12 @@ Dans quatre endroits : la planification des maisons, l'anticipation du transform
 **Quelle différence entre votre programmation dynamique et votre Q-Learning ?**
 La première connaît les probabilités et calcule la meilleure politique. Le second ne les connaît pas et apprend en essayant. Ils obtiennent presque le même gain.
 
+**Le Contract Net et le modèle BDI sont-ils dans le cours ?**
+Pas sous ces noms dans les supports. Le cours donne les idées : négociation un-à-plusieurs, agent cognitif avec représentations et buts. Nous avons choisi leurs formes classiques.
+
+**La politique de batterie est-elle apprise sans partager de données ?**
+Pas celle de C6 : sa table est apprise avant la simulation, sur les journées de toutes les maisons à batterie réunies. Une version fédérée existe, un peu moins bonne.
+
 **Le Q-Learning bat-il toujours les règles simples ?**
 Non. Il gagne en été à chaque tirage. En hiver, une règle simple fait un peu mieux.
 
@@ -83,7 +91,7 @@ Non. Il gagne en été à chaque tirage. En hiver, une règle simple fait un peu
 Oui : `make spade` envoie les messages par un serveur XMPP. Les échanges sont exactement les mêmes qu'avec le bus local. Les grandes campagnes utilisent le bus local, beaucoup plus rapide.
 
 **D'où viennent vos données ?**
-Le soleil et les tarifs sont marocains. Les courbes de consommation viennent d'un foyer français, car aucun jeu public marocain n'a été trouvé. Tout est listé dans `docs/sources.md`.
+Le soleil et le tarif de base sont marocains ; la variation du tarif selon l'heure est une hypothèse. Les courbes de consommation viennent d'un foyer français, car aucun jeu public marocain n'a été trouvé. Tout est listé dans `docs/sources.md`.
 
 **Est-ce légal au Maroc ?**
 Pas encore pour la vente entre voisins. Nous supposons un cadre d'autoconsommation collective et nous le signalons.

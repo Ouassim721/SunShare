@@ -1,0 +1,39 @@
+# Vérifications : ce que le rapport expliqué affirmait sans l'avoir mesuré (experiments/verifications.py).
+seeds: 10                    # tirages des journées simples
+workers: 6                   # processus en parallèle : la machine reste utilisable
+pannes:                      # un agent de service devient muet et sourd à partir d'une heure donnée
+  scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse, effet_rebond_22h, blackout_soir]
+  variants:
+    Sans panne: null
+    Carnet dès 7 h: {agent: marche, hour: 7}
+    Carnet à 18 h: {agent: marche, hour: 18}
+    Guichet dès 7 h: {agent: solidarite, hour: 7}
+    Transformateur dès 7 h: {agent: transformateur, hour: 7}
+    Transformateur à 18 h: {agent: transformateur, hour: 18}
+hiver:                       # pourquoi le Q-Learning perd-il en hiver ? une cause à la fois (D7)
+  seeds: 5                   # comme la campagne « batteries » : 30 jours par tirage
+  seasons: [ete, hiver]
+  extra_seeds: [107, 124]    # tirages ajoutés : autant de journées d'une saison que la table commune en a en tout
+prix_batterie:               # sensibilité au prix des batteries (1 = NREL 2024)
+  seeds: 5
+  days: 10
+  seasons: [ete, hiver]
+  multipliers: [0.5, 1.0, 1.5]
+  community_battery_kwh: [0, 30, 60, 90]
+reserve:                     # que vaut la batterie commune pendant un blackout ?
+  community_battery_kwh: [0, 30, 60, 90]
+  conditions:
+    été, 6 h: {season: ete, sky: clair, duration_h: 6, days: 1}
+    hiver nuageux, 6 h: {season: hiver, sky: nuageux, duration_h: 6, days: 1}
+    été, 24 h: {season: ete, sky: clair, duration_h: 24, days: 2}
+    hiver nuageux, 24 h: {season: hiver, sky: nuageux, duration_h: 24, days: 2}
+mensonge:                    # un seul agent ment sur son prix limite, tous les autres sont honnêtes
+  lies_pct: [5, 10, 20, 40]
+  price_change_dh: 0.001     # en dessous, on considère que le prix n'a pas bougé
+prevision:
+  days: 6
+  methods: [naif, federe]
+  seasons: [ete, hiver]
+echelle:                     # à lancer seule : c'est un chronomètre
+  repeats: 5
+  neighborhoods: [petit, moyen, grand]

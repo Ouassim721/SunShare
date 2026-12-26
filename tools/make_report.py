@@ -71,6 +71,12 @@ def context() -> dict:
             lines.append(f"| {variant} | " + " | ".join(cells) + " |")
         return "\n".join(lines)
 
+    def checked(part: str, key: str, digits: int = 0, **where) -> str:
+        """Une mesure de experiments/verifications.py : la seule ligne qui correspond aux filtres."""
+        lines = read("verifications", f"{part}.json")["lignes"]
+        (line,) = [x for x in lines if all(x[k] == v for k, v in where.items())]
+        return fr(line[key], digits)
+
     scores = pd.read_csv(RESULTS_DIR / "forecasting" / "scores.csv").set_index("methode")
     offline = pd.read_csv(RESULTS_DIR / "rl" / "offline_scores.csv").set_index("politique")
     return {
@@ -78,7 +84,7 @@ def context() -> dict:
         "HIVER": WINTER, "objectifs": read("campaign", "objectifs.json"), "chaine": read("campaign", "chaine.json"),
         "previsions": scores, "politiques": offline, "confidentialite": read("forecasting", "privacy.json"),
         "rl": read("rl", "facts.json"), "ray": read("ray", "benchmark.json"), "spade": read("spade", "comparaison.json"),
-        "taille": read("sizing", "sizing.json"),
+        "taille": read("sizing", "sizing.json"), "verif": checked,
     }  # fmt: skip
 
 

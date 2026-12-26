@@ -50,7 +50,7 @@ Un agent logiciel ne remplace personne ici : aucun humain ne règle aujourd'hui 
 ## L'éthique
 
 - **Consentement.** L'habitant choisit ce que l'agent peut piloter. Une maison qui refuse répond simplement REFUSE.
-- **Vie privée.** Les courbes de consommation ne sortent pas de la maison. Le transformateur ne voit que des puissances totales et des créneaux d'appareils.
+- **Vie privée.** Les courbes de consommation ne sont jamais envoyées. Mais les ordres du marché en disent long : un foyer sans panneaux ni batterie y demande exactement ce qu'il consomme. Il faudrait regrouper ou chiffrer ces ordres. Le transformateur ne voit que des puissances totales et des créneaux d'appareils.
 - **Équité.** Les règles de solidarité sont écrites dans un fichier lisible, et leur effet est affiché en direct.
 - **Explication.** Chaque maison dit en une phrase ce qu'elle fait et pourquoi.
 - **Sécurité.** Pendant une crise, les besoins vitaux passent toujours en premier.

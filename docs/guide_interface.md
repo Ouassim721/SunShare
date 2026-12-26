@@ -114,7 +114,7 @@ Quatre compteurs au plus. Ce sont des **totaux depuis 7 h**, pas des valeurs ins
 | Recharges décalées (kWh) | énergie déplacée à la demande du transformateur | — | — |
 | Énergie solidaire (kWh) | dons, prix social et batterie commune au profit des foyers prioritaires | — | — |
 | Gini de l'effort | inégalité de la part du revenu dépensée en électricité : 0 si tous font le même effort | bas | — |
-| Données privées partagées (octet) | courbes de consommation sorties des maisons | 0 | plus de 0 |
+| Courbes privées envoyées (octet) | courbes de consommation envoyées par les maisons, sans compter les ordres du marché | 0 | plus de 0 |
 | Pertes dues à la triche (DH) | argent perdu par les maisons honnêtes | 0 | plus de 1 DH |
 | Besoins vitaux servis (%) | énergie fournie aux besoins vitaux, rapportée à leur besoin | 100 | sous 99,5 |
 
@@ -230,9 +230,9 @@ Tous les messages échangés par les agents pendant le quart d'heure. Ils suiven
 
 ![Le panneau Apprentissage fédéré (acte 5)](images/guide/federe.png "100%")
 
-Pour planifier, chaque maison prévoit sa consommation des prochaines heures. **« 0 octet »** : aucune courbe de consommation n'a quitté les maisons ; seuls les paramètres du modèle de prévision ont circulé.
+Pour planifier, chaque maison prévoit sa consommation des prochaines heures. **« 0 octet »** : aucune courbe de consommation n'a été envoyée ; seuls les paramètres du modèle de prévision ont circulé. Les ordres du marché ne sont pas comptés ici, alors que ceux d'un foyer sans panneaux ni batterie révèlent sa consommation.
 
-La courbe montre l'erreur du modèle partagé, tour d'apprentissage après tour, face à un modèle centralisé (pointillés) qui aurait reçu toutes les données. À droite, l'erreur de chaque méthode : plus la barre est courte, meilleure est la prévision. Les barres noires sont les méthodes fédérées ; la dernière colonne dit si des données sortent des maisons.
+La courbe montre l'erreur du modèle partagé, tour d'apprentissage après tour, face à un modèle centralisé (pointillés) qui aurait reçu toutes les données. À droite, l'erreur de chaque méthode : plus la barre est courte, meilleure est la prévision. Les barres noires sont les méthodes fédérées ; la dernière colonne dit si des courbes sont envoyées.
 
 ## Politique de batterie
 
@@ -304,7 +304,7 @@ Chaque acte se joue de la même façon : choisir l'acte, cliquer sur les moments
 
 **À 22 h.** La jauge reste verte et le compteur « Surcharge » reste à zéro. Le compteur « Recharges décalées » dit combien d'énergie a été déplacée.
 
-**À retenir.** C'est le *Contract Net* du cours : un appel d'offres, des propositions, une attribution. La pointe s'étale sans qu'aucun chef ne l'impose.
+**À retenir.** C'est un *Contract Net*, une forme de la négociation un-à-plusieurs du cours : un appel d'offres, des propositions, une attribution. Il complète les plans coordonnés du matin. La pointe s'étale sans qu'aucun chef ne l'impose.
 
 ## Acte 4. Personne n'est laissé de côté (P4)
 
@@ -328,7 +328,7 @@ Chaque acte se joue de la même façon : choisir l'acte, cliquer sur les moments
 
 ![Acte 5 : le panneau Apprentissage fédéré](images/acte5.png "100%")
 
-Cliquez sur **13 h**, puis sur l'onglet **Apprentissage fédéré**, entouré de noir. Le compteur « Données privées partagées » reste à 0 octet.
+Cliquez sur **13 h**, puis sur l'onglet **Apprentissage fédéré**, entouré de noir. Le compteur « Courbes privées envoyées » reste à 0 octet.
 
 **À retenir.** Une courbe de consommation révèle quand on dort et quand on s'absente. Avec l'apprentissage fédéré, chaque maison apprend chez elle, et le quartier prévoit presque aussi bien qu'en rassemblant toutes les données (P5).
 

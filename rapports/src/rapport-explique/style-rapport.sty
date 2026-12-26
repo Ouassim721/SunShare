@@ -1,0 +1,168 @@
+% ============================================================
+%  style-rapport.sty : mise en page du rapport
+%  (couleurs, titres, en-têtes, encadrés, page de garde)
+%  Compiler avec pdfLaTeX.
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style-rapport}[2026/12/25 Modele de rapport]
+
+% --- Langue et polices --------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{tgpagella}                 % texte
+\RequirePackage[scaled=0.92]{helvet}       % titres
+\renewcommand{\ttdefault}{lmtt}            % chemins, code
+\RequirePackage[french]{babel}
+\RequirePackage{csquotes}
+\RequirePackage{microtype}
+\DisableLigatures[-]{encoding=T1,family=tt*} % garde « -- » dans \code
+\linespread{1.03}
+
+% --- Page ---------------------------------------------------
+\RequirePackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=25mm,
+                headheight=14pt]{geometry}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+
+% --- Couleurs (à changer ici pour tout le document) ---------
+\RequirePackage[table]{xcolor}
+\definecolor{bandeau}{HTML}{2469BD}        % page de garde
+\definecolor{bandeautexte}{HTML}{DFEBFA}
+\definecolor{titre}{HTML}{2262B2}          % titres de chapitre
+\definecolor{soustitre}{HTML}{1D569B}      % titres de section, « En bref »
+\definecolor{gris}{HTML}{5F6368}
+\definecolor{accent}{HTML}{F26E33}
+\definecolor{rouge}{HTML}{96262D}  \definecolor{rougefond}{HTML}{FCF5F5}
+\definecolor{vert}{HTML}{006B59}   \definecolor{vertfond}{HTML}{F0FAF9}
+\definecolor{ocre}{HTML}{C28700}   \definecolor{ocrefond}{HTML}{FEF8EB}
+\definecolor{grisfond}{HTML}{F4F5F7}
+\definecolor{bleufond}{HTML}{F2F7FD}
+\definecolor{violet}{HTML}{4E318C}
+\definecolor{nuit}{HTML}{194A85}   \definecolor{nuitfond}{HTML}{F6FAFE}
+
+% \remplir{...} : texte à remplacer, en gris (garde la couleur du titre dans un titre)
+\DeclareRobustCommand{\remplir}[1]{\textcolor{gris}{[#1]}}
+\newcommand{\r@neutre}{\DeclareRobustCommand{\remplir}[1]{[##1]}}
+
+% --- Figures, tableaux, listes ------------------------------
+\RequirePackage{graphicx}
+\graphicspath{{images/}}
+\RequirePackage{flafter}                   % une figure ne passe jamais avant son texte
+\RequirePackage{booktabs,tabularx,array}
+\RequirePackage{caption,subcaption}
+\captionsetup{font=small,labelfont={bf,sc},labelsep=endash,format=hang}
+\captionsetup[sub]{font=footnotesize,labelfont={bf,up},labelformat=parens,labelsep=space}
+\RequirePackage{enumitem}
+\setlist[description]{style=nextline,leftmargin=1.5em,font=\normalfont\bfseries,
+                      itemsep=5pt,parsep=0pt}
+
+% --- Titres -------------------------------------------------
+\RequirePackage{titlesec}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\raggedright}
+  {\large\color{gris}\chaptertitlename\ \thechapter}{14pt}
+  {\fontsize{24.8}{29}\selectfont\color{titre}\r@neutre}
+\titleformat{name=\chapter,numberless}[block]
+  {\sffamily\bfseries\raggedright}{}{0pt}
+  {\fontsize{24.8}{29}\selectfont\color{titre}\r@neutre}
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{soustitre}\raggedright\r@neutre}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\raggedright\r@neutre}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\raggedright}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{9pt}
+\titlespacing*{\subsection}{0pt}{16pt plus 3pt}{6pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% --- En-tête et pied de page --------------------------------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ \ #1}{}}
+\renewcommand{\sectionmark}[1]{}
+\fancyhead[R]{\sffamily\small\color{gris}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\small\color{gris}\r@pied}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% --- Encadrés -----------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
+\tcbset{encadre/.style={enhanced,breakable,arc=3pt,boxrule=0.8pt,
+    left=14pt,right=14pt,top=6pt,bottom=6pt,
+    toptitle=2pt,bottomtitle=2pt,
+    fonttitle=\sffamily\bfseries\normalsize\r@neutre,coltitle=white,
+    before skip=8pt plus 2pt,after skip=8pt plus 2pt,
+    before upper={\setlength{\parskip}{3pt plus 1pt}\setlength{\parindent}{0pt}}}}
+% \r@suite{x} : ajoute « : x » au titre si l'argument optionnel est donné
+\newcommand{\r@suite}[1]{\if\relax\detokenize{#1}\relax\else\ : #1\fi}
+
+% Titres des encadrés (modifiables dans main.tex avec \renewcommand)
+\newcommand{\nompiege}{Attention}
+\newcommand{\nomrappel}{Rappel}
+\newcommand{\nomchoix}{Pourquoi ce choix ?}
+\newcommand{\nomlecture}{Comment lire cette figure}
+\newcommand{\nomdefinition}{Définition}
+\newcommand{\nomenbref}{En bref}
+
+\newtcolorbox{piege}[1][]{encadre,colframe=rouge,colback=rougefond,
+  left=9pt,right=9pt,fonttitle=\sffamily\bfseries\large\r@neutre,
+  title={\raisebox{0.2ex}{$\triangle$}\ \nompiege\r@suite{#1}}}
+\newtcolorbox{rappel}[1][]{encadre,colframe=vert,colback=vertfond,
+  title={\nomrappel\r@suite{#1}}}
+\newtcolorbox{choix}[1][]{encadre,colframe=ocre,colback=ocrefond,
+  title={\nomchoix\r@suite{#1}}}
+\newtcolorbox{lecture}[1][]{encadre,colframe=gris,colback=grisfond,boxrule=0.5pt,
+  title={\nomlecture\if\relax\detokenize{#1}\relax\else\ (#1)\fi}}
+\newtcolorbox{enbref}{encadre,colframe=soustitre,colback=bleufond,title={\nomenbref}}
+\newtcolorbox{definition}[1]{encadre,colframe=violet,colback=white,boxrule=0.6pt,
+  left=8pt,right=14pt,title={\nomdefinition{} : #1}}
+\newtcolorbox{important}[1]{encadre,colframe=nuit,colback=nuitfond,title={#1}}
+\newtcolorbox{citationcadre}{encadre,colframe=nuit,colback=nuitfond,boxrule=0.6pt,
+  fontupper=\itshape}
+
+% --- Raccourcis ---------------------------------------------
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}} % chemin de fichier, commande
+% Cadre gris qui tient la place d'une image : \imagevide{largeur}{hauteur}{texte}
+\newcommand{\imagevide}[3]{\begin{tikzpicture}
+  \node[draw=gris!50,fill=grisfond,minimum width=#1,minimum height=#2,inner sep=0pt,
+        font=\sffamily\footnotesize,text=gris,align=center]{#3};\end{tikzpicture}}
+\tikzset{
+  bloc/.style={draw=titre,fill=nuitfond,rounded corners=3pt,line width=0.9pt,
+    minimum width=2.45cm,minimum height=1.1cm,align=center,font=\sffamily\small},
+  blocsortie/.style={bloc,draw=vert,fill=vertfond},
+  fleche/.style={-{Stealth[length=5pt]},draw=gris,line width=0.9pt}}
+
+% --- Page de garde ------------------------------------------
+\newcommand{\r@titre}{}   \newcommand{\titrerapport}[1]{\renewcommand{\r@titre}{#1}}
+\newcommand{\r@sous}{}    \newcommand{\soustitrerapport}[1]{\renewcommand{\r@sous}{#1}}
+\newcommand{\r@acc}{}     \newcommand{\accroche}[1]{\renewcommand{\r@acc}{#1}}
+\newcommand{\r@schema}{}  \newcommand{\schemagarde}[1]{\renewcommand{\r@schema}{#1}}
+\newcommand{\r@projet}{}  \newcommand{\projet}[1]{\renewcommand{\r@projet}{#1}}
+\newcommand{\r@module}{}  \newcommand{\module}[1]{\renewcommand{\r@module}{#1}}
+\newcommand{\r@pres}{}    \newcommand{\presentation}[1]{\renewcommand{\r@pres}{#1}}
+\newcommand{\r@mention}{} \newcommand{\mention}[1]{\renewcommand{\r@mention}{#1}}
+\newcommand{\r@pied}{}    \newcommand{\piedrapport}[1]{\renewcommand{\r@pied}{#1}}
+
+\newcommand{\pagedegarde}{%
+  \hypersetup{pageanchor=false}\begin{titlepage}\sffamily\setlength{\parindent}{0pt}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[bandeau] (current page.north west) rectangle ([yshift=-9cm]current page.north east);
+    \node[anchor=north west,align=left,text=white,text width=15.5cm,inner sep=0pt]
+      at ([xshift=24mm,yshift=-24mm]current page.north west)
+      {\spaceskip=0pt\xspaceskip=0pt{\fontsize{34}{39}\selectfont\bfseries\r@titre\par}\vspace{8mm}%
+       {\Large\bfseries\r@sous\par}\vspace{9mm}%
+       {\color{bandeautexte}\large\r@acc\par}};
+    \node at ([yshift=-14cm]current page.north) {\r@schema};
+    \node[anchor=north west,align=left,text width=162mm,inner sep=0pt]
+      at ([xshift=24mm,yshift=-20cm]current page.north west)
+      {{\large\r@projet\par}\vspace{2mm}{\normalsize\r@module\par}\vspace{5mm}%
+       {\small\r@pres\par}\vspace{5mm}{\small\color{gris}\r@mention\par}};
+  \end{tikzpicture}\null
+  \end{titlepage}\hypersetup{pageanchor=true}\setcounter{page}{1}}
+
+% --- Liens (à charger en dernier) ---------------------------
+\RequirePackage[hidelinks]{hyperref}
+\AtBeginDocument{\hypersetup{pdftitle={\r@titre}}}
+\endinput

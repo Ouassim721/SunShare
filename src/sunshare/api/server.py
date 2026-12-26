@@ -14,6 +14,7 @@ import asyncio
 import contextlib
 import json
 import logging
+from collections.abc import AsyncIterator
 from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -29,7 +30,31 @@ from sunshare.core.config import ROOT
 DIST = ROOT / "frontend" / "dist"
 MAX_STEPS_PER_SECOND = 8.0
 
-app = FastAPI(title="SunShare", description="Quartier solaire intelligent — API de démonstration")
+
+def ignore_lost_connection(loop: asyncio.AbstractEventLoop, context: dict) -> None:
+    """Tait une seule erreur, sans effet : fermer une connexion que le navigateur a déjà coupée.
+
+    Sous Windows, asyncio l'affiche comme une panne (WinError 10054) quand une page se ferme. Toute
+    autre erreur suit le chemin normal et reste visible.
+    """
+    closing = "_call_connection_lost" in context.get("message", "")
+    if closing and isinstance(context.get("exception"), ConnectionResetError):
+        return
+    loop.default_exception_handler(context)
+
+
+@contextlib.asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Au démarrage du serveur : installe le filtre ci-dessus."""
+    asyncio.get_running_loop().set_exception_handler(ignore_lost_connection)
+    yield
+
+
+app = FastAPI(
+    title="SunShare",
+    description="Quartier solaire intelligent — API de démonstration",
+    lifespan=lifespan,
+)
 app.get("/api/story")(results.story)
 app.get("/api/catalogue")(results.catalogue)
 app.get("/api/federated")(results.federated)

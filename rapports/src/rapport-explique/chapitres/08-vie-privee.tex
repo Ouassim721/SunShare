@@ -1,0 +1,179 @@
+\chapter{P5 : prévoir sans espionner}
+\label{chap:vieprivee}
+
+Pour planifier sa journée, une maison doit deviner ce qu'elle va consommer. Pour deviner, il faut apprendre du passé. Et le passé d'une maison, c'est sa \textbf{courbe de consommation}.
+
+\section{Pourquoi une courbe est-elle intime ?}
+
+Regarde une courbe quart d'heure par quart d'heure. Une petite bosse à 6 h 30 : on se lève. Plus rien de 9 h à 17 h : il n'y a personne. Une semaine toute plate : ils sont en vacances. Un cambrioleur paierait cher pour l'avoir.
+
+\begin{definition}{donnée brute}
+Une valeur mesurée directement chez l'habitant : un point de sa courbe de consommation, de production ou de batterie. C'est ce qu'on veut garder à la maison.
+\end{definition}
+
+Notre agrégateur central (C3) ne peut pas travailler sans ces courbes : il en collecte \res{prev.CentraliseC3.donnees_brutes_ko.0}\,Ko par jour pour 28 bâtiments. Ce n'est pas beaucoup pour un disque dur. C'est énorme pour la vie privée.
+
+\section{Prévoir, c'est quoi ?}
+
+\begin{definition}{prévision et modèle}
+Un \textbf{modèle} est une fonction : on lui donne le passé récent, il répond « voici les 24 prochaines heures ». Ses \textbf{paramètres} (ou poids) sont les nombres qui le règlent. \textbf{Apprendre}, c'est ajuster ces nombres sur des exemples dont on connaît la réponse : on parle d'apprentissage \emph{supervisé}.
+\end{definition}
+
+Avant tout apprentissage, on commence par une prévision bête : « demain sera comme hier ». On l'appelle prévision \textbf{naïve}. Un modèle qui ne fait pas mieux que ça ne sert à rien.
+
+Notre modèle est un petit \textbf{réseau de neurones} avec une seule couche cachée de 48 neurones. Il lit 59 nombres (les 8 derniers quarts d'heure, les 24 dernières heures, l'habitude de la semaine, l'heure et le week-end) et en sort 25 (le prochain quart d'heure, puis 24 heures). Une astuce : il n'apprend que l'\textbf{écart à l'habitude}. Même sans entraînement, il répond « comme d'habitude », ce qui n'est pas idiot.
+
+\fig{0.86}{x_prevision}{Une prévision faite à 7 h pour la journée (une maison, un tirage).}{prevision}
+
+\begin{lecture}[figure~\ref{fig:prevision}]
+Le noir est ce qui s'est vraiment passé, le violet ce que le modèle avait prévu, les pointillés ce que dirait « comme hier ». Le modèle attrape la \emph{forme} de la journée, mais rate la hauteur des pics du soir. C'est normal : personne ne peut deviner à quelle heure tu vas allumer le four.
+\end{lecture}
+
+\section{L'apprentissage fédéré}
+
+Trois façons d'apprendre ce modèle :
+
+\begin{description}
+  \item[Chacun pour soi (local)] Chaque maison apprend sur ses seules données. Rien ne sort, mais elle a peu d'exemples.
+  \item[Centralisé] On rassemble toutes les courbes sur un serveur. Beaucoup d'exemples, aucune vie privée.
+  \item[Fédéré] On fait voyager le \emph{modèle} au lieu des \emph{données}.
+\end{description}
+
+\begin{definition}{apprentissage fédéré}
+Plusieurs participants entraînent ensemble un même modèle \textbf{sans se montrer leurs données}. Chacun l'améliore chez lui, puis n'envoie que les nouveaux paramètres.
+\end{definition}
+
+Pense à une recette de tajine améliorée par tout un quartier. Chaque famille reçoit la recette, la cuisine chez elle, et renvoie « moi je mettrais un peu moins de sel ». On fait la moyenne des corrections. Personne n'est entré dans la cuisine de personne.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[bloc,minimum width=6.4cm,minimum height=1.2cm] (s) at (0,0) {\textbf{Parameter Server}\\garde les paramètres, fait la moyenne};
+  \foreach \x/\n in {-5/1,0/2,5/3}
+    {\node[blocsortie,minimum width=3.7cm,minimum height=1.7cm] (h\n) at (\x,-3.9) {\textbf{Maison \n}\\apprend sur\\\emph{ses} données};
+     \node[note] at (\x,-5.15) {ses courbes restent ici};}
+  \draw[fleche,draw=titre] ([xshift=-8mm]s.south west|-s.south)++(9mm,0) -- node[note,left=1mm]{1. pull} ([xshift=-3mm]h1.north);
+  \draw[fleche,draw=vert] ([xshift=3mm]h1.north) -- node[note,right=2mm,pos=0.4]{3. push} ([xshift=12mm]s.south west);
+  \draw[fleche,draw=titre] ([xshift=-3mm]s.south)--([xshift=-3mm]h2.north);
+  \draw[fleche,draw=vert] ([xshift=3mm]h2.north)--([xshift=3mm]s.south);
+  \draw[fleche,draw=titre] ([xshift=-12mm]s.south east)--([xshift=-3mm]h3.north);
+  \draw[fleche,draw=vert] ([xshift=3mm]h3.north)--([xshift=-1mm]s.south east);
+  \node[note,anchor=west] at (3.5,0) {4. moyenne,\\puis on recommence};
+  \node[note,anchor=east] at (-6.95,-3.9) {2. calcul\\local};
+\end{tikzpicture}
+\caption{Un tour d'apprentissage fédéré.}
+\label{fig:federe}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:federe}]
+(1) \emph{pull} : chaque maison tire les paramètres du serveur. (2) Elle les améliore sur ses journées. (3) \emph{push} : elle pousse les nouveaux paramètres. (4) Le serveur fait la moyenne. On recommence \res{fed.tours.0} fois avec \res{fed.maisons.0} maisons. Aucune flèche ne transporte une courbe.
+\end{lecture}
+
+\subsection{FedAvg : une moyenne qui tient compte des quantités}
+
+\begin{definition}{FedAvg}
+\emph{Federated Averaging} (McMahan et coll., 2017) : le nouveau modèle est la moyenne des modèles reçus, pondérée par le nombre d'exemples de chacun.
+\[ w_{\text{global}} = \sum_k \frac{n_k}{n}\, w_k. \]
+\end{definition}
+
+À la main, avec un seul paramètre et deux maisons inventées. La maison A a 100 exemples et propose 2. La maison B a 300 exemples et propose 4.
+\[ w = \frac{100}{400}\times 2 + \frac{300}{400}\times 4 = 0{,}5 + 3 = 3{,}5. \]
+Le résultat est plus proche de B, qui a vu plus de choses. Le vrai modèle fait ce calcul pour chacun de ses 4\,105 paramètres.
+
+\subsection{Synchrone ou asynchrone ?}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+  \begin{scope}
+    \node[note,text=black] at (4.5,1.1) {\textbf{Synchrone} : on attend tout le monde};
+    \foreach \y/\l in {0/3,-1/3.4,-2/8} {\fill[titre!45] (0,\y-0.3) rectangle (\l,\y+0.3); \draw[gris!60,densely dashed] (\l,\y)--(8,\y);}
+    \draw[voisins,line width=1.5pt] (8,0.6)--(8,-2.6); \node[note,below,text=voisins] at (8,-2.6) {moyenne};
+    \node[note,anchor=east] at (-0.1,0) {A}; \node[note,anchor=east] at (-0.1,-1) {B}; \node[note,anchor=east] at (-0.1,-2) {C (lente)};
+  \end{scope}
+  \begin{scope}[xshift=8.2cm]
+    \node[note,text=black] at (4.5,1.1) {\textbf{Asynchrone} : on n'attend personne};
+    \foreach \y/\s/\l in {0/0/3,0/3.1/6,0/6.1/9,-1/0/3.4,-1/3.5/6.9,-2/0/8} \fill[titre!45] (\s,\y-0.3) rectangle (\l,\y+0.3);
+    \foreach \y/\l in {0/3,0/6,0/9,-1/3.4,-1/6.9,-2/8} \draw[voisins,line width=1.5pt] (\l,\y-0.4)--(\l,\y+0.4);
+    \node[note,below,text=voisins] at (4.5,-2.6) {chaque trait vert met le modèle à jour};
+  \end{scope}
+\end{tikzpicture}
+\caption{Deux façons d'organiser les tours (schéma illustratif). Le temps va vers la droite.}
+\label{fig:sync}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:sync}]
+À gauche, les pointillés sont du temps perdu à attendre la maison lente. À droite, plus d'attente, mais un défaut : quand C rend enfin son travail, elle a travaillé sur un \emph{vieux} modèle. Sa contribution est \textbf{périmée}. On la compte donc moins : son poids est $0{,}15/\sqrt{1+\text{retard}}$. Avec trois versions de retard, il tombe de 0,15 à 0,075.
+\end{lecture}
+
+\begin{rappel}[le Parameter Server, « la banque »]
+\emph{Architectures} compare le Parameter Server à une banque centrale : les agences (\emph{workers}) font \textbf{pull}, calculent sur leurs clients, puis \textbf{push}, et la banque fait la moyenne. Le cours note aussi : synchrone, « plus lent, mais stable » ; asynchrone, « plus rapide, mais potentiellement instable ». Une nuance : dans le cours, les workers renvoient un \emph{gradient} (une direction de correction) ; chez nous, ils renvoient leurs paramètres déjà corrigés. Le mot FedAvg, lui, ne figure pas dans les supports.
+\end{rappel}
+
+\begin{piege}[le Parameter Server n'est pas un chef]
+Il \textbf{garde} les paramètres et calcule une moyenne. Il ne voit aucune courbe, ne commande aucune maison et ne décide d'aucun horaire. Autre chose à savoir : il ne travaille \textbf{pas pendant la journée simulée}. L'apprentissage a lieu \emph{avant}, avec la commande \code{make train}. Ensuite, chaque maison de C6 utilise le modèle fini, chez elle. Si le serveur tombe en plein blackout, cela ne change donc rien.
+\end{piege}
+
+\section{Résultats : presque aussi bien, sans rien montrer}
+
+\tab{previsions}{Erreur de prévision sur des journées jamais vues, en \% de la consommation moyenne (\res{fed.maisons.0} foyers).}
+
+\fig{0.98}{d5_federe}{Erreur à 24 h par méthode, et progression du modèle fédéré, tour après tour.}{d5}
+
+\begin{lecture}[figure~\ref{fig:d5}]
+À gauche, plus la barre est courte, mieux on prévoit ; en noir, les deux versions fédérées. À droite, l'erreur baisse à chaque tour et s'approche de la ligne pointillée, le modèle centralisé. Attention, \textbf{l'axe vertical ne part pas de zéro} : l'écart semble grand, il est petit.
+\end{lecture}
+
+Le fédéré fait \res{score.Reseaufederesynchrone.mae_24h_pct.1}\,\% d'erreur, le centralisé \res{score.Reseaucentralise.mae_24h_pct.1}\,\%, chacun pour soi \res{score.Reseaulocal.mae_24h_pct.1}\,\%. C'est l'objectif D5 : atteint.
+
+\begin{piege}[LightGBM et LSTM ne sont pas dans les maisons]
+Ce sont des \textbf{points de comparaison}. \textbf{LightGBM} combine beaucoup de petits arbres de décision ; il est un peu meilleur (\res{score.LightGBMcentralise.mae_24h_pct.1}\,\%), mais ici il est entraîné avec toutes les données au même endroit. Le \textbf{LSTM} est un réseau qui lit une suite de valeurs dans l'ordre, avec une mémoire. Les maisons de C6 utilisent notre petit réseau fédéré, et rien d'autre. Celles de C4 et C5 utilisent la prévision naïve.
+\end{piege}
+
+\section{Quatre choses à dire honnêtement}
+
+\textbf{1. Plus de 40\,\% d'erreur, c'est beaucoup.} Oui, mais on prévoit \emph{un seul} foyer, heure par heure. Même la meilleure méthode, avec toutes les données, n'y échappe pas. À l'échelle du quartier, les erreurs se compensent en partie, et on l'a mesuré : dans le quartier simulé en été, le modèle fédéré se trompe de \res{precision.ete.federe.un_foyer_pct.0}\,\% pour un foyer seul, mais de \res{precision.ete.federe.quartier_pct.0}\,\% pour la somme des foyers (en hiver, \res{precision.hiver.federe.un_foyer_pct.0} et \res{precision.hiver.federe.quartier_pct.0}\,\%).
+
+\textbf{2. Une meilleure prévision ne fait pas baisser la facture.} On l'a mesuré (été, C6, \res{prev.tirages} tirages) : \res{prev.Naive.facture_moyenne_dh_j.2}\,DH par jour avec la prévision naïve, \res{prev.Federee.facture_moyenne_dh_j.2} avec la fédérée, \res{prev.Parfaite.facture_moyenne_dh_j.2} avec une prévision \emph{parfaite}. Autrement dit : aucune différence utile. Pourquoi ? Parce que le marché corrige les erreurs tous les quarts d'heure. L'intérêt du fédéré est donc la \textbf{vie privée}, pas l'économie.
+
+\textbf{3. Le fédéré n'économise pas le réseau.} En tout, \res{fed.total_mo.1}\,Mo de paramètres ont circulé, contre \res{fed.brut_ko.0}\,Ko de courbes en centralisé : environ \res{fed.rapport.0} fois plus.
+
+\textbf{4. « Fédéré » ne veut pas dire « vie privée parfaite ».} Voici pourquoi.
+
+\begin{piege}[deux fuites possibles]
+\textbf{Par les paramètres.} Des poids peuvent laisser deviner un peu des données qui les ont formés. La parade s'appelle \textbf{confidentialité différentielle} : on ajoute un petit bruit avant l'envoi. Elle n'est \textbf{pas réalisée} dans SunShare.
+
+\textbf{Par le marché.} Une maison sans panneaux ni batterie dépose à chaque quart d'heure une demande égale à... ce qu'elle consomme. L'indicateur « 0 octet de donnée brute » ne compte que les courbes envoyées, pas ces ordres.
+\end{piege}
+
+\fig{0.86}{x_ordres}{Ce que le quartier peut lire dans les demandes d'une maison sans panneaux (C6, un tirage ; mesure faite pour ce rapport).}{ordres}
+
+\begin{lecture}[figure~\ref{fig:ordres}]
+La ligne noire est sa vraie consommation. Les points rouges sont les quantités qu'elle demande au carnet d'ordres ou au guichet solidaire. Ils tombent \emph{exactement} sur la courbe. On l'a vérifié pour les \res{quartier.sans_rien} foyers dans ce cas. Celui qui tient le carnet pourrait donc reconstituer leur journée.
+\end{lecture}
+
+C'est une vraie limite. Une maison équipée est mieux protégée, car sa batterie brouille les pistes ; les autres ne le sont pas. Si le prof demande « votre système est-il privé ? », la bonne réponse est : « les courbes ne sont jamais \emph{envoyées}, mais les ordres du marché en révèlent une partie. Il faudrait les regrouper par rue, ou les chiffrer. »
+
+\begin{piege}[ce sont toutes la même famille]
+Le jeu de données vient d'\textbf{un seul} foyer français, suivi pendant près de quatre ans. Chaque « maison » a reçu des journées \emph{différentes} de ce foyer, mises à son échelle, avec une climatisation. Nos \res{fed.maisons.0} maisons se ressemblent donc plus que de vraies familles. Sur un vrai quartier, les écarts entre local, fédéré et centralisé pourraient changer.
+\end{piege}
+
+\begin{choix}[pourquoi un si petit réseau ?]
+Le même modèle devait servir en local, en centralisé et en fédéré, s'entraîner en quelques secondes et tenir sur une page lisible. Un grand modèle aurait peu apporté pour 23 foyers (ADR-010). Pour l'entraînement, chaque maison est un \textbf{acteur Ray} : un petit processus qui garde ses données dans sa propre mémoire, et n'offre aucune méthode pour les lire. Un test le vérifie.
+\end{choix}
+
+\section{À toi de jouer}
+
+Pour finir, un calcul et du bon sens.
+\begin{description}
+  \item[Trois maisons ont 100, 100 et 200 exemples. Elles proposent 10, 20 et 30 pour un paramètre. Que fait FedAvg ?] $(100\times10+100\times20+200\times30)/400 = 22{,}5$. Une simple moyenne donnerait 20 : la troisième maison compte double.
+  \item[Quelqu'un pirate le Parameter Server. Que peut-il lire ?] Des paramètres, pas des courbes. C'est bien mieux, mais des paramètres peuvent laisser deviner un peu.
+  \item[Qui, dans SunShare, en sait le plus sur un foyer sans panneaux ?] Le carnet d'ordres et le guichet solidaire : ils voient ses demandes à chaque quart d'heure.
+  \item[Faut-il choisir l'asynchrone parce qu'il est plus rapide ?] Pas forcément. Ici, il prévoit un tout petit peu moins bien, et attendre 23 maisons ne prend pas longtemps.
+\end{description}
+
+\begin{enbref}
+Une courbe de consommation raconte une vie. Avec l'apprentissage \textbf{fédéré}, le modèle voyage et les données restent. Le résultat est presque aussi bon qu'en centralisé. Mais ce n'est ni moins cher, ni plus léger, ni parfaitement privé : les ordres du marché trahissent encore les foyers sans équipement.
+\end{enbref}
+
+Personne ne montre ses données. Très bien. Mais alors, comment savoir si quelqu'un ment ?

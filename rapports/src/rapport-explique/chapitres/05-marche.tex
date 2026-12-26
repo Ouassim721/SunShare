@@ -1,0 +1,164 @@
+\chapter{P1 : vendre son soleil au voisin}
+\label{chap:marche}
+
+Revenons à notre rue de 13 h. La maison 4 a trop de soleil, la maison 7 en achète au réseau. Elles savent maintenant se parler. Il reste une question très terre à terre : \textbf{à quel prix ?}
+
+\section{Un prix entre le plancher et le plafond}
+
+Le vendeur a une autre option : le réseau lui rachète son surplus à 0,18\,DH. Il n'acceptera pas moins. L'acheteur aussi a une autre option : le réseau lui vend à 1,07\,DH. Il n'acceptera pas plus. N'importe quel prix entre les deux arrange \textbf{tout le monde}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=11cm,y=1cm]
+  \draw[line width=6pt,voisins!35] (0.18,0)--(1.073,0);
+  \draw[line width=1pt,gris] (0,0)--(1.2,0);
+  \foreach \x/\t in {0.18/{0,18\\rachat du surplus},1.073/{1,07\\tarif du réseau}}
+    {\draw[titre,line width=1.2pt] (\x,-0.18)--(\x,0.18); \node[note,below,text=black] at (\x,-0.2) {\t};}
+  \node[note,above,text=voisins] at (0.63,0.15) {\textbf{zone où vendeur et acheteur gagnent tous les deux}};
+  \node[note,anchor=west] at (1.2,0) {DH/kWh};
+\end{tikzpicture}
+\caption{La zone d'accord en heures pleines.}
+\label{fig:zone}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:zone}]
+La barre verte est l'espace de négociation. À gauche, le vendeur préférerait le réseau ; à droite, c'est l'acheteur qui le préférerait. La zone est large parce que l'écart entre le rachat et le tarif est grand. Le tarif du réseau vient de l'ONEE ; le rachat de 0,18\,DH est fixé par l'ANRE pour la moyenne tension et au-dessus, et on l'applique ici à la basse tension par \textbf{hypothèse}, car son tarif n'est pas publié.
+\end{lecture}
+
+Reste à choisir \emph{un} prix dans cette zone, pour des dizaines de vendeurs et d'acheteurs à la fois, toutes les 15 minutes.
+
+\section{L'enchère double}
+
+\begin{definition}{enchère double}
+Une vente où les deux côtés annoncent leur prix : les vendeurs leur \textbf{minimum}, les acheteurs leur \textbf{maximum}. Une règle publique en déduit qui échange avec qui, et un \textbf{prix unique} pour tous. « Double », parce que les offres viennent des deux côtés, alors que dans une vente aux enchères classique seuls les acheteurs parlent.
+\end{definition}
+
+Voyons-le sur un exemple \textbf{inventé}, mais avec des prix du même ordre que dans la simulation. Il est 13 h, et six agents déposent un ordre.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llccl}
+\toprule
+Agent & Veut & Quantité (kWh) & Prix limite (DH/kWh) & Pourquoi ce prix ?\\
+\midrule
+Amina & vendre & 1,0 & 0,19 & un peu mieux que le rachat\\
+Brahim & vendre & 0,5 & 0,20 & pareil, un peu plus exigeant\\
+Chadia & vendre & 0,8 & 0,66 & c'est sa \emph{batterie} : elle compte l'usure\\
+\midrule
+Driss & acheter & 0,6 & 1,05 & juste sous le tarif du réseau\\
+Esma & acheter & 0,7 & 1,04 & pareil\\
+Fouad & acheter & 0,5 & 0,59 & pour \emph{stocker} : il lui faut un bon prix\\
+\bottomrule
+\end{tabular}
+\caption{Les six ordres de l'exemple (inventés).}
+\label{tab:ordres}
+\end{table}
+
+\textbf{Étape 1 : ranger.} Les ventes de la moins chère à la plus chère : Amina, Brahim, Chadia. Les achats du plus offrant au moins offrant : Driss, Esma, Fouad.
+
+\textbf{Étape 2 : servir, tant que l'acheteur paie au moins ce que demande le vendeur.}
+\begin{enumerate}
+  \item Amina (0,19) et Driss (1,05) : d'accord. 0,6\,kWh. Driss est servi, il reste 0,4 à Amina.
+  \item Amina et Esma (1,04) : d'accord. 0,4\,kWh. Amina n'a plus rien, il manque 0,3 à Esma.
+  \item Brahim (0,20) et Esma : d'accord. 0,3\,kWh. Esma est servie, il reste 0,2 à Brahim.
+  \item Brahim et Fouad (0,59) : d'accord. 0,2\,kWh. Brahim n'a plus rien.
+  \item Chadia (0,66) et Fouad (0,59) : \textbf{pas d'accord}, elle demande plus qu'il ne veut payer. On s'arrête.
+\end{enumerate}
+
+\textbf{Étape 3 : fixer le prix.} On prend la \textbf{dernière paire servie}, Brahim et Fouad, et on coupe la poire en deux :
+\[ p^* = \frac{0{,}20 + 0{,}59}{2} = 0{,}395 \text{ DH/kWh}. \]
+
+Tout le monde échange à ce prix, y compris Amina qui aurait accepté 0,19 et Driss qui aurait payé 1,05. Au total, $0{,}6+0{,}4+0{,}3+0{,}2 = 1{,}5$\,kWh changent de mains.
+
+\fig{0.85}{x_enchere}{L'enchère de l'exemple (schéma illustratif : ordres inventés, calcul fait par le vrai code).}{enchere}
+
+\begin{lecture}[figure~\ref{fig:enchere}]
+Deux escaliers. Le jaune monte : chaque marche est un vendeur, de plus en plus cher. Le noir descend : chaque marche est un acheteur, de moins en moins généreux. Tant que le noir est \emph{au-dessus} du jaune, on échange. Ils se croisent à 1,5\,kWh : après, plus aucun accord n'est possible. La ligne verte est le prix payé par tous.
+\end{lecture}
+
+\textbf{Qui y gagne ?} Driss paie 0,395 au lieu de 1,07 : sur 0,6\,kWh, il économise 0,41\,DH en un quart d'heure. Amina touche 0,395 au lieu de 0,18. Chadia n'a rien vendu, et c'est normal : sa batterie servira mieux ce soir.
+
+\begin{choix}[un prix unique, et pas chacun le sien]
+On aurait pu laisser chaque paire négocier son prix. Deux inconvénients : il faut beaucoup plus de messages, et deux voisins paieraient des prix différents au même moment, ce qui serait dur à justifier. Avec un prix unique, mentir sur son prix ne rapporte pas à une maison (mesure ci-dessous). On a testé cinq marchés, et l'enchère double est le meilleur compromis (ADR-007, chiffres au chapitre~\ref{chap:cout}).
+\end{choix}
+
+\begin{important}{Et si une maison ment sur son prix limite ?}
+On croyait qu'un ordre isolé faisait rarement bouger le prix. On a vérifié, et c'est \textbf{faux}. On a rejoué toutes les séances de \res{mensonge.tirages} journées d'été en changeant le prix d'\emph{un seul} agent : 10\,\% plus cher s'il vend, 10\,\% moins cher s'il achète. Le prix bouge dans \res{mensonge.10.prix_bouge_pct.0}\,\% des essais.
+
+Mentir toute la journée ne paie pourtant pas pour une maison : elle perd en moyenne \res{mensonge.10.perte_maisons_dh_j.2}\,DH par jour, parce qu'elle rate des échanges. L'exception est la \textbf{batterie commune}. Elle est si grosse qu'elle fait souvent le prix : en demandant 40\,\% de plus, elle gagnerait \res{mensonge.40.gain_commune_dh_j.1}\,DH de plus par jour. Dans SunShare, elle suit une règle publique et ne ment pas. Mais un gros vendeur privé pourrait le faire : il faudrait le surveiller.
+\end{important}
+
+\begin{piege}[le prix local n'est pas « le prix du soleil »]
+Il change toutes les 15 minutes. S'il y a beaucoup de soleil et peu d'acheteurs, il descend vers 0,18. S'il y a plus d'acheteurs que de soleil, il monte. C'est voulu : un prix bas à midi dit « c'est le moment de lancer la machine à laver ».
+\end{piege}
+
+\section{Dans le code, une séance en trois messages}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[acteur,draw=solaire] at (0,0) {Vendeur}; \node[acteur] at (5.8,0) {Carnet d'ordres};
+  \node[acteur] at (11.6,0) {Acheteur}; \node[acteur,minimum width=2.2cm] at (5.8,-4.75) {Compteur};
+  \foreach \x in {0,11.6} \draw[vie] (\x,-0.45)--(\x,-4.9); \draw[vie] (5.8,-0.45)--(5.8,-4.3);
+  \envoi{-1.1}{0}{5.8}{PROPOSE (vente, 1 kWh, 0,19)}
+  \envoi{-1.1}{11.6}{5.8}{PROPOSE (achat, 0,6 kWh, 1,05)}
+  \node[note] at (8.2,-1.75) {calcul du prix unique};
+  \envoi{-2.5}{5.8}{0}{ACCEPT\_PROPOSAL (0,395)}
+  \draw[fleche,draw=voisins,line width=1.2pt] (0,-3.5)--node[msg,pos=0.76,text=voisins]{COMMIT : « je livre »}(11.6,-3.5);
+  \draw[fleche,densely dashed] (4.7,-4.75)--node[msg,below]{vérifie}(0,-4.75);
+\end{tikzpicture}
+\caption{Une séance de marché : proposer, accepter, s'engager (\code{protocols/double_auction.py}).}
+\label{fig:seance}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:seance}]
+Remarque le COMMIT : il va du vendeur \emph{à l'acheteur}, pas au carnet. Le carnet a fait la rencontre, puis il s'efface. L'engagement est entre voisins. Le compteur, lui, regardera si l'énergie promise est vraiment sortie de la maison (chapitre~\ref{chap:triche}).
+\end{lecture}
+
+Un détail : puisque le prix est le même pour tous, savoir \emph{qui} livre \emph{à qui} ne change aucune facture. Le carnet marie donc de préférence des voisins proches. Cela rend le plan plus lisible à l'écran, et surtout on sait qui a promis à qui.
+
+\begin{rappel}[tableau noir et négociation compétitive]
+\emph{Présentation SMA} : dans le \emph{blackboard}, « Plusieurs agents déposent et recueillent des objets ou des informations dans une partie de l'environnement prévue à cet effet ». Le carnet d'ordres est cela. Le cours distingue aussi la négociation \textbf{compétitive}, entre « agents d'intérêts différents », et la négociation \textbf{coopérative}, autour d'un but commun. Le marché est compétitif : chacun défend son portefeuille. La solidarité (chapitre~\ref{chap:solidarite}) et le blackout (chapitre~\ref{chap:blackout}) seront coopératifs.
+\end{rappel}
+
+\section{Est-ce que ça marche ?}
+
+On compare la situation actuelle (C1) au marché seul, sans aucune autre coordination (C4). Quartier de 28 bâtiments, jour d'été, moyenne de \res{ete.tirages} tirages. Le soleil perdu passe de \res{ete.C1.energie_perdue_kwh.0} à \res{ete.C4.energie_perdue_kwh.0}\,kWh par jour : \res{calcul.perte_reduite_pct.0}\,\% de gâchis en moins. Avec tout le système (C6), il n'en reste presque rien.
+
+\fig{0.98}{d1_autoconsommation}{Part du soleil utilisée dans le quartier, par configuration (moyenne de \res{ete.tirages} tirages ; le trait fin est l'écart-type).}{d1}
+
+\begin{lecture}[figure~\ref{fig:d1}]
+Chaque barre est une façon d'organiser le même quartier (le détail de C1 à C6 est au chapitre~\ref{chap:architectures}). Plus la barre est longue, moins on gâche. L'\textbf{écart-type}, le petit trait noir, dit de combien le résultat varie d'une journée à l'autre. Retiens deux choses : partager fait mieux que stocker chacun dans son coin (C4 contre C2, en été comme en hiver), et l'agrégateur central (C3) est très bon lui aussi.
+\end{lecture}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.8\linewidth}\centering\includegraphics[width=\linewidth]{acte1}\caption{Aujourd'hui (C1)}\end{subfigure}\\[2mm]
+\begin{subfigure}{0.8\linewidth}\centering\includegraphics[width=\linewidth]{acte2}\caption{Avec le marché (C4)}\end{subfigure}
+\caption{Le même quartier, le même jour, à 13 h.}
+\label{fig:actes12}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:actes12}]
+En haut, aucune ligne verte : les maisons jaunes produisent trop, les grises achètent au réseau, et elles s'ignorent. En bas, les lignes vertes sont les ventes entre voisins.
+\end{lecture}
+
+\begin{piege}[le marché ne crée pas d'énergie]
+Il ne fait que déplacer celle qui existe. La nuit, quand il n'y a ni soleil ni batterie pleine, le carnet est vide. Si tu enlèves le marché, les maisons ne tombent pas en panne : elles retournent au réseau, plus cher.
+\end{piege}
+
+Et voilà notre premier nouveau problème. Le marché vend le soleil \emph{présent}. À 20 h, il n'y en a plus. Le soir reste entier.
+
+\section{À toi de jouer}
+
+Refais une enchère, sans aide cette fois. Hind vend 1\,kWh à 0,20 minimum, Ilyas vend 1\,kWh à 0,22. Jamila veut 1\,kWh et paie jusqu'à 1,05, Karim veut 0,5\,kWh jusqu'à 1,00, Laila veut 1\,kWh, mais jusqu'à 0,21 seulement.
+\begin{description}
+  \item[Qui échange ?] Hind avec Jamila (1\,kWh), puis Ilyas avec Karim (0,5\,kWh). Il reste 0,5 à Ilyas, mais il demande 0,22 et Laila ne monte qu'à 0,21 : on s'arrête.
+  \item[À quel prix ?] La dernière paire servie est Ilyas et Karim : $(0{,}22+1{,}00)/2 = 0{,}61$\,DH. Jamila et Hind échangent aussi à 0,61.
+  \item[Laila pourrait-elle dire « finalement, je paie 0,61 » ?] Pas dans cette séance. Dans un quart d'heure, le marché rouvre, et elle peut proposer plus.
+  \item[Pourquoi Hind n'est-elle pas payée 0,20, puisqu'elle l'aurait accepté ?] Parce que le prix est unique. Elle n'a donc pas besoin de gonfler son prix pour bien vendre.
+\end{description}
+
+\begin{enbref}
+Entre le rachat (0,18) et le tarif du réseau (1,07), il y a de la place pour un prix qui arrange les deux voisins. L'\textbf{enchère double} le trouve : on range, on sert tant qu'il y a accord, on prend le milieu de la dernière paire. Le gâchis baisse de moitié avec le marché seul. Mais il ne règle rien le soir : c'est P2.
+\end{enbref}

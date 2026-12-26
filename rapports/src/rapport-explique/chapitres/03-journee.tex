@@ -1,0 +1,103 @@
+\chapter{Une journée dans le quartier}
+\label{chap:journee}
+
+\section{Qui habite ici ?}
+
+Le quartier principal compte \textbf{\res{quartier.batiments} bâtiments} : \res{quartier.foyers} maisons, deux commerces, une école, un centre de santé et une pompe à eau. Sur les \res{quartier.foyers} foyers, \res{quartier.modeste} sont modestes, \res{quartier.moyen} moyens et \res{quartier.aise} aisés. Seules \res{quartier.panneaux} maisons ont des panneaux, et \res{quartier.batteries} d'entre elles ont aussi une batterie. \res{quartier.voitures} foyers ont une voiture électrique (davantage dans le quartier de la démo). Cette répartition est une hypothèse, mais une hypothèse réfléchie : les foyers modestes sont moins équipés, comme dans la vraie vie.
+
+\fig{0.98}{g_maisons}{Ce que l'on voit sur un bâtiment dans l'interface.}{maisons}
+
+\begin{lecture}[figure~\ref{fig:maisons}]
+(1) Fond jaune : la maison produit plus qu'elle ne consomme. (2) Fond gris : elle achète. (3) Contour violet : foyer prioritaire. (4) Panneau actif. (5) Panneau barré : du soleil est perdu. (6) Voiture électrique. (7) Croix : besoin vital. (8) Niveau de batterie. (9) Ligne verte : énergie vendue à un voisin. (10) Ligne grise : échange avec le réseau.
+\end{lecture}
+
+\section{Le casting complet}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Agent & Son rôle & Type\\
+\midrule
+Maison & prévoit, planifie, stocke, achète, vend, donne & hybride\\
+Consommateur & une maison sans panneaux ni batterie : elle achète et décale & hybride, plus simple\\
+Charge critique & centre de santé et pompe : leur besoin vital passe avant tout & réactif\\
+Batterie commune & achète à midi, rend le soir, aux foyers prioritaires d'abord & cognitif\\
+Transformateur & prévoit la charge et lance des appels d'offres & cognitif\\
+Carnet d'ordres & reçoit les offres et calcule le prix & tableau noir\\
+Guichet solidaire & répartit dons et énergie à prix social & coordination coopérative\\
+Compteur & compare ce qui est promis et ce qui est livré & réactif\\
+Agrégateur & le chef central, seulement en C3 & serveur\\
+Tricheur & une maison qui promet sans livrer & cognitif malveillant\\
+Foyer humain & suit ses habitudes et une partie des conseils & réactif\\
+\bottomrule
+\end{tabularx}
+\caption{Les principaux agents (dossier \code{src/sunshare/agents/} et \code{solidarity/}).}
+\label{tab:agents}
+\end{table}
+
+\section{Ce qui se passe toutes les 15 minutes}
+
+Une journée est découpée en 96 pas de 15 minutes. À chaque pas, les mêmes étapes s'enchaînent.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=5.35cm,y=2.1cm,
+  e/.style={bloc,minimum width=4.4cm,minimum height=1.5cm,text width=4.2cm,font=\sffamily\footnotesize}]
+  \node[e] (1) at (0,0) {\textbf{1. Intentions}\\plans des appareils, appel du transformateur si besoin};
+  \node[e] (2) at (1,0) {\textbf{2. Perception}\\soleil, consommation, choix pour la batterie};
+  \node[e,draw=voisins] (3) at (2,0) {\textbf{3. Négociation}\\solidarité d'abord, marché ensuite};
+  \node[e] (4) at (2,-1) {\textbf{4. Exécution}\\l'énergie circule vraiment, le réseau complète};
+  \node[e] (5) at (1,-1) {\textbf{5. Vérification}\\promis contre livré, puis paiement};
+  \node[blocsortie,e,draw=vert,fill=vertfond] (6) at (0,-1) {\textbf{6. Mesure}\\on note tout, et on passe au quart d'heure suivant};
+  \foreach \a/\b in {1/2,2/3,3/4,4/5,5/6} \draw[fleche] (\a)--(\b);
+  \draw[fleche] (6)--(1);
+\end{tikzpicture}
+\caption{La boucle d'un pas de simulation (\code{core/engine.py}, méthode \code{step}).}
+\label{fig:pas}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:pas}]
+On tourne dans ce cycle 96 fois par jour. L'ordre a un sens : la \textbf{solidarité passe avant le marché}, sinon les plus offrants prendraient tout. La \textbf{vérification passe avant le paiement}, sinon un tricheur serait payé pour rien. Pendant un blackout, les étapes 3 à 5 sont remplacées par un autre protocole (chapitre~\ref{chap:blackout}).
+\end{lecture}
+
+\begin{choix}[7 h à 7 h, et des pas de 15 minutes]
+Si l'on coupait la journée à minuit, on séparerait la pointe du soir de la recharge de nuit, alors que l'une provoque l'autre. De 7 h à 7 h, on a l'histoire complète. Et pourquoi pas des pas d'une heure ? Parce qu'une surcharge courte disparaîtrait dans la moyenne (ADR-004).
+\end{choix}
+
+\section{Suivons une maison}
+
+La figure~\ref{fig:maison} montre la journée d'une maison équipée de panneaux et d'une batterie, avec SunShare complet.
+
+\fig{0.92}{x_maison}{Une journée d'été simulée pour une maison équipée (configuration C6, un tirage).}{maison}
+
+\begin{lecture}[figure~\ref{fig:maison}]
+En haut, le jaune est son soleil, le noir sa consommation, le vert ce qu'elle cède à ses voisins. Le matin et à midi, elle vend directement son surplus, et la batterie, en bas, reste presque vide. À partir de 15 h, la batterie se remplit. Le soir, elle se vide au moment où l'électricité est la plus chère. Le grand pic noir de la nuit est la recharge de la voiture, placée en heures creuses.
+\end{lecture}
+
+Pourquoi ne pas remplir la batterie dès le matin ? Parce que vendre directement au voisin n'use rien, alors que stocker use la batterie et perd 15\,\% de l'énergie. Cette stratégie, personne ne l'a écrite : elle vient de l'apprentissage du chapitre~\ref{chap:batterie}.
+
+\section{D'où viennent les données ?}
+
+\begin{description}
+  \item[Le soleil] L'ensoleillement et la température de Safi viennent de PVGIS, une base de la Commission européenne ; la production est calculée avec la bibliothèque pvlib.
+  \item[La consommation] Elle vient d'un \textbf{foyer français} (jeu de données UCI). On a pris de vraies journées, mises à l'échelle, décalées, avec une climatisation ajoutée selon la température de Safi. On n'a trouvé aucune courbe marocaine publique. C'est une vraie limite.
+  \item[Le hasard] Il est contrôlé par une \emph{graine}, un nombre de départ. Même graine, même journée. C'est ce qui permet de comparer deux solutions sur \textbf{exactement} la même météo.
+\end{description}
+
+\begin{piege}[Mesa n'est pas l'intelligence du projet]
+\textbf{Mesa} est la bibliothèque qui fait avancer le temps et tient la liste des agents. Elle ne décide rien. Le cours la présente comme l'outil de la simulation de masse, celui qui fait apparaître un comportement collectif. L'intelligence est dans nos agents et leurs protocoles.
+\end{piege}
+
+\section{À toi de jouer}
+
+Trois questions pour vérifier que la boucle d'un pas est claire.
+\begin{description}
+  \item[Que se passerait-il si on payait avant de vérifier ?] Un tricheur serait payé pour de l'énergie jamais livrée. C'est exactement ce qu'on mesure au chapitre~\ref{chap:triche}.
+  \item[Pourquoi comparer C1 et C6 avec la même graine ?] Sinon, on ne saurait pas si C6 gagne parce qu'il est meilleur, ou parce qu'il a eu plus de soleil ce jour-là.
+  \item[Combien de fois le marché s'ouvre-t-il par jour ?] 96 fois : une fois par quart d'heure ($24\times4$).
+\end{description}
+
+\begin{enbref}
+28 bâtiments, une dizaine de types d'agents, 96 pas par jour. À chaque pas : prévoir, percevoir, négocier, exécuter, vérifier, mesurer. La météo est celle de Safi, la forme des consommations vient de France, et le hasard est contrôlé pour comparer honnêtement.
+\end{enbref}

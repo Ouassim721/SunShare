@@ -11,7 +11,7 @@
 
 ## Règles de code
 
-- Chaque module commence par : son rôle, le problème résolu (`Résout P3 — effet rebond`), la notion du cours (`[Cours SMA — Contract Net]`).
+- Chaque module commence par : son rôle, le problème résolu (`Résout P3 — effet rebond`), la notion du cours (`[Cours SMA — négociation un-à-plusieurs]`).
 - Aucune constante magique : tout est dans `configs/`. Une valeur réelle a une source dans `docs/sources.md`, sinon elle porte `[HYP]`.
 - Unités dans les noms : `_kw`, `_kwh`, `_dh`, `_pct`. Les indicateurs sont **par jour**.
 - Tout hasard passe par `core/seeds.py` : même graine, même résultat.

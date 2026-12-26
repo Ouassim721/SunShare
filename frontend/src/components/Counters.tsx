@@ -18,7 +18,7 @@ const COUNTERS: Record<string, Counter> = {
   overload: { label: "Surcharge", unit: "h", value: (s) => fr(s.totals.overload_h, 2), alert: (s) => s.totals.overload_h > 0 },
   moved: { label: "Recharges décalées", unit: "kWh", value: (s) => fr(s.totals.moved_kwh, 1) },
   gini: { label: "Gini de l'effort", unit: "", value: (s) => fr(s.effort.gini, 2) },
-  raw: { label: "Données privées partagées", unit: "octet", value: (s) => fr(s.totals.raw_kb * 1024, 0), alert: (s) => s.totals.raw_kb > 0 },
+  raw: { label: "Courbes privées envoyées", unit: "octet", value: (s) => fr(s.totals.raw_kb * 1024, 0), alert: (s) => s.totals.raw_kb > 0 },
   cheat: { label: "Pertes dues à la triche", unit: "DH", value: (s) => fr(s.totals.cheat_loss_dh, 2), alert: (s) => s.totals.cheat_loss_dh > 1 },
   vital: { label: "Besoins vitaux servis", unit: "%", value: (s) => fr(vital(s), 0), alert: (s) => vital(s) < 99.5 },
 };

@@ -1,0 +1,61 @@
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+\markboth{Introduction}{}
+
+Imaginons une rue de Safi, un jour de juillet, à 13 h. Le toit de la maison 4 est couvert de panneaux solaires. Ils tournent à plein régime, mais il n'y a personne à la maison : le frigo ronronne, et c'est à peu près tout. Une bonne partie de cette électricité ne sert à rien. Elle est \textbf{perdue}.
+
+Juste en face, la maison 7 n'a pas de panneaux. Au même moment, elle achète son électricité au réseau national, au prix normal.
+
+À 20 h, c'est l'inverse. Le soleil est couché, tout le monde rentre, cuisine et allume la climatisation. Toute la rue achète en même temps, à l'heure où l'électricité est la plus chère.
+
+La question du projet tient en une ligne :
+
+\begin{citationcadre}
+« Et si les maisons s'arrangeaient entre elles, sans qu'un chef décide pour tout le monde ? »
+\end{citationcadre}
+
+C'est ça, SunShare. On a donné à chaque maison un petit programme, un \textbf{agent}, qui observe, décide et discute avec les autres. Puis on a regardé ce qui se passe quand 28 bâtiments vivent ensemble pendant une journée.
+
+\section*{Ce que tu vas trouver ici}
+
+On va suivre un seul fil, du début à la fin : \textbf{une solution qui règle un problème en crée souvent un autre}. On partage le soleil ? Très bien, mais tout le monde branche alors sa voiture à 22 h pile et le transformateur sature. On règle ça ? Alors on s'aperçoit que le marché profite surtout aux plus riches. Et ainsi de suite, dix fois. Ces dix problèmes s'appellent P1 à P10, et chacun nous donne l'occasion d'utiliser une notion du module.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=5.35cm,y=1.85cm,
+  p/.style={bloc,minimum width=4.3cm,minimum height=1.35cm,text width=4.1cm,font=\sffamily\footnotesize}]
+  \node[p,draw=solaire] (1) at (0,0) {\textbf{P1. Soleil perdu à midi}\\marché entre voisins};
+  \node[p] (2) at (1,0) {\textbf{P2. Pointe du soir}\\batteries, usages décalés};
+  \node[p,draw=alerte] (3) at (2,0) {\textbf{P3. Effet rebond à 22 h}\\négociation de créneaux};
+  \node[p,draw=solidaire] (4) at (2,-1) {\textbf{P4. Inégalité}\\dons, prix social, batterie commune};
+  \node[p] (5) at (1,-1) {\textbf{P5. Vie privée}\\apprentissage fédéré};
+  \node[p,draw=alerte] (6) at (0,-1) {\textbf{P6. Triche}\\engagement et réputation};
+  \node[p,draw=batterie] (7) at (0,-2) {\textbf{P7. Usure des batteries}\\politique apprise};
+  \node[p,draw=alerte] (8) at (1,-2) {\textbf{P8. Blackout}\\îlot en pair à pair};
+  \node[p] (9) at (2,-2) {\textbf{P9. Trop de messages}\\carnet d'ordres commun};
+  \node[p,minimum width=15cm,text width=14.6cm,minimum height=0.9cm] (10) at (1,-2.9) {\textbf{P10. Le comportement humain} : il traverse toute la chaîne (oublis, habitudes, confort)};
+  \foreach \a/\b in {1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9} \draw[fleche] (\a)--(\b);
+\end{tikzpicture}
+\caption{La chaîne des problèmes, fil conducteur du rapport. Chaque case donne le problème, puis notre réponse.}
+\label{fig:chaine}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:chaine}]
+On part en haut à gauche et on suit les flèches, comme un serpent. Une flèche veut dire : « la solution de cette case fait apparaître le problème de la suivante ». Garde ce schéma en tête : à chaque chapitre, on saura où l'on se trouve dans l'histoire.
+\end{lecture}
+
+\section*{Comment lire}
+
+Le rapport se lit dans l'ordre, car chaque terme est expliqué avant d'être utilisé. Les encadrés ont toujours le même rôle : \textbf{violet} pour une définition, \textbf{rouge} pour un malentendu à éviter, \textbf{vert} pour un rappel du cours, \textbf{ocre} pour « pourquoi ce choix et pas un autre », \textbf{gris} pour apprendre à lire une figure, \textbf{bleu} pour le résumé du chapitre.
+
+Un dernier repère, car ces codes reviennent partout. On a fait vivre \textbf{le même quartier} sous plusieurs organisations, numérotées. Retiens surtout ces quatre-là (le détail est au chapitre~\ref{chap:architectures}) :
+\begin{itemize}
+  \item \textbf{C1} : la situation d'aujourd'hui, chacun avec ses panneaux ;
+  \item \textbf{C3} : un chef central qui décide de tout, notre point de comparaison ;
+  \item \textbf{C4} : les voisins partagent, mais sans se coordonner ;
+  \item \textbf{C6} : SunShare complet.
+\end{itemize}
+
+\begin{piege}[d'où viennent les chiffres]
+SunShare est une \textbf{simulation}. Aucune vraie maison n'est branchée. Les résultats sont lus automatiquement dans les fichiers de mesure du projet et donnent, sauf précision, la moyenne de \res{ete.tirages} tirages : dix fois le même quartier, avec une météo et des habitudes différentes. Les figures qui montrent « une journée simulée » ne montrent qu'une seule de ces journées : leurs valeurs ne sont donc pas exactement les moyennes du texte.
+\end{piege}

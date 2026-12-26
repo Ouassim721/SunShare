@@ -51,7 +51,7 @@ Plan B sans serveur : double-cliquez sur `demo_hors_ligne.html` (actes 1 à 7 ; 
 |---|---|---|---|
 | D1 | Le partage augmente l'usage local du soleil | **atteint** | Soleil utilisé sur place en été : 38 % (C1) → 95 % (C6) ; en hiver : 45 → 100 %. Mieux que C1 dans 10 tirages sur 10. |
 | D2 | Batteries et usages décalés aplatissent la pointe du soir | **atteint** | Pointe du soir en été : 53,8 → 2,2 kW ; en hiver : 56,5 → 15,9 kW. |
-| D3 | La coordination supprime les surcharges du transformateur | **atteint** | Soirée d'été avec beaucoup de voitures électriques, surcharge : 1,13 h par jour avec un partage naïf (C4), 0,00 h avec l'appel à flexibilité (C6). |
+| D3 | La coordination supprime les surcharges du transformateur | **atteint** | Soirée d'été avec beaucoup de voitures électriques, surcharge : 1,13 h par jour avec un partage naïf (C4), 0,00 h avec la coordination (C6). |
 | D4 | La solidarité réduit les inégalités sans ruiner les producteurs | **partiellement atteint** | Quartier inégal : Gini de l'effort 0,29 → 0,21 (baisse dans 9 tirages sur 10) ; effort des foyers modestes 3,1 → 1,2 % du revenu. Mais dans le quartier de la démo, le Gini monte : 0,20 → 0,25. |
 | D5 | Le fédéré prédit presque aussi bien que le centralisé | **atteint** | Erreur à 24 h : 42,2 % en fédéré, 41,9 % en centralisé, 43,7 % chacun pour soi. Aucun octet de courbe ne sort des maisons. |
 | D6 | La réputation neutralise les tricheurs | **atteint** | Pertes des voisins honnêtes : 40,3 → 0,0 DH par jour. |

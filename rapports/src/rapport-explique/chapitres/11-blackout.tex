@@ -1,0 +1,182 @@
+\chapter{P8 : le soir où le réseau tombe}
+\label{chap:blackout}
+
+19 h. Plus de courant dans toute la ville. Au centre de santé, il y a un réfrigérateur plein de vaccins.
+
+« Pas de panique, dit quelqu'un, le quartier a des panneaux et des batteries. » Justement, non.
+
+\section{La surprise : des panneaux, et pourtant le noir}
+
+\begin{definition}{anti-îlotage}
+Un onduleur ordinaire \textbf{se coupe} quand le réseau tombe. C'est une règle de sécurité (norme IEEE 1547) : sinon, un technicien qui croit la ligne morte pourrait s'électrocuter avec le courant de ton toit.
+\end{definition}
+
+Un quartier couvert de panneaux peut donc être totalement dans le noir. Pour l'éviter, il faut se détacher du réseau et fonctionner seul.
+
+\begin{definition}{îlotage et micro-réseau}
+\textbf{Îlotage} : le quartier s'isole du réseau national et vit sur ses propres ressources, comme une île. Le quartier devient alors un \textbf{micro-réseau}.
+\end{definition}
+
+\begin{piege}[la simulation suppose le matériel installé]
+Passer en îlot demande des onduleurs spéciaux et un interrupteur qui sépare le quartier du réseau. On suppose qu'ils sont là, et on n'a \textbf{pas compté leur prix}. Ce n'est pas un détail à oublier devant le prof.
+\end{piege}
+
+\section{Qui sert-on d'abord ?}
+
+L'énergie devient rare. Le marché s'arrête : en pleine crise, on ne vend pas l'électricité au plus offrant. On passe à des priorités.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=3mm]
+  \node[bloc,draw=alerte,fill=rougefond,minimum width=13.4cm,minimum height=1.1cm] (v) {\textbf{1. Vital} : centre de santé, pompe à eau, réfrigérateurs de médicaments};
+  \node[bloc,draw=ocre,fill=ocrefond,minimum width=11.4cm,minimum height=1.1cm,below=of v] (e) {\textbf{2. Essentiel} : réfrigérateur et éclairage de chaque foyer};
+  \node[bloc,draw=gris,fill=grisfond,minimum width=9.4cm,minimum height=1.1cm,below=of e] (c) {\textbf{3. Confort} : le reste, seulement s'il y a du soleil};
+  \node[bloc,draw=gris!60,fill=white,minimum width=7.4cm,minimum height=0.9cm,below=of c,text=gris] {Lessive, voiture, chauffe-eau : on attend};
+\end{tikzpicture}
+\caption{Les priorités pendant un blackout (\code{protocols/islanding.py}).}
+\label{fig:prio}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:prio}]
+On sert de haut en bas, et on ne passe à l'étage suivant que s'il reste de l'énergie. Une exception au « seulement s'il y a du soleil » : une maison peut utiliser \emph{sa propre} batterie pour son confort, tant qu'elle est remplie à plus de 60\,\%.
+\end{lecture}
+
+Chaque bâtiment se sert d'abord lui-même : son soleil, puis sa batterie. S'il lui manque quelque chose, il demande à ses voisins, les plus proches d'abord, six à la fois. Et chaque voisin est plus ou moins généreux selon l'urgence.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{ll}
+\toprule
+La demande est... & Le voisin donne...\\
+\midrule
+vitale & tout ce qu'il peut encore fournir\\
+essentielle & son soleil, et sa batterie au-delà de sa propre réserve\\
+de confort & seulement son soleil en trop\\
+\bottomrule
+\end{tabular}
+\caption{La générosité dépend de l'urgence.}
+\label{tab:generosite}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[acteur,draw=alerte] at (0,0) {Centre de santé}; \node[acteur] at (5.6,0) {Voisin proche}; \node[acteur] at (11.2,0) {Autre voisin};
+  \foreach \x in {0,5.6,11.2} \draw[vie] (\x,-0.45)--(\x,-4.7);
+  \envoi{-1.1}{0}{5.6}{REQUEST (vital, 0,3 kWh)}
+  \draw[fleche] (0,-1.7)--node[msg,pos=0.77]{REQUEST (vital, 0,3 kWh)}(11.2,-1.7);
+  \envoi{-2.5}{5.6}{0}{AGREE (0,2 kWh)}
+  \draw[fleche] (11.2,-3.2)--node[msg,pos=0.25]{AGREE (0,3 kWh)}(0,-3.2);
+  \draw[fleche] (0,-4.2)--node[msg,pos=0.72]{CANCEL (je te rends 0,2)}(11.2,-4.2);
+\end{tikzpicture}
+\caption{Demander, recevoir, rendre le trop-perçu (quantités inventées).}
+\label{fig:ilot}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:ilot}]
+Aucun serveur sur ce dessin. Le centre de santé demande à plusieurs voisins en même temps, pour ne pas perdre de temps. Il reçoit donc parfois trop, et rend le surplus avec CANCEL : cette énergie servira à quelqu'un d'autre.
+\end{lecture}
+
+La batterie commune, elle, regarde plus loin : elle garde de quoi tenir tous les besoins vitaux jusqu'au lendemain 9 h, et ne partage que le reste.
+
+\begin{rappel}[P2P et négociation coopérative]
+\emph{Architectures} décrit le pair à pair (\emph{Peer-to-Peer}) : « Il n'y a pas de serveur central. Tous les participants sont des “Pairs” (Peers) et sont égaux. [...] Ils se parlent directement. » Avantage cité : « pas de panne centrale ». Inconvénient : « complexe à coordonner ». On va voir les deux.
+\end{rappel}
+
+\section{Le test : six heures dans le noir}
+
+Le réseau tombe à 19 h, pour six heures. On compare plusieurs organisations du même quartier, et on fait aussi tomber le serveur central (été, \res{blackout.tirages} tirages).
+
+\tab{blackout}{Six heures de blackout. « Besoins vitaux servis » : part de l'énergie vitale demandée qui a été fournie.}
+
+\fig{0.8}{d8_blackout}{La même chose, en image.}{d8}
+
+\begin{lecture}[figure~\ref{fig:d8}]
+Trois barres pleines, quatre presque vides. Compare surtout « C3 » et « C3, serveur en panne » : le même système, avec un seul ordinateur en moins. Et les \res{blackout.C3serveurenpanne.vital_servi_pct.1}\,\% qui restent ? Ce sont des maisons avec un réfrigérateur de médicaments \emph{et} leur propre batterie : elles se débrouillent seules.
+\end{lecture}
+
+\fig{0.86}{x_blackout}{Pendant la panne (zone grise) : besoins vitaux servis, et énergie dans les batteries (un tirage).}{blackout}
+
+\begin{lecture}[figure~\ref{fig:blackout}]
+Regarde le graphique du bas. En rouge, le quartier centralisé dont le serveur est mort a encore des batteries \textbf{bien remplies}. L'énergie est là, à quelques mètres du centre de santé. Mais plus personne n'est là pour dire de la partager. Ce n'est pas l'énergie qui manque : c'est la coordination.
+\end{lecture}
+
+
+\begin{important}{La bonne conclusion}
+Quand son serveur marche, le centralisé fait aussi bien que nous : \res{blackout.C3.vital_servi_pct.0}\,\%. Son défaut n'est donc pas l'intelligence, c'est le \textbf{point unique de défaillance}. Le pair à pair n'est pas plus malin. Il est plus difficile à casser.
+\end{important}
+
+\begin{definition}{point unique de défaillance}
+Un élément dont la panne arrête tout le système. Le cours le résume en une ligne, à propos du client-serveur : « 1 panne = tout s'arrête ».
+\end{definition}
+
+« Mais le serveur tomberait-il vraiment ? » Bonne question. Un serveur a besoin de deux choses, l'électricité et Internet. Ce sont exactement celles qui risquent de manquer pendant un blackout.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.8\linewidth}\centering\includegraphics[width=\linewidth]{acte7}\caption{SunShare (C6)}\end{subfigure}\\[2mm]
+\begin{subfigure}{0.8\linewidth}\centering\includegraphics[width=\linewidth]{acte7_central}\caption{Centralisé, serveur en panne (C3)}\end{subfigure}
+\caption{23 h, quatre heures après la coupure (acte 7).}
+\label{fig:acte7}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:acte7}]
+Cherche les croix : ce sont les besoins vitaux. En haut, ils tiennent. En bas, ils portent l'étiquette rouge « sans courant ».
+\end{lecture}
+
+\begin{piege}[deux nuances à connaître]
+\textbf{« C6, serveur en panne »} donne le même résultat que « C6 », et c'est normal : C6 n'a pas d'agrégateur, il n'y a donc rien à faire tomber. Cette ligne montre l'\emph{absence} de point fragile, elle ne simule pas une vraie panne chez nous.
+
+\textbf{En temps normal, SunShare a quand même des points communs} : le carnet d'ordres, le guichet solidaire et l'agent transformateur. La section~\ref{sec:pannes} les fait tomber un par un.
+\end{piege}
+
+\begin{choix}[pourquoi ne pas laisser chacun garder sa batterie ?]
+C'est ce que font C2 et C5 (chacun pour soi, sans îlotage), et on voit le résultat : \res{blackout.C2.vital_servi_pct.1} et \res{blackout.C5sansilotage.vital_servi_pct.1}\,\% des besoins vitaux. Le centre de santé n'a pas de batterie à lui. Sans entraide, il s'éteint, au milieu de voisins qui ont de la réserve.
+\end{choix}
+
+L'entraide n'est pas gratuite pour autant : elle est comptée au prix social, 0,30\,DH le kWh, pour que personne ne fasse de profit sur une crise, et que personne ne soit perdant non plus.
+
+\section{Et si c'est \emph{notre} service commun qui tombe ?}
+\label{sec:pannes}
+
+On a rendu un agent muet et sourd : il ne reçoit plus rien et n'envoie plus rien. Personne n'est prévenu, personne ne le remplace.
+
+\tab{pannesagents}{Panne d'un service commun (C6, un jour d'été, \res{panne.tirages} tirages). La dernière ligne est la situation actuelle.}
+
+\begin{lecturetab}{tableau~\ref{tab:pannesagents}}
+La panne la plus chère est celle du \textbf{carnet d'ordres} : s'il tombe dès 7 h, la journée coûte \res{panne.ete.Carnetdes7h.cout_total_dh_j.0}\,DH au lieu de \res{panne.ete.Sanspanne.cout_total_dh_j.0}. C'est encore moins que la situation actuelle (\res{panne.ete.C1sanspanne.cout_total_dh_j.0}). S'il tombe à 18 h, le soleil est déjà partagé et la perte est bien plus petite. Sans le \textbf{guichet}, c'est l'effort des foyers modestes qui double.
+\end{lecturetab}
+
+\textbf{La lumière, elle, ne s'éteint jamais.} Le confort reste à \res{panne.ete.Carnetdes7h.confort_respecte_pct.0}\,\% dans tous les cas. Et si le réseau tombe à 19 h alors que le carnet est mort depuis le matin, \res{panne.blackout.Carnetdes7h.vital_servi_pct.0}\,\% des besoins vitaux sont servis : l'entraide ne passe pas par lui.
+
+\begin{piege}[le cas gênant : l'agent transformateur]
+Avec beaucoup de voitures électriques (scénario \code{effet_rebond_22h}), tout dépend de l'heure. S'il tombe à 18 h, il a déjà publié sa prévision : les maisons gardent leur plan, et il n'y a pas de surcharge. S'il tombe \textbf{avant 7 h}, les maisons font leur plan sans savoir ce que fera le quartier, et la surcharge \textbf{revient} : \res{panne.rebond.Transformateurdes7h.surcharge_h.2}\,h par jour, avec une charge maximale de \res{panne.rebond.Transformateurdes7h.charge_max_pct.0}\,\%. Pas de coupure dans la simulation, mais un transformateur qui souffre.
+\end{piege}
+
+La conclusion doit donc être nuancée. Pour les besoins vitaux, SunShare n'a pas de point unique de défaillance. Pour l'\emph{argent}, le carnet en est un : il faudrait pouvoir élire un remplaçant. Ce n'est pas réalisé.
+
+\section{Et un blackout plus dur ?}
+
+Le test du début est facile : l'été, un ciel clair, six heures. On a donc essayé l'hiver nuageux et une panne de 24 heures, avec plusieurs tailles de batterie commune.
+
+\tab{reserve}{Part des besoins vitaux servis (\%), selon la panne et la taille de la batterie commune (C6, \res{panne.tirages} tirages).}
+
+\begin{important}{Le « \res{blackout.C6.vital_servi_pct.0}\,\% » a des conditions}
+Avec nos 60\,kWh, tout le vital est servi pendant six heures, même en hiver, et pendant 24 heures en été. Mais pour \textbf{24 heures d'hiver nuageux}, on tombe à \res{reserve.hivernuageux24h.60.vital_servi_pct.0}\,\% en moyenne, et à \res{reserve.hivernuageux24h.60.vital_servi_pire_pct.0}\,\% dans le pire tirage. L'entraide partage l'énergie, elle n'en fabrique pas. En hiver, une partie du besoin \emph{essentiel} manque aussi dès six heures de panne (\res{reserve.hivernuageux6h.60.essentiel_manquant_kwh.0}\,kWh).
+\end{important}
+
+\section{À toi de jouer}
+
+Un voisin a encore 3\,kWh utiles dans sa batterie, et il en garde 2 pour ses propres besoins essentiels. Il fait nuit, et sa batterie peut fournir tout ce qu'on lui demande.
+\begin{description}
+  \item[Le centre de santé lui demande 2,5\,kWh pour un besoin vital. Que donne-t-il ?] 2,5\,kWh. Pour le vital, il donne même sa réserve.
+  \item[Un foyer lui demande 2,5\,kWh pour son réfrigérateur ?] 1\,kWh seulement : ce qui dépasse sa réserve.
+  \item[Un autre voudrait regarder un film ?] Rien. Pour le confort, on ne partage que du soleil, et il fait nuit.
+  \item[Et si c'était la configuration C2 ?] Personne ne lui demanderait rien : sans îlotage, chacun reste seul avec sa batterie.
+\end{description}
+
+\begin{enbref}
+Sans \textbf{îlotage}, des panneaux ne servent à rien pendant une panne. En îlot, on oublie les prix : vital, puis essentiel, puis confort. En pair à pair, \res{blackout.C6.vital_servi_pct.0}\,\% des besoins vitaux sont servis, sans serveur. Le centralisé y arrive aussi, tant que son serveur est debout. D8 est atteint pour une panne de six heures, avec un matériel d'îlotage supposé installé ; une panne de 24 heures en hiver nuageux dépasse nos réserves. Si le carnet d'ordres tombe, on perd de l'argent, pas la lumière.
+\end{enbref}
+
+Il y a un prix à payer pour se passer de chef. On l'entend déjà : ça parle beaucoup.

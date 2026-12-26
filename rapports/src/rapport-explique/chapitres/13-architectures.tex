@@ -1,0 +1,166 @@
+\chapter{Prendre de la hauteur : les architectures}
+\label{chap:architectures}
+
+On a croisé un serveur central, des voisins qui se parlent, un tableau commun, un serveur de paramètres. Il est temps de ranger tout ça. C'est aussi la partie la plus proche du cours \emph{Architectures}.
+
+\section{Cinq façons d'organiser un quartier}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[r/.style={rond,minimum size=6mm},c/.style={bloc,minimum width=1.5cm,minimum height=0.75cm,font=\sffamily\scriptsize},t/.style={note,text=black,font=\sffamily\footnotesize\bfseries}]
+  \begin{scope}
+    \node[c,draw=alerte] (s) at (0,0) {Serveur};
+    \foreach \a in {90,18,-54,-126,-198} {\node[r] (n\a) at (\a:1.45) {}; \draw[fleche,{Stealth[length=4pt]}-{Stealth[length=4pt]},line width=0.6pt] (n\a)--(s);}
+    \node[t] at (0,-2) {Client-serveur};
+  \end{scope}
+  \begin{scope}[xshift=5.2cm]
+    \foreach \a in {90,18,-54,-126,-198} \node[r] (n\a) at (\a:1.45) {};
+    \foreach \a/\b in {90/18,90/-54,90/-126,90/-198,18/-54,18/-126,18/-198,-54/-126,-54/-198,-126/-198} \draw[gris,line width=0.6pt] (n\a)--(n\b);
+    \node[t] at (0,-2) {Pair à pair (P2P)};
+  \end{scope}
+  \begin{scope}[xshift=10.4cm]
+    \node[c,draw=voisins] (s) at (0,0) {Tableau};
+    \foreach \a in {90,18,-54,-126,-198} {\node[r] (n\a) at (\a:1.45) {}; \draw[voisins,line width=0.8pt] (n\a)--(s);}
+    \node[t] at (0,-2) {Tableau noir};
+  \end{scope}
+  \begin{scope}[xshift=2.6cm,yshift=-4.6cm]
+    \foreach \a in {90,18,-54,-126,-198} \node[r] (n\a) at (\a:1.45) {};
+    \foreach \a/\b in {90/18,18/-54,-54/-126,-126/-198,-198/90} \draw[fleche,densely dashed] (n\a)--(n\b);
+    \node[t] at (0,-2) {Gossip};
+  \end{scope}
+  \begin{scope}[xshift=7.8cm,yshift=-4.6cm]
+    \node[c] (s) at (0,0) {Paramètres};
+    \foreach \a in {90,18,-54,-126,-198} {\node[r,draw=vert,fill=vertfond] (n\a) at (\a:1.45) {}; \draw[fleche,{Stealth[length=4pt]}-{Stealth[length=4pt]},draw=vert,line width=0.6pt] (n\a)--(s);}
+    \node[t] at (0,-2) {Parameter Server};
+  \end{scope}
+\end{tikzpicture}
+\caption{Les cinq architectures présentes dans SunShare.}
+\label{fig:archis}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:archis}]
+Trois de ces dessins ont la même forme, une étoile. Ce qui change, c'est \emph{ce que fait le centre}. Le \textbf{serveur} (rouge) reçoit toutes les données et donne des ordres. Le \textbf{tableau} reçoit des annonces et applique une règle. Le \textbf{serveur de paramètres} ne reçoit que des poids et fait une moyenne. Même forme, trois pouvoirs très différents.
+\end{lecture}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Architecture & Où dans SunShare & Ce qu'on y gagne & Ce qu'on y perd\\
+\midrule
+Client-serveur & agrégateur de C3 & le coût le plus bas & vie privée, et tout s'arrête avec le serveur\\
+P2P & îlotage, marché bilatéral & personne n'est indispensable & beaucoup de messages\\
+Tableau noir & carnet d'ordres, guichet solidaire & peu de messages, un seul prix & le tableau doit rester accessible\\
+Gossip & marché par consensus & aucun point commun & le plus bavard\\
+Parameter Server & prévision fédérée & apprendre ensemble sans montrer ses données & envois répétés, serveur à maintenir\\
+\bottomrule
+\end{tabularx}
+\caption{Cinq architectures, cinq compromis.}
+\label{tab:archis}
+\end{table}
+
+\begin{rappel}[le tableau de fin du cours]
+\emph{Architectures} compare client-serveur, pair à pair et Parameter Server, et conclut que le choix « dépend totalement de votre objectif ». Il signale que le Parameter Server a lui aussi un défaut de panne unique. C'est vrai chez nous, mais seulement \emph{pendant l'apprentissage}. Le tableau noir vient de \emph{Présentation SMA}. Le gossip est cité dans \emph{Architectures} pour l'apprentissage (« les modèles murmurent ») ; on l'a détourné pour trouver un prix.
+\end{rappel}
+
+\begin{piege}[SunShare n'est pas « du P2P pur »]
+C'est un \textbf{mélange} : tableau noir pour le marché, appel d'offres pour le transformateur, Parameter Server pour apprendre, pair à pair pendant la panne. Chaque outil au moment où il est bon. Et avec SPADE, les messages passent par un serveur XMPP : le cours le voit comme un « annuaire », qui transporte sans décider.
+\end{piege}
+
+\section{Sept configurations, plus une}
+
+Comment savoir ce qu'apporte chaque idée ? En les ajoutant une par une, sur \textbf{exactement} le même quartier et la même météo.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Code & Nom & Ce qu'il y a dedans & Ce que ça montre\\
+\midrule
+C0 & Sans solaire & tout vient du réseau & le point zéro\\
+C1 & Situation actuelle & panneaux, loi 82-21, pas de batterie & le gâchis de midi\\
+C2 & Batteries seules & C1 + batterie, règle B0 & mieux, mais chacun pour soi\\
+C3 & Agrégateur central & un serveur décide de tout & la référence d'efficacité\\
+C4 & Partage naïf & marché + batteries B1, tarif suivi à la lettre & l'effet rebond\\
+C5 & Agents coordonnés & marché, transformateur, batterie commune, B2 & plus de surcharge\\
+C6 & SunShare complet & C5 + solidarité, réputation, fédéré, B3, îlotage & tout ensemble\\
+\midrule
+H & Quartier humain & C5, mais géré par des humains & la part de l'humain\\
+\bottomrule
+\end{tabularx}
+\caption{Les configurations (\code{configs/configurations/}).}
+\label{tab:configs}
+\end{table}
+
+\begin{piege}[C3 n'est pas SunShare]
+C3 est notre \textbf{adversaire de référence}, le plus fort possible : il connaît même l'avenir, car on lui donne une prévision parfaite. Il sert à répondre à : « combien perd-on à se passer de chef ? » Ne le présente jamais comme une partie de notre solution. Autre détail : les numéros ne sont pas une simple échelle. C4 n'est pas « C3 plus quelque chose ».
+\end{piege}
+
+\textbf{Comment C3 décide-t-il ?} Avec un \textbf{programme linéaire} : on écrit la journée entière comme un système d'équations (bilan d'énergie, limites des batteries, capacité du transformateur) et un solveur trouve le coût minimal. Un appareil est allumé ou éteint, jamais « à moitié » : on résout donc une première fois, on arrondit, et on résout une seconde fois pour les batteries (ADR-008). C3 est donc \emph{presque} optimal, pas parfaitement.
+
+\section{Combien perd-on à se passer de chef ?}
+
+Un jour d'été, le quartier entier coûte \res{ete.C3.cout_total_dh_j.0}\,DH avec C3 et \res{ete.C6.cout_total_dh_j.0} avec SunShare. C'est le prix de la vie privée et de la robustesse.
+
+\begin{piege}[coût du quartier ou facture moyenne ?]
+Ce ne sont pas les mêmes chiffres, et ils peuvent se contredire ! En été, la \textbf{facture moyenne} d'un foyer est plus basse avec C6 (\res{ete.C6.facture_moyenne_dh_j.2}\,DH) qu'avec C3 (\res{ete.C3.facture_moyenne_dh_j.2}). Pourtant, C3 est meilleur. La facture ne compte que ce que paient les foyers, sans l'usure des batteries ni les comptes des commerces et de la batterie commune. Le \textbf{coût du quartier} compte tout. Pour comparer deux systèmes, utilise toujours le coût du quartier.
+\end{piege}
+
+\section{Mesa, SPADE, Ray : qui fait quoi ?}
+
+Trois noms qui reviennent partout, et trois métiers.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Outil & Son métier & Dans SunShare\\
+\midrule
+Mesa & faire avancer une simulation, pas à pas & le moteur du quartier (\code{core/engine.py})\\
+SPADE & faire dialoguer de vrais agents par XMPP & le deuxième facteur de messages\\
+Ray & répartir des calculs sur plusieurs processus & les expériences, l'apprentissage fédéré, le dimensionnement\\
+\bottomrule
+\end{tabularx}
+\caption{Trois outils à ne pas confondre.}
+\label{tab:outils}
+\end{table}
+
+\begin{piege}[Ray ne fait pas vivre les maisons]
+Pendant la démo, Ray ne tourne pas. Une journée du quartier se simule dans un seul processus, avec Mesa. Ray intervient \emph{autour} : pour lancer \res{calcul.simulations} simulations en parallèle, pour donner à chaque maison un processus pendant l'apprentissage fédéré, et pour essayer 25 tailles d'installation.
+\end{piege}
+
+\subsection{Le parallélisme n'est pas magique}
+
+\begin{rappel}[test\_seq.py et test\_ray.py]
+Les deux scripts du cours font huit tâches d'une seconde. En séquentiel : environ huit secondes. Avec Ray : les tâches partent ensemble, avec \code{.remote()}, et \code{ray.get} attend les résultats. Mais ces tâches ne font que \emph{dormir}. Les nôtres calculent vraiment.
+\end{rappel}
+
+\fig{0.78}{ray_benchmark}{\res{ray.simulations.0} simulations, en séquentiel puis avec Ray (médiane, sans compter le démarrage).}{ray}
+
+\begin{lecture}[figure~\ref{fig:ray}]
+Avec 8 processus, on va \res{ray.p8.acceleration.1} fois plus vite, pas 8 fois. Et il faut ajouter \res{ray.p8.demarrage_s.0} secondes de démarrage. Pour ce petit travail, le séquentiel (\res{ray.sequentiel_s.1}\,s) gagne donc en temps total ! Ray devient rentable pour une grosse campagne.
+\end{lecture}
+
+Pourquoi pas 8 fois ? Les processeurs « logiques » annoncés par la machine se partagent des cœurs physiques, la mémoire est commune, et un portable ralentit quand il chauffe. C'est la leçon à retenir : \textbf{le parallélisme se mesure, il ne se suppose pas}.
+
+\subsection{Ray Tune : quelle taille de batterie commune ?}
+
+\begin{definition}{Ray Tune}
+Un outil qui essaie beaucoup de réglages en parallèle et retient les meilleurs. Le cours l'utilise pour des plans de feux de circulation ; nous, pour dimensionner le quartier.
+\end{definition}
+
+\fig{0.99}{dimensionnement}{\res{taille.essais.0} combinaisons de batterie commune et de toits équipés (C6, été et hiver, 4 tirages par saison).}{taille}
+
+\begin{lecture}[figure~\ref{fig:taille}]
+Chaque case est un quartier possible ; plus elle est foncée, mieux c'est, et la case encadrée est la meilleure. La ligne « x 1 » est notre quartier. Lis la première grille de gauche à droite : 30\,kWh s'amortissent tout juste (\res{taille.b30.cout_dh_j.0} contre \res{taille.b0.cout_dh_j.0}\,DH par jour sans batterie), puis le coût remonte.
+\end{lecture}
+
+\textbf{Notre choix de 60\,kWh n'est donc pas le moins cher} : \res{taille.b60.cout_dh_j.0}\,DH par jour. On le garde pour ce que ce coût ne compte pas : l'équité (Gini de \res{taille.b0.gini_effort.2} à \res{taille.b60.gini_effort.2}) et la réserve en cas de blackout. Cette réserve a été testée (tableau~\ref{tab:reserve}) : pour une panne de six heures en hiver nuageux, 60\,kWh est la plus petite taille essayée qui sert tout le vital ; avec 30\,kWh, on en sert \res{reserve.hivernuageux6h.30.vital_servi_pct.0}\,\%. C'est un choix de société, pas un résultat d'optimisation. Le prix des batteries compte aussi : à moitié prix, 30\,kWh restent la taille la moins chère (\res{prix.50.taille.30.cout_dh_j.0}\,DH contre \res{prix.50.taille.60.cout_dh_j.0} pour 60\,kWh) ; à un prix 50\,\% plus élevé, il vaut mieux ne pas en acheter (\res{prix.150.taille.0.cout_dh_j.0} contre \res{prix.150.taille.60.cout_dh_j.0}). (Le prix et la durée de vie des équipements sont en partie des hypothèses : 10\,000\,DH par kWc sur 25 ans, batterie sur 15 ans.)
+
+\begin{piege}[kW, kWh, et maintenant kWc]
+Le \textbf{kilowatt-crête (kWc)} est la puissance maximale d'un panneau, mesurée en laboratoire sous un soleil de référence. Un toit de 5\,kWc produit au plus autour de 5\,kW, et souvent moins.
+\end{piege}
+
+\begin{enbref}
+Cinq architectures, aucune n'est la meilleure partout. SunShare les \textbf{mélange}. Les configurations C0 à C6 ajoutent les idées petit à petit ; C3 est la référence à battre, pas notre solution. Mesa fait avancer le temps, SPADE transporte, Ray parallélise les expériences.
+\end{enbref}

@@ -1,0 +1,91 @@
+{
+ "configuration": "C5",
+ "scenario": "effet_rebond_22h",
+ "tirages": 10,
+ "mesures": [
+  {
+   "capacite_kw": 30,
+   "appel": "avec",
+   "surcharge_h": 0.0,
+   "charge_max_pct": 66.65617867199782,
+   "tirages_en_surcharge": 0
+  },
+  {
+   "capacite_kw": 30,
+   "appel": "sans",
+   "surcharge_h": 1.25,
+   "charge_max_pct": 128.79894346793066,
+   "tirages_en_surcharge": 10
+  },
+  {
+   "capacite_kw": 35,
+   "appel": "avec",
+   "surcharge_h": 0.0,
+   "charge_max_pct": 55.502303984061044,
+   "tirages_en_surcharge": 0
+  },
+  {
+   "capacite_kw": 35,
+   "appel": "sans",
+   "surcharge_h": 0.525,
+   "charge_max_pct": 110.3990944010834,
+   "tirages_en_surcharge": 8
+  },
+  {
+   "capacite_kw": 40,
+   "appel": "avec",
+   "surcharge_h": 0.0,
+   "charge_max_pct": 49.14568394415009,
+   "tirages_en_surcharge": 0
+  },
+  {
+   "capacite_kw": 40,
+   "appel": "sans",
+   "surcharge_h": 0.15,
+   "charge_max_pct": 97.21008917560802,
+   "tirages_en_surcharge": 4
+  },
+  {
+   "capacite_kw": 45,
+   "appel": "avec",
+   "surcharge_h": 0.0,
+   "charge_max_pct": 47.70846879535095,
+   "tirages_en_surcharge": 0
+  },
+  {
+   "capacite_kw": 45,
+   "appel": "sans",
+   "surcharge_h": 0.025,
+   "charge_max_pct": 88.43786690077643,
+   "tirages_en_surcharge": 1
+  },
+  {
+   "capacite_kw": 50,
+   "appel": "avec",
+   "surcharge_h": 0.0,
+   "charge_max_pct": 47.22625507392736,
+   "tirages_en_surcharge": 0
+  },
+  {
+   "capacite_kw": 50,
+   "appel": "sans",
+   "surcharge_h": 0.0,
+   "charge_max_pct": 79.73984184411025,
+   "tirages_en_surcharge": 0
+  },
+  {
+   "capacite_kw": 63,
+   "appel": "avec",
+   "surcharge_h": 0.0,
+   "charge_max_pct": 46.79071420182419,
+   "tirages_en_surcharge": 0
+  },
+  {
+   "capacite_kw": 63,
+   "appel": "sans",
+   "surcharge_h": 0.0,
+   "charge_max_pct": 63.28558876516686,
+   "tirages_en_surcharge": 0
+  }
+ ]
+}

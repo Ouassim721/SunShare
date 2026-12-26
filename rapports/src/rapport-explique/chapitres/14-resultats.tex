@@ -1,0 +1,149 @@
+\chapter{Alors, est-ce que ça marche ?}
+\label{chap:resultats}
+
+On a vu chaque solution séparément. Il faut maintenant regarder l'ensemble, avec les mêmes yeux qu'un prof sceptique.
+
+\section{Comment on a mesuré}
+
+\begin{definition}{tirage (ou graine)}
+Une journée possible : une météo et des habitudes tirées au sort à partir d'un nombre de départ, la \textbf{graine}. Même graine, même journée, au quart d'heure près.
+\end{definition}
+
+Chaque configuration vit les \textbf{mêmes} \res{ete.tirages} journées (\res{batete.tirages} mois simulés pour les batteries). En tout, \res{calcul.simulations} simulations. On peut donc comparer journée par journée. « Gagne dans 10 tirages sur 10 » est bien plus solide que « gagne en moyenne » : une moyenne peut cacher un seul jour exceptionnel.
+
+\begin{piege}[dix tirages, ce n'est pas dix quartiers]
+D'un tirage à l'autre, la météo et les habitudes changent, mais le \textbf{quartier reste le même} : mêmes maisons, mêmes panneaux, mêmes batteries. Nos résultats sont solides pour \emph{ce} quartier. Pour un autre, il faut refaire les calculs, et le chapitre~\ref{chap:solidarite} a montré que la conclusion peut changer.
+\end{piege}
+
+\section{Un jour d'été, un jour d'hiver}
+
+\tab{ete}{Jour d'été ensoleillé (28 bâtiments, moyenne de \res{ete.tirages} tirages). Facture : moyenne par foyer. CO\textsubscript{2} : tout le quartier.}
+
+\tab{hiver}{Jour d'hiver nuageux (mêmes conditions).}
+
+\begin{lecturetab}{tableaux~\ref{tab:ete} et~\ref{tab:hiver}}
+Descends la colonne « Soleil perdu » : c'est l'histoire du marché. Puis « Surcharge » : zéro ou presque partout, sauf en C4, notre propre bêtise. En hiver, le soleil perdu est faible dès le départ : il y a moins à gagner, et la pointe du soir ne disparaît pas (\res{hiver.C6.pointe_soir_kw.1}\,kW en C6), car les batteries n'ont pas pu se remplir.
+\end{lecturetab}
+
+\begin{piege}[C0 affiche « 0\,\% de soleil utilisé »]
+Ce n'est pas un mauvais score : C0 n'a pas de panneaux. Compare toujours à C1, la situation actuelle, pas à C0.
+\end{piege}
+
+\section{Les neuf objectifs}
+
+Le cahier des charges fixait neuf objectifs, D1 à D9. Le verdict n'est pas choisi à la main : c'est une règle écrite dans \code{experiments/objectives.py}. Pour la plupart, un objectif n'est « atteint » que si la solution gagne à \emph{tous} les tirages.
+
+\tab{objectifs}{Les neuf objectifs, avec le verdict et la preuve calculés automatiquement.}
+
+\begin{important}{Le score : sept sur neuf, et deux à moitié}
+\textbf{D4 (équité)} : l'effort des foyers modestes baisse partout, mais l'indice de Gini monte dans un des deux quartiers. \textbf{D7 (batterie apprise)} : elle gagne tous les tirages en été, elle les perd tous en hiver contre la règle B1.
+\end{important}
+
+Trois précisions pour ne pas te faire piéger sur ce tableau :
+\begin{itemize}
+  \item \textbf{D3} compare C4 à C6. La surcharge disparaît, mais surtout grâce à la planification coordonnée, pas à l'appel d'offres seul (chapitre~\ref{chap:rebond}).
+  \item \textbf{D5} parle de \emph{prévision}. Mieux prévoir n'a pas fait baisser la facture (chapitre~\ref{chap:vieprivee}).
+  \item \textbf{D9} est « atteint » contre des humains qui suivent jusqu'à 60\,\% des conseils. Face à un humain parfait, c'est un match nul.
+\end{itemize}
+
+\section{La chaîne, avec ses chiffres}
+
+\tab{chaine}{De P1 à P10 : sans puis avec la solution. Ce que « sans » et « avec » veulent dire change à chaque ligne (tableau~\ref{tab:comparaisons}).}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+ & « Sans » & « Avec » & Conditions\\
+\midrule
+P1, P2 & C1 & C6 & été, 10 tirages\\
+P3 & C4 & C6 & été, beaucoup de voitures, 10 tirages\\
+P4 & C6 sans solidarité & C6 & quartier inégal, été, 10 tirages\\
+P5 & C3 & C6 & été, 10 tirages\\
+P6 & C6 sans réputation & C6 & été, trois tricheurs, 10 tirages\\
+P7 & C6 avec la règle B0 & C6 & été, 30 jours, 5 tirages\\
+P8 & C3, serveur en panne & C6 & blackout à 19 h, 10 tirages\\
+P9 & C5 en marché bilatéral & C5 & été, 10 tirages\\
+P10 & humains sans conseil suivi & agents (C5) & été, 10 tirages\\
+\bottomrule
+\end{tabularx}
+\caption{Ce que comparent « sans » et « avec » (d'après \code{experiments/campaigns.py}).}
+\label{tab:comparaisons}
+\end{table}
+
+\begin{lecturetab}{tableau~\ref{tab:comparaisons}}
+C'est le tableau à relire avant la soutenance. « \res{blackout.C3serveurenpanne.vital_servi_pct.1}\,\% contre \res{blackout.C6.vital_servi_pct.0}\,\% » pour P8, par exemple, est vrai \emph{face à un centralisé dont le serveur est tombé}. Si tu oublies la condition, la phrase devient fausse. De même pour P7 : \res{batete.B0immediate.usure_dh_j.0} contre \res{batete.B3QLearning.usure_dh_j.0}\,DH est l'usure en \emph{été}, face à la règle la plus simple.
+\end{lecturetab}
+
+\section{Ce que ça change pour les gens}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Été} & \multicolumn{2}{c}{Hiver}\\
+Facture (DH par jour) & aujourd'hui (C1) & SunShare (C6) & aujourd'hui (C1) & SunShare (C6)\\
+\midrule
+Foyers modestes & \res{ete.C1.facture_modeste_dh_j.2} & \res{ete.C6.facture_modeste_dh_j.2} & \res{hiver.C1.facture_modeste_dh_j.2} & \res{hiver.C6.facture_modeste_dh_j.2}\\
+Foyers moyens & \res{ete.C1.facture_moyen_dh_j.2} & \res{ete.C6.facture_moyen_dh_j.2} & \res{hiver.C1.facture_moyen_dh_j.2} & \res{hiver.C6.facture_moyen_dh_j.2}\\
+Foyers aisés & \res{ete.C1.facture_aise_dh_j.2} & \res{ete.C6.facture_aise_dh_j.2} & \res{hiver.C1.facture_aise_dh_j.2} & \res{hiver.C6.facture_aise_dh_j.2}\\
+\bottomrule
+\end{tabular}
+\caption{Facture par catégorie (moyenne de \res{ete.tirages} tirages). L'achat des panneaux et des batteries n'est \textbf{pas} compté.}
+\label{tab:factures}
+\end{table}
+
+\begin{lecturetab}{tableau~\ref{tab:factures}}
+Toutes les factures baissent. En dirhams, les foyers aisés gagnent le plus, parce qu'ils ont les panneaux. En part du revenu, ce sont les modestes : \res{ete.C1.effort_modeste_pct.1}\,\% aujourd'hui en été, \res{ete.C6.effort_modeste_pct.1}\,\% avec SunShare.
+\end{lecturetab}
+
+\begin{description}
+  \item[Pour le climat] Le quartier émet \res{ete.C6.co2_kg_j.0}\,kg de CO\textsubscript{2} par jour d'été au lieu de \res{ete.C1.co2_kg_j.0}. Le calcul utilise l'intensité moyenne du réseau marocain, environ 565\,g par kWh (LowCarbonPower, 2025).
+  \item[Pour le réseau] Moins de pointes, donc un transformateur qu'on remplace plus tard. On n'a trouvé aucun prix public fiable au Maroc : on ne chiffre donc pas ce gain, au lieu d'en inventer un.
+  \item[Pour l'emploi] Des métiers à créer : installateurs, techniciens, animateurs de communautés d'énergie. Le solaire photovoltaïque occupait environ 7,2 millions de personnes dans le monde en 2024 (IRENA et OIT). On n'a pas de chiffre propre au Maroc.
+\end{description}
+
+\section{Ce qui n'est pas vrai (ou pas encore)}
+
+Une simulation est un modèle. Voici ce que le nôtre suppose.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Sujet & Ce qu'on a supposé & Si c'est faux...\\
+\midrule
+La loi & la vente entre voisins est permise & le marché n'a pas le droit d'exister\\
+Le tarif & un prix qui change selon l'heure, même pour les particuliers & moins d'intérêt à décaler et à stocker\\
+Le rachat & 0,18 à 0,21\,DH aussi en basse tension & la zone d'accord change un peu\\
+Les consommations & un foyer français, remis à l'échelle & les pics ne sont pas aux bonnes heures\\
+Le quartier & 40\,\% modestes, 35\,\% moyens, 25\,\% aisés, et leurs équipements & l'équité peut changer de signe\\
+Le réseau électrique & des puissances, sans tension ni pertes en ligne & des problèmes locaux invisibles\\
+Les batteries & 6\,000 cycles, prix de 2024 & testé de $-50$ à $+50$\,\% : l'apprentissage gagne toujours en été, jamais en moyenne en hiver\\
+L'îlotage & le matériel est installé & il faut ajouter son coût\\
+\bottomrule
+\end{tabularx}
+\caption{Les principales hypothèses (liste complète et sources : \code{docs/sources.md}).}
+\label{tab:hypotheses}
+\end{table}
+
+Ce qui est \textbf{réel et sourcé} : le soleil et la température de Safi (PVGIS), le plafond de 20\,\% de la loi 82-21, le tarif domestique de l'ONEE, le prix de rachat de l'ANRE en moyenne tension, le prix et le rendement des batteries (NREL).
+
+Ce qu'on n'a \textbf{pas} fait : le ramadan et les jours fériés, la confidentialité différentielle, des tricheurs qui s'entendent, un remplaçant pour le carnet d'ordres.
+
+\begin{choix}[pourquoi publier ce qui rate ?]
+Parce qu'un résultat trop beau rend tout le reste suspect. Et parce que les échecs apprennent plus : sans la règle B1, on aurait cru que l'apprentissage gagne partout. Sans le quartier de la démo, on aurait cru que la solidarité règle l'inégalité. Sans C3, on aurait cru que le pair à pair est le plus efficace.
+\end{choix}
+
+\section{À toi de jouer}
+
+Ces trois phrases sont presque justes. Trouve ce qui manque.
+\begin{description}
+  \item[« SunShare sert \res{blackout.C6.vital_servi_pct.0}\,\% des besoins vitaux, contre \res{blackout.C3serveurenpanne.vital_servi_pct.1}\,\% pour un système centralisé. »] Il manque : « dont le serveur est en panne ». Avec un serveur qui marche, le centralisé atteint aussi \res{blackout.C3.vital_servi_pct.0}\,\%.
+  \item[« Notre Q-Learning bat les règles simples. »] Il manque : « en été ». En hiver, B1 gagne à chaque tirage.
+  \item[« La solidarité réduit les inégalités. »] Il manque : « dans le quartier inégal ». Dans celui de la démo, le Gini monte, même si l'effort des modestes baisse.
+\end{description}
+
+\begin{enbref}
+Sept objectifs atteints sur neuf, et deux en partie (D4 et D7). Chaque chiffre a ses conditions : le quartier, la saison, le nombre de tirages, et ce qu'on compare. Tout vient d'une simulation, avec des hypothèses écrites. Les ordres de grandeur sont instructifs, pas les décimales.
+\end{enbref}

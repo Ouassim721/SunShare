@@ -69,7 +69,7 @@ Nous avons quand même réalisé la version centralisée (C3). Elle sert de réf
 
 {{ table("configurations", HIVER, [("Soleil utilisé (%)", "autoconsommation_pct", 0), ("Soleil perdu (kWh)", "energie_perdue_kwh", 0), ("Pointe du soir (kW)", "pointe_soir_kw", 1), ("Surcharge (h)", "surcharge_h", 2), ("Coût du quartier (DH)", "cout_total_dh_j", 0), ("CO₂ (kg)", "co2_kg_j", 0)]) }}
 
-L'agrégateur central reste le moins cher. SunShare s'en approche sans collecter une seule courbe de consommation, et sans s'arrêter avec un serveur.
+L'agrégateur central reste le moins cher. SunShare s'en approche sans collecter de courbe de consommation pendant la journée, et sans s'arrêter avec un serveur.
 
 ![La courbe du canard, moyenne des journées d'été](docs/images/figures/d2_canard.png "78%")
 
@@ -96,10 +96,10 @@ Ray Tune a testé {{ taille.essais | length }} combinaisons de batterie commune 
 
 | Notion | Où la voir |
 |---|---|
-| Agent hybride, BDI | `agents/house.py`, `HouseAgent` |
+| Agent hybride (forme choisie : BDI) | `agents/house.py`, `HouseAgent` |
 | Agent réactif, agent cognitif | `agents/human_household.py`, `agents/transformer_agent.py` |
 | FIPA-ACL et engagement COMMIT | `communication/acl.py`, `ACLMessage` |
-| Contract Net | `protocols/flexibility_cfp.py`, `protocols/bilateral_cnp.py` |
+| Négociation un-à-plusieurs (forme choisie : Contract Net) | `protocols/flexibility_cfp.py`, `protocols/bilateral_cnp.py` |
 | Tableau noir | `agents/market_agent.py`, `MarketAgent` |
 | Négociation coopérative | `solidarity/desk.py`, `protocols/islanding.py` |
 | Confiance | `trust/reputation.py`, `ReputationRegistry` |
@@ -124,7 +124,8 @@ La correspondance complète est dans `docs/tracabilite_cours.md`.
 2. **Les données.** La forme des journées vient d'un foyer français (UCI), adaptée en niveau. Aucune courbe marocaine publique n'a été trouvée.
 3. **Le réseau.** On suit des puissances, pas des tensions ni des pertes en ligne.
 4. **L'équité.** Un seul indice ne dit pas tout : dans un quartier, aider les modestes peut faire monter le Gini si les foyers moyens deviennent les plus chargés.
-5. **L'apprentissage.** Il apporte quelques pour cent en été ; en hiver, une règle simple fait un peu mieux.
+5. **L'apprentissage.** Il apporte quelques pour cent en été ; en hiver, une règle simple fait un peu mieux. La table de batterie utilisée est apprise sur les journées de toutes les maisons réunies, pas en fédéré.
+6. **La vie privée.** Aucune courbe n'est envoyée, mais les ordres du marché d'un foyer sans panneaux ni batterie révèlent sa consommation.
 
 # La suite possible
 

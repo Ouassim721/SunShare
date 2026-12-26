@@ -1,0 +1,178 @@
+\chapter{Comment les agents se parlent}
+\label{chap:messages}
+
+On a des agents qui décident chacun de leur côté. Il leur manque l'essentiel : pouvoir se parler. Ce chapitre explique la langue qu'ils utilisent. Tout le reste du projet, du marché au blackout, n'est qu'une suite de conversations dans cette langue.
+
+\section{Pourquoi pas un simple appel de fonction ?}
+
+En programmation classique, si la maison 4 veut de l'énergie, elle pourrait écrire quelque chose comme \code{maison_9.donne(2)}. Ça marche, mais réfléchis à ce que ça veut dire : la maison 4 \emph{commande} la maison 9. La maison 9 n'a pas son mot à dire. Ce n'est plus un agent, c'est un objet.
+
+Dans SunShare, un agent ne touche donc jamais à un autre. Il lui \textbf{envoie un message}, et l'autre répond ce qu'il veut, y compris « non ».
+
+\begin{rappel}[l'action directe est interdite]
+\emph{Présentation SMA} le dit clairement : « Un agent ne peut pas agir directement sur l'état et le comportement d'un autre Agent. L'interaction des agents doit passer par l'envoi de message ACL. » Dans le code, toutes les conversations passent par la méthode \code{send} de \code{agents/base.py}.
+\end{rappel}
+
+\section{Un message dit ce qu'il \emph{veut}}
+
+Prends la phrase « 2 kWh à 0,40 DH ». Est-ce une offre ? Une demande ? Une promesse ? Impossible à dire. Il manque l'\textbf{intention}. C'est ce que règle la norme FIPA-ACL.
+
+\begin{definition}{FIPA-ACL et performatif}
+\textbf{ACL} veut dire \emph{Agent Communication Language}, langage de communication entre agents. \textbf{FIPA} est l'organisme qui a normalisé celui qu'on utilise. Son idée centrale est le \textbf{performatif} : un mot, placé en tête du message, qui dit l'intention de l'expéditeur (proposer, accepter, refuser, s'engager...).
+\end{definition}
+
+La figure~\ref{fig:message} montre un message de SunShare. On dirait une lettre : une enveloppe, et un contenu.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.72cm]
+  \draw[titre,fill=nuitfond,rounded corners=3pt,line width=0.9pt] (0,0.6) rectangle (8.6,-6.6);
+  \foreach \y/\champ/\valeur in {0/performative/PROPOSE,-1/sender/\res{msg.qui},-2/receiver/transformateur,
+    -3/ontology/flexibilite,-4/conversation\_id/\res{msg.conv},-5/in\_reply\_to/\res{msg.reponse},-6/content/{kw : \res{msg.kw}, price : \res{msg.prix}}}
+    {\node[anchor=west,font=\ttfamily\small,text=soustitre] at (0.2,\y) {\champ};
+     \node[anchor=west,font=\ttfamily\small] at (3.9,\y) {\valeur};}
+  \foreach \y/\texte in {0/{l'intention : « je propose »},-1/{qui parle},-2/{à qui},-3/{de quoi on parle},
+    -4/{dans quelle conversation},-5/{à quel message je réponds},-6/{les chiffres}}
+    {\draw[gris!50] (8.6,\y)--(9.1,\y); \node[anchor=west,font=\sffamily\footnotesize,text=gris] at (9.15,\y) {\texte};}
+\end{tikzpicture}
+\caption{Un message réel de la simulation (contenu abrégé) : une maison répond au transformateur.}
+\label{fig:message}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:message}]
+À gauche, les champs du message ; à droite, leur sens. Le champ le plus important est le premier. L'\textbf{ontologie} est le vocabulaire commun : ici « flexibilite », donc on parle de décaler des appareils, pas de vendre du soleil. Le numéro de conversation permet de suivre plusieurs discussions en même temps sans les mélanger.
+\end{lecture}
+
+Il existe douze performatifs dans le code (\code{communication/acl.py}). Le tableau~\ref{tab:performatifs} traduit les principaux, et compte combien de fois chacun a servi pendant une vraie journée simulée.
+
+\tab{performatifs}{Les performatifs de SunShare, et leur nombre un jour d'été en C6 (un tirage, \res{jour.messages} messages au total).}
+
+\begin{lecturetab}{tableau~\ref{tab:performatifs}}
+Regarde les zéros. Aucun CFP ce jour-là : aucune surcharge ne menaçait, donc le transformateur n'a rien demandé. Aucun FAILURE : personne n'a triché. Le langage est plus riche que ce qu'une journée calme utilise. Les gros chiffres (PROPOSE, COMMIT) viennent du marché, qui se rejoue 96 fois.
+\end{lecturetab}
+
+\begin{rappel}[les actes de langage]
+\emph{Présentation SMA} détaille INFORM, REQUEST, QUERY, PROPOSE, AGREE, REFUSE et COMMIT. Le cours prévient : si A ne fait pas ce qu'il a accepté de faire, « cela peut rompre la confiance entre les agents ». Garde cette phrase en tête : tout le chapitre~\ref{chap:triche} en découle.
+\end{rappel}
+
+\begin{piege}[proposer n'est pas s'engager]
+PROPOSE veut dire « voici mon offre, on verra ». COMMIT veut dire « c'est promis, je livre ». Entre les deux, l'autre a accepté. Seul le COMMIT est vérifié par le compteur électrique. Un vendeur dont l'offre est refusée ne doit donc rien à personne.
+\end{piege}
+
+\section{Une conversation type : le Contract Net}
+
+Imagine que tu as une fuite d'eau. Tu appelles plusieurs plombiers (« qui peut venir, et pour combien ? »), tu compares les devis, tu en choisis un, tu dis non aux autres. C'est exactement le Contract Net.
+
+\begin{definition}{Contract Net}
+Un protocole d'appel d'offres entre agents, en quatre temps : un \textbf{gestionnaire} lance un appel (CFP, \emph{Call For Proposals}) ; les \textbf{contractants} proposent (PROPOSE) ou refusent (REFUSE) ; le gestionnaire accepte (ACCEPT\_PROPOSAL) ou rejette (REJECT\_PROPOSAL) ; le contractant retenu fait le travail.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[acteur] at (0,0) {Gestionnaire}; \node[acteur] at (6,0) {Contractant A}; \node[acteur] at (11,0) {Contractant B};
+  \foreach \x in {0,6,11} \draw[vie] (\x,-0.45)--(\x,-5.6);
+  \envoi{-1.1}{0}{6}{CFP : « qui peut ? »}
+  \draw[fleche] (0,-1.5)--(11,-1.5);
+  \envoi{-2.4}{6}{0}{PROPOSE : « moi, pour 3 »}
+  \draw[fleche] (11,-3.1)--node[msg,pos=0.25]{PROPOSE : « moi, pour 5 »}(0,-3.1);
+  \envoi{-4.0}{0}{6}{ACCEPT\_PROPOSAL}
+  \draw[fleche] (0,-4.7)--node[msg,pos=0.75]{REJECT\_PROPOSAL}(11,-4.7);
+  \draw[fleche,draw=vert] (6,-5.4)--node[msg,text=vert]{fait le travail}(0,-5.4);
+\end{tikzpicture}
+\caption{Le Contract Net. Le temps descend ; chaque flèche est un message.}
+\label{fig:cnp}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:cnp}]
+Ces diagrammes se lisent de haut en bas. Chaque colonne en pointillés est la « ligne de vie » d'un agent. Ici, A est retenu parce qu'il demande moins. On retrouvera ce dessin plusieurs fois.
+\end{lecture}
+
+SunShare utilise ce protocole à deux endroits : quand le \textbf{transformateur} demande aux maisons de décaler des appareils (chapitre~\ref{chap:rebond}), et dans une \textbf{variante du marché} où chaque acheteur interroge ses voisins (chapitre~\ref{chap:cout}).
+
+\begin{piege}[d'où vient ce nom]
+On a longtemps dit « le Contract Net du cours ». En relisant les fichiers du dossier \code{cours/}, on n'a trouvé \textbf{ni ce nom, ni le mot CFP}. Le cours traite la négociation « un-à-plusieurs » et le dialogue PROPOSE / ACCEPT\_PROPOSAL / REFUSE (l'exemple des feux de circulation dans \emph{Architectures}). Le Contract Net est la version classique et normalisée de cette idée. À l'oral, dis plutôt : « un protocole connu, qui met en œuvre la négociation un-à-plusieurs du cours ».
+\end{piege}
+
+\section{Parler à un seul, ou écrire au tableau ?}
+
+Le Contract Net est une conversation \emph{directe} : on s'adresse à quelqu'un. Mais si 28 bâtiments veulent acheter et vendre en même temps, se parler deux par deux devient vite interminable. Il y a une autre façon.
+
+\begin{definition}{tableau noir (\emph{blackboard})}
+Un espace commun où les agents \textbf{écrivent} et \textbf{lisent}, au lieu de se parler face à face. Comme le panneau de petites annonces d'un immeuble.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \foreach \a in {90,18,...,-198} \node[rond] (d\a) at (\a:1.75) {};
+    \foreach \a/\b in {90/18,90/-54,90/-126,90/-198,18/-54,18/-126,18/-198,-54/-126,-54/-198,-126/-198}
+      \draw[gris,line width=0.6pt] (d\a)--(d\b);
+    \node[note] at (0,-2.6) {\textbf{Direct} : on se parle deux à deux};
+  \end{scope}
+  \begin{scope}[xshift=7.6cm]
+    \node[bloc,draw=voisins,minimum width=2.7cm,minimum height=1.2cm] (t) at (0,0) {Tableau\\commun};
+    \foreach \a in {90,18,-54,-126,-198} {\node[rond] (i\a) at (\a:2.05) {}; \draw[voisins,line width=0.8pt] (i\a)--(t);}
+    \node[note] at (0,-2.6) {\textbf{Indirect} : on écrit et on lit au même endroit};
+  \end{scope}
+\end{tikzpicture}
+\caption{Cinq agents, deux façons de communiquer.}
+\label{fig:direct}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:direct}]
+Compte les traits : dix à gauche, cinq à droite. Avec 28 bâtiments, ce serait 378 contre 28. C'est la raison pour laquelle notre marché passe par un \textbf{carnet d'ordres}, un tableau noir tenu par l'agent \code{agents/market_agent.py}.
+\end{lecture}
+
+\begin{piege}[« sans chef » ne veut pas dire « sans rien de commun »]
+Le carnet d'ordres est un point commun à tout le quartier. Mais ce n'est \textbf{pas un chef} : il ne donne d'ordre à personne. Il range les annonces, applique une règle publique et annonce le résultat. Il ne sait pas si tu as une voiture électrique, et il ne peut pas t'obliger à vendre. En revanche, il doit rester \emph{accessible} : c'est sa vraie faiblesse. S'il ne répond plus, chacun rachète au réseau.
+\end{piege}
+
+\section{Le facteur : bus local ou SPADE}
+
+Qui transporte ces messages ? On a deux facteurs, et les agents ne savent pas lequel travaille.
+
+\begin{description}
+  \item[Le bus local] Une simple file d'attente dans la mémoire de l'ordinateur (\code{communication/bus.py}). Très rapide. C'est lui qui sert pour toutes les expériences et pour la démo.
+  \item[SPADE] Une bibliothèque Python de systèmes multi-agents. Chaque agent a une vraie adresse, comme \code{maison_01@localhost}, et les messages passent par un serveur de messagerie avec le protocole \textbf{XMPP}, le même genre de protocole que les messageries instantanées (\code{communication/spade_bus.py}).
+\end{description}
+
+\begin{piege}[SPADE n'est pas « un autre projet »]
+Ce sont les \textbf{mêmes agents} et les \textbf{mêmes messages}. Seul le transport change, comme une lettre envoyée par la poste ou remise en main propre. On l'a vérifié : sur \res{spade.pas.0} pas de temps, les deux transports donnent exactement les mêmes \res{spade.messages.0} messages et les mêmes \res{spade.echanges.0} échanges d'énergie.
+\end{piege}
+
+\begin{choix}[deux transports plutôt qu'un]
+Un message coûte en moyenne \res{spade.xmpp_ms.1}\,ms avec SPADE, contre \res{spade.local_ms.2}\,ms en mémoire (temps de calcul des agents compris). Nos expériences font \res{calcul.simulations} simulations et des millions de messages : tout faire en SPADE prendrait des heures. À l'inverse, ne faire que du local et prétendre qu'on utilise SPADE serait malhonnête. On a donc écrit les deux, avec un test automatique qui compare leurs résultats (ADR-002).
+\end{choix}
+
+\begin{rappel}[à quoi sert SPADE dans le cours]
+\emph{Architectures} associe SPADE à la « négociation intelligente », et précise qu'il n'est pas fait pour simuler 10\,000 voitures : trop lourd. Le TP Pierre--Feuille--Ciseaux utilise la même mécanique que nous : des comptes XMPP, un comportement qui reçoit un message, réagit et répond.
+\end{rappel}
+
+\section{Et si un message se perd ?}
+
+Dans la vraie vie, un message peut se perdre. Le danger serait d'attendre éternellement une réponse. Chaque négociation est donc découpée en \textbf{phases} (on propose, puis on accepte, puis on s'engage), et chaque phase finit même s'il manque des réponses. Ensuite, on applique un \textbf{repli sûr} :
+
+\begin{itemize}
+  \item pas de réponse du marché ? la maison achète au réseau ;
+  \item un COMMIT perdu ? l'échange est annulé, et l'acheteur se tourne vers le réseau ;
+  \item l'agent transformateur ne répond plus ? la maison garde son plan (testé au chapitre~\ref{chap:blackout}).
+\end{itemize}
+
+Autrement dit, un message perdu coûte un peu d'argent, jamais la lumière. On chiffrera ce coût au chapitre~\ref{chap:cout}.
+
+\section{À toi de jouer}
+
+Quel performatif, ou quelle réaction ?
+\begin{description}
+  \item[« Je peux te céder 1\,kWh à 0,40\,DH. »] PROPOSE. C'est une offre, pas encore une promesse.
+  \item[« C'est d'accord, je te livre 1\,kWh. »] COMMIT. À partir de maintenant, le compteur vérifie.
+  \item[« Ce soir à 22 h, je vais manquer de capacité : qui peut décaler ? »] CFP. C'est le premier message d'un Contract Net.
+  \item[Dix agents se parlent tous deux à deux : combien de liaisons ? Et avec un tableau commun ?] $10\times9/2 = 45$ liaisons en direct, 10 avec le tableau.
+  \item[Le COMMIT d'un vendeur se perd en route. L'acheteur reste-t-il dans le noir ?] Non. L'échange est annulé et il achète au réseau. Il paie un peu plus cher.
+\end{description}
+
+\begin{enbref}
+Les agents se parlent par messages, jamais en agissant l'un sur l'autre. Le \textbf{performatif} dit l'intention. Deux styles de conversation : \textbf{direct} (Contract Net) et \textbf{indirect} (tableau noir). Deux facteurs, bus local et SPADE, pour les mêmes messages. Et quand un message se perd, chacun sait quoi faire tout seul.
+\end{enbref}

@@ -1,0 +1,186 @@
+\chapter{P2 et P3 : la pointe du soir, puis le piège de 22 h}
+\label{chap:rebond}
+
+Il est 20 h. Le marché de midi est fini. Tout le monde rentre, cuisine, allume la climatisation. Dans la situation actuelle, le quartier tire jusqu'à \res{ete.C1.pointe_soir_kw.1}\,kW du réseau entre 18 h et 22 h (été, moyenne de \res{ete.tirages} tirages). C'est l'heure où l'électricité est la plus chère. C'est P2.
+
+\section{Deux idées simples contre la pointe}
+
+\textbf{Première idée : déplacer l'énergie.} On charge les batteries quand il y a du soleil, on les vide le soir.
+
+\textbf{Deuxième idée : déplacer les usages.} Ton chauffe-eau se moque de l'heure, tant que l'eau est chaude à 19 h. Autant le lancer à 14 h.
+
+\begin{definition}{flexibilité et fenêtre de confort}
+Un usage est \textbf{flexible} si on peut le décaler sans gêner personne. La \textbf{fenêtre de confort} dit entre quand et quand : le chauffe-eau du soir entre 7 h et 19 h, la voiture entre 18 h 30 et 7 h, le lave-linge d'une seule traite. L'agent a le droit de choisir \emph{dans} la fenêtre, jamais d'en sortir. (Les horaires et les puissances sont des hypothèses, dans \code{configs/default.yaml}.)
+\end{definition}
+
+Pour choisir, chaque maison calcule ce que coûterait l'appareil à chaque quart d'heure, puis prend les moins chers de sa fenêtre (\code{coordination/demand_response.py}). C'est la partie « réfléchie » de notre agent hybride.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Nom & Politique de batterie & Comment elle décide\\
+\midrule
+B0 & règle simple & il y a trop de soleil ? je charge. Il en manque ? je décharge.\\
+B1 & règle horaire & je garde tout pour 18 h -- 22 h, l'heure la plus chère.\\
+B2 & règle prédictive & je prévois mes besoins et je réserve l'énergie aux heures les plus chères.\\
+B3 & politique apprise & l'objet du chapitre~\ref{chap:batterie}.\\
+\bottomrule
+\end{tabularx}
+\caption{Les quatre façons de piloter une batterie (\code{coordination/storage_policies.py}).}
+\label{tab:b}
+\end{table}
+
+Avec tout le système (C6), la pointe du soir tombe de \res{ete.C1.pointe_soir_kw.1} à \res{ete.C6.pointe_soir_kw.1}\,kW en été, et de \res{hiver.C1.pointe_soir_kw.1} à \res{hiver.C6.pointe_soir_kw.1}\,kW en hiver.
+
+\fig{0.86}{d2_canard}{Le canard s'aplatit : puissance achetée au réseau, journée d'été moyenne (\res{ete.tirages} tirages).}{canard}
+
+\begin{lecture}[figure~\ref{fig:canard}]
+Les pointillés gris sont la situation actuelle : creux à midi, long cou le soir. Le trait bleu ajoute des batteries, chacun pour soi : c'est un peu mieux. Le trait noir est SunShare : le cou a disparu. Mais regarde après 22 h : il reste une bosse. Elle n'est pas gênante ici, mais elle annonce la suite.
+\end{lecture}
+
+\begin{piege}[« pointe du soir » ne veut pas dire « pointe de la journée »]
+L'indicateur mesure seulement de 18 h à 22 h. SunShare ne supprime pas toute la consommation : il la \emph{déplace}, en partie après 22 h. D'où la question suivante : qu'arrive-t-il si \emph{tout le monde} la déplace au même endroit ?
+\end{piege}
+
+\section{Le piège : tout le monde a eu la même bonne idée}
+
+À 22 h, le tarif baisse. Chaque maison raisonne très bien : « je branche ma voiture à 22 h, c'est moins cher ». Le problème, c'est que \emph{toutes} raisonnent pareil, au même moment, avec la même information.
+
+\begin{definition}{effet rebond}
+Quand un même signal (ici, un prix) est donné à tous, tous réagissent ensemble, et la pointe qu'on voulait supprimer \textbf{réapparaît ailleurs}, parfois plus haute.
+\end{definition}
+
+C'est comme une appli de navigation qui conseille à tous les conducteurs la même petite rue pour éviter le bouchon. Le bouchon se déplace dans la petite rue.
+
+Neuf voitures à 3,7\,kW, c'est déjà 33\,kW d'un coup, en plus du reste. Notre transformateur supporte 63\,kW.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{acte2_rebond}
+\caption{22 h, partage sans coordination (C4) : la jauge du transformateur passe au rouge.}
+\label{fig:rebond22}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:rebond22}]
+À gauche, la jauge du transformateur est rouge. À droite, le deuxième graphique franchit la ligne de capacité d'un coup, juste à 22 h. Les prises noires sont les voitures en charge.
+\end{lecture}
+
+\begin{important}{Notre solution a créé un problème}
+Un jour d'été ordinaire, le transformateur est en surcharge \res{ete.C1.surcharge_h.2}\,h par jour aujourd'hui (C1), et \res{ete.C4.surcharge_h.2}\,h avec notre partage naïf (C4). \textbf{C'est nous qui l'avons provoquée.} Avec beaucoup de voitures électriques (scénario \code{effet_rebond_22h}), on passe de \res{rebond.C1.surcharge_h.2} à \res{rebond.C4.surcharge_h.2}\,h, avec une charge qui monte à \res{rebond.C4.charge_max_pct.0}\,\% de la capacité.
+\end{important}
+
+\begin{choix}[pourquoi ne pas simplement changer l'heure du tarif réduit ?]
+Si on met le tarif réduit à 23 h, tout le monde se branche à 23 h. Un signal identique pour tous \emph{déplace} la bosse, il ne l'\emph{étale} pas. Il faut que chacun reçoive une réponse \textbf{différente}. C'est exactement ce que permet une discussion.
+\end{choix}
+
+\section{La parade, en deux étages}
+
+\subsection{Premier étage : dire à tous ce que le quartier va vivre}
+
+Le matin à 7 h, l'agent transformateur additionne les prévisions et publie le \textbf{bilan prévu du quartier} (un message INFORM à tous). Les maisons savent donc à quelles heures il y aura du soleil en trop \emph{dans la rue}, pas seulement chez elles, et y placent ce qui peut l'être. Chacune annonce ensuite au transformateur le créneau qu'elle a choisi.
+
+\subsection{Deuxième étage : négocier ce qui dépasse encore}
+
+Toute la journée, l'agent transformateur regarde trois heures devant lui. S'il prévoit plus de 85\,\% de sa capacité, il lance un \textbf{appel à flexibilité}. C'est le Contract Net du chapitre précédent, avec un tour de plus à la fin.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[acteur] at (0,0) {Transformateur}; \node[acteur] at (12,0) {Maisons};
+  \foreach \x in {0,12} \draw[vie] (\x,-0.45)--(\x,-6.1);
+  \envoi{-1.1}{0}{12}{CFP : « il me faut \res{appel.kw} kW de moins, de \res{appel.debut} à \res{appel.fin} »}
+  \envoi{-2.0}{12}{0}{PROPOSE : « je peux décaler ma voiture, à tel prix »}
+  \envoi{-2.8}{12}{0}{REFUSE : « rien à décaler »}
+  \envoi{-3.6}{0}{12}{ACCEPT\_PROPOSAL aux moins chères, REJECT\_PROPOSAL aux autres}
+  \envoi{-4.5}{12}{0}{REQUEST : « alors, quel créneau pour ma voiture ? »}
+  \envoi{-5.4}{0}{12}{AGREE : « voici ton créneau » (ou REFUSE s'il n'y a plus de place)}
+\end{tikzpicture}
+\caption{L'appel à flexibilité (\code{protocols/flexibility_cfp.py}). Les chiffres viennent de l'exemple raconté ci-dessous.}
+\label{fig:flex}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:flex}]
+Les quatre premières flèches sont un Contract Net ordinaire. Les deux dernières sont notre ajout : une maison retenue ne choisit pas seule son nouvel horaire, elle \emph{demande} un créneau. Sinon, toutes choisiraient encore le même.
+\end{lecture}
+
+\textbf{Une vraie conversation.} Voici ce qui s'est passé dans une de nos journées simulées (C5, scénario \code{effet_rebond_22h}, tirage 1). À \res{appel.heure}, le transformateur voit venir un dépassement de \res{appel.kw}\,kW au-dessus de son seuil d'alerte, entre \res{appel.debut} et \res{appel.fin}. Il envoie son appel aux \res{appel.n.CFP} autres agents. Il reçoit \res{appel.n.PROPOSE} propositions et \res{appel.n.REFUSE} refus, et retient les \res{appel.n.ACCEPTPROPOSAL} moins chères. La \res{appel.maison} avait proposé de libérer \res{appel.offre_kw}\,kW pour \res{appel.offre_prix}\,DH par kWh déplacé : sa voiture se chargera à partir de \res{appel.creneau}. Toute la soirée n'aura demandé que \res{appel.total} appels.
+
+
+\subsection{Quel créneau donner ? Remplir les creux}
+
+Si le transformateur disait à tous « revenez à 3 h du matin », il recréerait l'effet rebond à 3 h. Il sert donc les demandes \textbf{une par une}, en donnant à chacune les quarts d'heure les moins chargés, et il met sa prévision à jour avant de passer à la suivante.
+
+\fig{0.98}{x_creux}{Remplir les creux (schéma illustratif : charge de base inventée, règle d'attribution du vrai code).}{creux}
+
+\begin{lecture}[figure~\ref{fig:creux}]
+En bleu, neuf voitures. À gauche, elles démarrent ensemble et dépassent la ligne rouge. À droite, la même énergie est versée dans le creux de la nuit, comme de l'eau dans une vallée. Personne n'a consommé un kWh de moins : c'est toute la différence entre kW et kWh du chapitre~\ref{chap:bases}.
+\end{lecture}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.66\linewidth}\centering\includegraphics[width=\linewidth]{acte3}\caption{L'appel d'offres, à 19 h 15}\end{subfigure}\\[2mm]
+\begin{subfigure}{0.66\linewidth}\centering\includegraphics[width=\linewidth]{acte3_nuit}\caption{22 h : la jauge reste verte}\end{subfigure}
+\caption{La même soirée, avec des agents coordonnés (C5).}
+\label{fig:acte3}
+\end{figure}
+
+\begin{lecture}[figure~\ref{fig:acte3}]
+En haut, chaque bâtiment porte sa réponse en étiquette : PROPOSE, REFUSE, ou REQUEST pour ceux qui ont été retenus. Dans le graphique « Charge du transformateur », les pointillés qui prolongent la courbe sont la \emph{prévision} du transformateur : c'est elle qui l'a alerté.
+\end{lecture}
+
+Il y a un dernier levier, plus discret : quand le transformateur approche de sa limite, le prix local augmente un peu. À 60\,kW, par exemple, il ajoute 0,15\,DH par kWh. Cette règle, dans \code{coordination/congestion_price.py}, pousse les batteries à vendre et dissuade de recharger sur le réseau.
+
+\begin{piege}[le transformateur est-il devenu un chef ?]
+Non. Il \emph{demande}, et chaque maison peut répondre REFUSE. S'il ne répond plus, les maisons gardent leur plan. Un chef, lui, commande : c'est le cas de l'agrégateur de C3, qui impose les horaires. Autre malentendu : le \textbf{transformateur} (la boîte électrique, un objet, \code{energy/transformer.py}) et l'\textbf{agent transformateur} (le programme qui prévoit et négocie, \code{agents/transformer_agent.py}) sont deux choses différentes.
+\end{piege}
+
+\section{Est-ce que ça marche, et grâce à quoi ?}
+
+\tab{rebond}{Le scénario le plus dur, avec beaucoup de voitures électriques (28 bâtiments, été, moyenne de \res{rebond.tirages} tirages).}
+
+\begin{lecturetab}{tableau~\ref{tab:rebond}}
+Regarde la charge maximale : au-dessus de 100\,\%, le transformateur souffre. « Appels lancés » et « énergie déplacée » valent zéro quand personne ne négocie.
+\end{lecturetab}
+
+\fig{0.98}{d3_rebond}{L'effet rebond, avec et sans coordination (mêmes conditions).}{d3}
+
+\begin{lecture}[figure~\ref{fig:d3}]
+À gauche, la courbe grise (C4) franchit la ligne rouge à 22 h ; la noire (C6) reste dessous. À droite, la durée de surcharge : zéro pour C5 et C6, dans tous les tirages.
+\end{lecture}
+
+La surcharge disparaît. Mais \textbf{lequel} des deux étages a fait le travail ? On a d'abord répondu : « l'appel d'offres », en s'appuyant sur la ligne « C5 sans CFP ». En relisant le code pour écrire ces pages, on a vu un problème : cette variante coupe l'appel d'offres, \textbf{mais aussi} la planification coordonnée du premier étage. Elle retire deux choses à la fois, donc elle ne dit pas laquelle comptait.
+
+On a donc refait l'expérience proprement, en ne coupant \emph{que} l'appel d'offres, et en essayant aussi des transformateurs plus petits.
+
+\fig{0.84}{x_capacite}{Avec ou sans appel d'offres, selon la taille du transformateur (C5, scénario \code{effet_rebond_22h}, moyenne de 10 tirages ; mesure faite pour ce rapport).}{capacite}
+
+\begin{lecture}[figure~\ref{fig:capacite}]
+Plus on va à gauche, plus le transformateur est petit. En noir, avec l'appel d'offres : jamais de surcharge. En rouge, sans lui : tout va bien avec notre transformateur de 63\,kW, puis ça se dégrade. À 40\,kW, \res{verif.40.sans.tirages} journées dépassent la limite ; à 30\,kW, \res{verif.30.sans.tirages}.
+\end{lecture}
+
+\begin{important}{Ce qu'il faut retenir, et ce qu'il ne faut pas dire}
+Avec notre transformateur, \textbf{c'est la planification coordonnée qui supprime la surcharge}. L'appel d'offres apporte une \textbf{marge de sécurité} : la charge maximale descend de \res{verif.63.sans.charge} à \res{verif.63.avec.charge}\,\% de la capacité. Il devient \textbf{indispensable} quand le transformateur est plus petit. Ne dis donc pas « sans l'appel d'offres, la surcharge revient » : c'est vrai pour un petit transformateur, pas pour le nôtre.
+\end{important}
+
+\begin{rappel}[l'agent cognitif]
+Dans \emph{Présentation SMA}, l'agent réactif n'a « pas d'anticipation », alors que l'agent cognitif raisonne sur une représentation du monde et de ses buts. L'agent transformateur est cognitif : il a une représentation (sa prévision), un but (rester sous 85\,\%), et il agit \emph{avant} le problème. Un disjoncteur, qui coupe quand ça dépasse, serait réactif.
+\end{rappel}
+
+\textbf{Et l'argent ?} Une maison qui décale est dédommagée. Sur ce scénario, cela coûte \res{rebond.C6.flexibilite_dh.2}\,DH par jour pour tout le quartier (C6). On suppose que le gestionnaire du réseau paie, puisqu'il évite une surcharge. C'est une hypothèse.
+
+Le quartier tient. Les factures baissent. On pourrait croire que c'est fini. Mais regardons \emph{à qui} profitent ces économies.
+
+\section{À toi de jouer}
+
+Mets-toi à la place du transformateur (63\,kW, alerte à 85\,\%).
+\begin{description}
+  \item[À partir de quelle charge prévue lances-tu un appel ?] $0{,}85\times63 = 53{,}6$\,kW environ.
+  \item[Le quartier consomme déjà 30\,kW, et dix voitures de 3,7\,kW veulent partir à 22 h. Ça passe ?] Non : $30+37 = 67$\,kW, au-dessus de 63. Il faut en décaler au moins deux pour repasser sous la limite, et quatre pour repasser sous le seuil d'alerte.
+  \item[Tu reçois trois offres : 3,7\,kW à 0,05, 3,7\,kW à 0,08 et 1,5\,kW à 0,03\,DH. Il te manque 4\,kW. Lesquelles prends-tu ?] Les moins chères, jusqu'à couvrir le besoin : 1,5\,kW à 0,03, puis 3,7\,kW à 0,05. Total 5,2\,kW : c'est assez. La troisième est rejetée.
+  \item[Toutes les maisons refusent. Que se passe-t-il ?] Rien ne bouge : l'appel n'est pas un ordre. Le risque de surcharge reste entier. C'est la limite d'un système sans chef.
+\end{description}
+
+\begin{enbref}
+Contre la pointe du soir, on déplace l'énergie (batteries) et les usages (fenêtres de confort). Mais un même signal pour tous crée un pic à 22 h : c'est l'\textbf{effet rebond}. La parade a deux étages : partager une prévision du quartier, puis négocier créneau par créneau ce qui dépasse encore. La surcharge tombe à zéro ; avec notre transformateur, c'est surtout grâce au premier étage.
+\end{enbref}

@@ -86,7 +86,7 @@ market:
 flexibility:
   strategy: habitude              # habitude | tarif (signal de prix naïf) | coordonne | centralise (C3)
   inconvenience_dh_per_kwh: 0.05  # [HYP] dédommagement demandé pour décaler un appareil
-  delay_cost_dh_per_kwh_h: 0.01   # [HYP] + ce montant par heure de décalage
+  delay_cost_dh_per_kwh_h: 0.01   # [HYP] + ce montant par heure que dure la plage surchargée
 
 storage:
   policy: aucune                  # aucune | B0 | B1 | B2 | B3 | B3-PD | centralise (C3)

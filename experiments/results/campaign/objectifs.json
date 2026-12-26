@@ -15,7 +15,7 @@
   "code": "D3",
   "goal": "La coordination supprime les surcharges du transformateur",
   "verdict": "atteint",
-  "proof": "Soirée d'été avec beaucoup de voitures électriques, surcharge : 1,13 h par jour avec un partage naïf (C4), 0,00 h avec l'appel à flexibilité (C6)."
+  "proof": "Soirée d'été avec beaucoup de voitures électriques, surcharge : 1,13 h par jour avec un partage naïf (C4), 0,00 h avec la coordination (C6)."
  },
  {
   "code": "D4",
