@@ -47,10 +47,16 @@ def resilience_metrics(rec: Recorder) -> dict[str, float]:
 
 def communication_metrics(rec: Recorder) -> dict[str, float]:
     """Coût de la communication (P9), par jour."""
-    stats = rec.model.bus.stats
+    stats, model = rec.model.bus.stats, rec.model
+    dt = model.clock.dt_h
     return {
         "messages": stats.total / rec.days,
         "messages_par_pas": stats.total / max(rec.model.t, 1),
         "messages_perdus": stats.lost / rec.days,
         "messages_rejetes": stats.rejected / rec.days,
+        "releves": len(model.takeovers),  # sur toute la simulation, comme les durées qui suivent
+        "messages_releve": stats.by_ontology.get("releve", 0),
+        "interruption_carnet_h": model.outage_steps["marche"] * dt,
+        "interruption_transformateur_h": model.outage_steps["transformateur"] * dt,
+        "interruption_guichet_h": model.outage_steps["solidarite"] * dt,
     }

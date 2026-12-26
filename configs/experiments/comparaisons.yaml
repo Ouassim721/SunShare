@@ -24,7 +24,11 @@ familles:
     indicateurs: [cout_total_dh_j, facture_moyenne_dh_j, effort_modeste_pct, donnees_brutes_ko, energie_perdue_kwh, pointe_jour_kw, surcharge_h, co2_kg_j, messages_par_pas]
   pannes:
     experience: concurrents
-    paires: [["C6, carnet en panne", "C3R, serveur en panne"], ["C6, carnet en panne", C2I]]
+    paires:
+      - ["C6, carnet en panne", "C3R, serveur en panne"]
+      - ["C6, carnet en panne", C2I]
+      - ["C6, carnet en panne", "C6, carnet en panne sans relève"]
+      - ["C6, carnet en panne", C6]                                  # ce que la panne coûte encore
     indicateurs: [cout_total_dh_j, effort_modeste_pct, energie_perdue_kwh]
   equipement_egal:
     experience: concurrents

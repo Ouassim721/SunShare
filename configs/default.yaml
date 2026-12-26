@@ -73,6 +73,7 @@ transformer:
   lookahead_h: 3.0                # il regarde 3 h devant lui
   cfp_cooldown_steps: 1
   congestion_coefficient: 1.5     # [HYP] DH/kWh par unité de dépassement du seuil
+  fail_hour: null                 # panne de l'agent transformateur (le programme, pas la boîte électrique)
 
 market:
   mechanism: aucun                # aucun (M0) | centralise (M1) | enchere (M2) | bilateral (M3) | consensus (M4)
@@ -128,6 +129,15 @@ aggregator:
   fail_hour: null                 # panne du serveur central (hors blackout)
   overload_penalty: 20.0          # DH/kWh dans la programmation linéaire
   replan_every_h: null            # null : un seul plan par jour (C3) ; 0.25 : nouveau plan chaque quart d'heure (C3R)
+
+takeover:                         # relève d'un service commun en panne (A10, ADR-023)
+  enabled: false                  # C6 seulement
+  patience_steps: 2               # [HYP] quarts d'heure sans nouvelle avant d'élire un remplaçant
+  desk_patience_steps: 4          # [HYP] le guichet peut n'avoir rien à donner : première question après une heure, puis deux, quatre...
+  ping_tries: 3                   # « es-tu là ? » : un message perdu n'est pas une panne
+  election_rounds: 4              # scrutins au plus par pas ; ensuite, on réessaie au pas suivant
+  vote_tries: 3                   # le candidat redemande leur voix à ceux qui n'ont pas répondu
+  announce_tries: 3               # l'élu répète son annonce à ceux qui n'ont pas répondu
 
 humans:
   enabled: false

@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from sunshare.communication.acl import Ontology, Performative
+from sunshare.coordination.election import TRANSFORMER
 
 if TYPE_CHECKING:
     from sunshare.agents.house import HouseAgent
@@ -104,10 +105,16 @@ def ask_smoothing(house: HouseAgent, task, kept: list[int], slots: list[int]) ->
         "task": task.id, "power_kw": task.power_kw, "steps": task.remaining - len(kept),
         "kept": kept, "slots": slots, "interruptible": task.interruptible,
     }  # fmt: skip
-    house.send(house.message(Performative.REQUEST, "transformateur", Ontology.FLEXIBILITY, content, "plans"))
+    house.send(
+        house.message(
+            Performative.REQUEST, house.host_of(TRANSFORMER), Ontology.FLEXIBILITY, content, "plans"
+        )
+    )
 
 
 def announce_plan(house: HouseAgent, task) -> None:
     """Informe le transformateur du créneau prévu : seule la puissance flexible est révélée."""
     content = {"task": task.id, "power_kw": task.power_kw, "plan": task.plan}
-    house.send(house.message(Performative.INFORM, "transformateur", Ontology.FLEXIBILITY, content, "plans"))
+    house.send(
+        house.message(Performative.INFORM, house.host_of(TRANSFORMER), Ontology.FLEXIBILITY, content, "plans")
+    )

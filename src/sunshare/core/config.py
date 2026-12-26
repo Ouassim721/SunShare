@@ -139,6 +139,7 @@ class TransformerCfg(Section):
     lookahead_h: float
     cfp_cooldown_steps: int
     congestion_coefficient: float
+    fail_hour: float | None
 
 
 class MarketCfg(Section):
@@ -196,6 +197,16 @@ class BlackoutCfg(Section):
     day: int
     aggregator_fails: bool
     comfort_min_soc: float
+
+
+class TakeoverCfg(Section):
+    enabled: bool
+    patience_steps: int
+    desk_patience_steps: int
+    ping_tries: int
+    election_rounds: int
+    vote_tries: int
+    announce_tries: int
 
 
 class AggregatorCfg(Section):
@@ -319,6 +330,7 @@ class Settings(Section):
     cheaters: CheatersCfg
     blackout: BlackoutCfg
     aggregator: AggregatorCfg
+    takeover: TakeoverCfg
     humans: HumansCfg
     forecasting: ForecastingCfg
     network: NetworkCfg

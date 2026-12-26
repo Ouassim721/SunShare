@@ -6,7 +6,7 @@ Résout un besoin de rigueur : chaque « on ne l'a pas testé » du rapport devi
     python -m sunshare.experiments.verifications [partie ...]     (sans argument : toutes)
 
 Sorties : experiments/results/verifications/<partie>.json ; réglages : configs/experiments/verifications.yaml.
-Le moteur n'est pas modifié : les pannes et les politiques d'essai sont posées de l'extérieur.
+Le moteur n'est pas modifié : les politiques d'essai sont posées de l'extérieur.
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from sunshare.coordination.election import MARKET
 from sunshare.core.config import CONFIG_DIR, QUICK, RESULTS_DIR, load_settings
 from sunshare.core.engine import NeighborhoodEngine, simulate
 from sunshare.learning.rl.mdp import BatteryMDP, Economics
@@ -55,17 +56,9 @@ def read_plan() -> dict[str, Any]:
         plan["seeds"] = 2
         plan["hiver"] |= {"seeds": 2, "seasons": ["hiver"], "extra_seeds": [107, 108]}
         plan["prix_batterie"] |= {"seeds": 2, "multipliers": [1.0], "community_battery_kwh": [60]}
+        plan["election"] |= {"seeds": 4, "losses": [0.0, 0.2]}
         plan["echelle"] |= {"repeats": 1, "neighborhoods": ["petit"]}
     return plan
-
-
-def silence(model: NeighborhoodEngine, agent_id: str) -> None:
-    """Panne d'un agent : il ne reçoit plus rien et n'envoie plus rien. Les autres ne sont pas prévenus."""
-    services = {a.id: a for a in (model.market, model.desk, model.transformer_agent)}
-    services[agent_id].send = lambda message: None
-    del model.bus.handlers[agent_id]
-    if agent_id == "transformateur":  # c'est lui qui publie le supplément de prix : il disparaît aussi
-        model.settings.transformer.congestion_coefficient = 0.0
 
 
 def play(trial: Trial) -> NeighborhoodEngine:
@@ -78,7 +71,7 @@ def play(trial: Trial) -> NeighborhoodEngine:
     if trial.dead:
         while model.t < model.clock.slot_of_hour(trial.dead["hour"]):
             model.step()
-        silence(model, trial.dead["agent"])
+        model.fail_service(trial.dead["agent"])
     return model.run()
 
 
@@ -117,10 +110,11 @@ def wins(frame: pd.DataFrame, by: list[str], variant: str, a: str, b: str, key: 
 def failures(plan: dict[str, Any]) -> dict[str, Any]:
     """Que se passe-t-il si le carnet, le guichet solidaire ou l'agent transformateur tombe ?"""
     trials = [
-        Trial({"scenario": scenario, "panne": name, "graine": seed}, "C6", scenario,
-              {"simulation": {"seed": seed}}, dead)
+        Trial({"scenario": scenario, "panne": name + ("" if relief or not dead else ", sans relève"), "graine": seed},
+              "C6", scenario, {"simulation": {"seed": seed}, "takeover": {"enabled": relief}}, dead)
         for scenario in plan["pannes"]["scenarios"]
         for name, dead in plan["pannes"]["variants"].items()
+        for relief in ((True, False) if dead else (True,))
         for seed in range(1, plan["seeds"] + 1)
     ]  # fmt: skip
     trials += [  # la situation actuelle, pour situer la perte
@@ -130,8 +124,43 @@ def failures(plan: dict[str, Any]) -> dict[str, Any]:
     ]  # fmt: skip
     keys = ["cout_total_dh_j", "echange_local_kwh", "autoconsommation_pct", "energie_perdue_kwh", "pointe_soir_kw",
             "charge_max_pct", "surcharge_h", "effort_modeste_pct", "gini_effort", "confort_respecte_pct",
-            "vital_servi_pct", "essentiel_non_servi_kwh", "messages_par_pas"]  # fmt: skip
+            "vital_servi_pct", "essentiel_non_servi_kwh", "messages_par_pas", "pointe_jour_kw", "messages_releve",
+            "interruption_carnet_h", "interruption_transformateur_h", "interruption_guichet_h"]  # fmt: skip
     return {"lignes": means(run_all(trials, plan["workers"]), ["scenario", "panne"], keys)}
+
+
+def _elect(job: tuple[str, int, float, int]) -> dict[str, Any]:
+    """Coupe le carnet, puis surveille chaque scrutin et le nombre de carnets en service."""
+    scenario, hour, loss, seed = job
+    overrides = {"simulation": {"seed": seed}, "network": {"loss_probability": loss}}
+    model = NeighborhoodEngine(load_settings("C6", scenario, overrides=overrides))
+    while model.t < model.clock.slot_of_hour(hour):
+        model.step()
+    model.fail_service(MARKET)
+    failure, together = model.t, 0
+    while model.t < model.total_steps:
+        model.step()
+        together = max(together, sum(m.alive for m in model.markets))
+    elections = [t for t in model.takeovers if t["service"] == MARKET]
+    first = elections[0] if elections else {"step": model.total_steps, "messages": 0}
+    return {"perte_pct": 100 * loss, "graine": seed, "carnets_ensemble_max": together,
+            "elections": len(elections), "delai_h": (first["step"] - failure) * model.clock.dt_h,
+            "messages_election": first["messages"]}  # fmt: skip
+
+
+def election(plan: dict[str, Any]) -> dict[str, Any]:
+    """Combien de temps sans carnet, combien de messages, et jamais deux carnets à la fois ? (A10)"""
+    cfg = plan["election"]
+    jobs = [(cfg["scenario"], cfg["hour"], x, s) for x in cfg["losses"] for s in range(1, cfg["seeds"] + 1)]
+    with ProcessPoolExecutor(plan["workers"]) as pool:
+        frame = pd.DataFrame(pool.map(_elect, jobs, chunksize=4))
+    worst = frame.groupby("perte_pct", sort=False).agg(
+        {"delai_h": "max", "elections": "max", "carnets_ensemble_max": "max"}
+    )
+    lines = means(frame, ["perte_pct"], ["delai_h", "messages_election", "elections"])
+    for line in lines:
+        line |= {f"{k}_pire": float(v) for k, v in worst.loc[line["perte_pct"]].items()}
+    return {"lignes": lines}
 
 
 # --- 2. Pourquoi l'apprentissage perd-il en hiver ? (P7, D7) ---------------------------------------------------
@@ -498,7 +527,7 @@ def scaling(plan: dict[str, Any]) -> dict[str, Any]:
 
 
 PARTS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
-    "echelle": scaling, "pannes": failures, "hiver": winter, "prix_batterie": battery_price, "reserve": reserve,
+    "echelle": scaling, "pannes": failures, "election": election, "hiver": winter, "prix_batterie": battery_price, "reserve": reserve,
     "mensonge": lying, "prevision": forecasts,
 }  # fmt: skip
 

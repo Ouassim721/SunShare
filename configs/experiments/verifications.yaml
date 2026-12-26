@@ -10,6 +10,11 @@ pannes:                      # un agent de service devient muet et sourd à part
     Guichet dès 7 h: {agent: solidarite, hour: 7}
     Transformateur dès 7 h: {agent: transformateur, hour: 7}
     Transformateur à 18 h: {agent: transformateur, hour: 18}
+election:                    # un seul hôte élu, même si des messages se perdent ? (A10)
+  scenario: journee_ete_ensoleillee
+  hour: 12
+  losses: [0.0, 0.05, 0.2, 0.4, 0.5]
+  seeds: 40
 hiver:                       # pourquoi le Q-Learning perd-il en hiver ? une cause à la fois (D7)
   seeds: 10
   days: 10                   # comme la campagne « batteries »

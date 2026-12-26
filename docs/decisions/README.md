@@ -24,3 +24,4 @@
 | [ADR-020](ADR-020-la-batterie-apprend-pour-le-quartier.md) | La batterie apprend pour le quartier, et voit plus loin |
 | [ADR-021](ADR-021-aider-selon-l-effort-reel.md) | Aider selon l'effort réel |
 | [ADR-022](ADR-022-lisser-la-nuit-au-meme-prix.md) | Lisser la nuit, au même prix |
+| [ADR-023](ADR-023-elire-un-remplacant.md) | Élire un remplaçant quand un service commun tombe |

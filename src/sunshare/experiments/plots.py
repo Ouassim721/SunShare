@@ -371,11 +371,34 @@ def sensitivity(_: Results):
     return fig
 
 
+def takeover(r: Results):
+    """Même panne à midi, en centralisé et en distribué, côte à côte (A10)."""
+    groups = [
+        ("IA centralisée", [("Sans panne", "C3R"), ("Serveur en panne", "C3R, serveur en panne")]),
+        ("SunShare", [("Sans panne", "C6"), ("Carnet en panne, sans relève", "C6, carnet en panne sans relève"),
+                      ("Carnet en panne, avec relève", "C6, carnet en panne")]),
+    ]  # fmt: skip
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
+    for ax, scenario, title in zip(
+        axes, ("journee_ete_ensoleillee", "journee_hiver_nuageuse"), ("Été", "Hiver"), strict=True
+    ):
+        names, mean, std = r.get("concurrents", scenario, "cout_total_dh_j")
+        at = {n: i for i, n in enumerate(names)}
+        rows = [(f"{who} : {label.lower()}", at[v], v) for who, lines in groups for label, v in lines]
+        order = [i for _, i, _ in rows]
+        colors = [INK if v in ("C6", "C6, carnet en panne") else SOFT for _, _, v in rows]
+        labels = [n for n, _, _ in rows]
+        bars(ax, labels, np.asarray(mean)[order], np.asarray(std)[order], colors, "DH/j")
+        ax.set_title(f"{title} : coût du quartier, panne à midi")
+    axes[1].set_yticks([])
+    return fig
+
+
 FIGURES: dict[str, Callable] = {
     "d1_autoconsommation": d1_sharing, "d2_canard": d2_duck, "d3_rebond": d3_rebound, "d4_equite": d4_fairness,
     "d5_federe": d5_federated, "d6_triche": d6_cheating, "d7_batteries": d7_batteries, "d7_politiques": d7_policy,
     "d8_blackout": d8_blackout, "d9_humains": d9_humans, "p9_marches": p9_markets, "ray_benchmark": ray_benchmark,
-    "dimensionnement": sizing, "sensibilite": sensitivity,
+    "dimensionnement": sizing, "sensibilite": sensitivity, "releve": takeover,
 }  # fmt: skip
 
 

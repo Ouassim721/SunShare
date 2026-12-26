@@ -119,7 +119,8 @@ experiments:
       C6: {configuration: C6}
       C3: {configuration: C3}
       C3R, serveur en panne: {configuration: C3R, aggregator: {fail_hour: 12.0}}
-      C6, carnet en panne: {configuration: C6, market: {fail_hour: 12.0}}
+      C6, carnet en panne: {configuration: C6, market: {fail_hour: 12.0}}  # avec relève (A10)
+      C6, carnet en panne sans relève: {configuration: C6, market: {fail_hour: 12.0}, takeover: {enabled: false}}
       C6 sans batterie commune: {configuration: C6, community_battery: {enabled: false}}  # même équipement que C2I
   concurrents_blackout:
     proves: [D8, P8]

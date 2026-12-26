@@ -23,9 +23,14 @@ if TYPE_CHECKING:
     from sunshare.core.engine import NeighborhoodEngine
 
 
-def run_bilateral_negotiation(model: NeighborhoodEngine, ctx: StepContext) -> Clearing:
-    """Joue quelques tours de négociation ; le prix affiché est la moyenne pondérée des accords."""
-    cfg, agents = model.settings.market, model.trading_agents
+def run_bilateral_negotiation(
+    model: NeighborhoodEngine, ctx: StepContext, agents: list[EnergyAgent] | None = None
+) -> Clearing:
+    """Joue quelques tours de négociation ; le prix affiché est la moyenne pondérée des accords.
+
+    `agents` : les seuls participants, par exemple ceux que le carnet d'ordres en panne a laissés sans réponse.
+    """
+    cfg, agents = model.settings.market, model.trading_agents if agents is None else agents
     wanted, limits = {}, {}
     for agent in agents:
         orders = agent.make_orders(ctx)

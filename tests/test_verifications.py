@@ -25,7 +25,8 @@ def test_without_failure_the_trial_is_the_usual_simulation():
 
 def test_a_dead_market_stops_trading_but_not_the_services():
     """Carnet muet : plus aucun échange marchand après la panne, et tous les usages sont rendus."""
-    model = play(Trial({}, "C6", DAY, dead={"agent": "marche", "hour": 12}))
+    alone = {"takeover": {"enabled": False}}
+    model = play(Trial({}, "C6", DAY, alone, dead={"agent": "marche", "hour": 12}))
     failure = model.clock.slot_of_hour(12)
     late = [m for m in model.bus.history if m.sender == "marche" and m.step >= failure]
     assert not late

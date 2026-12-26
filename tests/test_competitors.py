@@ -93,12 +93,13 @@ def test_batteries_are_not_emptied_to_look_cheaper(run):
 def test_the_busiest_node_can_fail_in_both_architectures(hour):
     """Pannes symétriques : l'agrégateur en C3R, le carnet d'ordres en C6. Les usages sont toujours rendus."""
     central = simulate("C3R", SUMMER, aggregator={"fail_hour": hour})
-    peer = simulate("C6", SUMMER, market={"fail_hour": hour})
+    peer = simulate("C6", SUMMER, market={"fail_hour": hour}, takeover={"enabled": False})
     failure = central.clock.slot_of_hour(hour)
     assert not central.aggregator.alive and not peer.market.alive
     assert np.isnan(peer.recorder.price[failure:]).all()
     assert summarize(central)["confort_respecte_pct"] == summarize(peer)["confort_respecte_pct"] == 100
-    same = summarize(play(Trial({}, "C6", SUMMER, dead={"agent": "marche", "hour": hour})))
+    dead = {"agent": "marche", "hour": hour}
+    same = summarize(play(Trial({}, "C6", SUMMER, {"takeover": {"enabled": False}}, dead=dead)))
     assert summarize(peer)["cout_total_dh_j"] == same["cout_total_dh_j"]
 
 

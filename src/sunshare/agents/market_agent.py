@@ -7,29 +7,20 @@ foyers : seulement une quantité et un prix limite par pas.
 
 from __future__ import annotations
 
-from sunshare.agents.base import StepContext, SunAgent
+from sunshare.agents.base import EnergyAgent, StepContext
+from sunshare.agents.service import ServiceAgent
 from sunshare.communication.acl import ACLMessage, Ontology, Performative
+from sunshare.coordination.election import MARKET
 from sunshare.market.double_auction import clear_double_auction
 from sunshare.market.orders import Clearing, Order
 
 
-class MarketAgent(SunAgent):
+class MarketAgent(ServiceAgent):
     """Commissaire-priseur minimal de l'enchère double (M2)."""
 
-    def __init__(self, model) -> None:
-        super().__init__(model, "marche", "Carnet d'ordres")
+    def __init__(self, model, house: EnergyAgent | None = None, term: int = 0) -> None:
+        super().__init__(model, MARKET, "Carnet d'ordres", house, term)
         self.board: list[Order] = []  # le tableau noir du pas courant
-        self.alive = True
-
-    def fail(self, step: int) -> None:
-        """Le carnet tombe : il ne reçoit et n'envoie plus rien. Personne n'est prévenu, personne ne le relaie."""
-        self.alive = False
-        self.model.bus.handlers.pop(self.id, None)
-        self.model.events.add(step, "info", "Le carnet d'ordres est en panne : plus d'échanges marchands")
-
-    def send(self, message: ACLMessage) -> None:
-        if self.alive:
-            super().send(message)
 
     def on_marche_propose(self, message: ACLMessage) -> list[ACLMessage]:
         """Inscrit un ordre au tableau, sauf si le vendeur est exclu pour triche (P6)."""

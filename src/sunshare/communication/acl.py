@@ -39,6 +39,7 @@ class Ontology(StrEnum):
     SOLIDARITY = "solidarite"
     ISLANDING = "ilotage"
     TRUST = "confiance"
+    TAKEOVER = "releve"  # élection d'un remplaçant quand un service commun tombe
     RAW_DATA = "donnees-brutes"  # courbes de charge : compté par l'indicateur de vie privée (P5)
     FEDERATED = "apprentissage-federe"
 

@@ -9,8 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sunshare.agents.base import StepContext, SunAgent
+from sunshare.agents.base import StepContext
+from sunshare.agents.service import ServiceAgent
 from sunshare.communication.acl import ACLMessage, Ontology, Performative
+from sunshare.coordination.election import DESK, run_election, still_silent
 from sunshare.market.double_auction import pair_neighbours
 from sunshare.market.orders import EPSILON, Trade
 from sunshare.solidarity.community_battery_policy import battery_support_kwh, learn_priority_need
@@ -19,6 +21,8 @@ from sunshare.solidarity.social_price import social_kwh
 from sunshare.solidarity.targeting import needs_help, request_kwh, request_weight, share_by_weight
 
 if TYPE_CHECKING:
+    from sunshare.agents.base import EnergyAgent
+    from sunshare.agents.house import HouseAgent
     from sunshare.core.engine import NeighborhoodEngine
 
 MECHANISMS = {  # quels outils chaque mécanisme utilise-t-il ?
@@ -30,11 +34,11 @@ MECHANISMS = {  # quels outils chaque mécanisme utilise-t-il ?
 }
 
 
-class SolidarityDesk(SunAgent):
+class SolidarityDesk(ServiceAgent):
     """Guichet de solidarité."""
 
-    def __init__(self, model: NeighborhoodEngine) -> None:
-        super().__init__(model, "solidarite", "Guichet solidaire")
+    def __init__(self, model: NeighborhoodEngine, house: EnergyAgent | None = None, term: int = 0) -> None:
+        super().__init__(model, DESK, "Guichet solidaire", house, term)
         self.tools = MECHANISMS[model.settings.solidarity.mechanism]
         self.needs: dict[str, float] = {}
         self.weights: dict[str, float] = {}
@@ -56,7 +60,8 @@ class SolidarityDesk(SunAgent):
         """Un tour complet : demandes, offres, répartition, engagements."""
         self.needs.clear()
         self.offers.clear()
-        self._collect()
+        self.warn_rival()
+        askers = self._collect()
         self.model.bus.drain()
         by_seller: dict[str, list] = {}
         for trade in self._allocate():
@@ -67,9 +72,25 @@ class SolidarityDesk(SunAgent):
                 self.message(Performative.ACCEPT_PROPOSAL, seller, Ontology.SOLIDARITY, {"trades": trades})
             )
         self.model.bus.drain()
+        if self.model.settings.takeover.enabled:
+            self._notice_absence(askers)
 
-    def _collect(self) -> None:
+    def _notice_absence(self, askers: list[HouseAgent]) -> None:
+        """Ne rien recevoir est normal quand il n'y a rien à donner : on vérifie après 1 h, 2 h, 4 h... (F4)."""
+        patience = self.model.settings.takeover.desk_patience_steps
+        for house in askers:
+            helped = any(t.kind != "p2p" for t in house.commitments.values())
+            watch = house.watches[DESK]
+            watch.waiting = 0 if helped else watch.waiting + 1
+        moments = {patience * 2**k for k in range(6)}  # attente doublée à chaque fois : peu de messages (P9)
+        worried = [h for h in askers if h.watches[DESK].waiting in moments]
+        silent = still_silent(self.model, DESK, worried)
+        if silent:
+            run_election(self.model, DESK, silent)
+
+    def _collect(self) -> list[HouseAgent]:
         """Les foyers à l'effort élevé demandent ; les autres producteurs et la batterie proposent."""
+        askers = []
         model, cfg = self.model, self.model.settings.solidarity
         need = 0.0
         helped = {house.id for house in model.buildings if needs_help(house)}
@@ -77,12 +98,15 @@ class SolidarityDesk(SunAgent):
             asked = request_kwh(house, model.clock.dt_h) if house.id in helped else 0.0
             if asked > EPSILON:
                 need += asked
+                askers.append(house)
                 content = {
                     "kwh": asked,
                     "effort_pct": round(house.effort_pct(), 1),
                     "tranche": house.spec.income,
                 }
-                house.send(house.message(Performative.REQUEST, self.id, Ontology.SOLIDARITY, content))
+                house.send(
+                    house.message(Performative.REQUEST, house.host_of(DESK), Ontology.SOLIDARITY, content)
+                )
         battery = model.community_battery
         if battery:
             learn_priority_need(battery, need)
@@ -97,11 +121,12 @@ class SolidarityDesk(SunAgent):
             self._offer(
                 battery, "batterie_solidaire", battery_support_kwh(battery), cfg.social_price_dh_per_kwh
             )
+        return askers
 
     def _offer(self, agent, kind: str, kwh: float, price: float) -> None:
         if kwh > EPSILON:
             content = {"kind": kind, "kwh": kwh, "price": price}
-            agent.send(agent.message(Performative.PROPOSE, self.id, Ontology.SOLIDARITY, content))
+            agent.send(agent.message(Performative.PROPOSE, agent.host_of(DESK), Ontology.SOLIDARITY, content))
 
     def _allocate(self) -> list[Trade]:
         """Sert les besoins : dons d'abord, puis prix social, puis batterie ; au prorata de besoin x poids.

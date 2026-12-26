@@ -21,7 +21,8 @@ from typing import TYPE_CHECKING
 
 from sunshare.agents.base import Beliefs, EnergyAgent, StepContext, StorageDecision
 from sunshare.communication.acl import ACLMessage, Performative
-from sunshare.coordination.demand_response import plan_tasks
+from sunshare.coordination.demand_response import announce_plan, plan_tasks
+from sunshare.coordination.election import TRANSFORMER
 from sunshare.core.neighborhood import BuildingSpec
 from sunshare.energy.appliances import FlexibleTask, daily_tasks
 from sunshare.energy.battery import Battery
@@ -40,6 +41,7 @@ class HouseAgent(EnergyAgent):
         super().__init__(model, spec.id, spec.label, battery)
         self.spec = spec
         self.index = index  # colonne de cette maison dans les séries du moteur
+        self.rank = index
         self.beliefs = Beliefs()
         self.tasks: list[FlexibleTask] = []
         self.completed: list[FlexibleTask] = []
@@ -208,6 +210,15 @@ class HouseAgent(EnergyAgent):
                 self.ledger.flexibility_income += payment
                 self.model.flexibility_paid_dh += payment
                 self.model.flexibility_kwh += energy
+
+    def learn(self, role: str, host: str, term: int) -> None:
+        """Un nouvel agent transformateur ignore tout des plans : je lui redis les miens."""
+        changed = host != self.host_of(role)
+        super().learn(role, host, term)
+        if changed and role == TRANSFORMER and self.host_of(role) == host:
+            for task in self.tasks:
+                if task.plan and not task.finished:
+                    announce_plan(self, task)
 
     # ------------------------------------------------------------------ 4. Explicabilité
 

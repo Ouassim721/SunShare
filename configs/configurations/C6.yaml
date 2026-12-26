@@ -8,3 +8,4 @@ solidarity: {mechanism: complet}
 trust: {enabled: true}
 forecasting: {method: federe}
 blackout: {islanding: true}
+takeover: {enabled: true}

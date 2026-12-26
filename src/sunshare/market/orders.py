@@ -52,3 +52,13 @@ class Clearing:
     @property
     def traded_kwh(self) -> float:
         return sum(t.kwh for t in self.trades)
+
+    def plus(self, other: Clearing) -> Clearing:
+        """Réunit deux séances du même pas ; le prix est la moyenne pondérée par l'énergie échangée."""
+        if other.price is None or self.price is None:
+            price = self.price if other.price is None else other.price
+        else:
+            mine, theirs = max(self.traded_kwh, EPSILON), max(other.traded_kwh, EPSILON)
+            price = (self.price * mine + other.price * theirs) / (mine + theirs)
+        supply, demand = self.supply_kwh + other.supply_kwh, self.demand_kwh + other.demand_kwh
+        return Clearing(price, self.trades + other.trades, supply, demand)

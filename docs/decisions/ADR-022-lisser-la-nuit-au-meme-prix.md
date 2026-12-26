@@ -21,7 +21,7 @@ L'expérience `lissage` compare C6 à C5 et à C6 sans lissage : la pointe sur 2
 
 ## Limite
 
-Si le transformateur tombe avant 7 h, la pointe de 22 h revient (lot 1 bis).
+Si l'agent transformateur tombe avant 7 h et que personne ne le remplace, la pointe de 22 h revient. Depuis l'[ADR-023](ADR-023-elire-un-remplacant.md), les maisons élisent un remplaçant.
 
 ## Alternatives écartées
 

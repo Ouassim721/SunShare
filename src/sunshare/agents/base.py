@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 import mesa
 
 from sunshare.communication.acl import ACLMessage, Ontology, Performative
+from sunshare.coordination.election import Elector
 from sunshare.energy.battery import Battery
 from sunshare.market.orders import EPSILON, Order, Trade
 
@@ -156,8 +157,10 @@ class SunAgent(mesa.Agent):
         return ACLMessage(performative, self.id, receiver, content, ontology, conversation)
 
 
-class EnergyAgent(SunAgent):
+class EnergyAgent(Elector, SunAgent):
     """Agent qui possède des flux d'énergie : maison, service ou batterie communautaire."""
+
+    rank = -1  # rang à l'élection d'un remplaçant ; -1 : électeur, mais pas candidat
 
     def __init__(self, model: NeighborhoodEngine, agent_id: str, label: str, battery: Battery | None) -> None:
         super().__init__(model, agent_id, label)
@@ -175,6 +178,11 @@ class EnergyAgent(SunAgent):
         self.ask_price = 0.0  # prix minimal pendant cette négociation
         self.command: StorageDecision | None = None  # consigne reçue de l'IA centralisée (C3R)
         self.island: IslandState | None = None  # rempli seulement pendant un blackout
+        self.start_watching()
+
+    def receive(self, message: ACLMessage) -> None:
+        self.hear(message.sender)
+        super().receive(message)
 
     def begin_step(self) -> None:
         """Oublie les négociations du pas précédent."""

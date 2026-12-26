@@ -30,6 +30,7 @@ from sunshare.agents.house import HouseAgent
 from sunshare.agents.human_household import HumanHouseholdAgent
 from sunshare.agents.human_player import HumanPlayerAgent
 from sunshare.agents.market_agent import MarketAgent
+from sunshare.agents.service import ServiceAgent
 from sunshare.agents.smart_meter import SmartMeterAgent
 from sunshare.agents.transformer_agent import TransformerAgent
 from sunshare.communication.bus import LocalBus, MessageBus
@@ -39,6 +40,7 @@ from sunshare.communication.protocols.double_auction import run_double_auction
 from sunshare.communication.protocols.flexibility_cfp import run_flexibility_round
 from sunshare.communication.protocols.islanding import run_islanding
 from sunshare.coordination.congestion_price import congestion_fee
+from sunshare.coordination.election import DESK, MARKET, ROLES, TRANSFORMER, run_election, still_silent
 from sunshare.coordination.storage_policies import make_storage_policy
 from sunshare.core.clock import SimClock
 from sunshare.core.config import Settings
@@ -132,6 +134,9 @@ class NeighborhoodEngine(mesa.Model):
         self.community_battery = CommunityBatteryAgent(self) if cfg.community_battery.enabled else None
         self.transformer_agent = TransformerAgent(self, cfg.transformer)
         self.market = MarketAgent(self)
+        self.markets = [self.market]  # carnets en service : un seul, sauf juste après une fausse alerte
+        self.takeovers: list[dict] = []  # une ligne par relève réussie
+        self.outage_steps = dict.fromkeys(ROLES, 0)  # pas sans service
         self.meter = SmartMeterAgent(self)
         self.grid_agent = GridAgent(self, "reseau", "Réseau national")
         self.desk = SolidarityDesk(self)
@@ -154,13 +159,17 @@ class NeighborhoodEngine(mesa.Model):
         ]
         for agent in [*self.trading_agents, *services]:
             if agent:
-                self.bus.register(agent.id, agent.receive)
-                if self.bus.keys:
-                    agent.signer = self.bus.keys.signer(agent.id)
+                self._enroll(agent)
         self._positions = {s.id: (s.column, s.row) for s in self.specs}
         self._distances: dict[tuple[str, str], float] = {}  # calculées une seule fois
+
+    def _enroll(self, agent) -> None:
+        """Inscrit un agent à l'annuaire et lui remet sa clé de signature."""
+        self.bus.register(agent.id, agent.receive)
+        if self.bus.keys:
+            agent.signer = self.bus.keys.signer(agent.id)
         # Mesa numérote les agents dans une table commune qui retient chaque modèle pour toujours : une campagne
-        # finissait par remplir la mémoire. Tous les agents existent maintenant, la numérotation ne sert plus.
+        # finissait par remplir la mémoire. Cette numérotation ne nous sert pas.
         mesa.Agent._ids.pop(self, None)
 
     def _choose_cheaters(self) -> dict[str, str]:
@@ -212,6 +221,9 @@ class NeighborhoodEngine(mesa.Model):
         for house in self.buildings:
             house.finish_step(ctx)
         self._measure(ctx)
+        self.markets = [m for m in self.markets if m.alive] or [self.market]
+        for service in (self.market, self.transformer_agent, self.desk):
+            self.outage_steps[service.role] += not service.alive
         self.t += 1
 
     def run(self) -> NeighborhoodEngine:
@@ -224,7 +236,7 @@ class NeighborhoodEngine(mesa.Model):
         step = min(self.t, self.total_steps - 1)
         hour = self.clock.hour(step)
         cfg = self.settings.transformer
-        coordinated = self.settings.flexibility.strategy == "coordonne"
+        coordinated = self.settings.flexibility.strategy == "coordonne" and self.transformer_agent.alive
         fee = congestion_fee(
             self.transformer.load_kw, cfg.capacity_kw, cfg.alert_ratio, cfg.congestion_coefficient
         )
@@ -249,9 +261,7 @@ class NeighborhoodEngine(mesa.Model):
         if self.clock.slot(ctx.step) == 0:
             day = self.clock.day(ctx.step)
             if coordinated:
-                self.transformer_agent.start_day(day)
-                self.transformer_agent.send(self.transformer_agent.publish_forecast())
-                self.bus.drain()
+                self._publish_morning_forecast(day)
             for house in self.buildings:
                 house.start_day(day)
             self.bus.drain()  # les plans annoncés arrivent au transformateur
@@ -259,8 +269,34 @@ class NeighborhoodEngine(mesa.Model):
                 self.aggregator.start_day(day)
         elif self.aggregator and ctx.grid_available:
             self.aggregator.replan(ctx)
+        elif coordinated and ctx.grid_available and self.settings.takeover.enabled:
+            self._notice_publications()
         if coordinated and ctx.grid_available:
             run_flexibility_round(self, ctx)
+
+    def _publish_morning_forecast(self, day: int) -> None:
+        """L'agent transformateur publie sa prévision ; s'il se tait, on le remplace avant de planifier."""
+        self.transformer_agent.warn_rival()
+        if self.transformer_agent.alive:
+            self.transformer_agent.start_day(day)
+            self.transformer_agent.send(self.transformer_agent.publish_forecast())
+            self.bus.drain()
+        if self.settings.takeover.enabled:
+            silent = still_silent(self, TRANSFORMER, self.trading_agents)
+            if silent:
+                run_election(self, TRANSFORMER, silent)
+
+    def _notice_publications(self) -> None:
+        """À chaque pas, l'agent transformateur publie le supplément de prix. S'il manque, il est peut-être en panne."""
+        if self.transformer_agent.alive:
+            self.transformer_agent.warn_rival()
+            self.bus.drain()
+            return
+        silent = still_silent(self, TRANSFORMER, self.trading_agents)
+        patience = self.settings.takeover.patience_steps
+        worried = [a for a in silent if a.watches[TRANSFORMER].silence >= patience]
+        if worried:
+            run_election(self, TRANSFORMER, worried)
 
     def _perceive(self, ctx: StepContext) -> None:
         for house in self.buildings:
@@ -322,9 +358,11 @@ class NeighborhoodEngine(mesa.Model):
                 self.fail_aggregator()
         if agg.fail_hour is not None and day == 0 and slot == self.clock.slot_of_hour(agg.fail_hour):
             self.fail_aggregator()
-        market_hour = self.settings.market.fail_hour
-        if market_hour is not None and day == 0 and slot == self.clock.slot_of_hour(market_hour):
-            self.fail_market()
+        for role, hour in (
+            (MARKET, self.settings.market.fail_hour), (TRANSFORMER, self.settings.transformer.fail_hour),
+        ):  # fmt: skip
+            if hour is not None and day == 0 and slot == self.clock.slot_of_hour(hour):
+                self.fail_service(role)
         if self.blackout_until is not None and self.t >= self.blackout_until:
             self.end_blackout()
 
@@ -354,10 +392,29 @@ class NeighborhoodEngine(mesa.Model):
         if self.aggregator and self.aggregator.alive:
             self.aggregator.fail(self.t)
 
-    def fail_market(self) -> None:
-        """Panne du carnet d'ordres, le nœud le plus chargé du pair à pair (sans effet s'il n'y en a pas)."""
-        if self.settings.market.mechanism == "enchere" and self.market.alive:
-            self.market.fail(self.t)
+    def fail_service(self, role: str) -> None:
+        """Panne d'un service commun : carnet d'ordres (« marche »), agent transformateur ou guichet solidaire."""
+        services = {a.role: a for a in (self.market, self.transformer_agent, self.desk)}
+        if role == MARKET and self.settings.market.mechanism != "enchere":
+            return  # pas de carnet d'ordres, donc rien à couper
+        if services[role].alive:
+            services[role].fail(self.t)
+
+    def host_service(self, role: str, house: EnergyAgent, term: int) -> ServiceAgent:
+        """Relance un service chez la maison élue (coordination/election.py)."""
+        if role == MARKET:
+            self.market = service = MarketAgent(self, house, term)
+            self.markets.append(service)
+        elif role == DESK:
+            self.desk = service = SolidarityDesk(self, house, term)
+        else:
+            calls = self.transformer_agent.cfp_count  # le compteur d'appels mesure la journée, pas un hôte
+            service = TransformerAgent(self, self.settings.transformer, house, term)
+            self.transformer_agent, service.cfp_count = service, calls
+        self._enroll(service)
+        self.takeovers.append({"step": self.t, "service": role, "host": house.id, "term": term})
+        self.events.add(self.t, "info", f"{service.label} : nouvel hôte élu, mandat {term}")
+        return service
 
     @property
     def coordination_mode(self) -> str:
@@ -375,6 +432,9 @@ class NeighborhoodEngine(mesa.Model):
         return "batterie_solidaire" in self.desk.tools
 
     def label_of(self, agent_id: str) -> str:
+        for service in (self.market, self.transformer_agent, self.desk):
+            if service.house and service.id == agent_id:
+                return service.label
         agent = self.energy_agents.get(agent_id)
         return agent.label if agent else agent_id
 

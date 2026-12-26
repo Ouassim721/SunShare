@@ -12,23 +12,35 @@ from __future__ import annotations
 
 import numpy as np
 
-from sunshare.agents.base import StepContext, SunAgent
+from sunshare.agents.base import EnergyAgent, StepContext
+from sunshare.agents.service import ServiceAgent
 from sunshare.communication.acl import BROADCAST, ACLMessage, Ontology, Performative
 from sunshare.coordination.charging_slots import allocate_slot, smooth_slot
+from sunshare.coordination.election import TRANSFORMER
 from sunshare.core.config import TransformerCfg
 
 
-class TransformerAgent(SunAgent):
+class TransformerAgent(ServiceAgent):
     """Prévoit la charge, lance les CFP, choisit les meilleures offres, attribue les créneaux."""
 
-    def __init__(self, model, cfg: TransformerCfg) -> None:
-        super().__init__(model, "transformateur", "Transformateur")
+    def __init__(self, model, cfg: TransformerCfg, house: EnergyAgent | None = None, term: int = 0) -> None:
+        super().__init__(model, TRANSFORMER, "Transformateur", house, term)
         self.cfg = cfg
         self.expected_base_kw = np.zeros(model.total_steps)  # hors appareils flexibles
         self.plans: dict[str, tuple[float, list[int]]] = {}  # tâche -> (kW, pas prévus)
         self.offers: list[ACLMessage] = []
         self.last_cfp_step = -99
         self.cfp_count = 0
+
+    def open(self, model) -> None:
+        """Nouvel hôte : il refait la prévision du jour à partir du compteur du transformateur, puis la publie.
+
+        Le compteur est un appareil : il reste lisible par tous quand le programme tombe [HYP].
+        """
+        plans = dict(self.plans)  # déjà redits par les maisons
+        self.start_day(model.clock.day(model.t))
+        self.plans = plans
+        self.send(self.publish_forecast())
 
     # --- Croyances ----------------------------------------------------------------------------
 

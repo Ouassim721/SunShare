@@ -29,7 +29,7 @@ SunShare (C6) était comparé à un optimiseur central (C3) qui lit la consommat
 Les mesures sont dans `experiments/results/campaign/summary.csv` et les verdicts, sur 30 tirages et selon la règle de l'[ADR-019](ADR-019-quand-un-ecart-est-il-etabli.md), dans `comparaisons.json`, y compris celles qui sont défavorables à SunShare :
 
 - **Coût, tout va bien** (`concurrents`) : l'IA centralisée gagne en hiver. En été, l'écart n'est pas établi : égalité.
-- **Nœud le plus chargé en panne** (`concurrents`) : SunShare coûte moins cher dans tous les tirages, mais sa propre panne reste coûteuse tant que A10 n'est pas faite.
+- **Nœud le plus chargé en panne** (`concurrents`) : SunShare coûte moins cher. Depuis l'[ADR-023](ADR-023-elire-un-remplacant.md), ses maisons élisent un nouvel hôte ; la même panne sans relève est publiée à côté.
 - **Messages perdus** (`concurrents_messages`) : en été, SunShare gagne. En hiver, il perd avec 5 % de pertes et fait jeu égal avec 20 %.
 - **D'où vient le gain sur l'IA isolée ?** `C6 sans batterie commune` a le même équipement que C2I : l'essentiel de l'écart vient des échanges, le reste de la batterie commune.
 - **Bulletin météo dont l'erreur change au fil des heures** (`concurrents_bulletin`, `forecasting.pv_error_hours`) : SunShare garde son avance sur l'IA isolée. Face à l'IA centralisée : égalité en été, défaite en hiver.

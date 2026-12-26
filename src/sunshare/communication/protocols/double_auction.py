@@ -6,6 +6,9 @@
 
 Chaque phase se termine par `bus.drain()` : délai borné, jamais de blocage. Un COMMIT perdu annule
 simplement l'échange : les deux maisons se rabattent sur le réseau (repli sûr, §12.2).
+
+Si le carnet ne répond plus, ceux qui attendent négocient entre voisins, puis élisent un nouvel hôte
+(coordination/election.py).
 """
 
 from __future__ import annotations
@@ -13,27 +16,70 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from sunshare.communication.acl import Ontology, Performative
+from sunshare.communication.protocols.bilateral_cnp import run_bilateral_negotiation
+from sunshare.coordination.election import MARKET, run_election, still_silent
 from sunshare.market.orders import Clearing
 
 if TYPE_CHECKING:
-    from sunshare.agents.base import StepContext
+    from sunshare.agents.base import EnergyAgent, StepContext
     from sunshare.core.engine import NeighborhoodEngine
 
 
 def run_double_auction(model: NeighborhoodEngine, ctx: StepContext) -> Clearing:
-    """Joue une séance de marché complète et renvoie son résultat."""
-    model.market.board.clear()
-    for agent in model.trading_agents:
-        for order in agent.make_orders(ctx):
+    """Joue une séance de marché complète et renvoie son résultat ; relaie le carnet s'il ne répond plus."""
+    result, traders = hold_session(model, ctx, model.trading_agents)
+    if not model.settings.takeover.enabled:
+        return result
+    quiet = [a for a in traders if not a.hears(MARKET) and not _has_deal(a)]
+    silent = still_silent(model, MARKET, quiet) if quiet else []
+    if not silent:
+        return result
+    worried = [a for a in silent if a.watches[MARKET].silence >= model.settings.takeover.patience_steps]
+    if worried:
+        run_election(model, MARKET, worried)
+    informed = [a for a in silent if a.hears(MARKET)]
+    if informed:
+        result = result.plus(hold_session(model, ctx, informed)[0])
+    alone = [a for a in silent if not a.hears(MARKET)]
+    if alone:  # pas encore de remplaçant : on négocie entre voisins
+        result = result.plus(run_bilateral_negotiation(model, ctx, alone))
+    return result
+
+
+def hold_session(
+    model: NeighborhoodEngine, ctx: StepContext, agents: list[EnergyAgent]
+) -> tuple[Clearing, list[EnergyAgent]]:
+    """Chaque agent écrit au carnet qu'il connaît ; tout carnet en service calcule son équilibre.
+
+    Il n'y en a qu'un, sauf pendant le bref moment où un ancien hôte n'a pas encore appris qu'il est remplacé.
+    Un ordre n'est déposé qu'à un seul endroit : la même énergie n'est donc jamais vendue deux fois.
+    """
+    traders = []
+    for market in model.markets:
+        market.board.clear()
+        market.warn_rival()
+    for agent in agents:
+        orders = agent.make_orders(ctx)
+        if orders:
+            traders.append(agent)
+        for order in orders:
             content = {
                 "side": order.side,
                 "kwh": order.kwh,
                 "price": order.limit_price,
                 "purpose": order.purpose,
             }
-            agent.send(agent.message(Performative.PROPOSE, "marche", Ontology.MARKET, content))
+            agent.send(agent.message(Performative.PROPOSE, agent.host_of(MARKET), Ontology.MARKET, content))
     model.bus.drain()
-    result, answers = model.market.clear(ctx)
-    model.market.send_all(answers)
-    model.bus.drain()  # les vendeurs répondent par COMMIT (ou CANCEL)
-    return result
+    result = Clearing()
+    for market in model.markets:
+        part, answers = market.clear(ctx)
+        market.send_all(answers)
+        model.bus.drain()  # les vendeurs répondent par COMMIT (ou CANCEL)
+        result = result.plus(part)
+    return result, traders
+
+
+def _has_deal(agent: EnergyAgent) -> bool:
+    """Un vendeur s'est engagé auprès de moi : le carnet a donc fonctionné."""
+    return any(trade.kind == "p2p" for trade in agent.commitments.values())
