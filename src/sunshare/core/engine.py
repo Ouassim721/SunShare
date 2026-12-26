@@ -159,6 +159,9 @@ class NeighborhoodEngine(mesa.Model):
                     agent.signer = self.bus.keys.signer(agent.id)
         self._positions = {s.id: (s.column, s.row) for s in self.specs}
         self._distances: dict[tuple[str, str], float] = {}  # calculées une seule fois
+        # Mesa numérote les agents dans une table commune qui retient chaque modèle pour toujours : une campagne
+        # finissait par remplir la mémoire. Tous les agents existent maintenant, la numérotation ne sert plus.
+        mesa.Agent._ids.pop(self, None)
 
     def _choose_cheaters(self) -> dict[str, str]:
         """Désigne les maisons malveillantes (P6) parmi celles qui ont des panneaux."""

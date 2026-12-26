@@ -24,6 +24,18 @@ def test_same_seed_gives_same_result():
     assert first["courbe_kw"] == second["courbe_kw"]
 
 
+def test_a_finished_simulation_leaves_the_memory():
+    """Mesa retenait chaque quartier simulé : une campagne remplissait la mémoire du PC."""
+    import gc
+    import weakref
+
+    from sunshare.core.engine import simulate
+
+    ghost = weakref.ref(simulate("C6", "journee_ete_ensoleillee"))
+    gc.collect()
+    assert ghost() is None
+
+
 def test_summary_and_chain():
     """Moyenne, écart-type et lignes « avant / après » sont bien tirés des simulations."""
     jobs = [j for j in read_plan(quick=True) if j.experiment != "batteries"]
