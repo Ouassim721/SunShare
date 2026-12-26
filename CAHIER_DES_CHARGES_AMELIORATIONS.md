@@ -4,8 +4,32 @@
 > **Étudiants** : Ouassim Derja et Badreddine Benhila
 > **Destinataire** : Claude Code, qui réalise les tâches ; puis les étudiants et l'enseignant
 > **Date** : 26 décembre 2026. **Point de départ** : branche `dev`, commit `e56e9f9`, 175 tests réussis, style sans erreur
+> **Révision 2.1, proposée** : 26 décembre 2026, sur le commit `6b97edc`, 181 tests réussis. **À valider par les deux étudiants** (liste des changements ci-dessous)
 
 **L'objectif en une phrase** : faire de SunShare une démonstration visuelle et chiffrée qui montre *quand*, *de combien* et *pourquoi* une IA distribuée fait mieux qu'une autre IA ou que pas d'IA du tout, et qui dit aussi où elle fait moins bien.
+
+---
+
+## Révision 2.1 : ce qui change
+
+Cette révision tient compte des mesures de `experiments/verifications.py`, faites après la première version, et de `docs/propositions_amelioration.md`.
+
+| Où | Changement | Raison |
+|---|---|---|
+| F4, A10 | la panne du carnet d'ordres est mesurée ; A10 couvre aussi l'agent transformateur | `verifications/pannes.json` |
+| A10 | SHOULD → **MUST**, réalisé au lot 1 bis, retiré de la liste des coupes | c'est l'argument central d'un système distribué |
+| F9, A14.2 | la prime de réserve et la prévision du lendemain passent avant la saison | `verifications/hiver.json` |
+| A14.3 | une solution précise à essayer : aider selon l'effort réel | proposition D |
+| A13 | défense précisée : ordres regroupés par rue avec des masques | proposition C |
+| A19 | ajout du coût complet de la triche et du gros vendeur | proposition F |
+| A21, A22 | nouvelles améliorations : relance des messages perdus ; blackouts plus durs et taille de la réserve | propositions E, G et H |
+| §1.3 | la colonne « Hiver » est précisée : journée d'hiver **nuageuse** | éviter de la comparer à des mesures faites sous une autre météo |
+
+**À décider ensemble :**
+
+1. **Branche de travail.** Ce cahier demande `dev`, qui n'existe plus sur GitHub : la recréer depuis `main`, ou travailler sur `badreddine` ?
+2. **Priorité de A10.** Accepter le passage à MUST ?
+3. **La 3D (A3).** Elle est classée « ne jamais couper » alors que c'est un gros risque sur le temps. La laisser ainsi, ou la passer en SHOULD ? Rien n'a été changé sur ce point.
 
 ---
 
@@ -16,7 +40,7 @@
 3. **Mode autonome.** Aucune question n'est bloquante : choisir une solution raisonnable, l'écrire dans un ADR (à partir de `ADR-017`), continuer.
 4. **Ordre de travail** : celui des lots (§6), et non celui du numéro des améliorations, qui classe leur intérêt.
 5. **MoSCoW** : aucun COULD avant que tous les MUST soient terminés, testés et documentés.
-6. **Règles inchangées** : travail sur `dev`, commits atomiques en français, jamais de `push`, installation limitée au dossier, code et documents en français, identifiants en anglais, aucune constante magique, graines fixées.
+6. **Règles inchangées** : travail sur `dev` (branche à confirmer, voir la révision 2.1), commits atomiques en français, jamais de `push`, installation limitée au dossier, code et documents en français, identifiants en anglais, aucune constante magique, graines fixées.
 7. **Honnêteté.** Aucun texte ne doit affirmer un avantage que la mesure ne montre pas. Un résultat défavorable se publie.
 8. **Les chiffres de ce cahier** sont une photographie du 26 décembre 2026. Ne pas les recopier dans le code, l'interface ou les rapports : seuls les fichiers de `experiments/results/` font foi.
 
@@ -45,12 +69,12 @@ Constats vérifiés dans le code et par des mesures exploratoires (méthode en a
 | F1 | **L'IA centralisée connaît l'avenir.** L'optimiseur lit la consommation et le soleil *réels* de la journée à venir ; le réglage `forecasting.method` est sans effet sur C3 | `agents/aggregator.py:45-46` | la comparaison avec SunShare n'est pas équitable | A2 |
 | F2 | **Il manque un concurrent** : la même IA dans chaque maison, sans échange. Sans lui, on ne sépare pas l'effet de l'IA de l'effet de la *distribution* | `configs/configurations/` | la question « pourquoi distribuée ? » reste sans réponse | A2 |
 | F3 | Le Bilan compare C1, C4 et C6, sur une seule graine ; **l'IA centralisée n'y figure pas** | `api/results.py`, `bilan()` | le jury ne voit pas la comparaison essentielle | A1 |
-| F4 | **SunShare a encore un nœud très central** : le carnet d'ordres participe à 75 % des messages en C5 et 47 % en C6. Aucune expérience ne le met en panne | `agents/market_agent.py` | l'argument « pas de point unique de défaillance » n'est démontré que pendant un blackout | A7, A10 |
+| F4 | **SunShare a encore un nœud très central** : le carnet d'ordres participe à 75 % des messages en C5 et 47 % en C6. Sa panne est mesurée : s'il tombe dès 7 h, une journée d'été coûte 249 DH au lieu de 137 (163 s'il tombe à 18 h). Aucun remplaçant n'est prévu | `agents/market_agent.py`, `experiments/verifications.py` | pas de coupure, mais une panne coûte cher : l'argument « pas de point unique de défaillance » n'est pas encore tenu hors blackout | A7, A10 |
 | F5 | La « pointe du soir » (18 h à 22 h) passe de 53,8 à 2,2 kW, mais **la pointe sur 24 h ne passe que de 53,8 à 46,6 kW** : elle s'est déplacée vers 22 h 15. C5 fait mieux (31,5 kW) | `metrics/energy.py` | un lecteur attentif verra une présentation flatteuse | A14 |
 | F6 | Les 23 foyers viennent tous **d'un seul foyer français** (jeu UCI n° 235) | `energy/loads.py`, `learning/forecasting/dataset.py` | l'apprentissage fédéré s'exerce sur des clients presque identiques | A16 |
 | F7 | La vie privée est comptée en octets bruts (« 0 »), alors que les ordres de marché révèlent la quantité nette de chaque maison | `metrics/privacy.py` | l'affirmation est fragile | A13 |
 | F8 | Résultats sur 10 graines, moyenne et écart-type, sans intervalle de confiance ni test ; robustesse aux hypothèses `[HYP]` inconnue | `experiments/` | insuffisant pour un master de science des données | A12 |
-| F9 | La politique de batterie apprise perd en hiver : la saison n'est pas dans l'état du MDP | `learning/rl/mdp.py` | objectif D7 partiel | A14 |
+| F9 | La politique de batterie apprise perd en hiver contre la règle simple B1. La prime de réserve explique une partie de l'écart ; le reste est inexpliqué (A14) | `learning/rl/mdp.py` | objectif D7 partiel | A14 |
 | F10 | Interface claire uniquement ; environ 40 lignes de composants et 30 lignes de styles contiennent une couleur en dur | `frontend/src/` | pas de thème sombre possible en l'état | A6 |
 | F11 | Vocabulaire technique partout (C4, P3, Gini, CFP) et aucune aide dans l'interface | `frontend/src/` | difficile à prendre en main seul | A4, A8 |
 
@@ -58,7 +82,7 @@ Constats vérifiés dans le code et par des mesures exploratoires (méthode en a
 
 Coût total du quartier, en DH par jour (réseau + usure des batteries) :
 
-| Approche | Été | Hiver | Origine |
+| Approche | Été | Hiver nuageux | Origine |
 |---|---|---|---|
 | Sans IA, situation actuelle (C1) | 376,7 | 413,7 | campagne, 10 graines |
 | Sans IA, batteries et règles simples (C2) | 323,9 | 373,5 | campagne, 10 graines |
@@ -66,6 +90,8 @@ Coût total du quartier, en DH par jour (réseau + usure des batteries) :
 | IA centralisée qui doit prévoir, un seul plan par jour | 160,8 | 259,3 | exploratoire, 10 graines |
 | **IA distribuée, SunShare (C6)** | **136,6** | **262,8** | campagne, 10 graines |
 | IA centralisée idéale, qui connaît l'avenir (C3) | 126,4 | 250,2 | campagne, 10 graines |
+
+**Conditions.** Les lignes de campagne viennent des scénarios `journee_ete_ensoleillee` et `journee_hiver_nuageuse`. Ne pas les comparer aux coûts d'hiver de A14 (environ 205 DH par jour) : ceux-ci viennent du scénario `usure_batteries`, sous une météo d'hiver mixte.
 
 **Lecture honnête, à respecter dans toute la communication du projet :**
 
@@ -287,17 +313,29 @@ Toute notion technique affichée porte une infobulle tirée du lexique.
 - [ ] La somme des contributions est égale à l'écart total entre « aucune brique » et « toutes » (test).
 - [ ] Une brique inutile ou nuisible sur un critère est affichée comme telle.
 
-### A10 — Survivre à la panne du marché : élection d'un remplaçant — SHOULD
+### A10 — Survivre à la panne d'un service commun : élection d'un remplaçant — MUST
 
 **But.** Corriger F4 : SunShare ne doit dépendre d'aucun nœud, blackout ou non.
 
+**Déjà mesuré** (C6, 10 graines, sans relève ; `verifications/pannes.json`), coût en DH par jour :
+
+| Panne | Été ensoleillé | Hiver nuageux |
+|---|---|---|
+| Aucune | 136,6 | 262,8 |
+| Carnet d'ordres dès 7 h | 249,0 | 305,1 |
+| Carnet d'ordres à 18 h | 163,3 | 268,1 |
+| Agent transformateur dès 7 h | 161,6 | 264,1 |
+
+Sans l'agent transformateur dès 7 h, la surcharge revient aussi dans le scénario de l'effet rebond (0,65 h par jour). Pendant un blackout, tous les besoins vitaux restent servis dans chacun de ces cas.
+
 1. Réglage `market.fail_hour`, et bouton « Couper le nœud le plus chargé » dans le Laboratoire.
 2. **Détection** : absence de réponse du carnet d'ordres pendant un délai borné.
-3. **Relève** : les maisons élisent un nouvel hôte du carnet par un algorithme d'élection (Bully). Pendant la transition, négociation bilatérale directe.
+3. **Relève** : les maisons élisent un nouvel hôte du carnet par un algorithme d'élection (Bully). Pendant la transition, négociation bilatérale directe. Prévoir aussi un remplaçant pour la prévision du matin de l'agent transformateur.
 4. **Mesures** : durée de l'interruption, messages de l'élection, coût de la panne. Repère existant : sans marché du tout, C5 passe de 142,6 à 263,1 DH par jour.
 
 **Critères d'acceptation.**
 - [ ] Un seul hôte élu, même si plusieurs maisons lancent l'élection ou si des messages se perdent (test).
+- [ ] Avec la relève, le coût d'une panne se rapproche de celui d'une journée sans panne ; l'écart restant est publié.
 - [ ] Même scénario joué en centralisé et en distribué, côte à côte.
 - [ ] Fonctionne avec `LocalBus` et `SpadeBus`.
 
@@ -341,8 +379,9 @@ Toute notion technique affichée porte une infobulle tirée du lexique.
 
 - **Un attaquant** observe tout ce qui sort des maisons (données brutes en centralisé ; ordres, réponses au transformateur et paramètres fédérés en distribué) et tente de deviner la courbe de consommation et la présence des habitants.
 - **Score** : qualité de la reconstruction, comparée à un attaquant qui ne connaît que l'heure.
-- **Défenses** : ordres arrondis ou regroupés, bruit de confidentialité différentielle sur les paramètres envoyés.
+- **Défenses** : ordres arrondis ; ordres regroupés par rue par agrégation sécurisée (des masques aléatoires qui s'annulent dans la somme) ; bruit de confidentialité différentielle sur les paramètres envoyés.
 - **Résultat** : une courbe « vie privée contre coût ».
+- **Difficulté** : avec des ordres regroupés, il faut encore répartir l'énergie et les paiements dans la rue sans tout révéler, et adapter la vérification des tricheurs.
 
 **Critères d'acceptation.**
 - [ ] L'indicateur « 0 octet » reste, mais il est accompagné du score de l'attaquant.
@@ -351,12 +390,22 @@ Toute notion technique affichée porte une infobulle tirée du lexique.
 ### A14 — Corriger les points faibles connus — MUST
 
 1. **Pointe déplacée (F5).** Publier partout la pointe sur 24 h à côté de la pointe du soir. Puis la réduire en C6 : le transformateur ne réagit qu'à 85 % de sa capacité (53,6 kW), donc un pic à 46 kW passe inaperçu. Lui donner un objectif de lissage et décaler les recharges de batterie de 22 h.
-2. **Batterie apprise en hiver (F9).** Ajouter la saison à l'état du MDP, réentraîner, comparer sur de nouvelles graines.
-3. **Équité dans le quartier de la démo (D4).** Chercher un réglage qui aide les foyers modestes sans charger les foyers moyens ; sinon, expliquer la limite dans l'interface.
+2. **Batterie apprise en hiver (F9).** Régler la prime de réserve et ajouter à l'état du MDP le soleil prévu pour le lendemain (non testé), réentraîner, comparer sur de nouvelles graines. Déjà mesuré en hiver, en DH par jour (`verifications/hiver.json`, 5 graines) :
+
+   | Politique | Avec la prime | Sans la prime |
+   |---|---|---|
+   | Règle simple B1 (sans apprentissage) | 203,6 | sans objet |
+   | Table actuelle, toutes saisons | 205,2 | 204,3 |
+   | Table d'hiver, autant de journées | 207,5 | 204,1 |
+
+   La saison dégrade le résultat avec la prime, et n'apporte presque rien sans elle : elle n'est pas la piste principale. Aucune table ne bat B1 en moyenne.
+3. **Équité dans le quartier de la démo (D4).** Aider les foyers modestes sans charger les foyers moyens. À essayer d'abord : répartir l'aide selon la part du revenu réellement dépensée en électricité, et non selon une liste fixe (`solidarity/desk.py`, `solidarity/community_battery_policy.py`). Le revenu est sensible : chaque foyer déclare une tranche, pas un montant. Si rien ne marche, expliquer la limite dans l'interface.
 4. **Bilan et guide de soutenance** : les aligner sur les nouvelles comparaisons.
 
 **Critères d'acceptation.**
 - [ ] La pointe sur 24 h de C6 est au plus égale à celle de C5, sans surcoût significatif ; sinon, l'arbitrage est publié.
+- [ ] En hiver, la batterie apprise fait au moins aussi bien que B1 sans perdre son avance en été ; sinon, le résultat est publié.
+- [ ] Le Gini de l'effort baisse dans les deux quartiers, sans que l'effort des foyers modestes dépasse celui d'aujourd'hui ; sinon, l'arbitrage est publié.
 - [ ] Les verdicts D1 à D9 sont recalculés automatiquement.
 
 ### A15 — Apprentissage par commérage : du fédéré sans serveur — SHOULD
@@ -397,9 +446,29 @@ Prévision conforme (*conformal prediction*) : une fourchette à 90 % au lieu d'
 
 Triche discrète (juste sous la tolérance), intermittente, ou à deux. Comparer la réputation à un détecteur d'anomalies (Isolation Forest) : précision, rappel, courbe ROC, honnêtes écartés à tort.
 
+- **Coût complet de la triche** : avec la réputation, les pertes directes des voisins tombent à 0 DH, mais le quartier paie encore 130 DH par jour, contre 119 sans tricheur. Publier ce coût.
+- **Gros vendeur** : la batterie commune gagnerait 5,4 DH de plus par jour en demandant 40 % de plus. Surveiller ce cas.
+
 ### A20 — Scénario Ramadan — COULD
 
 Habitudes décalées (repas du soir et de l'aube) et heure légale : le Maroc repasse à GMT pendant ce mois ([Médias24](https://medias24.com/2026/02/10/le-maroc-passe-a-lheure-gmt-ce-dimanche-15-fevrier-1625665/)). Aucune donnée publique n'a été trouvée sur la consommation pendant cette période : profils marqués `[HYP]`.
+
+### A21 — Relance des messages perdus — SHOULD
+
+Avec 5 % de messages perdus, le quartier paie 12 % de plus ; avec 20 %, 42 % de plus. Ajouter un accusé de réception et une relance bornée.
+
+**Critères d'acceptation.**
+- [ ] Le gain est publié à côté du nombre de messages supplémentaires.
+- [ ] Un message reçu deux fois n'est traité qu'une fois (test).
+
+### A22 — Blackouts plus durs et taille de la réserve — SHOULD
+
+- **Déjà mesuré.** Avec 60 kWh, tout le vital est servi pendant 6 heures d'hiver nuageux et 24 heures d'été ; pendant 24 heures d'hiver nuageux, 82 % en moyenne et 58 % dans le pire tirage.
+- **Taille.** Une batterie de 30 kWh coûte moins cher au quartier (284 DH par jour contre 294, équipements compris), mais ne sert que 87 % du vital pendant 6 heures d'hiver nuageux. **Garder 60 kWh** et écrire cette raison dans le cahier d'origine.
+- **Reste à faire.** Essayer 48 heures, trouver la durée où le vital commence à manquer, mieux économiser la réserve.
+
+**Critère d'acceptation.**
+- [ ] La durée tenue sans perte de vital est publiée pour l'été et pour l'hiver nuageux.
 
 ---
 
@@ -505,21 +574,22 @@ L'ordre suit les dépendances : mesurer juste d'abord, montrer ensuite.
 
 | Lot | Contenu | Terminé quand |
 |---|---|---|
-| **0. Préparation** | mise à jour de `CLAUDE.md` et `PROGRESS.md`, copie de référence des résultats actuels, captures « avant » | 175 tests toujours verts |
+| **0. Préparation** | mise à jour de `CLAUDE.md` et `PROGRESS.md`, copie de référence des résultats actuels, captures « avant » | 181 tests toujours verts |
 | **1. Mesurer juste** | A2, A12, A14 | nouveaux concurrents simulés, non-clairvoyance testée, statistiques en place |
+| **1 bis. Tenir sans chef** | A10 (moteur et mesures) | relève du carnet d'ordres et de l'agent transformateur testée, coût des pannes publié |
 | **2. Socle de l'interface** | A5, A6, A8 | quatre espaces, deux thèmes, deux niveaux ; les huit actes passent |
 | **3. Convaincre** | A1, A9 | page Preuves complète, alimentée par la campagne |
 | **4. Le quartier en 3D** | A3 | huit actes en 3D, page hors ligne comprise |
-| **5. Comprendre** | A7, A11, A10 | graphe interactif, courbes de complexité, relève du marché |
+| **5. Comprendre** | A7, A11, bouton de panne de A10 | graphe interactif, courbes de complexité, relève visible dans le Laboratoire |
 | **6. Guider** | A4 | tutoriel complet, écrit une fois l'interface stable |
-| **7. Science des données** | A13, A15, A16 | attaque, commérage, données multi-foyers |
+| **7. Science des données** | A13, A21, A15, A16, A22 | attaque, relance des messages, commérage, données multi-foyers, blackouts longs |
 | **8. Bonus** | A17 à A20 | selon le temps restant |
 | **9. Clôture** | campagne complète, rapports, captures, page hors ligne, guide de soutenance, bilan, fusion dans `main` si tout est vert | critères du §7 remplis |
 
 **Fin de chaque lot** : `make test`, captures dans les deux thèmes, page hors ligne vérifiée, `PROGRESS.md` à jour, étiquette git `v2-lot-N`.
 
-**Si le temps manque, couper dans cet ordre** : A20, A19, A18, A17, A16, A15, A13, A10, A9.
-**Ne jamais couper** : A1, A2, A3, A4, A5, A6, A12.
+**Si le temps manque, couper dans cet ordre** : A20, A19, A18, A17, A16, A22, A15, A21, A13, A9.
+**Ne jamais couper** : A1, A2, A3, A4, A5, A6, A10, A12.
 
 ### Rapports
 
@@ -532,6 +602,7 @@ Un seul nouveau rapport, `rapports/AAAA-MM-JJ_rapport-ameliorations.pdf` : ce qu
 - [ ] En moins de dix secondes sur la page Preuves, on sait ce que l'IA distribuée apporte, et ce qu'elle perd.
 - [ ] L'IA centralisée et l'IA isolée sont comparées à armes égales ; aucune ne connaît l'avenir.
 - [ ] Chaque résultat affiché repose sur 30 graines, avec intervalle de confiance.
+- [ ] Une panne du carnet d'ordres ou de l'agent transformateur est relevée sans intervention.
 - [ ] Le quartier s'affiche en 2D et en 3D, en clair et en sombre, avec le même sens des couleurs.
 - [ ] Le bouton Tutoriel permet à un débutant de comprendre l'écran, de lancer le projet, de le tester et d'y jouer.
 - [ ] Le graphe des agents et les courbes de complexité sont interactifs et régénérables.
