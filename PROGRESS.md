@@ -7,8 +7,8 @@
 | Lot | Contenu | État | Étiquette git |
 |---|---|---|---|
 | 0 | préparation : règles, résultats de référence, captures « avant » | ✅ | `v2-lot-0` |
-| 1 | mesurer juste : A2 ✅, A12 ✅, A14 ✅ | en cours | |
-| 1 bis | tenir sans chef : A10 | à faire | |
+| 1 | mesurer juste : A2 ✅, A12 ✅, A14 ✅ | ✅ | `v2-lot-1` |
+| 1 bis | tenir sans chef : A10 | en cours | |
 | 2 | socle de l'interface : A5, A6, A8 | à faire | |
 | 3 | convaincre : A1, A9 | à faire | |
 | 4 | comprendre : A7, A11, bouton de panne de A10 | à faire | |

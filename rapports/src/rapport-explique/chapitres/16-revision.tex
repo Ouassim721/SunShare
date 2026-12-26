@@ -48,8 +48,8 @@ En relisant les fichiers du dossier \code{cours/}, on n'a pas trouvé les mots \
   \item[Votre carnet d'ordres n'est-il pas un chef caché ?] Non : il applique une règle publique à des annonces volontaires. Il ne commande personne et ne connaît pas les appareils. Mais c'est un point commun, et on l'assume. Le marché sans aucun point commun existe (consensus) ; il envoie \res{marches.Consensus.messages_par_pas.0} messages par quart d'heure au lieu de \res{marches.Encheredouble.messages_par_pas.0}.
   \item[Quelle différence entre votre programmation dynamique et votre Q-Learning ?] La première connaît les probabilités et calcule. Le second ne les connaît pas et apprend en essayant. Ils obtiennent presque le même gain. C'est le second que les maisons utilisent.
   \item[Pourquoi l'heure est-elle dans l'état ?] Pour la propriété de Markov. « Batterie à moitié, pas de soleil » n'annonce pas la même suite à 6 h et à 20 h.
-  \item[Pourquoi gamma = 0,9 ?] C'est la valeur du TP. Avec une décision par heure, un dirham dans huit heures compte encore 0,43 : midi voit le soir. Par quart d'heure, il ne compterait plus que 0,03.
-  \item[Le Q-Learning bat-il les règles simples ?] En été, à chaque tirage. En hiver, la règle B1 fait un peu mieux, à chaque tirage aussi. On a cherché pourquoi : la prime pour garder une réserve explique une partie de l'écart ; une table apprise seulement sur l'hiver ne règle rien.
+  \item[Pourquoi gamma = 0,99, et pas 0,9 comme dans le TP ?] Avec 0,9 et une décision par heure, un dirham dans huit heures ne compte plus que 0,43 : la batterie se vidait le matin au lieu d'attendre la pointe. Avec 0,99, il compte 0,92.
+  \item[Le Q-Learning bat-il les règles simples ?] En été, à chaque tirage. En hiver, la règle B1 fait un peu mieux. On a cherché pourquoi : sans le lissage de la nuit, la table apprise gagnerait. Le lissage aide les deux, mais davantage la règle simple.
   \item[Votre système est-il vraiment privé ?] Aucune courbe n'est envoyée. Mais les ordres du marché d'un foyer sans panneaux ni batterie révèlent sa consommation, et la confidentialité différentielle n'est pas réalisée. C'est mieux que le centralisé, ce n'est pas parfait.
   \item[Le fédéré fait-il gagner de l'argent ?] Non, on l'a mesuré : la facture ne change pas. Il sert à la vie privée.
   \item[Est-ce l'appel d'offres qui supprime la surcharge ?] Avec notre transformateur, la planification coordonnée suffit ; l'appel d'offres apporte une marge. Avec un transformateur plus petit, il devient indispensable.
@@ -81,7 +81,7 @@ LightGBM tourne dans les maisons. & Faux & C'est un point de comparaison.\\
 C6 utilise la carte de la programmation dynamique. & Faux & Celle du Q-Learning.\\
 SunShare envoie moins de messages que le centralisé. & Faux & À peu près autant ; plus pendant un blackout.\\
 On peut baisser la pointe sans consommer moins. & Vrai & kW n'est pas kWh : on étale.\\
-Aider les modestes fait toujours baisser le Gini. & Faux & Il peut monter (quartier de la démo).\\
+Aider les modestes fait toujours baisser le Gini. & Faux & Il a monté avec notre première règle (quartier de la démo).\\
 Ray fait avancer la simulation. & Faux & C'est Mesa.\\
 SPADE change les décisions des agents. & Faux & Il ne change que le transport.\\
 Sans îlotage, les panneaux aident pendant une panne. & Faux & L'onduleur se coupe, sauf avec sa propre batterie.\\
@@ -122,7 +122,7 @@ Sans îlotage, les panneaux aident pendant une panne. & Faux & L'onduleur se cou
   \item[Fédéré (apprentissage)] Apprendre ensemble sans partager les données : le modèle voyage, pas les courbes.
   \item[FIPA-ACL] Norme de messages entre agents, avec une intention explicite.
   \item[Flexibilité] Possibilité de décaler un usage sans gêner l'habitant.
-  \item[Gamma] Facteur d'actualisation : poids du futur dans la décision (0,9 par heure).
+  \item[Gamma] Facteur d'actualisation : poids du futur dans la décision (0,99 par heure).
   \item[Gini] Indice d'inégalité : 0 si tout le monde est égal, proche de 1 si tout est concentré.
   \item[Gossip] Information qui circule de voisin en voisin.
   \item[Graine, tirage] Nombre de départ du hasard, et la journée qui en sort.

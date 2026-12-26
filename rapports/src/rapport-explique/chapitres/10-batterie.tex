@@ -58,8 +58,8 @@ Lettre & Question & Pour notre batterie (\code{learning/rl/mdp.py})\\
 $S$ & où en suis-je ? & niveau de batterie (10 paliers) $\times$ heure (24) $\times$ soleil (faible, moyen, fort) $\times$ prix (bas, moyen, haut) = \res{rl.etats.0} états\\
 $A$ & que puis-je faire ? & charger, décharger pour la maison, vendre aux voisins, attendre\\
 $P$ & que va-t-il se passer ? & le niveau suit la physique ; le soleil et le prix de l'heure suivante suivent les fréquences vues en simulation\\
-$R$ & est-ce que c'était bien ? & ventes $-$ achats $-$ usure $-$ risque de manquer d'énergie essentielle pendant une coupure\\
-$\gamma$ & combien vaut plus tard ? & 0,9 par heure\\
+$R$ & est-ce que c'était bien ? & ce que la batterie rapporte au quartier par rapport à ne rien faire : achats évités $-$ usure $-$ risque de manquer d'énergie essentielle pendant une coupure\\
+$\gamma$ & combien vaut plus tard ? & 0,99 par heure\\
 \bottomrule
 \end{tabularx}
 \caption{Le MDP de la batterie.}
@@ -79,30 +79,28 @@ L'état présent suffit pour prévoir la suite. Savoir \emph{comment} on y est a
 Imagine qu'on oublie l'heure. État : « batterie à moitié pleine, pas de soleil ». Que va-t-il se passer ? S'il est 6 h, le soleil arrive. S'il est 20 h, il faudra attendre dix heures. Même état, deux futurs opposés : la propriété est fausse. En ajoutant l'heure, on la rend (à peu près) vraie.
 
 \begin{rappel}[enrichir l'état]
-\emph{2\_MDP} donne le même conseil avec la météo : si le temps d'aujourd'hui ne suffit pas à prédire demain, « on enrichit l'état avec la saison ». Et il précise que c'est « une hypothèse sur la représentation de l'état, pas une affirmation que le passé n'a jamais d'influence ». Chez nous, la saison manque dans l'état. On a cru que c'était la clé de notre échec en hiver ; le test, plus loin, dit que non.
+\emph{2\_MDP} donne le même conseil avec la météo : si le temps d'aujourd'hui ne suffit pas à prédire demain, « on enrichit l'état avec la saison ». Et il précise que c'est « une hypothèse sur la représentation de l'état, pas une affirmation que le passé n'a jamais d'influence ». Chez nous, la saison manque dans l'état. On a cru que c'était la clé de notre échec en hiver ; les tests, plus loin, disent que non.
 \end{rappel}
 
 \subsection{Gamma : jusqu'où voit l'agent ?}
 
 $\gamma = 0{,}9$ veut dire : un dirham gagné dans une heure en vaut 0,90 aujourd'hui ; dans deux heures, 0,81 ; dans huit heures, 0,43. C'est de l'impatience, réglable.
 
-\fig{0.84}{x_gamma}{Ce que vaut aujourd'hui un dirham gagné plus tard (calcul direct de $0{,}9^n$).}{gamma}
+\fig{0.84}{x_gamma}{Ce que vaut aujourd'hui un dirham gagné plus tard (calcul direct de $\gamma^n$, une décision par heure).}{gamma}
 
 \begin{lecture}[figure~\ref{fig:gamma}]
-En noir, une décision par heure. En rouge, une décision par quart d'heure avec le même 0,9 : comme on multiplie quatre fois plus souvent, un dirham dans huit heures ne vaut plus que 0,03. L'agent devient \textbf{myope} : à midi, il ne voit plus le soir.
+En noir, notre choix, 0,99 : un dirham gagné dans huit heures vaut encore 0,92. En rouge, 0,9 : il ne vaut plus que 0,43. L'agent devient \textbf{myope} : à midi, il voit mal le soir.
 \end{lecture}
 
-Faisons parler les chiffres. Il est 13 h, tu as 1\,kWh de soleil en trop. Tu peux le vendre tout de suite, disons 0,40\,DH. Ou le stocker pour 19 h. Après les pertes, il en ressort 0,85\,kWh, qui évite d'acheter à 1,51\,DH, moins 0,44 d'usure :
+Faisons parler les chiffres. Il est 13 h, tu as 1\,kWh de soleil en trop. Tu peux le vendre tout de suite, disons 0,60\,DH. Ou le stocker pour 19 h. Après les pertes, il en ressort 0,85\,kWh, qui évite d'acheter à 1,51\,DH, moins 0,44 d'usure :
 \[ 0{,}85 \times (1{,}51 - 0{,}44) = 0{,}91 \text{ DH, mais dans six heures.} \]
 \begin{itemize}
-  \item Une décision par heure : $0{,}91 \times 0{,}9^{6} = 0{,}48$. C'est mieux que 0,40 : \textbf{on stocke}.
-  \item Une décision par quart d'heure : $0{,}91 \times 0{,}9^{24} = 0{,}07$. On vend, et on n'a plus rien le soir.
+  \item Avec $\gamma = 0{,}99$ : $0{,}91 \times 0{,}99^{6} = 0{,}86$. C'est mieux que 0,60 : \textbf{on stocke}.
+  \item Avec $\gamma = 0{,}9$ : $0{,}91 \times 0{,}9^{6} = 0{,}48$. On vend, et on n'a plus rien le soir.
 \end{itemize}
 
-Et si l'on attend 16 h pour charger ? $0{,}91 \times 0{,}9^{3} = 0{,}66$. Encore mieux ! Plus on charge \emph{tard}, moins on attend sa récompense. Garde ça en tête, tu vas le retrouver sur une carte dans quelques pages.
-
-\begin{choix}[une décision par heure]
-On a gardé $\gamma = 0{,}9$, la valeur du TP, et on a changé le rythme : une décision par heure (ADR-011). L'autre solution était de rapprocher $\gamma$ de 1. Attention à un détail : la politique est \emph{apprise} heure par heure, mais la maison la \emph{consulte} tous les quarts d'heure, avec le niveau, le soleil et le prix du moment.
+\begin{choix}[0,99, et une décision par heure]
+Le TP utilise 0,9, et notre première version aussi. Ses batteries se vidaient le matin au lieu d'attendre la pointe. On a donc rapproché $\gamma$ de 1 (ADR-020), en gardant une décision par heure (ADR-011). Attention à un détail : la politique est \emph{apprise} heure par heure, mais la maison la \emph{consulte} tous les quarts d'heure, avec le niveau, le soleil et le prix du moment.
 \end{choix}
 
 \section{Première méthode : calculer (programmation dynamique)}
@@ -163,7 +161,7 @@ Après chaque heure vécue, on corrige \emph{une} case :
 \[ Q(s,a) \leftarrow Q(s,a) + \alpha \Big[ \underbrace{r + \gamma \max_{a'} Q(s',a')}_{\text{ce que je viens de constater}} - \underbrace{Q(s,a)}_{\text{ce que je croyais}} \Big]. \]
 
 \begin{definition}{taux d'apprentissage $\alpha$}
-La confiance accordée à la dernière expérience. Avec $\alpha = 0{,}1$, on corrige un dixième de l'erreur. Trop grand : on change d'avis au moindre coup de chance. Trop petit : on n'apprend jamais.
+La confiance accordée à la dernière expérience. Avec $\alpha = 0{,}1$, on corrige un dixième de l'erreur. Trop grand : on change d'avis au moindre coup de chance. Trop petit : on n'apprend jamais. Chez nous, $\alpha$ part de 0,1, puis diminue chaque fois qu'on repasse par la même case : au début on apprend vite, à la fin on affine.
 \end{definition}
 
 \subsection{Une mise à jour, pas à pas}
@@ -173,15 +171,15 @@ Des valeurs inventées, pour suivre. Il est 14 h, batterie à 40\,\%, soleil for
 \begin{enumerate}
   \item \textbf{Il agit et reçoit sa note} : $r = 0{,}30$\,DH.
   \item \textbf{Il regarde où il arrive} : 15 h, batterie à 30\,\%. Dans cette ligne du tableau, la meilleure case vaut $0{,}50$.
-  \item \textbf{Il calcule ce qu'il vient de constater} : $0{,}30 + 0{,}9 \times 0{,}50 = 0{,}75$.
-  \item \textbf{Il mesure sa surprise} : $0{,}75 - 0{,}10 = 0{,}65$. C'était bien mieux que prévu !
-  \item \textbf{Il corrige un dixième de l'erreur} : $0{,}10 + 0{,}1 \times 0{,}65 = \mathbf{0{,}165}$.
+  \item \textbf{Il calcule ce qu'il vient de constater} : $0{,}30 + 0{,}99 \times 0{,}50 \approx 0{,}80$.
+  \item \textbf{Il mesure sa surprise} : $0{,}80 - 0{,}10 = 0{,}70$. C'était bien mieux que prévu !
+  \item \textbf{Il corrige un dixième de l'erreur} : $0{,}10 + 0{,}1 \times 0{,}70 = \mathbf{0{,}17}$.
 \end{enumerate}
 
-Une seule expérience ne change presque rien. Mais on en fait des centaines de milliers : \res{rl.episodes.0} \textbf{épisodes} de 48 heures chacun.
+Une seule expérience ne change presque rien. Mais on en fait des centaines de milliers : \res{rl.episodes.0} \textbf{épisodes} de 24 heures chacun.
 
 \begin{definition}{épisode}
-Une « partie » d'apprentissage. Ici : 48 heures d'une maison tirée au sort, en commençant à une heure et un niveau de batterie au hasard.
+Une « partie » d'apprentissage. Ici : 24 heures d'une maison tirée au sort, en commençant à une heure et un niveau de batterie au hasard.
 \end{definition}
 
 \subsection{Explorer ou exploiter ?}
@@ -191,11 +189,11 @@ Si l'agent fait toujours ce qu'il croit le meilleur, il ne découvrira jamais mi
 \fig{0.99}{x_apprentissage}{L'apprentissage, en trois courbes.}{apprentissage}
 
 \begin{lecture}[figure~\ref{fig:apprentissage}]
-\textbf{À gauche}, Value Iteration : le plus grand changement de $V$ fond à chaque tour (chaque graduation verticale divise par dix). \textbf{Au milieu}, la part de hasard du Q-Learning : elle baisse, puis reste à 5\,\%. \textbf{À droite}, son gain moyen. Il est négatif, car c'est une facture : \emph{monter vers zéro, c'est progresser}. Le gris est la mesure brute, le bleu sa moyenne.
+\textbf{À gauche}, Value Iteration : le plus grand changement de $V$ fond à chaque tour (chaque graduation verticale divise par dix). \textbf{Au milieu}, la part de hasard du Q-Learning : elle baisse, puis reste à 5\,\%. \textbf{À droite}, son gain moyen. C'est ce que la batterie rapporte par rapport à ne rien faire : \emph{plus haut, c'est mieux}. Le gris est la mesure brute, le bleu sa moyenne.
 \end{lecture}
 
 \begin{rappel}[le TP Pierre--Feuille--Ciseaux]
-\emph{TP-QL-Spade} utilise la même formule, $\alpha = 0{,}1$, $\gamma = 0{,}9$, $\varepsilon$ de 1 à 0,05, et sépare l'apprentissage de l'évaluation (« désactivez l'exploration en fixant epsilon à zéro »). SunShare fait pareil, avec \res{rl.etats.0} états au lieu de 4. L'état du TP est le dernier coup de l'adversaire ; le nôtre est la situation de la batterie. La formule ne change pas.
+\emph{TP-QL-Spade} utilise la même formule, $\alpha = 0{,}1$, $\gamma = 0{,}9$, $\varepsilon$ de 1 à 0,05, et sépare l'apprentissage de l'évaluation (« désactivez l'exploration en fixant epsilon à zéro »). SunShare fait pareil, avec \res{rl.etats.0} états au lieu de 4, et deux réglages différents : un $\gamma$ de 0,99 et un $\alpha$ qui diminue. L'état du TP est le dernier coup de l'adversaire ; le nôtre est la situation de la batterie. La formule ne change pas.
 \end{rappel}
 
 \begin{piege}[calculer ou apprendre : ne les confonds pas]
@@ -207,24 +205,24 @@ Si l'agent fait toujours ce qu'il croit le meilleur, il ne découvrira jamais mi
 \fig{0.99}{d7_politiques}{Les deux politiques, pour la situation de soleil et de prix la plus typique de chaque heure.}{politiques}
 
 \begin{lecture}[figure~\ref{fig:politiques}]
-Chaque colonne est une heure, chaque ligne un niveau de batterie (vide en bas, pleine en haut). La couleur est l'action choisie. \textbf{À gauche} (calculée) : de 11 h à 15 h, pas de charge, la maison vend son soleil en direct ; de 16 h à 18 h, elle charge (bleu) ; ensuite, elle vend (vert) ; presque vide, elle attend. \textbf{À droite} (apprise) : les grandes lignes sont là, avec du bruit.
+Chaque colonne est une heure, chaque ligne un niveau de batterie (vide en bas, pleine en haut). La couleur est l'action choisie. \textbf{À gauche} (calculée) : le matin, elle vend ce qui reste (vert) ; de 15 h à 19 h, elle charge (bleu) ; de 19 h à 22 h, elle vend aux voisins ; la nuit, elle attend. \textbf{À droite} (apprise) : les grandes lignes sont là, avec du bruit, surtout la nuit.
 \end{lecture}
 
-Tu reconnais la colonne bleue de 16 h ? C'est notre petit calcul de tout à l'heure : charger tard, c'est attendre moins longtemps sa récompense. \textbf{Personne n'a écrit cette règle.} Elle sort de l'équation.
+Tu reconnais les colonnes bleues de l'après-midi ? Remplir juste avant la pointe, vendre pendant la pointe, puis ne rien faire quand le réseau est bon marché, car décharger use la batterie. \textbf{Personne n'a écrit cette règle.} Elle sort de l'équation.
 
 Pourquoi la carte de droite est-elle brouillonne ? Les deux cartes ne choisissent la même action que dans \res{rl.accord_ql_pd_pct.0}\,\% des cas. Ça paraît catastrophique. Mais dans beaucoup de cases, deux actions se valent (« décharger » quand la maison n'a besoin de rien, c'est attendre). Si l'on regarde plutôt ce que coûte la différence, le Q-Learning choisit une action optimale, ou presque, dans \res{rl.ql_quasi_optimal_pct.0}\,\% des cas.
 
-\tab{politiques}{Les politiques sur des journées jamais vues. C'est un coût : plus proche de zéro, mieux c'est.}
+\tab{politiques}{Les politiques sur des journées jamais vues : ce que la batterie rapporte par rapport à ne rien faire. Plus grand, mieux c'est.}
 
-\begin{piege}[comment le Q-Learning peut-il battre « l'optimum » ?]
-Dans ce tableau, il fait très légèrement mieux que la programmation dynamique. Ce n'est pas une erreur. Elle est optimale pour le \emph{modèle} que nous avons estimé, avec seulement dix niveaux de batterie et trois niveaux de soleil. La réalité est plus fine que ce modèle.
+\begin{piege}[pourquoi le calcul garde-t-il une petite avance ?]
+La programmation dynamique connaît les probabilités du modèle ; le Q-Learning les devine en essayant. Il s'en approche, sans les avoir. Et aucune des deux n'est parfaite dans la vraie vie : le modèle n'a que dix niveaux de batterie et trois niveaux de soleil.
 \end{piege}
 
 \section{Et dans le quartier complet ?}
 
-On remet la politique dans les maisons (C6) et on simule 30 jours, \res{batete.tirages} tirages par saison.
+On remet la politique dans les maisons (C6) et on simule 10 jours, \res{batete.tirages} tirages par saison.
 
-\fig{0.99}{d7_batteries}{Coût total du quartier par jour, usure comprise, selon la politique (30 jours, \res{batete.tirages} tirages).}{d7}
+\fig{0.99}{d7_batteries}{Coût total du quartier par jour, usure comprise, selon la politique (10 jours, \res{batete.tirages} tirages).}{d7}
 
 \begin{lecture}[figure~\ref{fig:d7}]
 Plus la barre est courte, mieux c'est. Le nombre écrit dans la barre est la part due à l'usure. En été, le Q-Learning (B3) est le meilleur. En hiver, la barre la plus courte est celle de B1, une règle toute simple.
@@ -238,26 +236,34 @@ Plus la barre est courte, mieux c'est. Le nombre écrit dans la barre est la par
 \end{table}
 
 \begin{important}{D7 n'est que partiellement atteint}
-\textbf{Été} : la politique apprise coûte \res{batete.B3QLearning.cout_total_dh_j.1}\,DH par jour, contre \res{batete.B1tarif.cout_total_dh_j.1} pour la meilleure règle simple (B1). Elle gagne dans \res{duel.ete.QL.B1} tirages. \textbf{Hiver} : \res{bathiver.B3QLearning.cout_total_dh_j.1} contre \res{bathiver.B1tarif.cout_total_dh_j.1}. Elle gagne dans \res{duel.hiver.QL.B1} tirages. Autrement dit, elle perd à chaque fois.
+\textbf{Été} : la politique apprise coûte \res{batete.B3QLearning.cout_total_dh_j.1}\,DH par jour, contre \res{batete.B1tarif.cout_total_dh_j.1} pour la meilleure règle simple (B1). Elle gagne dans \res{duel.ete.QL.B1} tirages. \textbf{Hiver} : \res{bathiver.B3QLearning.cout_total_dh_j.1} contre \res{bathiver.B1tarif.cout_total_dh_j.1}. Elle ne gagne que dans \res{duel.hiver.QL.B1} tirages : elle perd.
 \end{important}
 
-\subsection{Pourquoi perd-elle en hiver ? Deux pistes, testées une par une}
-
-\textbf{Piste 1 : la prime de réserve.} La récompense contient une petite prime pour garder de l'énergie en cas de coupure. Les jours sans coupure, cette réserve ne rapporte rien. \textbf{Piste 2 : la table unique.} Une seule table a été apprise pour les quatre saisons mélangées, et la saison n'est pas dans l'état.
+\subsection{Pourquoi perd-elle en hiver ? Des pistes, testées une par une}
 
 On a réappris la table en ne changeant qu'une chose à la fois. Attention à un piège : une table « de saison » voit quatre fois moins de journées que la table commune. On en a donc appris une autre avec \emph{autant} de journées (« plus de jours »).
 
-\tab{causes}{Six tables réapprises, comparées à la règle B1 et à la table fédérée (C6, 30 jours, \res{causes.tirages} tirages par saison). « Commune, avec prime » est la table de SunShare.}
+\tab{causes}{Des tables réapprises, comparées à la règle B1 et à la table fédérée (C6, 10 jours, \res{causes.tirages} tirages par saison). « Commune, avec prime » est la table de SunShare.}
 
 \begin{lecturetab}{tableau~\ref{tab:causes}}
-Regarde la colonne « Coût, hiver ». \textbf{La piste 1 est confirmée, en partie} : sans la prime, la table commune gagne \res{duel.causes.hiver.communesansprime.communeavecprime.ecart.1}\,DH par jour, dans \res{duel.causes.hiver.communesansprime.communeavecprime} tirages. L'écart avec B1 passe de \res{duel.causes.hiver.communeavecprime.B1tarif.ecart.1} à \res{duel.causes.hiver.communesansprime.B1tarif.ecart.1}\,DH. \textbf{La piste 2 ne l'est pas} : à prime égale, la table d'hiver fait moins bien, même avec autant de journées (\res{causes.hiver.desaisonplusdejoursavecprime.cout_total_dh_j.1} contre \res{causes.hiver.communeavecprime.cout_total_dh_j.1}\,DH) ; sans prime, elle fait à peu près pareil.
+Regarde la colonne « Coût, hiver ». \textbf{Ce qui a aidé} : voir plus loin (avec $\gamma = 0{,}9$, on perd \res{duel.causes.hiver.communegamma09.communeavecprime.ecart.1}\,DH par jour), et compter la valeur d'un kWh pour le \emph{quartier} et non pour la maison (sinon, \res{duel.causes.hiver.communeventeauprixlocal.communeavecprime.ecart.1}\,DH de perdus). \textbf{Ce qui n'aide pas} : une table par saison, le soleil annoncé pour le lendemain, et presque pas la prime de réserve.
 \end{lecturetab}
 
-Aucune de ces tables ne bat vraiment B1 en hiver : la meilleure ne gagne que dans \res{duel.causes.hiver.desaisonplusdejourssansprime.B1tarif} tirages. Une partie de l'écart reste donc \textbf{inexpliquée}. Et la prime n'est pas une erreur : c'est le prix d'une réserve pour les jours de panne. Notre intuition (« il suffit d'une table par saison ») était fausse, et on ne le savait pas avant de mesurer.
+Malgré cela, B1 reste devant en hiver. Et la dernière cause nous a surpris. Pendant nos essais, la nouvelle table gagnait ; dans la campagne finale, elle perdait. Entre les deux, on avait ajouté le lissage de la nuit (chapitre~\ref{chap:rebond}). On a donc refait le même duel en le retirant :
+
+\tab{contexte}{La même table contre la règle B1, en hiver, en retirant une nouveauté à la fois. Un écart négatif veut dire que la table apprise coûte moins cher.}
+
+\begin{lecturetab}{tableau~\ref{tab:contexte}}
+Compare les deux colonnes de coût. Le lissage est bon pour tout le monde : les deux coûts baissent. Mais celui de B1 baisse plus. La nouvelle aide aux foyers (chapitre~\ref{chap:solidarite}) joue dans le même sens, plus faiblement. La table a été apprise dans un quartier qui ne connaît ni l'un ni l'autre : elle joue avec d'anciennes règles.
+\end{lecturetab}
+
+\begin{important}{La leçon}
+Une amélioration peut en gêner une autre. On ne le voit qu'en mesurant \emph{l'ensemble}, à la fin, sur des journées que les essais n'ont pas utilisées. Et on n'a pas réglé la table une nouvelle fois après avoir vu le résultat : elle aurait appris l'examen par c\oe ur.
+\end{important}
 
 \subsection{Et si le prix des batteries change ?}
 
-L'usure vient du prix d'achat. On a refait la comparaison avec des batteries à moitié prix, puis 50\,\% plus chères (\res{prix.jours} jours, \res{causes.tirages} tirages par saison), en gardant la même table. En été, elle bat B1 dans tous les cas : de \res{duel.prix.50.ete.tabledudepot.B1tarif.ecart.1}\,DH par jour à moitié prix, de \res{duel.prix.150.ete.tabledudepot.B1tarif.ecart.1} seulement si le prix monte. En hiver, B1 reste devant en moyenne dans les trois cas. Le verdict ne dépend donc pas du prix exact. Réapprendre la table pour chaque prix n'aide pas toujours : à moitié prix, la nouvelle table fait même moins bien que l'ancienne.
+L'usure vient du prix d'achat. On a refait la comparaison avec des batteries à moitié prix, puis 50\,\% plus chères (\res{prix.jours} jours, \res{prix.tirages} tirages par saison), en gardant la même table. Le résultat est défavorable : \textbf{l'avance d'été ne tient qu'au prix d'aujourd'hui}. À moitié prix, la table perd de \res{duel.prix.50.ete.tabledudepot.B1tarif.ecart.1}\,DH par jour contre B1 ; à un prix plus élevé, de \res{duel.prix.150.ete.tabledudepot.B1tarif.ecart.1}. En hiver, B1 reste devant dans les trois cas. Réapprendre la table pour chaque prix n'aide pas à moitié prix ; à un prix plus élevé, on arrive au mieux à égalité en été.
 
 \begin{piege}[les écarts sont petits]
 On parle de quelques pour cent. Le Q-Learning améliore un système qui marche déjà ; il ne le transforme pas. Et il n'est \textbf{pas « l'IA de SunShare »} : il pilote seulement les batteries \emph{des maisons}. Le marché est une enchère, le transformateur suit un protocole, la réputation est une moyenne mobile, et la batterie commune suit ses propres règles.
@@ -268,14 +274,14 @@ On parle de quelques pour cent. Le Q-Learning améliore un système qui marche d
 On peut aussi partager les \emph{tables Q} au lieu des courbes, avec la même idée de moyenne qu'au chapitre~\ref{chap:vieprivee}. On l'a fait : le résultat se place entre une maison qui apprend seule et l'apprentissage commun (tableau~\ref{tab:politiques}).
 
 \begin{piege}[la table utilisée en C6 n'est pas la version fédérée]
-Il faut le dire clairement. Les maisons de C6 consultent la table « Q-Learning » tout court, apprise \textbf{avant} la simulation, sur les journées de \emph{toutes} les maisons à batterie \textbf{mises ensemble}. Le « 0 octet partagé » de l'acte 5 concerne la prévision de consommation, pas l'apprentissage de cette table. Dans un vrai quartier, il faudrait utiliser la version fédérée. On l'a essayée dans le quartier complet (tableau~\ref{tab:causes}) : elle coûte \res{duel.causes.ete.federeeavecprime.communeavecprime.ecart.1}\,DH de plus par jour en été, où elle bat encore B1, et \res{duel.causes.hiver.federeeavecprime.communeavecprime.ecart.1}\,DH de plus en hiver. La vie privée a donc un coût ici.
+Il faut le dire clairement. Les maisons de C6 consultent la table « Q-Learning » tout court, apprise \textbf{avant} la simulation, sur les journées de \emph{toutes} les maisons à batterie \textbf{mises ensemble}. Le « 0 octet partagé » de l'acte 5 concerne la prévision de consommation, pas l'apprentissage de cette table. Dans un vrai quartier, il faudrait utiliser la version fédérée. On l'a essayée dans le quartier complet (tableau~\ref{tab:causes}) : elle coûte \res{duel.causes.ete.federeeavecprime.communeavecprime.ecart.1}\,DH de plus par jour en été et \res{duel.causes.hiver.federeeavecprime.communeavecprime.ecart.1}\,DH de plus en hiver. La vie privée a donc un coût ici.
 \end{piege}
 
 \section{À toi de jouer}
 
 Une mise à jour de Q, avec une mauvaise surprise cette fois.
 \begin{description}
-  \item[$Q(s,a) = 0{,}50$, récompense $r = -0{,}20$, meilleure case suivante $0{,}40$. Nouvelle valeur ?] Constaté : $-0{,}20+0{,}9\times0{,}40 = 0{,}16$. Surprise : $0{,}16-0{,}50 = -0{,}34$. Nouvelle valeur : $0{,}50-0{,}034 = 0{,}466$. L'agent y croit un peu moins.
+  \item[$Q(s,a) = 0{,}50$, récompense $r = -0{,}20$, meilleure case suivante $0{,}40$. Nouvelle valeur ?] Constaté : $-0{,}20+0{,}99\times0{,}40 \approx 0{,}20$. Surprise : $0{,}20-0{,}50 = -0{,}30$. Nouvelle valeur (avec $\alpha=0{,}1$) : $0{,}50-0{,}03 = 0{,}47$. L'agent y croit un peu moins.
   \item[Avec $\varepsilon = 0$ dès le début, que se passerait-il ?] L'agent risquerait de répéter la première action qui a l'air correcte, sans jamais découvrir mieux.
   \item[Pourquoi remettre l'exploration à zéro pendant l'évaluation ?] Pour noter ce qu'il a appris, pas ses coups de dés.
 \end{description}

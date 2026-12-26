@@ -67,6 +67,8 @@ GROUPS = {
     ("configurations", "journee_ete_ensoleillee"): "ete",
     ("configurations", "journee_hiver_nuageuse"): "hiver",
     ("effet_rebond", "effet_rebond_22h"): "rebond",
+    ("lissage", "journee_ete_ensoleillee"): "lissageete",
+    ("lissage", "journee_hiver_nuageuse"): "lissagehiver",
     ("solidarite", "quartier_inegal"): "inegal",
     ("solidarite", "histoire_soutenance"): "demo",
     ("previsions", "donnees_privees"): "prev",
@@ -132,8 +134,9 @@ def measures(c: Campaign) -> dict[str, str]:
         for rival, label in (("B0 immédiate", "B0"), ("B1 tarif", "B1"), ("B2 prévision", "B2")):
             won, total = c.wins(summer, f"{winter} ({season})", "B3 Q-Learning", rival, "cout_total_dh_j")
             out[f"duel.{name}.QL.{label}"] = f"{won} sur {total}"
-    won, total = c.wins("solidarite", "quartier_inegal", "Les trois (C6)", "Sans solidarité", "gini_effort")
-    out["duel.gini.inegal"] = f"{won} sur {total}"
+    for scenario, label in (("quartier_inegal", "inegal"), ("histoire_soutenance", "demo")):
+        won, total = c.wins("solidarite", scenario, "Les trois (C6)", "Sans solidarité", "gini_effort")
+        out[f"duel.gini.{label}"] = f"{won} sur {total}"
 
     scores = pd.read_csv(RESULTS_DIR / "forecasting" / "scores.csv").set_index("methode")
     for method, row in scores.iterrows():
@@ -229,6 +232,7 @@ def verified() -> dict[str, str]:
         put(f"causes.{line['saison']}.{slug(line['table'])}", line, ("saison", "table"))
     prices = read("verifications", "prix_batterie.json")
     out["prix.jours"] = str(prices["jours"])
+    out["prix.tirages"] = str(prices["lignes"][0]["tirages"])
     for line in prices["lignes"]:
         name = f"prix.{round(100 * line['prix'])}.{line['saison']}.{slug(line['politique'])}"
         put(name, line, ("prix", "saison", "politique"))
@@ -277,6 +281,16 @@ def verified_tables() -> dict[str, str]:
         ["Table utilisée", "Coût, été (DH/j)", "Coût, hiver (DH/j)", "Cycles, été", "Cycles, hiver"],
         [[tex(t[0].upper() + t[1:])] + [tex(fr(cost.loc[t, s], 1)) for s in ("ete", "hiver")]
          + [tex(fr(cycles.loc[t, s], 2)) for s in ("ete", "hiver")] for t in causes["table"].unique()],
+    )  # fmt: skip
+    facts = read("verifications", "hiver.json")
+    cost = pd.DataFrame(facts["contexte"]).query("saison == 'hiver'").pivot(
+        index="contexte", columns="politique", values="cout_total_dh_j")  # fmt: skip
+    result["contexte"] = tabular(
+        r"@{}l" + r">{\centering\arraybackslash}X" * 4 + "@{}",
+        ["", "Règle B1 (DH/j)", "Table apprise (DH/j)", "Écart (DH/j)", "Tirages gagnés par la table"],
+        [[tex(d["contexte"]), tex(fr(cost.loc[d["contexte"], "B1 tarif"], 1)),
+          tex(fr(cost.loc[d["contexte"], "B3 Q-Learning"], 1)), tex(fr(d["ecart_moyen"], 1)),
+          f"{d['gagnes']} sur {d['tirages']}"] for d in facts["duels_contexte"] if d["saison"] == "hiver"],
     )  # fmt: skip
     return result
 
@@ -522,10 +536,10 @@ def check_examples() -> None:
     assert round(gini(np.array([2.0, 2.0, 8.0])), 2) == 0.33
     three = [([np.array([v])], n) for v, n in ((10.0, 100), (20.0, 100), (30.0, 200))]
     assert federated_average(three)[0][0] == 22.5
-    assert round(0.50 + 0.1 * (-0.20 + 0.9 * 0.40 - 0.50), 3) == 0.466
+    assert round(0.50 + 0.1 * (-0.20 + 0.99 * 0.40 - 0.50), 2) == 0.47
     average = federated_average([([np.array([2.0])], 100), ([np.array([4.0])], 300)])
     assert average[0][0] == 3.5
-    assert round(0.10 + 0.1 * (0.30 + 0.9 * 0.50 - 0.10), 3) == 0.165
+    assert round(0.10 + 0.1 * (0.30 + 0.99 * 0.50 - 0.10), 2) == 0.17
     assert round(gini(np.array([2.0, 2.0, 2.0])), 6) == 0
     assert round(gini(np.array([1.0, 2.0, 6.0])), 3) == 0.370
     settings = load_settings("C6", "journee_ete_ensoleillee")
@@ -533,7 +547,7 @@ def check_examples() -> None:
     assert round(wear, 2) == 0.44
     evening = settings.battery.round_trip_efficiency * (tariff.base_dh_per_kwh * tariff.peak_ratio - wear)
     assert round(evening, 2) == 0.91  # ce que rapporte le soir 1 kWh mis en batterie (chapitre 10)
-    assert [round(evening * 0.9**n, 2) for n in (6, 3, 24)] == [0.48, 0.66, 0.07]
+    assert [round(evening * gamma**6, 2) for gamma in (0.99, 0.9)] == [0.86, 0.48]
     assert round(congestion_fee(60, 63, 0.85, 1.5), 2) == 0.15
     assert [round(100 * bill / (income / 30), 1) for bill, income in ((6, 4000), (6, 25000))] == [4.5, 0.7]
     assert round(1.0732 * 0.6 - 0.395 * 0.6, 2) == 0.41  # économie de Driss (chapitre 5)
@@ -742,23 +756,21 @@ def fig_gamma() -> None:
     fig, ax = plt.subplots(figsize=(8.2, 3.3))
     ax.plot(
         hours,
-        0.9**hours,
+        0.99**hours,
         color=INK,
         lw=2,
         marker="o",
         ms=4,
-        label="une décision par heure (choix de SunShare)",
+        label="gamma = 0,99 (choix de SunShare)",
     )
-    ax.plot(
-        hours, 0.9 ** (4 * hours), color=ALERT, lw=2, marker="o", ms=4, label="une décision par quart d'heure"
-    )
+    ax.plot(hours, 0.9**hours, color=ALERT, lw=2, marker="o", ms=4, label="gamma = 0,9 (TP)")
     ax.axvline(8, color=MUTED, lw=1, ls=":")
-    ax.annotate("0,43", (8, 0.9**8), xytext=(6, 6), textcoords="offset points")
-    ax.annotate("0,03", (8, 0.9**32), xytext=(6, 6), textcoords="offset points", color=ALERT)
+    ax.annotate("0,92", (8, 0.99**8), xytext=(6, -14), textcoords="offset points")
+    ax.annotate("0,43", (8, 0.9**8), xytext=(6, 6), textcoords="offset points", color=ALERT)
     ax.set_yticks([0, 0.5, 1], ["0", "0,5", "1"])
     ax.set_xlabel("Dans combien d'heures le dirham sera-t-il gagné ?")
     ax.set_ylabel("Ce qu'il vaut aujourd'hui (DH)")
-    ax.set_title("Avec gamma = 0,9, à quelle distance l'agent voit-il ?")
+    ax.set_title("Selon gamma, à quelle distance l'agent voit-il ?")
     ax.legend()
     save(fig, "x_gamma")
 
