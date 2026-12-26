@@ -20,6 +20,7 @@ interface Props {
   selected: boolean;
   blackout: boolean;
   bubble?: string;
+  hosting?: string; // services communs que cette maison héberge après une panne
   onHover: (id: string | null, tile?: Element) => void;
   onSelect: (id: string) => void;
 }
@@ -79,7 +80,8 @@ export const BuildingTile = memo(function BuildingTile(p: Props) {
       )}
       {cheating && <Chip x={p.center.x} y={y} text={state?.excluded ? "écartée" : "triche"} color={COLOR.alertCell} />}
       {threatened && !cheating && <Chip x={p.center.x} y={y} text="sans courant" color={COLOR.alertCell} />}
-      {p.bubble && !cheating && !threatened && <Chip x={p.center.x} y={y} text={p.bubble} color={COLOR.ink} />}
+      {p.hosting && !cheating && !threatened && <Chip x={p.center.x} y={y} text={`héberge : ${p.hosting}`} color={COLOR.ink} />}
+      {p.bubble && !p.hosting && !cheating && !threatened && <Chip x={p.center.x} y={y} text={p.bubble} color={COLOR.ink} />}
     </g>
   );
 });

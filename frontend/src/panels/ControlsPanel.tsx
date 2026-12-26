@@ -32,6 +32,7 @@ export function ControlsPanel({ sim, onStart }: { sim: Simulation; onStart: () =
   const scenario = catalogue.scenarios.find((s) => s.name === form.scenario);
   const overrides = request.overrides as { trust?: { enabled?: boolean }; cheaters?: { count?: number } };
   const hasServer = sim.init?.central_server;
+  const hasHub = hasServer || ["C4", "C5", "C6", "H"].includes(request.configuration); // serveur, ou carnet d'ordres
   return (
     <div className="settings">
       <div className="form">
@@ -66,8 +67,8 @@ export function ControlsPanel({ sim, onStart }: { sim: Simulation; onStart: () =
       <div className="form">
         <h2>Perturber la journée en cours</h2>
         <button onClick={() => { sim.send({ cmd: "intervene", action: "blackout", value: 6 }); sim.send({ cmd: "step" }); }}>Couper le réseau national pendant 6 h</button>
-        <button disabled={!hasServer} title={hasServer ? "" : "Seules les organisations centralisées ont un serveur"}
-          onClick={() => { sim.send({ cmd: "intervene", action: "fail_aggregator" }); sim.send({ cmd: "step" }); }}>Couper le serveur central</button>
+        <button disabled={!hasHub} title={hasHub ? (hasServer ? "Le serveur central" : "Le carnet d'ordres du marché") : "Cette organisation n'a pas de nœud commun"}
+          onClick={() => { sim.send({ cmd: "intervene", action: "fail_busiest" }); sim.send({ cmd: "step" }); }}>Couper le nœud le plus chargé</button>
         <button onClick={() => adjust({ cheaters: { count: overrides.cheaters?.count ? 0 : 3, start_hour: 10 } })}>
           {overrides.cheaters?.count ? "Retirer les tricheurs" : "Injecter 3 tricheurs (à partir de 10 h)"}
         </button>

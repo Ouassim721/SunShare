@@ -22,6 +22,8 @@ SPACES = (
     "laboratoire",
     "preuves",
     "concepts/chaine",
+    "concepts/graphe",
+    "concepts/complexite",
     "concepts/federe",
     "concepts/batterie",
     "concepts/lexique",

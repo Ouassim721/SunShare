@@ -1,0 +1,375 @@
+{
+ "tailles": [
+  28,
+  56,
+  112,
+  224,
+  448,
+  896
+ ],
+ "repetitions": 5,
+ "algorithmes": [
+  {
+   "cle": "enchere",
+   "nom": "Enchère double",
+   "noeud": "le carnet d'ordres",
+   "calcul": "O(N log N) pour le prix, O(N² log N) pour marier les voisins",
+   "messages": "2N environ, tous au carnet",
+   "temps_ms": {
+    "moyenne": [
+     0.176,
+     0.4431,
+     1.1072,
+     3.6013,
+     20.423,
+     64.8572
+    ],
+    "bas": [
+     0.1537,
+     0.3694,
+     0.9856,
+     3.2427,
+     16.5335,
+     59.2271
+    ],
+    "haut": [
+     0.1984,
+     0.5257,
+     1.2442,
+     4.0214,
+     24.4879,
+     71.5582
+    ]
+   },
+   "theorie_ms": [
+    0.03105,
+    0.15002,
+    0.7034,
+    3.22694,
+    14.56103,
+    64.85725
+   ],
+   "pente": {
+    "valeur": 2.01,
+    "intervalle": [
+     1.99,
+     2.03
+    ]
+   },
+   "pente_theorique": 2.18,
+   "commentaire": "La mesure monte moins vite que la théorie : à ces tailles, les frais fixes et les opérations rapides dominent encore.",
+   "messages_par_batiment": [
+    2.07,
+    2.12,
+    2.11,
+    2.07,
+    2.06,
+    2.06
+   ],
+   "messages_noeud": [
+    37.2,
+    82.2,
+    167.2,
+    327.5,
+    633.0,
+    1284.2
+   ]
+  },
+  {
+   "cle": "bilateral",
+   "nom": "Négociation bilatérale",
+   "noeud": "chaque maison",
+   "calcul": "O(N log N) par maison : elle trie ses voisins",
+   "messages": "N · k · tours (k = 6 voisins)",
+   "temps_ms": {
+    "moyenne": [
+     0.104,
+     0.1087,
+     0.1411,
+     0.2065,
+     0.3415,
+     0.6684
+    ],
+    "bas": [
+     0.0956,
+     0.1017,
+     0.1355,
+     0.2004,
+     0.3283,
+     0.6447
+    ],
+    "haut": [
+     0.1129,
+     0.1159,
+     0.1467,
+     0.2126,
+     0.3568,
+     0.6886
+    ]
+   },
+   "theorie_ms": [
+    0.01024,
+    0.02474,
+    0.05799,
+    0.13301,
+    0.3001,
+    0.66835
+   ],
+   "pente": {
+    "valeur": 0.75,
+    "intervalle": [
+     0.73,
+     0.76
+    ]
+   },
+   "pente_theorique": 1.18,
+   "commentaire": "La mesure monte moins vite que la théorie : à ces tailles, les frais fixes et les opérations rapides dominent encore.",
+   "messages_par_batiment": [
+    15.13,
+    14.83,
+    15.2,
+    14.93,
+    14.76,
+    14.69
+   ],
+   "messages_noeud": [
+    45.4,
+    49.2,
+    48.3,
+    48.0,
+    49.0,
+    50.3
+   ]
+  },
+  {
+   "cle": "consensus",
+   "nom": "Consensus",
+   "noeud": "chaque maison",
+   "calcul": "O(k · tours) par maison",
+   "messages": "N · k · tours",
+   "temps_ms": {
+    "moyenne": [
+     0.0787,
+     0.082,
+     0.0985,
+     0.1425,
+     0.2877,
+     0.5377
+    ],
+    "bas": [
+     0.0763,
+     0.08,
+     0.0934,
+     0.1396,
+     0.2712,
+     0.5261
+    ],
+    "haut": [
+     0.082,
+     0.084,
+     0.103,
+     0.1453,
+     0.3031,
+     0.5506
+    ]
+   },
+   "theorie_ms": [
+    0.53768,
+    0.53768,
+    0.53768,
+    0.53768,
+    0.53768,
+    0.53768
+   ],
+   "pente": {
+    "valeur": 0.84,
+    "intervalle": [
+     0.81,
+     0.86
+    ]
+   },
+   "pente_theorique": 0.0,
+   "commentaire": "Notre simulation calcule le consensus d'un bloc, avec un tableau de tous les couples de maisons : la part de chacune grandit donc avec le quartier. Une vraie maison ne ferait que ses quelques tours avec ses voisines.",
+   "messages_par_batiment": [
+    88.91,
+    86.78,
+    85.71,
+    85.76,
+    84.91,
+    84.94
+   ],
+   "messages_noeud": [
+    242.8,
+    217.4,
+    196.9,
+    219.7,
+    195.4,
+    216.6
+   ]
+  },
+  {
+   "cle": "lineaire",
+   "nom": "Programme linéaire central",
+   "noeud": "le serveur",
+   "calcul": "polynomial ; en pratique, un peu plus que proportionnel à N",
+   "messages": "2N par pas",
+   "temps_ms": {
+    "moyenne": [
+     57.6375,
+     118.58,
+     270.3295,
+     630.0925,
+     1650.08,
+     4797.5662
+    ],
+    "bas": [
+     56.0066,
+     115.11,
+     249.6131,
+     612.0852,
+     1551.9877,
+     4562.9031
+    ],
+    "haut": [
+     59.1478,
+     122.1209,
+     296.9015,
+     650.8758,
+     1772.0352,
+     5086.687
+    ]
+   },
+   "theorie_ms": [
+    149.92395,
+    299.84789,
+    599.69578,
+    1199.39156,
+    2398.78312,
+    4797.56624
+   ],
+   "pente": {
+    "valeur": 1.38,
+    "intervalle": [
+     1.34,
+     1.42
+    ]
+   },
+   "pente_theorique": 1.0,
+   "commentaire": "Aucune formule simple ne décrit ce solveur : la droite en pointillés est un repère, une croissance proportionnelle.",
+   "messages_par_batiment": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+   ],
+   "messages_noeud": [
+    56.0,
+    112.0,
+    224.0,
+    448.0,
+    896.0,
+    1792.0
+   ]
+  },
+  {
+   "cle": "fedavg",
+   "nom": "Moyenne fédérée (FedAvg)",
+   "noeud": "le serveur de paramètres",
+   "calcul": "O(N · taille du modèle)",
+   "messages": "2N par tour",
+   "temps_ms": {
+    "moyenne": [
+     0.2433,
+     0.4857,
+     0.9663,
+     2.0856,
+     4.336,
+     9.054
+    ],
+    "bas": [
+     0.24,
+     0.4713,
+     0.9112,
+     1.9637,
+     4.1845,
+     8.8984
+    ],
+    "haut": [
+     0.2474,
+     0.4965,
+     1.0011,
+     2.168,
+     4.4469,
+     9.2096
+    ]
+   },
+   "theorie_ms": [
+    0.28294,
+    0.56588,
+    1.13176,
+    2.26351,
+    4.52702,
+    9.05404
+   ],
+   "pente": {
+    "valeur": 1.07,
+    "intervalle": [
+     1.05,
+     1.1
+    ]
+   },
+   "pente_theorique": 1.0,
+   "commentaire": "La mesure suit la théorie.",
+   "messages_par_batiment": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+   ],
+   "messages_noeud": [
+    56.0,
+    112.0,
+    224.0,
+    448.0,
+    896.0,
+    1792.0
+   ]
+  }
+ ],
+ "locaux": [
+  {
+   "nom": "Value Iteration",
+   "noeud": "une machine, avant la journée",
+   "calcul": "O(itérations × états × actions × états suivants)",
+   "messages": "aucun"
+  },
+  {
+   "nom": "Q-Learning",
+   "noeud": "une machine, avant la journée",
+   "calcul": "O(épisodes × 24) ; ensuite une lecture de tableau par décision",
+   "messages": "aucun"
+  }
+ ],
+ "simulation": {
+  "temps_ms": [
+   4.3,
+   9.0,
+   19.9,
+   49.1,
+   123.1,
+   360.5
+  ],
+  "pente": {
+   "valeur": 1.39,
+   "intervalle": [
+    1.38,
+    1.4
+   ]
+  }
+ },
+ "phrase": "Jusqu'à 896 bâtiments, tous les algorithmes tiennent très largement dans le quart d'heure disponible. Le plus lent, « Programme linéaire central », prend 4,8 s. À cette taille, le calcul n'est donc pas un argument contre le centralisé."
+}

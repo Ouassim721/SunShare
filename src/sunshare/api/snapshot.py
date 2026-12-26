@@ -110,6 +110,11 @@ def snapshot(model: NeighborhoodEngine) -> dict:
         "period": model.ctx.period,
         "grid": model.ctx.grid_available,
         "server": model.aggregator.alive if model.aggregator else None,
+        "hosts": {  # services relancés chez une maison élue (A10)
+            s.role: s.house.id
+            for s in (model.market, model.transformer_agent, model.desk)
+            if s.house and s.alive
+        },
         "buildings": buildings,
         "flows": _flows(model),
         "price": round(model.clearing.price, 3) if model.clearing.price is not None else None,

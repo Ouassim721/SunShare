@@ -27,3 +27,4 @@
 | [ADR-023](ADR-023-elire-un-remplacant.md) | Élire un remplaçant quand un service commun tombe |
 | [ADR-024](ADR-024-une-interface-en-quatre-espaces.md) | Une interface en quatre espaces, deux niveaux et deux thèmes |
 | [ADR-025](ADR-025-prouver-et-expliquer-le-gain.md) | Prouver le gain, puis dire d'où il vient |
+| [ADR-026](ADR-026-mesurer-le-graphe-et-l-echelle.md) | Mesurer le graphe et le passage à l'échelle |

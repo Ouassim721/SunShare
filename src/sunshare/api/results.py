@@ -154,6 +154,23 @@ def evidence() -> dict:
     return {"available": True, **json.loads(path.read_text(encoding="utf-8")), "objectifs": goals}
 
 
+def graph() -> dict:
+    """Le quartier vu comme un graphe (experiments/graph_study.py, A7)."""
+    return _published("graph", "graphe.json")
+
+
+def complexity() -> dict:
+    """Temps et messages selon la taille du quartier (experiments/complexity.py, A11)."""
+    return _published("complexity", "complexite.json")
+
+
+def _published(*parts: str) -> dict:
+    path = RESULTS_DIR.joinpath(*parts)
+    if not path.exists():
+        return {"available": False}
+    return {"available": True, **json.loads(path.read_text(encoding="utf-8"))}
+
+
 @lru_cache(maxsize=1)
 def problem_chain() -> list[dict]:
     """La chaîne P1 à P10, avec l'indicateur mesuré sans puis avec la solution.

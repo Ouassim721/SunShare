@@ -74,6 +74,8 @@ def main() -> int:
         "chain": results.problem_chain(),
         "lexicon": results.lexicon(),
         "evidence": results.evidence(),
+        "graph": results.graph(),
+        "complexity": results.complexity(),
     }
     html = inline((DIST / "index.html").read_text(encoding="utf-8"), {"days": days, "rest": rest})
     OUTPUT.write_text(html, encoding="utf-8")

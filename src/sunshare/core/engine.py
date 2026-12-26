@@ -400,6 +400,13 @@ class NeighborhoodEngine(mesa.Model):
         if services[role].alive:
             services[role].fail(self.t)
 
+    def fail_busiest(self) -> None:
+        """Coupe le nœud le plus chargé de cette architecture : le serveur central, ou le carnet d'ordres (A7, A10)."""
+        if self.aggregator:
+            self.fail_aggregator()
+        else:
+            self.fail_service(MARKET)
+
     def host_service(self, role: str, house: EnergyAgent, term: int) -> ServiceAgent:
         """Relance un service chez la maison élue (coordination/election.py)."""
         if role == MARKET:

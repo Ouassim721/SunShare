@@ -1,0 +1,5 @@
+# Ce que coûte chaque algorithme quand le quartier grandit (A11, ADR-026).
+tailles: [28, 56, 112, 224, 448, 896]   # bâtiments
+repetitions: 5                           # une météo différente à chaque fois ; un seul processus, sinon on mesure l'ordinateur
+heure: 13                                # le marché est actif : vendeurs et acheteurs
+pas_mesures: 4                           # quarts d'heure chronométrés par répétition

@@ -30,6 +30,8 @@ Chaque module commence par un commentaire qui cite la notion de cours et le prob
 | SPADE, XMPP | `communication/spade_bus.py`, `SpadeBus` | les mêmes messages, sur un vrai serveur |
 | Client-serveur | `agents/aggregator.py`, `market/centralized_lp.py` | optimal, mais point unique de défaillance |
 | P2P | `protocols/bilateral_cnp.py`, `protocols/islanding.py` | aucun nœud indispensable |
+| Théorie des graphes : centralité, connectivité, valeurs propres | `graph/measures.py`, `experiments/graph_study.py` | étoile, anneau et graphe complet servent de tests (ADR-026) |
+| Complexité en calcul et en messages | `experiments/complexity.py`, `slope` | temps du nœud le plus chargé, de 28 à 896 bâtiments |
 | Théorie des jeux coopératifs, valeur de Shapley | `experiments/ablation.py`, `shapley` | la part de chaque brique, moyenne sur tous les ordres d'arrivée (ADR-025) |
 | Tolérance aux pannes, élection de Bully | `coordination/election.py`, `run_election` ; `agents/service.py` | un vote à la majorité empêche deux élus quand des messages se perdent (ADR-023) |
 | Gossip | `market/consensus.py`, `gossip_price` | le prix circule de voisin en voisin |

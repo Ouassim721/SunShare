@@ -4,6 +4,7 @@
 |---|---|
 | **Apprentissage fédéré** | Chaque maison entraîne le modèle chez elle ; seuls les réglages du modèle circulent, jamais les données. |
 | **Appel à flexibilité** | Le transformateur demande qui peut décaler un appareil, et à quel prix. |
+| **Centralité** | À quel point les autres nœuds d'un graphe passent par celui-ci. |
 | **Agent** | Programme qui perçoit, décide et agit seul pour atteindre son but. |
 | **Agrégateur** | Serveur central qui décide pour tout le quartier. |
 | **Autoconsommation** | Part du soleil utilisée sur place, au lieu d'être vendue au réseau ou perdue. |

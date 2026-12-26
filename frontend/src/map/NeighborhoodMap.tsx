@@ -8,6 +8,7 @@ import { CentralServer, CommunityBattery, NationalGrid, Transformer } from "./Eq
 import { computeLayout, lengthOf, pathOf, routesOf, segmentsOf, strokeFor } from "./layout";
 
 const MAX_MOVING = 16; // seuls les flux les plus forts portent un point mobile : l'écran reste calme
+const SERVICE: Record<string, string> = { marche: "carnet", transformateur: "transfo", solidarite: "guichet" };
 const DOT_SPEED = 70; // unités du plan par seconde
 
 interface Props {
@@ -76,7 +77,7 @@ export function NeighborhoodMap({ description, state, selected, playing, onSelec
           <BuildingTile
             key={b.id} info={b} state={byId.get(b.id)} center={layout.house.get(b.id)!.center}
             dimmed={focus !== null && focus !== b.id && !partners.has(b.id)}
-            selected={selected === b.id} blackout={state?.grid === false} bubble={word(state?.bubbles[b.id])}
+            selected={selected === b.id} blackout={state?.grid === false} bubble={word(state?.bubbles[b.id])} hosting={Object.entries(state?.hosts ?? {}).filter(([, id]) => id === b.id).map(([role]) => SERVICE[role]).join(", ")}
             onHover={hover} onSelect={onSelect}
           />
         ))}

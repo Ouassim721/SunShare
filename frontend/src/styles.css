@@ -367,6 +367,19 @@ figcaption { font-weight: 600; }
 .lexicon dt { font-weight: 600; }
 .lexicon dd { margin: 2px 0 0; color: var(--muted); }
 
+.two-graphs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 14px 30px; }
+.pick { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.network { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px; align-items: center; }
+.network svg { width: 100%; }
+.network .tile:focus-visible circle { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 50%; }
+.network-side { display: grid; gap: 12px; justify-items: start; }
+.note.big { font-size: 15px; color: var(--ink); max-width: 100ch; }
+.segmented.wrap { flex-wrap: wrap; }
+.complexity { margin-top: 14px; align-items: start; }
+.complexity figure { grid-template-rows: auto 320px auto; }
+.complexity > div { display: grid; gap: 12px; }
+.proofs td.wide { text-align: left; font-variant-numeric: normal; max-width: 300px; font-size: 12.5px; }
+
 /* Mode présentation (touche P) : tout est plus grand, le secondaire disparaît. */
 [data-presentation] body { zoom: 1.2; }
 [data-presentation] .app { height: calc(100vh / 1.2); min-height: 0; }

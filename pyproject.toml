@@ -11,6 +11,7 @@ dependencies = [
   "pandas>=2.0",
   "pvlib>=0.11",
   "scipy>=1.11",
+  "networkx>=3.2",  # le quartier vu comme un graphe (A7)
   "pydantic>=2.6",
   "pyyaml>=6.0",
   "fastapi>=0.110",

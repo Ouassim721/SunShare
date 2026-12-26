@@ -1,0 +1,14 @@
+# Le quartier vu comme un graphe (A7) : cinq architectures, mêmes journées.
+seeds: 10
+scenario: journee_ete_ensoleillee
+architectures:               # hub : nœud visé en premier par le retrait ciblé
+  centralisee: {nom: Centralisée, configuration: C3R}
+  enchere: {nom: Enchère, configuration: C5}
+  sunshare: {nom: SunShare, configuration: C6}
+  bilaterale: {nom: Négociation bilatérale, configuration: C5, reglages: {market: {mechanism: bilateral}}}
+  consensus: {nom: Consensus, configuration: C5, reglages: {market: {mechanism: consensus}}}
+retrait:                     # part des agents rendus muets dès 7 h
+  parts: [0.0, 0.1, 0.2, 0.4, 0.6]
+  tirages_par_part: 1
+topologies:                  # voisinage du consensus : même marché, autre graphe
+  petit_monde: {voisins: 6, reconnexion: 0.2}

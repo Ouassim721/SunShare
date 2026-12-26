@@ -110,6 +110,7 @@ export interface State {
   effort: Effort;
   totals: Totals;
   bubbles: Record<string, string>;
+  hosts: Record<string, string>; // service commun -> maison élue pour l'héberger (A10)
   events: SimEvent[];
   messages_now: number;
   community?: { soc: number; charging: number };

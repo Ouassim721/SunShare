@@ -118,6 +118,8 @@ SHOTS = {
     "politique": lambda p: space(p, "concepts/batterie"),
     "chaine": lambda p: (space(p, "concepts/chaine"), p.locator(".chain li").first.wait_for(timeout=60_000)),
     "preuves": lambda p: (space(p, "preuves"), p.locator(".proofs").first.wait_for()),
+    "graphe": lambda p: (space(p, "concepts/graphe"), p.locator(".network").first.wait_for()),
+    "complexite": lambda p: (space(p, "concepts/complexite"), p.locator(".complexity").wait_for()),
     "laboratoire": lambda p: (act(p, 1, "13 h"), space(p, "laboratoire")),
     "partage": lambda p: split_screen(p),
 }
@@ -482,6 +484,8 @@ GUIDE = {
     "guide/federe": reading("concepts/federe", "article"),
     "guide/politique": reading("concepts/batterie", "article"),
     "guide/chaine": reading("concepts/chaine", "article"),
+    "guide/graphe": reading("concepts/graphe", ".two-graphs"),
+    "guide/echelle": reading("concepts/complexite", "article"),
     "guide/preuves": reading("preuves", ".proofs-page > section"),
     "guide/reglages": reading("laboratoire", ".settings"),
     "guide/bilan": guide_bilan,

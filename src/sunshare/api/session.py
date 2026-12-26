@@ -128,12 +128,12 @@ class Session:
     # --- Interventions en direct ---------------------------------------------------------------------------
 
     def intervene(self, action: str, value: Any = None) -> None:
-        """Blackout (`value` : durée en heures) ou panne du serveur, dès le prochain pas."""
+        """Blackout (`value` : durée en heures), panne du serveur ou du nœud le plus chargé, dès le prochain pas."""
         if action == "blackout":
             value = self.model.settings.blackout.duration_h if value is None else float(value)
             if not math.isfinite(value) or value < self.model.clock.dt_h:
                 raise ValueError(f"un blackout dure au moins {self.model.clock.step_minutes} minutes")
-        elif action != "fail_aggregator":
+        elif action not in ("fail_aggregator", "fail_busiest"):
             raise ValueError(f"intervention inconnue « {action} »")
         self.interventions.append((self.model.t, action, value))
 
@@ -143,3 +143,5 @@ class Session:
                 model.start_blackout(value)
             elif action == "fail_aggregator":
                 model.fail_aggregator()
+            elif action == "fail_busiest":
+                model.fail_busiest()

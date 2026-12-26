@@ -1,7 +1,9 @@
 import { useContext } from "react";
 import { LexiconContext, Rich } from "../components/Term";
 import { ChainPanel } from "../panels/ChainPanel";
+import { ComplexityPanel } from "../panels/ComplexityPanel";
 import { FederatedPanel } from "../panels/FederatedPanel";
+import { GraphPanel } from "../panels/GraphPanel";
 import { PolicyPanel } from "../panels/PolicyPanel";
 import { useExpert } from "../settings";
 
@@ -23,6 +25,21 @@ const TOPICS: Topic[] = [
     answer: "Chaque solution crée un nouveau problème, que la brique suivante résout.",
     code: "src/sunshare/experiments/campaigns.py", course: "Démarche du projet : mesurer après chaque solution, et pas seulement ce qu'elle améliore.",
     body: (problems) => <ChainPanel current={problems} />,
+  },
+  {
+    id: "graphe", label: "Le quartier en graphe", question: "Qui est indispensable ?",
+    answer: "Chaque rond est un agent, chaque trait une conversation. Plus un rond est gros, plus les autres dépendent de lui.",
+    formula: "Centralité d'intermédiarité : part des plus courts chemins qui passent par un nœud. Écart au consensus après t tours : environ λ₂ᵗ.",
+    cost: "Centralité de tous les nœuds : O(N · L) pour N nœuds et L liens (algorithme de Brandes).",
+    code: "src/sunshare/graph/", course: "Cours Architectures : étoile, pair à pair, gossip. Théorie des graphes : centralité, connectivité, valeurs propres.",
+    body: () => <GraphPanel />,
+  },
+  {
+    id: "complexite", label: "Passage à l'échelle", question: "Et avec mille bâtiments ?",
+    answer: "On agrandit le quartier, et on chronomètre la machine la plus occupée.",
+    formula: "temps ≈ c · Nᵖ, donc log(temps) = p · log(N) + constante : la pente p dit à quelle vitesse le coût grandit.",
+    code: "src/sunshare/experiments/complexity.py", course: "Cours systèmes distribués : complexité en calcul et en messages.",
+    body: () => <ComplexityPanel />,
   },
   {
     id: "federe", label: "Apprentissage fédéré", question: "Comment apprendre sans espionner ?",
