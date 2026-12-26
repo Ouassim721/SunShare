@@ -51,8 +51,12 @@ def build_house_data(settings: Settings, spec: BuildingSpec, rank: int, count: i
     shift = int(rng.integers(-3, 4))
     load = np.roll(kw.ravel(), shift) * spec.base_kwh_day / max(kw.mean() * 24, 0.1)
     load = load + _cooling(settings, spec, library.month[block], rng)
-    weekday = library.weekday[block]
+    return split_house(spec.id, load, library.weekday[block])
 
+
+def split_house(name: str, load: np.ndarray, weekday: np.ndarray) -> HouseData:
+    """Découpe dans le temps la courbe d'un foyer (kW par quart d'heure) : apprendre, choisir, puis tester."""
+    days = len(weekday)
     first_test = (days - TEST_DAYS) * STEPS
     first_validation = first_test - VALIDATION_DAYS * STEPS
     last = (days - 1) * STEPS  # il faut 24 h de futur pour la cible
@@ -67,7 +71,7 @@ def build_house_data(settings: Settings, spec: BuildingSpec, rank: int, count: i
         x, scale = make_features(load, origins, STEPS, lambda o: int(weekday[o // STEPS]))
         inputs[part], scales[part] = x, scale
         targets[part] = make_targets(load, origins, scale, STEPS)
-    return HouseData(spec.id, load, inputs, targets, scales, ranges)
+    return HouseData(name, load, inputs, targets, scales, ranges)
 
 
 def _cooling(
@@ -97,6 +101,16 @@ def build_federated_dataset(neighborhood: str = "petit") -> list[HouseData]:
     settings = load_settings("C6", "donnees_privees", neighborhood)
     specs = [s for s in build_neighborhood(settings) if s.is_household]
     return [build_house_data(settings, spec, rank, len(specs)) for rank, spec in enumerate(specs)]
+
+
+def build_london_dataset(draw: int, count: int = 23) -> list[HouseData]:
+    """`count` vrais foyers de Londres, tous différents (A16) ; `draw` choisit l'un des quartiers de l'extrait."""
+    with np.load(DATA_DIR / "processed" / "londres_foyers.npz") as data:
+        kw, first = data["kw"].astype(float), int(data["premier_jour"])
+    homes = np.arange(draw * count, (draw + 1) * count)
+    weekday = (first + np.arange(kw.shape[1] // 48)) % 7
+    # Une demi-heure mesurée donne deux quarts d'heure égaux : la moyenne et l'énergie ne changent pas.
+    return [split_house(f"londres-{h}", np.repeat(kw[h], 2), weekday) for h in homes]
 
 
 def pool(houses: list[HouseData], part: str) -> tuple[np.ndarray, np.ndarray]:

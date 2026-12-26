@@ -179,6 +179,11 @@ def gossip() -> dict:
     return _published("learning", "commerage.json")
 
 
+def households() -> dict:
+    """Vrais foyers de Londres et apprentissage fédéré (experiments/household_data.py, A16)."""
+    return _published("households", "foyers.json")
+
+
 def _published(*parts: str) -> dict:
     path = RESULTS_DIR.joinpath(*parts)
     if not path.exists():

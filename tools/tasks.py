@@ -99,7 +99,7 @@ def replay() -> None:
 
 
 EXPERIMENTS = (  # evidence lit les autres résultats : elle vient après eux
-    "campaigns", "objectives", "comparisons", "ablation", "privacy_attack", "decentralised_learning", "graph_study", "complexity", "sensitivity",
+    "campaigns", "objectives", "comparisons", "ablation", "privacy_attack", "decentralised_learning", "household_data", "graph_study", "complexity", "sensitivity",
     "runner_ray", "sizing_tune", "verifications", "evidence", "spade_demo", "plots",
 )  # fmt: skip
 

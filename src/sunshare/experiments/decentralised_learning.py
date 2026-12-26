@@ -61,10 +61,12 @@ def neighbourhood(kind: str, count: int, plan: dict[str, Any], seed: int) -> nx.
     return nx.cycle_graph(count) if kind == "anneau" else nx.complete_graph(count)
 
 
-def one_run(plan: dict[str, Any], job: tuple[str, int, bool]) -> dict[str, Any]:
+def one_run(
+    plan: dict[str, Any], job: tuple[str, int, bool], houses: list[HouseData] | None = None
+) -> dict[str, Any]:
     """Un apprentissage complet : erreur de validation par tour, erreur de test par foyer, messages."""
     kind, seed, failing = job
-    houses = build_federated_dataset()
+    houses = houses or build_federated_dataset()
     count, rounds = len(houses), plan["tours"]
     clients = [FederatedClient(h, int(rng_for(seed, "commerage", h.name).integers(2**31))) for h in houses]
     fail = plan["panne"]["tour"] if failing else None
@@ -97,7 +99,7 @@ def one_run(plan: dict[str, Any], job: tuple[str, int, bool]) -> dict[str, Any]:
         messages = 2.0 * graph.number_of_edges()
         busiest = 2.0 * max(d for _, d in graph.degree) / messages
     return {"kind": kind, "failing": failing, "test": house_errors(houses, models, "test"), "courbe": curve,
-            "messages": messages, "busiest": busiest}  # fmt: skip
+            "modeles": models, "messages": messages, "busiest": busiest}  # fmt: skip
 
 
 def sentence(lines: dict[str, dict[str, Any]], failure: int) -> str:

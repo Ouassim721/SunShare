@@ -33,3 +33,4 @@
 | [ADR-029](ADR-029-relancer-les-messages-et-garder-une-reserve.md) | Relancer les messages perdus, garder une plus grande réserve |
 | [ADR-030](ADR-030-mesurer-la-fuite-de-vie-privee.md) | Mesurer la fuite de vie privée |
 | [ADR-031](ADR-031-apprendre-sans-serveur.md) | Apprendre sans serveur : le commérage |
+| [ADR-032](ADR-032-de-vrais-foyers-pour-eprouver-le-federe.md) | De vrais foyers pour éprouver l'apprentissage fédéré |

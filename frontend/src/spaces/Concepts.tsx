@@ -4,6 +4,7 @@ import { ComplexityPanel } from "../panels/ComplexityPanel";
 import { FederatedPanel } from "../panels/FederatedPanel";
 import { GraphPanel } from "../panels/GraphPanel";
 import { GossipSection } from "../panels/GossipSection";
+import { HouseholdsPanel } from "../panels/HouseholdsPanel";
 import { PolicyPanel } from "../panels/PolicyPanel";
 import { PrivacyPanel } from "../panels/PrivacyPanel";
 import { useExpert } from "../settings";
@@ -58,6 +59,14 @@ const TOPICS: Topic[] = [
     cost: "Ordres masqués : une rue de M maisons partage M (M − 1) / 2 nombres au hasard, un par paire.",
     code: "src/sunshare/privacy/", course: "Cours Architectures : agrégation sécurisée en pair à pair. Science des données : validation croisée par maison.",
     body: () => <PrivacyPanel />,
+  },
+  {
+    id: "foyers", label: "De vrais foyers", question: "Vivons-nous tous pareil ?",
+    answer: "Nos foyers simulés se ressemblent trop. Voici des milliers de vrais foyers, et ce que cela change.",
+    formula: "Silhouette d'un foyer = (b − a) / max(a, b) : a, distance à son groupe ; b, distance au groupe voisin. Près de 1 : groupes nets ; près de 0 : mélange.",
+    cost: "k-means : O(n · k · d) par passage, pour n foyers, k groupes et d mesures par journée.",
+    code: "src/sunshare/experiments/household_data.py", course: "Science des données : nettoyage, k-means, silhouette, ACP. Cours Architectures : données non identiques en fédéré.",
+    body: () => <HouseholdsPanel />,
   },
   {
     id: "batterie", label: "Batterie qui apprend", question: "Quand charger, quand vendre ?",

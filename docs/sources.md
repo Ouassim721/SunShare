@@ -30,6 +30,7 @@ Règle du projet : un chiffre réel a une source ; sinon il est marqué **[HYP]*
 |---|---|---|
 | Météo et rayonnement de Safi (32,30° N, 9,24° O) | PVGIS 5.3, année type (SARAH-3 et ERA5), Centre commun de recherche de la Commission européenne | heure UTC convertie en heure légale, production calculée avec pvlib (PVWatts) |
 | Consommation des foyers | UCI, *Individual Household Electric Power Consumption* (jeu n° 235), un foyer français, 2006-2010 | journées réelles au pas de 15 min, mises à l'échelle et décalées par foyer ; climatisation ajoutée selon la température de Safi |
+| Vrais foyers pour l'étude du fédéré (A16) | *Low Carbon London smart meter data (refactored)*, S. Tindemans, 4TU.ResearchData, 2023, doi:10.4121/fbbe775b-48d8-469f-a39b-b64488bfd6fd, d'après *SmartMeter Energy Consumption Data in London Households*, UK Power Networks, London Datastore. Licence CC BY 4.0 | 4 443 foyers à tarif fixe, 2013, pas de 30 min. Foyers écartés : plus de 1 % de mesures manquantes, plus de 20 % de zéros, ou consommation invraisemblable. Versionnés sans identifiant : journées moyennes, et 31 jours de 115 foyers. N'alimente pas le simulateur |
 
 **Limite importante** : aucune courbe de charge marocaine publique n'a été trouvée. La forme des journées vient d'un foyer français ; seul le niveau de consommation est adapté.
 

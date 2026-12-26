@@ -1,0 +1,10 @@
+# De vrais foyers, tous différents : exploration et effet sur l'apprentissage fédéré (A16).
+groupes_essayes: [2, 3, 4, 5, 6, 7, 8]
+groupes_affiches: 5          # pour lire les courbes ; le score de silhouette dit si ces groupes existent vraiment
+points: 700                  # foyers dessinés dans le nuage (tous servent au calcul)
+quartiers: 5                 # 5 x 23 foyers de Londres, aucun commun
+tours: 20
+graines: 3
+workers: 2
+panne: {tour: 5}
+petit_monde: {voisins: 6, reconnexion: 0.2}

@@ -66,6 +66,7 @@ app.get("/api/graph")(results.graph)
 app.get("/api/complexity")(results.complexity)
 app.get("/api/privacy")(results.privacy)
 app.get("/api/gossip")(results.gossip)
+app.get("/api/households")(results.households)
 
 
 @app.get("/api/chain")

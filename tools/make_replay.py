@@ -80,6 +80,7 @@ def main() -> int:
         "complexity": results.complexity(),
         "privacy": results.privacy(),
         "gossip": results.gossip(),
+        "households": results.households(),
     }
     html = inline((DIST / "index.html").read_text(encoding="utf-8"), {"days": days, "rest": rest})
     OUTPUT.write_text(html, encoding="utf-8")

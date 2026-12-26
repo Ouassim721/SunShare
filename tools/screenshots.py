@@ -499,6 +499,7 @@ GUIDE = {
     "guide/marche": drawer(lambda p: (act(p, 3, "13 h"), panel(p, "Marché"))),
     "guide/messages": drawer(lambda p: (act(p, 3, "L'appel"), panel(p, "Messages"))),
     "guide/vie_privee": reading("concepts/vie-privee", "article"),
+    "guide/foyers": reading("concepts/foyers", "article"),
     "guide/federe": reading("concepts/federe", "article"),
     "guide/politique": reading("concepts/batterie", "article"),
     "guide/chaine": reading("concepts/chaine", "article"),
