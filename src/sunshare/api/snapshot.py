@@ -105,6 +105,7 @@ def snapshot(model: NeighborhoodEngine) -> dict:
     solidarity = sum(x.kwh for x in rec.trades if x.kind in ("don", "social", "batterie_solidaire"))
     overload = np.abs(rec.transformer_kw[done]) > model.transformer.capacity_kw + 1e-6
     result = {
+        "facts": _facts(model, shared, float(overload.sum() * dt)),
         "step": t,
         "label": model.clock.label(t),
         "period": model.ctx.period,
@@ -171,6 +172,19 @@ def _flows(model: NeighborhoodEngine) -> list[dict]:
         if kw > FLOW_MIN_KW
     ]
     return sorted(flows, key=lambda f: -f["kw"])
+
+
+def _facts(model: NeighborhoodEngine, shared_kwh: float, overload_h: float) -> dict[str, float]:
+    """Faits mesurés qui valident les missions du tutoriel (configs/tutorial.yaml, A4)."""
+    return {
+        "surcharge_h": round(overload_h, 2),
+        "echange_kwh": round(shared_kwh, 1),
+        "ecartes": sum(house in model.cheaters for house in model.trust.first_exclusion),
+        "releves": len(model.takeovers),
+        "marche_ouvert": int(model.market.alive and model.settings.market.mechanism == "enchere"),
+        "organisation_partage": int(model.settings.market.mechanism != "aucun"),
+        "fin": int(model.t >= model.total_steps),
+    }
 
 
 def _bubbles(model: NeighborhoodEngine, t: int) -> dict[str, str]:

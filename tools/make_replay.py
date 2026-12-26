@@ -73,6 +73,7 @@ def main() -> int:
         "policy?name=B3": results.policy_map("B3"),
         "chain": results.problem_chain(),
         "lexicon": results.lexicon(),
+        "tutorial": results.tutorial(),
         "evidence": results.evidence(),
         "graph": results.graph(),
         "complexity": results.complexity(),

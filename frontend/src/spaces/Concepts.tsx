@@ -1,11 +1,11 @@
-import { useContext } from "react";
-import { LexiconContext, Rich } from "../components/Term";
+import { Rich } from "../components/Term";
 import { ChainPanel } from "../panels/ChainPanel";
 import { ComplexityPanel } from "../panels/ComplexityPanel";
 import { FederatedPanel } from "../panels/FederatedPanel";
 import { GraphPanel } from "../panels/GraphPanel";
 import { PolicyPanel } from "../panels/PolicyPanel";
 import { useExpert } from "../settings";
+import { Lexicon } from "../tutorial/TutorialDialog";
 
 interface Topic {
   id: string;
@@ -88,9 +88,4 @@ export function Concepts({ topic, problems }: { topic: string | null; problems: 
       </article>
     </main>
   );
-}
-
-function Lexicon() {
-  const entries = useContext(LexiconContext);
-  return <dl className="lexicon">{entries.map((e) => <div key={e.names[0]}><dt>{e.names.join(", ")}</dt><dd>{e.definition}</dd></div>)}</dl>;
 }

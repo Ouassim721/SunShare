@@ -10,6 +10,9 @@ interface Props {
   onTheme: (theme: Theme) => void;
   onLevel: (level: Level) => void;
   onPresent: () => void;
+  invite: boolean; // première visite : une invitation discrète, jamais de lancement automatique
+  onTutorial: () => void;
+  onDismiss: () => void;
 }
 
 const THEME_ICON: Record<Theme, string> = {
@@ -19,7 +22,7 @@ const THEME_ICON: Record<Theme, string> = {
 };
 
 /** Barre commune aux quatre espaces : où l'on est, à droite comment on lit (niveau, thème, présentation). */
-export function TopBar({ space, theme, level, presenting, onTheme, onLevel, onPresent }: Props) {
+export function TopBar({ space, theme, level, presenting, invite, onTheme, onLevel, onPresent, onTutorial, onDismiss }: Props) {
   const next = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
   return (
     <header className="topbar">
@@ -38,6 +41,10 @@ export function TopBar({ space, theme, level, presenting, onTheme, onLevel, onPr
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden><path d={THEME_ICON[theme]} fill={theme === "auto" ? "currentColor" : "none"} fillOpacity={theme === "auto" ? 0.35 : 1} /></svg>
           <span>{theme}</span>
         </button>
+        <span className="tutorial-entry">
+          <button className="tool" onClick={onTutorial} title="Apprendre à se servir de SunShare (touche T)">Tutoriel</button>
+          {invite && <span className="invite" role="note">Première visite ? Commencez ici.<button className="icon" onClick={onDismiss} aria-label="Masquer l'invitation">✕</button></span>}
+        </span>
         <button className={presenting ? "tool on" : "tool"} aria-pressed={presenting} onClick={onPresent} title="Mode présentation : textes agrandis pour le vidéoprojecteur (touche P)">Présenter</button>
       </div>
     </header>

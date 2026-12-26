@@ -1,0 +1,109 @@
+# Tutoriel (A4) : textes, expériences et missions. L'interface les affiche ; docs/guide_interface.md les réutilise.
+# Une mission est validée par l'état de la simulation (« faits » envoyés à chaque pas), jamais par un clic.
+visite:                      # cible : élément réel de l'écran (sélecteur CSS)
+  - {espace: histoire, cible: ".spaces", titre: Quatre espaces,
+     texte: "Histoire pour présenter, Laboratoire pour essayer, Preuves pour convaincre, Concepts pour comprendre. Passer de l'un à l'autre ne relance pas la journée."}
+  - {espace: histoire, cible: ".reading", titre: Votre façon de lire,
+     texte: "Simple parle français, Expert ajoute les codes et les statistiques. À côté : le thème clair ou sombre, et un mode présentation pour le vidéoprojecteur."}
+  - {espace: histoire, cible: ".story nav", titre: Les huit actes,
+     texte: "Chaque acte montre un problème et sa solution. Commencez par le premier : la solution d'un acte crée le problème du suivant."}
+  - {espace: histoire, cible: ".story-text", titre: Le problème et la solution,
+     texte: "Deux phrases suffisent pour savoir quoi regarder. Un mot souligné en pointillés s'explique au survol."}
+  - {espace: histoire, cible: ".moments", titre: Les moments clés,
+     texte: "Un clic joue la journée jusqu'à cette heure, puis met en pause. C'est le plus simple pour présenter."}
+  - {espace: histoire, cible: ".clockbar", titre: L'heure et la lecture,
+     texte: "La journée va de 7 h à 7 h le lendemain. Le bouton de lecture la fait avancer, et un clic sur l'arc du soleil change l'heure."}
+  - {espace: histoire, cible: ".counters", titre: Quatre compteurs,
+     texte: "Ils additionnent tout depuis 7 h. Un cadre noir veut dire « regardez ici », une pastille rouge signale une alerte."}
+  - {espace: histoire, cible: ".map", titre: Le quartier,
+     texte: "Une maison jaune produit trop, une grise achète. Survolez une maison pour voir ses échanges, cliquez pour ouvrir sa fiche."}
+  - {espace: histoire, cible: ".dashboard", titre: Trois graphiques,
+     texte: "Le trait plein est le quartier affiché, les pointillés une référence. Plus la première courbe est plate, mieux le quartier s'organise."}
+  - {espace: histoire, cible: ".bottom nav", titre: Marché et messages,
+     texte: "Ici, on voit les ordres du quart d'heure et ce que les agents se disent. C'est la preuve que personne ne décide pour les autres."}
+  - {espace: laboratoire, cible: ".settings", titre: Le Laboratoire,
+     texte: "Choisissez une organisation et un scénario, puis lancez la journée. Dessous, des boutons coupent le courant, un nœud important, ou ajoutent des tricheurs."}
+  - {espace: preuves, cible: ".proofs-page .page-head", titre: Les preuves,
+     texte: "Cette page répond à la question du projet, chiffres à l'appui. Elle dit aussi ce que SunShare perd."}
+commandes:                   # chaque commande existe dans tools/tasks.py (tests/test_tutorial.py)
+  - {commande: setup, effet: "Installe tout dans le dossier du projet, une seule fois. Il faut Python 3.11 et Node 24.",
+     attendu: "Plusieurs minutes de téléchargement, puis « built in … » à la fin."}
+  - {commande: demo, effet: "Lance la démonstration et ouvre le navigateur.",
+     attendu: "Une ligne « SunShare : http://localhost:8000 », puis l'acte 1 s'affiche."}
+  - {commande: test, effet: "Vérifie le code et l'interface.", attendu: "Une ligne « passed » sans « failed », en deux minutes environ."}
+  - {commande: replay, effet: "Fabrique la page de secours, qui marche sans serveur ni Internet.",
+     attendu: "Un fichier demo_hors_ligne.html, à ouvrir d'un double-clic."}
+  - {commande: experiments, effet: "Refait toutes les mesures et toutes les figures.", attendu: "Plus d'une heure de calcul. Une coupure ne fait pas tout perdre : relancez, elle reprend."}
+  - {commande: report, effet: "Refait les rapports à partir des mesures.", attendu: "Des fichiers PDF datés dans le dossier rapports."}
+pannes:
+  - {vu: "« Le quartier se réveille… » ne disparaît pas", faire: "Attendez quelques secondes ; sinon, vérifiez que make demo tourne encore dans le terminal."}
+  - {vu: "« Le serveur ne répond pas » ou « Serveur déconnecté »", faire: "Relancez make demo, puis rechargez la page (touche F5)."}
+  - {vu: "PowerShell répond que « make » n'est pas reconnu", faire: "Écrivez .\\make demo : PowerShell veut le chemin."}
+  - {vu: "« Cette action demande le serveur »", faire: "Vous êtes dans la page hors ligne : elle ne contient que les actes 1 à 7."}
+  - {vu: "« Modèles non entraînés »", faire: "Lancez make train une fois."}
+experiences:                 # un clic lance la journée dans le Laboratoire
+  - cle: messages
+    question: "Que se passe-t-il si 20 % des messages se perdent ?"
+    observer: "Comparez « Échangé entre voisins » et « Soleil perdu » avec le quartier de droite, où tous les messages arrivent."
+    explication: "Le quartier échange un peu moins, mais il ne s'arrête pas : sans réponse, une maison se rabat sur le réseau. Aucun usage n'est annulé."
+    lance: {configuration: C6, scenario: journee_ete_ensoleillee, overrides: {network: {loss_probability: 0.2}}, compare: C6, seul: true}
+  - cle: chef
+    question: "Et si le nœud le plus important tombe à midi ?"
+    observer: "À midi, regardez l'étiquette « héberge » à gauche, et « Serveur en panne » à droite. Puis comparez le soleil perdu."
+    explication: "À gauche, les maisons élisent un remplaçant et le marché reprend. À droite, plus personne ne décide jusqu'au lendemain."
+    lance: {configuration: C6, scenario: journee_ete_ensoleillee, overrides: {market: {fail_hour: 12.0}, aggregator: {fail_hour: 12.0}}, compare: C3R}
+  - cle: isole
+    question: "Une bonne IA dans chaque maison suffit-elle ?"
+    observer: "Les deux quartiers ont la même intelligence. À droite, les maisons ne se parlent pas : regardez « Soleil perdu »."
+    explication: "Sans échange, une maison jette le soleil que sa voisine achèterait. L'intelligence seule ne remplace pas la coopération."
+    lance: {configuration: C6, scenario: journee_ete_ensoleillee, overrides: {}, compare: C2I}
+  - cle: blackout
+    question: "Qui garde la lumière quand le réseau tombe ?"
+    observer: "Avancez jusqu'à 20 h et regardez les bâtiments marqués d'une croix."
+    explication: "À gauche, les batteries des voisins alimentent le centre de santé et la pompe. À droite, chacun est seul : les croix s'éteignent."
+    lance: {configuration: C6, scenario: blackout_soir, overrides: {}, compare: C2I}
+  - cle: tricheurs
+    question: "Que gagne un tricheur ?"
+    observer: "À partir de 10 h, trois maisons vendent du vent. À gauche, elles sont écartées. À droite, personne ne vérifie : regardez « Pertes dues à la triche »."
+    explication: "Le compteur compare ce qui est promis et ce qui est livré. La réputation chute, et le marché refuse le tricheur."
+    lance: {configuration: C6, scenario: journee_ete_ensoleillee, overrides: {cheaters: {count: 3, start_hour: 10.0}}, compare: C5}
+missions:                    # valide : bornes sur les faits ; solution : jouée par les tests, l'indice la suggère
+  - cle: surcharge
+    titre: Provoquer une surcharge
+    consigne: "Faites dépasser au transformateur sa capacité de 63 kW."
+    indice: "Laissez les voisins échanger sans se coordonner, et attendez 22 h : que font toutes les voitures au même moment ?"
+    bravo: "Tout le monde a suivi le même tarif au même moment. C'est l'effet rebond : une bonne idée, prise par tous à la fois."
+    lance: {configuration: C1, scenario: histoire_soutenance}
+    valide: {surcharge_h: {min: 0.01}, organisation_partage: {min: 1}}
+    solution: {configuration: C4, scenario: histoire_soutenance, jusqua: 23}
+  - cle: calme
+    titre: La supprimer sans fermer le marché
+    consigne: "Même quartier. Terminez la journée sans une minute de surcharge, avec au moins 100 kWh échangés entre voisins."
+    indice: "Le problème n'est pas l'échange, c'est que personne ne se prévient. Quelle organisation ajoute la coordination ?"
+    bravo: "Les maisons ont annoncé leurs plans, et le transformateur a étalé les recharges. Le marché est resté ouvert."
+    lance: {configuration: C4, scenario: histoire_soutenance}
+    valide: {surcharge_h: {max: 0}, echange_kwh: {min: 100}, fin: {min: 1}}
+    solution: {configuration: C5, scenario: histoire_soutenance, jusqua: 6.75}
+  - cle: tricheur
+    titre: Démasquer un tricheur
+    consigne: "Trois maisons vont promettre de l'énergie qu'elles ne livreront pas. Faites-en écarter au moins une."
+    indice: "Injectez les tricheurs, puis laissez travailler les compteurs après 10 h. La réputation doit être active."
+    bravo: "Promis contre livré : deux mensonges suffisent. Le marché n'a pas eu besoin d'un policier."
+    lance: {configuration: C6, scenario: journee_ete_ensoleillee}
+    valide: {ecartes: {min: 1}}
+    solution: {configuration: C6, scenario: journee_ete_ensoleillee, overrides: {cheaters: {count: 3, start_hour: 10}}, jusqua: 12}
+  - cle: panne
+    titre: Couper le nœud le plus important
+    consigne: "Coupez le nœud le plus chargé, et gardez le marché ouvert."
+    indice: "Cherchez le bouton dans « Perturber la journée en cours », en pleine journée. Puis avancez d'un ou deux quarts d'heure."
+    bravo: "Les maisons ont élu un remplaçant toutes seules. Essayez la même chose avec l'IA centralisée."
+    lance: {configuration: C6, scenario: journee_ete_ensoleillee}
+    valide: {releves: {min: 1}, marche_ouvert: {min: 1}}
+    solution: {configuration: C6, scenario: journee_ete_ensoleillee, coupe: 12, jusqua: 13}
+  - cle: jeu
+    titre: Battre l'agent
+    consigne: "Dans l'acte 8, faites mieux que l'agent qui pilote la même maison."
+    indice: "Placez les appareils vers 15 h quand c'est possible, chargez l'après-midi, vendez pendant la pointe du soir."
+    bravo: "Vous avez battu l'agent. Il décide sans connaître la suite ; vous, vous avez pu y réfléchir."
+    acte: 8
+    valide: {partie_gagnee: {min: 1}}

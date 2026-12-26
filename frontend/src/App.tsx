@@ -15,6 +15,10 @@ import { Neighborhood } from "./spaces/Neighborhood";
 import { Proofs } from "./spaces/Proofs";
 import { COLOR } from "./theme";
 import type { Act, PanelName, Story } from "./types";
+import { ActivityBar } from "./tutorial/ActivityBar";
+import { type Activity, type Launch, succeeded, type TutorialData } from "./tutorial/data";
+import { Tour } from "./tutorial/Tour";
+import { TutorialDialog } from "./tutorial/TutorialDialog";
 import { configName } from "./words";
 
 const NO_ENTRY: Entry[] = [];
@@ -38,8 +42,16 @@ export function App() {
   const [speed, setSpeed] = useState(4);
   const [bilan, setBilan] = useState(false);
   const [side, setSide] = useState<"settings" | "charts">("settings");
-  const started = useRef(false);
+  const tutorial = useRest<TutorialData>("tutorial");
+  const [learning, setLearning] = useState(false); // fenêtre du tutoriel
+  const [touring, setTouring] = useState(false); // visite guidée
+  const [activity, setActivity] = useState<Activity | null>(null); // expérience ou mission en cours
+  const [won, setWon] = useState<string[]>([]);
+  const [seen, setSeen] = useStored("sunshare-tutoriel", ["non", "oui"] as const, "non");
   const telling = route.space === "histoire";
+  const started = useRef(false);
+  const wasTelling = useRef(telling);
+  const before = useRef(init); // journée affichée avant la mission : elle ne peut pas la valider
   const onMap = telling || route.space === "laboratoire";
   const ready = sim.status === "direct" || sim.status === "hors-ligne";
 
@@ -82,11 +94,13 @@ export function App() {
 
   // Au chargement, l'acte 1 ; en revenant du Laboratoire, l'acte que l'on avait quitté.
   useEffect(() => {
+    const back = telling && !wasTelling.current; // un vrai retour, pas une journée lancée depuis l'Histoire
+    wasTelling.current = telling;
     if (!story || !ready) return;
     if (!started.current) {
       started.current = true;
       startAct(story.acts[0]);
-    } else if (telling && free) startAct(act ?? story.acts[0]);
+    } else if (back && free) startAct(act ?? story.acts[0]);
   }, [act, free, ready, startAct, story, telling]);
 
   // Hors du quartier, rien ne tourne en arrière-plan.
@@ -109,13 +123,33 @@ export function App() {
     setSelected(next);
     send({ cmd: "select", house: next });
   };
-  /** « Voir dans le quartier » : la preuve, rejouée côte à côte dans le Laboratoire. */
-  const show = (cause: Cause) => {
+  /** Lance une journée dans le Laboratoire : preuve, expérience ou mission. */
+  const launch = (day: Launch) => {
     setFree(true);
     setSelected(null);
+    setPanel(null);
     setSide("settings");
-    send({ cmd: "start", configuration: "C6", scenario: cause.scenario, seed: 1, reference: "C1", compare: cause.comparer, overrides: cause.reglages });
+    send({ cmd: "start", configuration: day.configuration, scenario: day.scenario, seed: 1, reference: "C1", compare: day.compare ?? null, overrides: day.overrides ?? {}, alone: day.seul ?? false });
     go("laboratoire");
+  };
+  /** « Voir dans le quartier » : la preuve, rejouée côte à côte. */
+  const show = (cause: Cause) => {
+    setActivity(null);
+    launch({ configuration: "C6", scenario: cause.scenario, overrides: cause.reglages, compare: cause.comparer });
+  };
+  const undertake = (next: Activity) => {
+    before.current = init;
+    setLearning(false);
+    setActivity(next);
+    if (next.item.lance) launch(next.item.lance);
+    else if (next.kind === "mission" && next.item.acte && story) {
+      go("histoire");
+      startAct(story.acts[next.item.acte - 1]);
+    }
+  };
+  const openTutorial = () => {
+    setSeen("oui");
+    setLearning(true);
   };
   const changeSpeed = (value: number) => {
     setSpeed(value);
@@ -129,9 +163,11 @@ export function App() {
       if (e.ctrlKey || e.metaKey || e.altKey || target.closest("input, select")) return;
       const key = e.key.toLowerCase();
       if (key === "p") setPresenting((on) => !on);
+      else if (key === "t") openTutorial();
       else if (e.key === "Escape") {
         setPanel(null);
         setBilan(false);
+        setLearning(false);
         setPresenting(false);
       } else if (!onMap) return;
       else if (e.key === " ") {
@@ -146,7 +182,15 @@ export function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [act, goMoment, moment, onMap, startAct, step, story, telling, toggle]);
+  });
+
+  // Une mission est validée par l'état mesuré de la simulation, et le reste ensuite.
+  const facts = { ...state?.facts, partie_gagnee: sim.gameResult ? Number(sim.gameResult.winner === "vous") : 0 };
+  const mission = activity?.kind === "mission" ? activity.item : null;
+  const success = !!mission && (won.includes(mission.cle) || (init !== before.current && succeeded(mission, facts)));
+  useEffect(() => {
+    if (mission && success && !won.includes(mission.cle)) setWon([...won, mission.cle]);
+  }, [mission, success, won]);
 
   if (!init) return <Splash status={sim.status} error={sim.error} />;
   const player = <PlayerBar sim={sim} speed={speed} locked={!!act?.game && !free} onSpeed={changeSpeed} />;
@@ -162,10 +206,11 @@ export function App() {
     <LevelContext value={level}>
       <LexiconContext value={lexicon}>
         <div className={onMap ? "app" : "app reading-page"}>
-          <TopBar space={route.space} theme={theme} level={level} presenting={presenting} onTheme={setTheme} onLevel={setLevel} onPresent={() => setPresenting(!presenting)} />
+          <TopBar space={route.space} theme={theme} level={level} presenting={presenting} onTheme={setTheme} onLevel={setLevel} onPresent={() => setPresenting(!presenting)}
+            invite={seen === "non" && !touring} onTutorial={openTutorial} onDismiss={() => setSeen("oui")} />
           {telling && act && story && (
             <StoryStrip acts={story.acts} act={act} bilan={bilan} variant={variant} moment={moment} player={player}
-              onAct={startAct} onMoment={goMoment} onBilan={() => setBilan(true)} />
+              onAct={(next, choice) => { if (activity?.item.lance || !next.game) setActivity(null); startAct(next, choice); }} onMoment={goMoment} onBilan={() => setBilan(true)} />
           )}
           {route.space === "laboratoire" && (
             <section className="story lab" aria-label="Laboratoire">
@@ -177,6 +222,7 @@ export function App() {
                 <h2>{init.scenario.title} <small>{configName(init.configuration, expert)}{init.other && ` et ${configName(init.other.configuration, expert)}`}</small></h2>
                 {player}
               </div>
+              {activity?.item.lance && <ActivityBar key={activity.item.cle} activity={activity} success={success} onTutorial={openTutorial} onClose={() => setActivity(null)} />}
             </section>
           )}
           {onMap && (
@@ -185,6 +231,13 @@ export function App() {
           )}
           {route.space === "preuves" && <Proofs live={sim.status === "direct"} onShow={show} />}
           {route.space === "concepts" && <Concepts topic={route.topic} problems={act?.problems ?? []} />}
+          {telling && mission && !mission.lance && success && <div className="toast"><ActivityBar activity={activity!} success onTutorial={openTutorial} onClose={() => setActivity(null)} /></div>}
+          {learning && (
+            <TutorialDialog live={sim.status === "direct"} won={won} onClose={() => setLearning(false)}
+              onTour={() => { setLearning(false); if (sim.playing) send({ cmd: "pause" }); setTouring(true); }}
+              onExperiment={(item) => undertake({ kind: "experience", item })} onMission={(item) => { setWon(won.filter((w) => w !== item.cle)); undertake({ kind: "mission", item }); }} />
+          )}
+          {touring && tutorial && <Tour steps={tutorial.visite} onQuit={() => { setTouring(false); go("histoire"); }} />}
           {bilan && telling && <BilanDialog onClose={() => setBilan(false)} />}
         </div>
       </LexiconContext>

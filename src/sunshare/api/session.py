@@ -40,11 +40,13 @@ class Session:
     def start(
         self, configuration: str = "C6", scenario: str = "histoire_soutenance", neighborhood: str = "petit",
         seed: int = 1, reference: str = "C1", overrides: dict | None = None, compare: str | None = None,
+        alone: bool = False,
     ) -> dict:  # fmt: skip
         """Prépare une nouvelle journée et renvoie sa description."""
         self.request = {
             "configuration": configuration, "scenario": scenario, "neighborhood": neighborhood,
             "seed": seed, "reference": reference, "overrides": overrides or {}, "compare": compare,
+            "alone": alone,  # en écran partagé, les réglages ne touchent que le premier quartier
         }  # fmt: skip
         self.interventions = []
         return self._rebuild()
@@ -56,9 +58,8 @@ class Session:
         # La référence vit la même météo et les mêmes habitudes, sans les perturbations de l'acte.
         plain = {"simulation": {"seed": r["seed"]}}
         twin = build(r["reference"], r["scenario"], r["neighborhood"], plain).run()
-        self.other = (
-            build(r["compare"], r["scenario"], r["neighborhood"], overrides) if r["compare"] else None
-        )
+        beside = plain if r["alone"] else overrides
+        self.other = build(r["compare"], r["scenario"], r["neighborhood"], beside) if r["compare"] else None
         result = {"type": "init", "request": r, **describe(self.model, twin)}
         if self.other:
             result["other"] = describe(self.other, twin)

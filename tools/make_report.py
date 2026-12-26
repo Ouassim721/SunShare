@@ -90,7 +90,7 @@ def context() -> dict:
         "HIVER": WINTER, "objectifs": read("campaign", "objectifs.json"), "chaine": read("campaign", "chaine.json"),
         "previsions": scores, "politiques": offline, "confidentialite": read("forecasting", "privacy.json"),
         "rl": read("rl", "facts.json"), "ray": read("ray", "benchmark.json"), "spade": read("spade", "comparaison.json"),
-        "taille": read("sizing", "sizing.json"), "verif": checked, "contexte": winter_context, "durees": read("durees.json"),
+        "taille": read("sizing", "sizing.json"), "verif": checked, "contexte": winter_context, "tutoriel": yaml.safe_load((ROOT / "configs" / "tutorial.yaml").read_text(encoding="utf-8")), "durees": read("durees.json"),
     }  # fmt: skip
 
 

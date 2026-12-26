@@ -26,6 +26,11 @@ def story() -> dict:
     return _read_yaml("story.yaml")
 
 
+def tutorial() -> dict:
+    """Visite guidée, commandes, expériences et missions (configs/tutorial.yaml, A4)."""
+    return _read_yaml("tutorial.yaml")
+
+
 def catalogue() -> dict:
     """Choix proposés dans le panneau « Contrôles »."""
     scenarios = [_read_yaml("scenarios", f"{n}.yaml")["scenario"] for n in available("scenarios")]

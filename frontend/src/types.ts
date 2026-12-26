@@ -94,6 +94,7 @@ export interface SimEvent {
 }
 
 export interface State {
+  facts?: Record<string, number>; // absents des journées enregistrées avant la version 2
   step: number;
   label: string;
   period: string;

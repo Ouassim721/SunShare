@@ -432,6 +432,14 @@ def reading(address: str, selector: str):
     return shot
 
 
+def tutorial(page: Page) -> Shot:
+    click(page, "Tutoriel", exact=True)
+    page.get_by_role("tab", name="Jouer").click()
+    page.locator(".tasks li").first.wait_for()
+    page.wait_for_timeout(300)
+    return Shot(clip=box(page, ".dialog"))
+
+
 def guide_bilan(page: Page) -> Shot:
     click(page, "Bilan", exact=True)
     page.locator(".bilan").wait_for(timeout=60_000)
@@ -484,6 +492,7 @@ GUIDE = {
     "guide/federe": reading("concepts/federe", "article"),
     "guide/politique": reading("concepts/batterie", "article"),
     "guide/chaine": reading("concepts/chaine", "article"),
+    "guide/tutoriel": tutorial,
     "guide/graphe": reading("concepts/graphe", ".two-graphs"),
     "guide/echelle": reading("concepts/complexite", "article"),
     "guide/preuves": reading("preuves", ".proofs-page > section"),
@@ -542,7 +551,8 @@ def main() -> int:
                 )
                 page.add_init_script(
                     f"localStorage.setItem('sunshare-theme', '{args.theme}');"
-                    f"localStorage.setItem('sunshare-niveau', '{args.level}')"
+                    f"localStorage.setItem('sunshare-niveau', '{args.level}');"
+                    "localStorage.setItem('sunshare-tutoriel', 'oui')"
                 )
                 page.on("pageerror", lambda e, n=name: errors.append(f"{n} : {e}"))
                 page.on("console", lambda m, n=name: m.type == "error" and errors.append(f"{n} : {m.text}"))

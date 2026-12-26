@@ -183,6 +183,9 @@ def test_shortcuts_still_work(page):
 def test_laboratory_then_back_to_the_story(page):
     """Le Laboratoire lance sa journée ; revenir à l'Histoire reprend l'acte quitté."""
     page.locator(".story nav .act").nth(1).click()
+    page.locator(
+        ".chart-legend", has_text="Partage sans coordination"
+    ).first.wait_for()  # la journée est chargée
     page.get_by_role("link", name="Laboratoire").click()
     page.get_by_label("Organisation du quartier").select_option("C6")
     page.get_by_label("Comparer côte à côte").select_option("C1")
@@ -220,3 +223,62 @@ def test_everything_is_reachable_with_the_keyboard(page):
     assert all(name for name, _ in names)
     assert {"Histoire", "Preuves", "Expert"} <= {name for name, _ in names}
     assert all(outline != "none" for _, outline in names[:20])
+
+
+def test_the_guided_tour_from_end_to_end(page):
+    """A4 : chaque étape éclaire un élément visible, dans le bon espace, puis la visite se termine."""
+    page.keyboard.press("t")
+    page.get_by_role("button", name="Commencer la visite").click()
+    steps = page.evaluate("fetch('/api/tutorial').then(r => r.json()).then(t => t.visite)")
+    for number, step in enumerate(steps, 1):
+        page.get_by_role("heading", name=step["titre"], exact=True).wait_for()
+        page.wait_for_function("space => location.hash.startsWith('#/' + space)", arg=step["espace"])
+        page.locator(step["cible"]).first.wait_for()
+        page.wait_for_timeout(450)
+        light, target = (
+            page.locator(".tour-light").bounding_box(),
+            page.locator(step["cible"]).first.bounding_box(),
+        )
+        assert abs(light["x"] + 6 - target["x"]) < 3 and abs(light["width"] - 12 - target["width"]) < 3
+        card = page.locator(".tour-card").bounding_box()
+        assert card["y"] >= 0 and card["y"] + card["height"] <= 768 and card["x"] + card["width"] <= 1366
+        if number % 2:
+            page.get_by_role(
+                "button", name="Terminer" if number == len(steps) else "Suivant", exact=True
+            ).click()
+        else:
+            page.keyboard.press("ArrowRight")
+    page.locator(".tour").wait_for(state="detached")
+
+
+def test_a_mission_is_validated_by_the_simulation(page):
+    page.get_by_role("button", name="Tutoriel", exact=True).click()
+    page.get_by_role("tab", name="Jouer").click()
+    page.locator(".tasks li", has_text="Couper le nœud").get_by_role("button").click()
+    page.locator(".activity").wait_for()
+    page.get_by_role("button", name="Couper le nœud le plus chargé", disabled=False).wait_for()
+    page.locator(".arc").click(position={"x": 70, "y": 10})
+    page.wait_for_function("() => (document.querySelector('.clock')?.innerText ?? '7 h') !== '7 h'")
+    assert page.get_by_label("Organisation du quartier").input_value() == "C6"
+    assert page.get_by_text("Mission réussie").count() == 0
+    page.get_by_role("button", name="Couper le nœud le plus chargé").click()
+    for _ in range(3):
+        page.keyboard.press("s")
+        page.wait_for_timeout(200)
+    page.get_by_text("Mission réussie").wait_for()
+
+
+def test_the_invitation_is_discreet_and_shown_once(page):
+    page.get_by_text("Première visite").wait_for()
+    assert page.locator(".tour, .dialog").count() == 0  # jamais de lancement automatique
+    page.get_by_role("button", name="Masquer l'invitation").click()
+    page.reload()
+    page.locator(".story").wait_for()
+    assert page.get_by_text("Première visite").count() == 0
+
+
+def test_the_lexicon_search_ignores_accents(page):
+    page.keyboard.press("t")
+    page.get_by_role("tab", name="Lexique").click()
+    page.get_by_label("Chercher dans le lexique").fill("equilibre")
+    assert page.locator(".lexicon dt").all_inner_texts() == ["Enchère double"]

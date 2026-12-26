@@ -28,3 +28,4 @@
 | [ADR-024](ADR-024-une-interface-en-quatre-espaces.md) | Une interface en quatre espaces, deux niveaux et deux thèmes |
 | [ADR-025](ADR-025-prouver-et-expliquer-le-gain.md) | Prouver le gain, puis dire d'où il vient |
 | [ADR-026](ADR-026-mesurer-le-graphe-et-l-echelle.md) | Mesurer le graphe et le passage à l'échelle |
+| [ADR-027](ADR-027-un-tutoriel-valide-par-la-simulation.md) | Un tutoriel validé par la simulation |
