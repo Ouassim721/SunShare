@@ -37,7 +37,15 @@ Les onduleurs classiques se coupent quand le réseau tombe (norme IEEE 1547). Sa
 
 {{ table("pannes_reseau_messages", ETE, [("Coût (DH/j)", "cout_total_dh_j", 0), ("Soleil utilisé (%)", "autoconsommation_pct", 0), ("Confort respecté (%)", "confort_respecte_pct", 0)]) }}
 
-Le système se dégrade doucement. Il ne s'arrête pas.
+Le système se dégrade doucement. Il ne s'arrête pas. Avec un accusé de réception et une relance, il ne se dégrade presque plus (version 2).
+
+**Combien de temps tient-on ?** (version 2) Blackout de 72 heures, selon la réserve gardée chaque jour dans la batterie commune :
+
+| Saison | Réserve | Premier manque, en moyenne (h) | Au pire (h) | Coût d'un jour normal (DH) |
+|---|---|---|---|---|
+{% for x in endurance.lignes %}
+| {{ x.saison }} | {{ x.reserve_pct }} % | {{ "aucun" if x.vital_premier_manque_h >= endurance.duree_h else fr(x.vital_premier_manque_h, 1) }} | {{ "aucun" if x.premier_manque_pire_h >= endurance.duree_h else fr(x.premier_manque_pire_h, 1) }} | {{ fr(x.cout_normal_dh_j, 1) }} |
+{% endfor %}
 
 # Problèmes rencontrés
 

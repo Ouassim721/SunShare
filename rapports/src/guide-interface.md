@@ -326,9 +326,19 @@ On agrandit le quartier de 28 à 896 bâtiments et on chronomètre **la machine 
 
 ![La page Apprentissage fédéré](docs/images/guide/federe.png "100%")
 
-Pour planifier, chaque maison prévoit sa consommation des prochaines heures. **« 0 octet »** : aucune courbe de consommation n'a été envoyée ; seuls les paramètres du modèle de prévision ont circulé. Les ordres du marché ne sont pas comptés ici, alors que ceux d'un foyer sans panneaux ni batterie révèlent sa consommation.
+Pour planifier, chaque maison prévoit sa consommation des prochaines heures. **« 0 octet »** : aucune courbe de consommation n'a été envoyée ; seuls les paramètres du modèle de prévision ont circulé. Cela ne veut pas dire « rien à deviner » : voir la page Vie privée.
 
 La courbe montre l'erreur du modèle partagé, tour d'apprentissage après tour, face à un modèle centralisé (pointillés) qui aurait reçu toutes les données. À droite, l'erreur de chaque méthode : plus la barre est courte, meilleure est la prévision. Les barres noires sont les méthodes fédérées ; la dernière colonne dit si des courbes sont envoyées.
+
+Plus bas, **« Et sans serveur du tout ? »** compare le serveur au commérage : chaque maison fait la moyenne avec ses voisines.
+
+## Vie privée
+
+![La page Vie privée](docs/images/guide/vie_privee.png "100%")
+
+Un curieux lit tous les messages et tente de retrouver la consommation de chaque maison. **0 %** : il ne fait pas mieux qu'en regardant l'heure et la météo. **100 %** : il connaît la courbe exacte. À droite de chaque barre, le coût de la journée : c'est le prix de la défense.
+
+Le tableau du bas concerne l'apprentissage fédéré : peut-on reconnaître le foyer derrière un modèle envoyé ? Plus on ajoute de bruit, moins on le reconnaît, et moins la prévision est bonne.
 
 ## Batterie qui apprend
 

@@ -60,7 +60,7 @@
 
 ### E. Relance des messages perdus
 
-Avec 5 % de messages perdus, le quartier paie {{ fr(100 * (m_brut(P, ETE, "5 % perdus", "cout_total_dh_j") / base - 1)) }} % de plus ; avec 20 %, {{ fr(100 * (m_brut(P, ETE, "20 % perdus", "cout_total_dh_j") / base - 1)) }} % de plus. Ajouter un accusé de réception et une relance, puis comparer le gain au nombre de messages supplémentaires.
+Avec 5 % de messages perdus, le quartier paie {{ fr(100 * (m_brut(P, ETE, "5 % perdus", "cout_total_dh_j") / base - 1)) }} % de plus ; avec 20 %, {{ fr(100 * (m_brut(P, ETE, "20 % perdus", "cout_total_dh_j") / base - 1)) }} % de plus. **Fait** (ADR-029) : avec un accusé et une relance, 20 % de pertes ne coûtent plus que {{ fr(100 * (m_brut(P, ETE, "20 % perdus, relance", "cout_total_dh_j") / base - 1), 1) }} % de plus.
 
 ### F. Coût complet de la triche
 

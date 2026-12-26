@@ -105,7 +105,13 @@ Plus maintenant. Si son hôte tombe, les maisons négocient entre voisines, puis
 Nous avons simulé les 32 combinaisons de cinq briques et calculé la part de chacune (valeur de Shapley). La première est la coordination des appareils avec le transformateur, la deuxième les échanges entre voisins. La batterie qui apprend compte peu, et la prévision fédérée ne change pas le coût : elle sert à la vie privée. Tout est dans l'espace Preuves.
 
 **Que se passe-t-il si des messages se perdent ?**
-Le quartier continue. Avec 5 % de messages perdus, il coûte un peu plus cher ; aucun service n'est interrompu. Chaque phase a un délai maximal et un repli sûr : acheter au réseau.
+Presque rien. Chaque message demande un accusé de réception ; sans réponse, il est renvoyé, trois fois au plus. Si tout échoue, chaque phase a un délai maximal et un repli sûr : acheter au réseau.
+
+**« 0 octet envoyé » : votre vie privée est donc parfaite ?**
+Non, et nous l'avons mesuré. Un curieux qui lit nos ordres devine une bonne partie de la consommation, mais moins qu'avec un serveur central. Regrouper les ordres par rue protège bien, sauf les foyers qui demandent de l'aide. Tout est dans Concepts, page « Vie privée ».
+
+**Le Parameter Server n'est-il pas un nœud central ?**
+Si. Nous avons donc essayé sans lui : chaque maison fait la moyenne avec ses voisines. La précision est la même, et aucune panne ne l'arrête.
 
 **Est-ce que cela passe à l'échelle ?**
 Une journée avec 500 bâtiments se simule en 20 secondes environ. Au-delà, il faudrait un marché par quartier.

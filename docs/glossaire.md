@@ -13,6 +13,10 @@
 | **COMMIT** | Message par lequel un vendeur s'engage à livrer. Ne pas le tenir casse la confiance. |
 | **Courbe du canard** | Forme de la demande nette : creux à midi (soleil), bosse le soir. |
 | **Batterie commune** | Grande batterie partagée : elle se remplit à midi et sert le soir, d'abord les foyers modestes. |
+| **Accusé de réception** | Petit message qui dit « bien reçu ». Sans lui, l'émetteur renvoie son message. |
+| **Agrégation sécurisée** | Chacun cache son nombre avec des masques qui s'annulent dans la somme : on connaît le total, jamais le détail. |
+| **Apprentissage par commérage** | Chaque maison fait la moyenne de son modèle avec celui de ses voisines, sans serveur. |
+| **Confidentialité différentielle** | Garantie obtenue en bornant puis en bruitant ce que l'on envoie. Epsilon la mesure : plus il est petit, mieux on est protégé. |
 | **Consensus** | Accord trouvé de voisin en voisin, sans aucun point commun. |
 | **Effet rebond** | Quand tout le monde réagit au même signal de prix, un nouveau pic apparaît. |
 | **Élection (Bully)** | Quand un service commun tombe, la maison de plus haut rang qui répond prend la suite, si plus de la moitié votent pour elle. |
