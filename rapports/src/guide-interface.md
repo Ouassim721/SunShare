@@ -340,6 +340,12 @@ Un curieux lit tous les messages et tente de retrouver la consommation de chaque
 
 Le tableau du bas concerne l'apprentissage fédéré : peut-on reconnaître le foyer derrière un modèle envoyé ? Plus on ajoute de bruit, moins on le reconnaît, et moins la prévision est bonne.
 
+## De vrais foyers
+
+![La page De vrais foyers](docs/images/guide/foyers.png "100%")
+
+Nos foyers simulés se ressemblent. Cette page montre des milliers de vrais foyers de Londres : la journée moyenne de chaque groupe (trait plein : semaine ; pointillés : week-end), puis ce que l'apprentissage partagé y gagne. Le niveau Expert ajoute les saisons et un nuage, un point par foyer : plus deux points sont proches, plus les foyers vivent aux mêmes heures.
+
 ## Batterie qui apprend
 
 ![La règle de batterie calculée par programmation dynamique](docs/images/guide/politique.png "100%")

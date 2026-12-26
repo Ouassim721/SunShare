@@ -30,6 +30,7 @@ Chaque module commence par un commentaire qui cite la notion de cours et le prob
 | SPADE, XMPP | `communication/spade_bus.py`, `SpadeBus` | les mêmes messages, sur un vrai serveur |
 | Client-serveur | `agents/aggregator.py`, `market/centralized_lp.py` | optimal, mais point unique de défaillance |
 | P2P | `protocols/bilateral_cnp.py`, `protocols/islanding.py` | aucun nœud indispensable |
+| Exploration, k-means, silhouette, ACP, données non identiques | `experiments/household_data.py`, `notebooks/exploration.ipynb` | 4 443 vrais foyers de Londres |
 | Gossip Learning | `learning/federated/gossip.py`, `mix` | tous reliés, c'est exactement la moyenne fédérée (test) |
 | Accusé de réception, relance bornée | `communication/bus.py`, `send` | un doublon n'est traité qu'une fois |
 | Agrégation sécurisée, attaque par inférence | `privacy/defenses.py`, `privacy/attacker.py` | aucune maison apprise n'est testée |

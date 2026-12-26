@@ -93,7 +93,7 @@ Non. Il gagne en été à chaque tirage. En hiver, une règle simple fait un peu
 Oui : `make spade` envoie les messages par un serveur XMPP. Les échanges sont exactement les mêmes qu'avec le bus local. Les grandes campagnes utilisent le bus local, beaucoup plus rapide.
 
 **D'où viennent vos données ?**
-Le soleil et le tarif de base sont marocains ; la variation du tarif selon l'heure est une hypothèse. Les courbes de consommation viennent d'un foyer français, car aucun jeu public marocain n'a été trouvé. Tout est listé dans `docs/sources.md`.
+Le soleil et le tarif de base sont marocains ; la variation du tarif selon l'heure est une hypothèse. Les courbes de consommation viennent d'un foyer français, car aucun jeu public marocain n'a été trouvé. Pour ne pas flatter l'apprentissage fédéré, nous l'avons aussi testé sur de vrais foyers de Londres, bien plus différents : il aide encore, un peu moins. Tout est listé dans `docs/sources.md`.
 
 **Est-ce légal au Maroc ?**
 Pas encore pour la vente entre voisins. Nous supposons un cadre d'autoconsommation collective et nous le signalons.
