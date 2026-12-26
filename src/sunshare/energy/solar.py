@@ -37,6 +37,8 @@ class WeatherSeries:
     pv_per_kwp: dict[str, np.ndarray]  # kW produits par kWc, par orientation
     pv_clear_per_kwp: dict[str, np.ndarray]  # idem par ciel clair (pour prévoir)
     source: str
+    sun_azimuth: np.ndarray  # degrés, 180 = sud
+    sun_elevation: np.ndarray  # degrés au-dessus de l'horizon ; négatif la nuit
 
 
 @lru_cache(maxsize=1)
@@ -137,6 +139,8 @@ def build_weather(settings: Settings) -> WeatherSeries:
         pv_per_kwp={name: output(ghi, azimuth) for name, azimuth in orientations.items()},
         pv_clear_per_kwp={name: output(clear, azimuth) for name, azimuth in orientations.items()},
         source=source,
+        sun_azimuth=position["azimuth"].to_numpy(),
+        sun_elevation=position["apparent_elevation"].to_numpy(),
     )
 
 

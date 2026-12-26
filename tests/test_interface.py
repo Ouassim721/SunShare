@@ -282,3 +282,50 @@ def test_the_lexicon_search_ignores_accents(page):
     page.get_by_role("tab", name="Lexique").click()
     page.get_by_label("Chercher dans le lexique").fill("equilibre")
     assert page.locator(".lexicon dt").all_inner_texts() == ["Enchère double"]
+
+
+COUNT_DRAWS = """() => {
+  window.draws = 0;
+  for (const name of ['drawElements', 'drawArrays']) {
+    const draw = WebGL2RenderingContext.prototype[name];
+    WebGL2RenderingContext.prototype[name] = function (...args) { window.draws++; return draw.apply(this, args); };
+  }
+}"""
+
+
+def _open_3d(page):
+    page.get_by_role("button", name="3D", exact=True).click()
+    page.locator(".scene canvas").wait_for()
+    page.wait_for_timeout(1500)
+
+
+def test_the_3d_view_is_remembered_and_rests_when_paused(page):
+    """A3 : le choix 3D est gardé, et une journée en pause ne dessine plus rien."""
+    page.evaluate(COUNT_DRAWS)
+    _open_3d(page)
+    assert page.evaluate("window.draws") > 0
+    page.evaluate("window.draws = 0")
+    page.wait_for_timeout(1000)
+    assert page.evaluate("window.draws") == 0
+    page.reload()
+    page.locator(".scene canvas").wait_for()
+    page.get_by_role("button", name="2D", exact=True).click()
+    page.locator(".map").wait_for()
+
+
+def test_a_house_opens_the_same_card_in_3d(page):
+    _open_3d(page)
+    box = page.locator(".scene canvas").bounding_box()
+    page.mouse.click(box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5)
+    page.locator("aside[aria-label^='Fiche : ']").wait_for()
+
+
+def test_without_webgl_the_plan_stays(page):
+    page.add_init_script(
+        "const get = HTMLCanvasElement.prototype.getContext;"
+        "HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return kind.startsWith('webgl') ? null : get.call(this, kind, ...rest); };"
+        "localStorage.setItem('sunshare-vue', '3d')"
+    )
+    page.reload()
+    page.locator(".map").wait_for()
+    assert page.get_by_role("button", name="3D", exact=True).is_disabled()

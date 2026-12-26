@@ -267,3 +267,15 @@ def test_the_proofs_page_reads_the_published_file():
     assert data["available"] and data["tirages"] == 30 and len(data["objectifs"]) == 9
     assert {c["verdict"] for r in data["criteres"] for c in r["cases"].values()} >= {"gagne", "perd"}
     assert data["pertes"] and data["causes"]
+
+
+def test_the_sun_of_the_3d_view_is_the_sun_of_safi():
+    """A3 : au sud vers midi solaire, à l'est le matin, à l'ouest le soir, sous l'horizon la nuit."""
+    session = Session()
+    init = session.start("C6", "journee_ete_ensoleillee")
+    azimuth, elevation = init["sun_azimuth"], init["sun_elevation"]
+    assert len(azimuth) == len(elevation) == len(init["cloud"])
+    top = max(range(len(elevation)), key=elevation.__getitem__)
+    assert abs(azimuth[top] - 180) < 15 and 70 < elevation[top] < 85
+    assert azimuth[4] < 120 and azimuth[44] > 240 and elevation[68] < 0  # 8 h, 18 h et minuit
+    assert {b["azimuth"] for b in init["buildings"]} <= {140, 180, 220}

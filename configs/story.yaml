@@ -1,6 +1,7 @@
 # Mode « Histoire » : la démo de soutenance en 8 actes (§10.4).
 # Chaque acte : une configuration, une référence (pointillés), des moments clés, une phrase « problème » et une
 # phrase « solution » (`labels` change leurs étiquettes). `focus` désigne le graphique mis en évidence, `kpi` les compteurs entourés.
+# `vue` : cadrage de la vue 3D à ce moment (ensemble par défaut).
 scenario: histoire_soutenance
 seed: 1
 acts:
@@ -17,7 +18,7 @@ acts:
     kpi: [lost, self]
     moments:
       - {label: "13 h : le surplus est perdu", hour: 13}
-      - {label: "20 h : la pointe du soir", hour: 20}
+      - {label: "20 h : la pointe du soir", hour: 20, vue: transformateur}
       - {label: "Fin de journée", hour: 6.75}
   - number: 2
     title: "On partage"
@@ -31,8 +32,8 @@ acts:
     focus: transformer
     kpi: [shared, overload]
     moments:
-      - {label: "13 h : les flux verts", hour: 13}
-      - {label: "22 h : l'effet rebond", hour: 22}
+      - {label: "13 h : les flux verts", hour: 13, vue: rue}
+      - {label: "22 h : l'effet rebond", hour: 22, vue: transformateur}
       - {label: "Fin de journée", hour: 6.75}
   - number: 3
     title: "On se coordonne"
@@ -48,7 +49,7 @@ acts:
     moments:
       - {label: "13 h : on décale vers le soleil", hour: 13}
       - {label: "L'appel à flexibilité", event: cfp}
-      - {label: "22 h : plus de surcharge", hour: 22}
+      - {label: "22 h : plus de surcharge", hour: 22, vue: transformateur}
       - {label: "Fin de journée", hour: 6.75}
   - number: 4
     title: "Personne n'est laissé de côté"
@@ -110,8 +111,8 @@ acts:
     kpi: [vital]
     moments:
       - {label: "18 h 45 : avant", hour: 18.75}
-      - {label: "19 h 30 : le blackout", hour: 19.5}
-      - {label: "23 h : on tient", hour: 23}
+      - {label: "19 h 30 : le blackout", hour: 19.5, vue: ensemble}
+      - {label: "23 h : on tient", hour: 23, vue: sante}
       - {label: "1 h 15 : retour du courant", hour: 1.25}
     variants:
       - {label: "SunShare (pair à pair)", configuration: C6, overrides: {blackout: {start_hour: 19.0, duration_h: 6.0}}}

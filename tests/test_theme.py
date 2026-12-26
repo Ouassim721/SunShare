@@ -102,3 +102,10 @@ def test_no_color_is_written_in_a_component():
     css = (SOURCES / "styles.css").read_text(encoding="utf-8")
     rules = css[css.index("* { box-sizing") :]
     assert not guilty and not HEX.search(rules)
+
+
+def test_the_3d_palette_only_names_real_colors():
+    """La 3D relit les variables de styles.css : un nom mal écrit donnerait du blanc sans prévenir."""
+    source = (SOURCES / "map3d" / "palette.ts").read_text(encoding="utf-8")
+    names = re.findall(r'"([a-z0-9-]+)"', source[source.index("const NAMES") : source.index("] as const")])
+    assert len(names) > 20 and set(names) <= set(tokens("clair"))

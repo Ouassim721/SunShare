@@ -15,6 +15,8 @@ export interface BuildingInfo {
   pv_kwp: number;
   battery_kwh: number;
   car: boolean;
+  azimuth?: number; // orientation des panneaux, 180 = sud
+  tilt?: number;
 }
 
 export interface BuildingState {
@@ -61,6 +63,8 @@ export interface Description {
   sun: number[];
   cloud: number[];
   temp: number[];
+  sun_azimuth?: number[];
+  sun_elevation?: number[];
   sunrise: number;
   sunset: number;
   community_battery: boolean;
@@ -233,6 +237,7 @@ export interface Moment {
   label: string;
   hour?: number;
   event?: string;
+  vue?: "ensemble" | "rue" | "transformateur" | "sante"; // cadrage 3D de ce moment
 }
 
 export interface Act {

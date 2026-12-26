@@ -432,6 +432,15 @@ def reading(address: str, selector: str):
     return shot
 
 
+def three_d(page: Page) -> Shot:
+    act(page, 7, "23 h")
+    click(page, "3D", exact=True)
+    page.locator(".scene canvas").wait_for()
+    click(page, "Ensemble", exact=True)
+    page.wait_for_timeout(1500)
+    return Shot(clip=box(page, ".quarter"))
+
+
 def tutorial(page: Page) -> Shot:
     click(page, "Tutoriel", exact=True)
     page.get_by_role("tab", name="Jouer").click()
@@ -492,6 +501,7 @@ GUIDE = {
     "guide/federe": reading("concepts/federe", "article"),
     "guide/politique": reading("concepts/batterie", "article"),
     "guide/chaine": reading("concepts/chaine", "article"),
+    "guide/trois_d": three_d,
     "guide/tutoriel": tutorial,
     "guide/graphe": reading("concepts/graphe", ".two-graphs"),
     "guide/echelle": reading("concepts/complexite", "article"),

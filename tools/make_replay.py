@@ -17,7 +17,7 @@ from sunshare.api import results
 from sunshare.api.session import Session
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "frontend" / "dist"
+DIST = ROOT / "frontend" / "dist" / "offline"  # un seul fichier JavaScript, vue 3D comprise
 OUTPUT = ROOT / "demo_hors_ligne.html"
 
 
@@ -45,7 +45,8 @@ def record(act: dict, variant: dict, story: dict) -> dict:
 def inline(html: str, data: dict) -> str:
     """Intègre styles, script et données dans la page (aucun fichier à côté)."""
     css = next(DIST.glob("assets/*.css")).read_text(encoding="utf-8")
-    script = next(DIST.glob("assets/*.js")).read_text(encoding="utf-8").replace("</script", "<\\/script")
+    [bundle] = DIST.glob("assets/*.js")  # plusieurs fichiers : la page hors ligne serait incomplète
+    script = bundle.read_text(encoding="utf-8").replace("</script", "<\\/script")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=float).replace("</", "<\\/")
     # Le petit script du thème, écrit dans la page, est gardé : il évite l'éclair blanc.
     html = re.sub(r"<script[^>]*></script>|<link rel=\"(stylesheet|icon)\"[^>]*>", "", html)

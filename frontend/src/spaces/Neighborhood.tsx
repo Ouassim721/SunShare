@@ -4,11 +4,12 @@ import { Counters } from "../components/Counters";
 import { GamePanel } from "../components/GamePanel";
 import { HouseCard } from "../components/HouseCard";
 import { MapLegend, NeighborhoodMap } from "../map/NeighborhoodMap";
+import { Quarter } from "../map3d/Quarter";
 import { MarketPanel } from "../panels/MarketPanel";
 import { MessagesPanel } from "../panels/MessagesPanel";
 import { useExpert } from "../settings";
 import { hourLabel } from "../theme";
-import type { Act, PanelName } from "../types";
+import type { Act, Moment, PanelName } from "../types";
 import { configName } from "../words";
 
 const PANELS: { name: PanelName; label: string }[] = [
@@ -19,6 +20,7 @@ const PANELS: { name: PanelName; label: string }[] = [
 interface Props {
   sim: Simulation;
   act: Act | null; // null dans le Laboratoire
+  view?: Moment["vue"];
   selected: string | null;
   panel: PanelName | null;
   aside?: React.ReactNode; // remplace les graphiques (réglages du Laboratoire)
@@ -28,7 +30,7 @@ interface Props {
 }
 
 /** L'écran du quartier, commun à l'Histoire et au Laboratoire : le plan, trois graphiques, deux panneaux. */
-export function Neighborhood({ sim, act, selected, panel, aside, onSelect, onPanel, onRestart }: Props) {
+export function Neighborhood({ sim, act, view, selected, panel, aside, onSelect, onPanel, onRestart }: Props) {
   const expert = useExpert();
   const { init, state } = sim;
   if (!init) return null;
@@ -36,7 +38,7 @@ export function Neighborhood({ sim, act, selected, panel, aside, onSelect, onPan
     // Avant le premier pas du jeu, il n'y a pas encore d'état : on montre la planification seule.
     return act?.game && sim.game ? (
       <main className="main">
-        <div className="stage"><div /><NeighborhoodMap description={init} state={null} selected={sim.game.house.id} playing={false} onSelect={() => undefined} /></div>
+        <div className="stage"><div /><Quarter description={init} state={null} selected={sim.game.house.id} playing={false} onSelect={() => undefined} /></div>
         <GamePanel sim={sim} onRestart={onRestart} />
       </main>
     ) : <main className="main waiting" aria-busy="true"><p className="empty">Le quartier se réveille…</p></main>;
@@ -57,7 +59,7 @@ export function Neighborhood({ sim, act, selected, panel, aside, onSelect, onPan
           ) : (
             <>
               <Counters state={state} highlight={act?.kpi ?? []} />
-              <NeighborhoodMap description={init} state={state} selected={selected} playing={sim.playing} onSelect={onSelect} />
+              <Quarter description={init} state={state} selected={selected} playing={sim.playing} view={view} onSelect={onSelect} />
             </>
           )}
         </div>

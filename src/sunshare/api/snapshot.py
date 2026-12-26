@@ -43,6 +43,10 @@ def describe(model: NeighborhoodEngine, reference: NeighborhoodEngine) -> dict:
         "sun": _round(sunlight / total_pv, 3),
         "cloud": _round(model.cloud, 2),
         "temp": _round(model.temp_c, 1),
+        "sun_azimuth": _round(
+            model.weather.sun_azimuth[model.clock.steps_per_day :], 1
+        ),  # pour la vue 3D (A3)
+        "sun_elevation": _round(model.weather.sun_elevation[model.clock.steps_per_day :], 1),
         "sunrise": int(sunny[0]) if len(sunny) else 0,
         "sunset": int(sunny[-1]) if len(sunny) else 0,
         "community_battery": model.community_battery is not None,
@@ -58,6 +62,8 @@ def describe(model: NeighborhoodEngine, reference: NeighborhoodEngine) -> dict:
                 "priority": s.income == "modeste",  # servi en premier par la batterie commune
                 "vital": s.kind in ("sante", "pompe") or s.medical,
                 "pv_kwp": round(s.pv_kwp, 1),
+                "azimuth": cfg.solar.orientations[s.orientation],
+                "tilt": cfg.solar.tilt_deg,
                 "battery_kwh": round(s.battery_kwh, 1) if model.energy_agents[s.id].battery else 0,
                 "car": any(a.startswith("voiture") for a in s.appliances),
             }

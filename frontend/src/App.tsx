@@ -226,7 +226,7 @@ export function App() {
             </section>
           )}
           {onMap && (
-            <Neighborhood sim={sim} act={shown} selected={selected} panel={panel} onSelect={select} onPanel={setPanel} onRestart={() => act && startAct(act)}
+            <Neighborhood sim={sim} act={shown} view={shown?.moments[moment]?.vue} selected={selected} panel={panel} onSelect={select} onPanel={setPanel} onRestart={() => act && startAct(act)}
               aside={telling ? undefined : side === "settings" || !state || init.other ? settings : <Dashboard description={init} state={state} focus={null} />} />
           )}
           {route.space === "preuves" && <Proofs live={sim.status === "direct"} onShow={show} />}
