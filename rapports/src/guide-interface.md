@@ -50,7 +50,7 @@ Les codes P1 à P10 désignent les dix problèmes étudiés ; l'espace Concepts,
 | **Histoire** | présenter | les huit actes, puis le bilan |
 | **Laboratoire** | essayer | choisir le quartier, le scénario et les perturbations ; comparer deux quartiers côte à côte |
 | **Preuves** | convaincre | SunShare face à ses concurrents, sur les moyennes de la campagne |
-| **Concepts** | comprendre | la chaîne des problèmes, l'apprentissage fédéré, la batterie qui apprend, le lexique |
+| **Concepts** | comprendre | la chaîne des problèmes, le quartier en graphe, le passage à l'échelle, l'apprentissage fédéré, la batterie qui apprend, le lexique |
 
 Passer de l'un à l'autre ne relance pas la simulation. Seule exception : si le Laboratoire a lancé une autre journée, revenir à l'Histoire reprend l'acte quitté, depuis son début. Chaque espace a son adresse (`#/histoire`, `#/laboratoire`, `#/preuves`, `#/concepts`), que l'on peut garder en favori.
 
@@ -250,6 +250,22 @@ Tous les messages échangés par les agents pendant le quart d'heure. Au niveau 
 
 Une idée par page : une question, une phrase, un schéma. Le niveau Expert ajoute la formule, le coût de calcul, l'adresse du code et le lien avec le cours.
 
+## Le quartier en graphe
+
+![Deux architectures côte à côte](docs/images/guide/graphe.png "100%")
+
+Chaque rond est un agent, chaque trait une conversation. Les services communs sont au centre, en noir ; les maisons sont autour. Plus un rond est gros, plus les autres dépendent de lui. Les deux listes choisissent les architectures à comparer.
+
+**Cliquez sur un rond, puis sur « Couper ce nœud »** : il est barré, et les maisons isolées passent au rouge pâle. Le texte dit combien restent reliées. Essayez avec le serveur central, puis avec le carnet d'ordres de SunShare.
+
+Dessous, trois mesures : la part des messages qui passe par le nœud le plus chargé ; le coût quand plusieurs nœuds se taisent, au hasard ou les plus importants d'abord ; et la vitesse à laquelle une information fait le tour, selon la forme du voisinage.
+
+## Passage à l'échelle
+
+![Temps de calcul et taille du quartier](docs/images/guide/echelle.png "100%")
+
+On agrandit le quartier de 28 à 896 bâtiments et on chronomètre **la machine la plus occupée**. Le trait plein est la mesure, les pointillés la théorie. Une phrase commente l'écart entre les deux. Le tableau compare tous les algorithmes.
+
 ## Apprentissage fédéré
 
 ![La page Apprentissage fédéré](docs/images/guide/federe.png "100%")
@@ -306,7 +322,7 @@ On y retrouve l'écran du quartier. À droite, deux onglets : **Réglages** et *
 
 **Nouvelle journée.** L'organisation du quartier, le scénario (été, hiver, blackout, tricheurs…), la taille du quartier (petit : 28 bâtiments, moyen : 40, grand : 500), la comparaison côte à côte et le numéro de la météo. Changer ce numéro, la graine, change la météo et les habitudes.
 
-**Perturber la journée en cours.** Couper le réseau national pendant 6 heures, couper le serveur central (seulement pour une organisation centralisée), injecter trois tricheurs à partir de 10 h, désactiver la réputation, et régler la part des habitants qui suivent les conseils de leur agent. La journée est alors rejouée depuis 7 h avec ce réglage, jusqu'à l'heure affichée.
+**Perturber la journée en cours.** Couper le réseau national pendant 6 heures, couper le nœud le plus chargé (le serveur central, ou le carnet d'ordres ; la maison élue pour le remplacer porte alors l'étiquette « héberge »), injecter trois tricheurs à partir de 10 h, désactiver la réputation, et régler la part des habitants qui suivent les conseils de leur agent. La journée est alors rejouée depuis 7 h avec ce réglage, jusqu'à l'heure affichée.
 
 ![Deux quartiers côte à côte : C1 à gauche, C6 à droite, à la même heure](docs/images/partage.png "100%")
 
