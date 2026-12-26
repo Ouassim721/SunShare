@@ -43,6 +43,38 @@ Les codes P1 à P10 désignent les dix problèmes étudiés ; l'espace Concepts,
 
 **Ces codes ne s'affichent qu'au niveau Expert.** Au niveau Simple, choisi au départ, l'écran dit « Aujourd'hui » ou « SunShare », et « demande de l'aide » au lieu de CFP. Les images de ce guide sont prises au niveau Expert, qui montre tout.
 
+# Le tutoriel
+
+![Le tutoriel, onglet Jouer](docs/images/guide/tutoriel.png "80%")
+
+Le bouton **Tutoriel**, en haut à droite (touche **T**), apprend à se servir de SunShare sans ce guide. À la première visite, une petite invitation le signale ; rien ne se lance tout seul.
+
+- **Découvrir l'écran** : une visite guidée de {{ tutoriel.visite | length }} étapes. La zone expliquée reste éclairée.
+- **Lancer et exécuter** : les commandes, à copier, pour cmd, PowerShell et Linux.
+- **Tester** : des expériences prêtes. On dit quoi regarder, puis on explique.
+- **Jouer** : des missions, validées par la simulation et non par un clic.
+- **Lexique** : tous les mots, avec une recherche.
+
+Dans la page hors ligne, la visite, les commandes et le lexique marchent ; le reste demande le serveur, et l'écran le dit.
+
+| Commande | Ce qu'elle fait | Ce que l'on doit voir |
+|---|---|---|
+{% for c in tutoriel.commandes %}
+| `make {{ c.commande }}` | {{ c.effet }} | {{ c.attendu }} |
+{% endfor %}
+
+| Expérience | Ce qu'il faut regarder |
+|---|---|
+{% for x in tutoriel.experiences %}
+| {{ x.question }} | {{ x.observer }} |
+{% endfor %}
+
+| Mission | Consigne | Indice |
+|---|---|---|
+{% for m in tutoriel.missions %}
+| {{ m.titre }} | {{ m.consigne }} | {{ m.indice }} |
+{% endfor %}
+
 # Quatre espaces
 
 | Espace | Pour quoi faire | Contenu |
@@ -115,6 +147,7 @@ Un mot **souligné en pointillés** a une définition : survolez-le, ou atteigne
 | → et ← | moment clé suivant ou précédent |
 | N | acte suivant |
 | S | avancer d'un quart d'heure |
+| T | ouvrir le tutoriel |
 | P | mode présentation : textes agrandis, éléments secondaires masqués |
 | Tab | passer d'un bouton, d'un bâtiment ou d'un mot expliqué au suivant |
 | Échap | fermer un panneau ou le bilan, quitter le mode présentation |
@@ -470,9 +503,8 @@ Le bouton **Bilan** résume l'espace Preuves, un jour d'été : aujourd'hui, l'I
 
 | Ce que l'on voit | Que faire |
 |---|---|
-| « Le quartier se réveille… » ne disparaît pas | attendre quelques secondes ; sinon, vérifier que `make demo` tourne dans le terminal |
-| « Le serveur ne répond pas » ou « Serveur déconnecté » | relancer `make demo`, puis recharger la page (F5) |
-| « Cette journée n'a pas été enregistrée (mode hors ligne) » | la page hors ligne ne contient que les journées des actes 1 à 7 |
-| « Modèles non entraînés : lancez « make train » » | lancer `make train` une fois |
+{% for p in tutoriel.pannes %}
+| {{ p.vu }} | {{ p.faire }} |
+{% endfor %}
 | « Mesure des dix problèmes en cours » | normal à la première ouverture de la chaîne : quelques secondes |
 | Un chiffre diffère du rapport | normal : l'écran montre une journée, le rapport des moyennes sur {{ chaine[0].seeds }} tirages |

@@ -19,6 +19,7 @@ Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil c
 | → et ← | moment clé suivant ou précédent |
 | N | acte suivant |
 | S | avancer d'un quart d'heure |
+| T | tutoriel : visite guidée, expériences, missions |
 | P | mode présentation : textes agrandis pour le vidéoprojecteur |
 | Échap | fermer un panneau, quitter le mode présentation |
 

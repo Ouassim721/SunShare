@@ -40,6 +40,45 @@ Les codes P1 à P10 désignent les dix problèmes étudiés ; l'espace Concepts,
 
 **Ces codes ne s'affichent qu'au niveau Expert.** Au niveau Simple, choisi au départ, l'écran dit « Aujourd'hui » ou « SunShare », et « demande de l'aide » au lieu de CFP. Les images de ce guide sont prises au niveau Expert, qui montre tout.
 
+# Le tutoriel
+
+![Le tutoriel, onglet Jouer](images/guide/tutoriel.png "80%")
+
+Le bouton **Tutoriel**, en haut à droite (touche **T**), apprend à se servir de SunShare sans ce guide. À la première visite, une petite invitation le signale ; rien ne se lance tout seul.
+
+- **Découvrir l'écran** : une visite guidée de 12 étapes. La zone expliquée reste éclairée.
+- **Lancer et exécuter** : les commandes, à copier, pour cmd, PowerShell et Linux.
+- **Tester** : des expériences prêtes. On dit quoi regarder, puis on explique.
+- **Jouer** : des missions, validées par la simulation et non par un clic.
+- **Lexique** : tous les mots, avec une recherche.
+
+Dans la page hors ligne, la visite, les commandes et le lexique marchent ; le reste demande le serveur, et l'écran le dit.
+
+| Commande | Ce qu'elle fait | Ce que l'on doit voir |
+|---|---|---|
+| `make setup` | Installe tout dans le dossier du projet, une seule fois. Il faut Python 3.11 et Node 24. | Plusieurs minutes de téléchargement, puis « built in … » à la fin. |
+| `make demo` | Lance la démonstration et ouvre le navigateur. | Une ligne « SunShare : http://localhost:8000 », puis l'acte 1 s'affiche. |
+| `make test` | Vérifie le code et l'interface. | Une ligne « passed » sans « failed », en deux minutes environ. |
+| `make replay` | Fabrique la page de secours, qui marche sans serveur ni Internet. | Un fichier demo_hors_ligne.html, à ouvrir d'un double-clic. |
+| `make experiments` | Refait toutes les mesures et toutes les figures. | Plus d'une heure de calcul. Une coupure ne fait pas tout perdre : relancez, elle reprend. |
+| `make report` | Refait les rapports à partir des mesures. | Des fichiers PDF datés dans le dossier rapports. |
+
+| Expérience | Ce qu'il faut regarder |
+|---|---|
+| Que se passe-t-il si 20 % des messages se perdent ? | Comparez « Échangé entre voisins » et « Soleil perdu » avec le quartier de droite, où tous les messages arrivent. |
+| Et si le nœud le plus important tombe à midi ? | À midi, regardez l'étiquette « héberge » à gauche, et « Serveur en panne » à droite. Puis comparez le soleil perdu. |
+| Une bonne IA dans chaque maison suffit-elle ? | Les deux quartiers ont la même intelligence. À droite, les maisons ne se parlent pas : regardez « Soleil perdu ». |
+| Qui garde la lumière quand le réseau tombe ? | Avancez jusqu'à 20 h et regardez les bâtiments marqués d'une croix. |
+| Que gagne un tricheur ? | À partir de 10 h, trois maisons vendent du vent. À gauche, elles sont écartées. À droite, personne ne vérifie : regardez « Pertes dues à la triche ». |
+
+| Mission | Consigne | Indice |
+|---|---|---|
+| Provoquer une surcharge | Faites dépasser au transformateur sa capacité de 63 kW. | Laissez les voisins échanger sans se coordonner, et attendez 22 h : que font toutes les voitures au même moment ? |
+| La supprimer sans fermer le marché | Même quartier. Terminez la journée sans une minute de surcharge, avec au moins 100 kWh échangés entre voisins. | Le problème n'est pas l'échange, c'est que personne ne se prévient. Quelle organisation ajoute la coordination ? |
+| Démasquer un tricheur | Trois maisons vont promettre de l'énergie qu'elles ne livreront pas. Faites-en écarter au moins une. | Injectez les tricheurs, puis laissez travailler les compteurs après 10 h. La réputation doit être active. |
+| Couper le nœud le plus important | Coupez le nœud le plus chargé, et gardez le marché ouvert. | Cherchez le bouton dans « Perturber la journée en cours », en pleine journée. Puis avancez d'un ou deux quarts d'heure. |
+| Battre l'agent | Dans l'acte 8, faites mieux que l'agent qui pilote la même maison. | Placez les appareils vers 15 h quand c'est possible, chargez l'après-midi, vendez pendant la pointe du soir. |
+
 # Quatre espaces
 
 | Espace | Pour quoi faire | Contenu |
@@ -112,6 +151,7 @@ Un mot **souligné en pointillés** a une définition : survolez-le, ou atteigne
 | → et ← | moment clé suivant ou précédent |
 | N | acte suivant |
 | S | avancer d'un quart d'heure |
+| T | ouvrir le tutoriel |
 | P | mode présentation : textes agrandis, éléments secondaires masqués |
 | Tab | passer d'un bouton, d'un bâtiment ou d'un mot expliqué au suivant |
 | Échap | fermer un panneau ou le bilan, quitter le mode présentation |
@@ -467,9 +507,10 @@ Le bouton **Bilan** résume l'espace Preuves, un jour d'été : aujourd'hui, l'I
 
 | Ce que l'on voit | Que faire |
 |---|---|
-| « Le quartier se réveille… » ne disparaît pas | attendre quelques secondes ; sinon, vérifier que `make demo` tourne dans le terminal |
-| « Le serveur ne répond pas » ou « Serveur déconnecté » | relancer `make demo`, puis recharger la page (F5) |
-| « Cette journée n'a pas été enregistrée (mode hors ligne) » | la page hors ligne ne contient que les journées des actes 1 à 7 |
-| « Modèles non entraînés : lancez « make train » » | lancer `make train` une fois |
+| « Le quartier se réveille… » ne disparaît pas | Attendez quelques secondes ; sinon, vérifiez que make demo tourne encore dans le terminal. |
+| « Le serveur ne répond pas » ou « Serveur déconnecté » | Relancez make demo, puis rechargez la page (touche F5). |
+| PowerShell répond que « make » n'est pas reconnu | Écrivez .\make demo : PowerShell veut le chemin. |
+| « Cette action demande le serveur » | Vous êtes dans la page hors ligne : elle ne contient que les actes 1 à 7. |
+| « Modèles non entraînés » | Lancez make train une fois. |
 | « Mesure des dix problèmes en cours » | normal à la première ouverture de la chaîne : quelques secondes |
 | Un chiffre diffère du rapport | normal : l'écran montre une journée, le rapport des moyennes sur 30 tirages |
