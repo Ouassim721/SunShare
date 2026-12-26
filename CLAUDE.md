@@ -2,7 +2,7 @@
 
 - **Source de vérité** : `CAHIER_DES_CHARGES_SUNSHARE.md`. **Avancement** : `PROGRESS.md`. **Choix** : `docs/decisions/`.
 - **Langue** : commentaires, docstrings, documents et messages de commit en français ; identifiants en anglais.
-- **Git** : travailler sur `dev`, commits atomiques (`feat:`, `fix:`, `docs:`, `test:`), **jamais de push**, jamais de réécriture d'historique.
+- **Git** : travailler sur sa propre branche (`badreddine` ou `ouassim`), fusionnée dans `main` à la fin d'un lot une fois les tests passés, commits atomiques (`feat:`, `fix:`, `docs:`, `test:`), **jamais de push**, jamais de réécriture d'historique.
 - **Installation** : uniquement dans le dossier (`.venv`, `frontend/node_modules`) et dans Docker.
 
 ## Commandes

@@ -4,7 +4,7 @@
 > **Étudiants** : Ouassim Derja et Badreddine Benhila
 > **Destinataire** : Claude Code, qui réalise les tâches ; puis les étudiants et l'enseignant
 > **Date** : 26 décembre 2026. **Point de départ** : branche `dev`, commit `e56e9f9`, 175 tests réussis, style sans erreur
-> **Révision 2.1, proposée** : 26 décembre 2026, sur le commit `6b97edc`, 181 tests réussis. **À valider par les deux étudiants** (liste des changements ci-dessous)
+> **Révision 2.1** : 26 décembre 2026, sur le commit `6b97edc`, 181 tests réussis. **Validée par les deux étudiants** (liste des changements ci-dessous)
 
 **L'objectif en une phrase** : faire de SunShare une démonstration visuelle et chiffrée qui montre *quand*, *de combien* et *pourquoi* une IA distribuée fait mieux qu'une autre IA ou que pas d'IA du tout, et qui dit aussi où elle fait moins bien.
 
@@ -18,6 +18,8 @@ Cette révision tient compte des mesures de `experiments/verifications.py`, fait
 |---|---|---|
 | F4, A10 | la panne du carnet d'ordres est mesurée ; A10 couvre aussi l'agent transformateur | `verifications/pannes.json` |
 | A10 | SHOULD → **MUST**, réalisé au lot 1 bis, retiré de la liste des coupes | c'est l'argument central d'un système distribué |
+| A3 | MUST → **SHOULD**, déplacée du lot 4 au lot 6, retirée de « ne jamais couper » | gros risque sur le temps, sans preuve supplémentaire |
+| §0 | travail sur `badreddine` ou `ouassim`, plus sur `dev` | `dev` n'existe plus sur GitHub |
 | F9, A14.2 | la prime de réserve et la prévision du lendemain passent avant la saison | `verifications/hiver.json` |
 | A14.3 | une solution précise à essayer : aider selon l'effort réel | proposition D |
 | A13 | défense précisée : ordres regroupés par rue avec des masques | proposition C |
@@ -25,11 +27,11 @@ Cette révision tient compte des mesures de `experiments/verifications.py`, fait
 | A21, A22 | nouvelles améliorations : relance des messages perdus ; blackouts plus durs et taille de la réserve | propositions E, G et H |
 | §1.3 | la colonne « Hiver » est précisée : journée d'hiver **nuageuse** | éviter de la comparer à des mesures faites sous une autre météo |
 
-**À décider ensemble :**
+**Choix validés par les deux étudiants :**
 
-1. **Branche de travail.** Ce cahier demande `dev`, qui n'existe plus sur GitHub : la recréer depuis `main`, ou travailler sur `badreddine` ?
-2. **Priorité de A10.** Accepter le passage à MUST ?
-3. **La 3D (A3).** Elle est classée « ne jamais couper » alors que c'est un gros risque sur le temps. La laisser ainsi, ou la passer en SHOULD ? Rien n'a été changé sur ce point.
+1. **Branche de travail.** `dev` n'existe plus sur GitHub et n'est pas recréée. Badreddine travaille sur `badreddine` ; si Ouassim code en même temps, il crée sa branche `ouassim` depuis `main`. Chacun fusionne dans `main` à la fin d'un lot, une fois les tests passés.
+2. **A10 en MUST.** Commencer par la panne du carnet d'ordres (élection simple, négociation bilatérale pendant la transition), puis le remplaçant de l'agent transformateur, dont la panne coûte moins cher.
+3. **La 3D (A3) en SHOULD.** Réalisée après la page Preuves et le tutoriel (lot 6) : elle aide à comprendre le quartier mais ne prouve rien sur l'IA distribuée, et la 2D le montre déjà. Si le temps est court, se limiter à une version simple : bâtiments, soleil, fenêtres éclairées, blackout.
 
 ---
 
@@ -40,7 +42,7 @@ Cette révision tient compte des mesures de `experiments/verifications.py`, fait
 3. **Mode autonome.** Aucune question n'est bloquante : choisir une solution raisonnable, l'écrire dans un ADR (à partir de `ADR-017`), continuer.
 4. **Ordre de travail** : celui des lots (§6), et non celui du numéro des améliorations, qui classe leur intérêt.
 5. **MoSCoW** : aucun COULD avant que tous les MUST soient terminés, testés et documentés.
-6. **Règles inchangées** : travail sur `dev` (branche à confirmer, voir la révision 2.1), commits atomiques en français, jamais de `push`, installation limitée au dossier, code et documents en français, identifiants en anglais, aucune constante magique, graines fixées.
+6. **Règles inchangées** : travail sur sa propre branche (`badreddine` ou `ouassim`), fusionnée dans `main` à la fin d'un lot, commits atomiques en français, jamais de `push`, installation limitée au dossier, code et documents en français, identifiants en anglais, aucune constante magique, graines fixées.
 7. **Honnêteté.** Aucun texte ne doit affirmer un avantage que la mesure ne montre pas. Un résultat défavorable se publie.
 8. **Les chiffres de ce cahier** sont une photographie du 26 décembre 2026. Ne pas les recopier dans le code, l'interface ou les rapports : seuls les fichiers de `experiments/results/` font foi.
 
@@ -171,7 +173,7 @@ Un bouton permet de trier plutôt par **écart mesuré** (taille d'effet, A12).
 - [ ] Même graine, donc même météo et mêmes habitudes pour tous les concurrents.
 - [ ] Un ADR explique le choix des concurrents et ce que chacun a le droit de savoir.
 
-### A3 — Le quartier en 3D — MUST
+### A3 — Le quartier en 3D — SHOULD
 
 **But.** Faire comprendre d'un regard la vie du quartier. **Chaque élément 3D porte une information** ; la 3D n'est pas un décor.
 
@@ -579,17 +581,17 @@ L'ordre suit les dépendances : mesurer juste d'abord, montrer ensuite.
 | **1 bis. Tenir sans chef** | A10 (moteur et mesures) | relève du carnet d'ordres et de l'agent transformateur testée, coût des pannes publié |
 | **2. Socle de l'interface** | A5, A6, A8 | quatre espaces, deux thèmes, deux niveaux ; les huit actes passent |
 | **3. Convaincre** | A1, A9 | page Preuves complète, alimentée par la campagne |
-| **4. Le quartier en 3D** | A3 | huit actes en 3D, page hors ligne comprise |
-| **5. Comprendre** | A7, A11, bouton de panne de A10 | graphe interactif, courbes de complexité, relève visible dans le Laboratoire |
-| **6. Guider** | A4 | tutoriel complet, écrit une fois l'interface stable |
+| **4. Comprendre** | A7, A11, bouton de panne de A10 | graphe interactif, courbes de complexité, relève visible dans le Laboratoire |
+| **5. Guider** | A4 | tutoriel complet, écrit une fois l'interface stable |
+| **6. Le quartier en 3D** | A3 | huit actes en 3D, page hors ligne comprise |
 | **7. Science des données** | A13, A21, A15, A16, A22 | attaque, relance des messages, commérage, données multi-foyers, blackouts longs |
 | **8. Bonus** | A17 à A20 | selon le temps restant |
 | **9. Clôture** | campagne complète, rapports, captures, page hors ligne, guide de soutenance, bilan, fusion dans `main` si tout est vert | critères du §7 remplis |
 
 **Fin de chaque lot** : `make test`, captures dans les deux thèmes, page hors ligne vérifiée, `PROGRESS.md` à jour, étiquette git `v2-lot-N`.
 
-**Si le temps manque, couper dans cet ordre** : A20, A19, A18, A17, A16, A22, A15, A21, A13, A9.
-**Ne jamais couper** : A1, A2, A3, A4, A5, A6, A10, A12.
+**Si le temps manque, couper dans cet ordre** : A20, A19, A18, A17, A3, A16, A22, A15, A21, A13, A9.
+**Ne jamais couper** : A1, A2, A4, A5, A6, A10, A12.
 
 ### Rapports
 
@@ -603,7 +605,7 @@ Un seul nouveau rapport, `rapports/AAAA-MM-JJ_rapport-ameliorations.pdf` : ce qu
 - [ ] L'IA centralisée et l'IA isolée sont comparées à armes égales ; aucune ne connaît l'avenir.
 - [ ] Chaque résultat affiché repose sur 30 graines, avec intervalle de confiance.
 - [ ] Une panne du carnet d'ordres ou de l'agent transformateur est relevée sans intervention.
-- [ ] Le quartier s'affiche en 2D et en 3D, en clair et en sombre, avec le même sens des couleurs.
+- [ ] Le quartier s'affiche en 2D, et en 3D si A3 est réalisée, en clair et en sombre, avec le même sens des couleurs.
 - [ ] Le bouton Tutoriel permet à un débutant de comprendre l'écran, de lancer le projet, de le tester et d'y jouer.
 - [ ] Le graphe des agents et les courbes de complexité sont interactifs et régénérables.
 - [ ] Les huit actes, le jeu et la page hors ligne fonctionnent de bout en bout.
@@ -641,7 +643,7 @@ Un seul nouveau rapport, `rapports/AAAA-MM-JJ_rapport-ameliorations.pdf` : ce qu
 
 ## Annexe A — D'où viennent les mesures exploratoires
 
-Mesures faites le 26 décembre 2026 sur le commit `e56e9f9`, avec des scripts temporaires **non versionnés**. Elles servent à orienter le travail, pas à conclure ; les lots 1, 3 et 5 doivent les refaire proprement.
+Mesures faites le 26 décembre 2026 sur le commit `e56e9f9`, avec des scripts temporaires **non versionnés**. Elles servent à orienter le travail, pas à conclure ; les lots 1, 1 bis, 3 et 4 doivent les refaire proprement.
 
 | Mesure | Méthode | Limite |
 |---|---|---|
