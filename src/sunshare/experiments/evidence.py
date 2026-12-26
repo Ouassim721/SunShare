@@ -348,6 +348,22 @@ def build(campaign: Campaign, plan: dict[str, Any]) -> dict[str, Any]:
     }  # fmt: skip
 
 
+def known_limits() -> list[str]:
+    """Deux limites mesurées ailleurs, à dire à côté des victoires : la fuite des ordres (A13), les longs blackouts (A22)."""
+    lines = []
+    leak, crisis = RESULTS_DIR / "privacy" / "vie_privee.json", RESULTS_DIR / "verifications" / "duree.json"
+    if leak.exists():
+        lines.append(json.loads(leak.read_text(encoding="utf-8"))["phrases"]["fuite"])
+    if crisis.exists():
+        measured = json.loads(crisis.read_text(encoding="utf-8"))
+        kept = round(100 * load_settings("C6").community_battery.island_reserve_soc)
+        for line in measured["lignes"]:
+            if line["reserve_pct"] == kept and line["vital_premier_manque_h"] < measured["duree_h"]:
+                lines.append(f"Pendant un long blackout en {line['saison']}, les besoins vitaux commencent à manquer après "
+                             f"{fr(line['vital_premier_manque_h'])} h en moyenne, {fr(line['premier_manque_pire_h'])} h au pire.")  # fmt: skip
+    return lines
+
+
 def finish(facts: dict[str, Any]) -> dict[str, Any]:
     """Phrases tirées des courbes de dégradation ; une défaite y est ajoutée à ce que l'on perd."""
     for d in facts["degradation"]:
@@ -359,6 +375,7 @@ def finish(facts: dict[str, Any]) -> dict[str, Any]:
             point = f"{fr(d['x'][worst])}\u00a0{'h' if d['unite_x'] == 'h' else '% de messages perdus'}"
             facts["pertes"].append(f"{d['titre']}, à {point}, SunShare ({fr(ours, 1)} {d['unite']}) perd contre l'IA centralisée "
                                    f"({fr(theirs, 1)}).")  # fmt: skip
+    facts["pertes"] += known_limits()
     return facts
 
 

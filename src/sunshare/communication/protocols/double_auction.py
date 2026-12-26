@@ -19,6 +19,7 @@ from sunshare.communication.acl import Ontology, Performative
 from sunshare.communication.protocols.bilateral_cnp import run_bilateral_negotiation
 from sunshare.coordination.election import MARKET, run_election, still_silent
 from sunshare.market.orders import Clearing
+from sunshare.privacy.defenses import hold_street_session, round_down
 
 if TYPE_CHECKING:
     from sunshare.agents.base import EnergyAgent, StepContext
@@ -54,6 +55,8 @@ def hold_session(
     Il n'y en a qu'un, sauf pendant le bref moment où un ancien hôte n'a pas encore appris qu'il est remplacé.
     Un ordre n'est déposé qu'à un seul endroit : la même énergie n'est donc jamais vendue deux fois.
     """
+    if model.settings.privacy.street_orders:
+        return hold_street_session(model, ctx, agents)
     traders = []
     for market in model.markets:
         market.board.clear()
@@ -65,7 +68,7 @@ def hold_session(
         for order in orders:
             content = {
                 "side": order.side,
-                "kwh": order.kwh,
+                "kwh": round_down(order.kwh, model.settings.privacy.order_step_kwh),
                 "price": order.limit_price,
                 "purpose": order.purpose,
             }

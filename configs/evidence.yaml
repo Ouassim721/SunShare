@@ -50,7 +50,7 @@ criteres:                    # sens : bas = le plus petit est le meilleur
     digits: 0
     sens: bas
     experience: concurrents
-    pourquoi: "Une courbe révèle quand on dort et quand on part. La fuite réelle sera mesurée plus tard (A13)."
+    pourquoi: "Une courbe révèle quand on dort et quand on part. Zéro courbe ne veut pas dire rien à deviner : voir « Ce que l'on perd »."
   - cle: energie_perdue_kwh
     nom: Énergie solaire perdue
     unite: kWh/j

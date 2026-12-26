@@ -1,0 +1,7 @@
+# Apprendre à prévoir sans serveur (A15) : local, centralisé, fédéré et commérage, sur les mêmes 23 foyers.
+tours: 20                    # comme l'entraînement publié (learning/forecasting/evaluate.py)
+graines: 10                  # ordre des exemples, ordre des envois, petit monde
+workers: 4
+panne:                       # le nœud le plus important tombe après ce tour
+  tour: 5
+petit_monde: {voisins: 6, reconnexion: 0.2}   # même graphe que A7

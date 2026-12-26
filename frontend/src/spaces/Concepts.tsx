@@ -3,7 +3,9 @@ import { ChainPanel } from "../panels/ChainPanel";
 import { ComplexityPanel } from "../panels/ComplexityPanel";
 import { FederatedPanel } from "../panels/FederatedPanel";
 import { GraphPanel } from "../panels/GraphPanel";
+import { GossipSection } from "../panels/GossipSection";
 import { PolicyPanel } from "../panels/PolicyPanel";
+import { PrivacyPanel } from "../panels/PrivacyPanel";
 import { useExpert } from "../settings";
 import { Lexicon } from "../tutorial/TutorialDialog";
 
@@ -47,7 +49,15 @@ const TOPICS: Topic[] = [
     formula: "w ← Σ (nₖ / n) · wₖ : la moyenne des modèles, pondérée par la quantité de données de chaque maison.",
     cost: "À chaque tour, chaque maison envoie et reçoit un modèle : 2 × K messages pour K maisons.",
     code: "src/sunshare/learning/federated/", course: "Cours Architectures : Parameter Server, apprentissage fédéré (FedAvg).",
-    body: () => <FederatedPanel />,
+    body: () => <><FederatedPanel /><GossipSection /></>,
+  },
+  {
+    id: "vie-privee", label: "Vie privée", question: "Que peut-on deviner sur vous ?",
+    answer: "Un curieux lit tous les messages du quartier et tente de retrouver la consommation de chaque maison.",
+    formula: "Score = 1 − (erreur du curieux) / (erreur de celui qui ne connaît que l'heure, la météo et le toit).",
+    cost: "Ordres masqués : une rue de M maisons partage M (M − 1) / 2 nombres au hasard, un par paire.",
+    code: "src/sunshare/privacy/", course: "Cours Architectures : agrégation sécurisée en pair à pair. Science des données : validation croisée par maison.",
+    body: () => <PrivacyPanel />,
   },
   {
     id: "batterie", label: "Batterie qui apprend", question: "Quand charger, quand vendre ?",

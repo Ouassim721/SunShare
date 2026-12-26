@@ -115,7 +115,10 @@ class MessageStats:
     """Compteurs de communication : mesure de P9 (coût) et de P5 (données brutes sorties)."""
 
     total: int = 0
-    lost: int = 0
+    lost: int = 0  # jamais arrivés, même après relance
+    resent: int = 0  # relances, en plus du total
+    acknowledged: int = 0  # accusés de réception envoyés, en plus du total
+    duplicates: int = 0  # reçus deux fois, traités une seule
     rejected: int = 0  # signature invalide
     by_performative: dict[str, int] = field(default_factory=dict)
     by_ontology: dict[str, int] = field(default_factory=dict)

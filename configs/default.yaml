@@ -65,7 +65,7 @@ community_battery:
   enabled: false
   capacity_kwh: 60                # [HYP]
   power_kw: 24                    # [HYP]
-  island_reserve_soc: 0.30        # [HYP] réserve gardée pour un éventuel blackout
+  island_reserve_soc: 0.50        # réserve gardée pour un éventuel blackout ; choisie par mesure (A22, ADR-029)
 
 transformer:
   capacity_kw: 63                 # [HYP] puissance normalisée (63 kVA, cos phi = 1) pour une trentaine de bâtiments
@@ -130,6 +130,10 @@ aggregator:
   overload_penalty: 20.0          # DH/kWh dans la programmation linéaire
   replan_every_h: null            # null : un seul plan par jour (C3) ; 0.25 : nouveau plan chaque quart d'heure (C3R)
 
+privacy:                          # défenses facultatives (A13, ADR-030) : leur prix est mesuré, elles restent coupées par défaut
+  order_step_kwh: 0.0             # ordres arrondis vers le bas à ce pas ; 0 : exacts
+  street_orders: false            # le carnet ne voit que la somme masquée de chaque rue
+
 takeover:                         # relève d'un service commun en panne (A10, ADR-023)
   enabled: false                  # C6 seulement
   patience_steps: 2               # [HYP] quarts d'heure sans nouvelle avant d'élire un remplaçant
@@ -154,6 +158,7 @@ forecasting:
 network:
   loss_probability: 0.0
   latency_ms: 0.0
+  retries: 3                      # [HYP] relances d'un message sans accusé de réception (A21)
 
 rl:
   alpha: 0.1                      # comme le TP, au début

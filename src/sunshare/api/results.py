@@ -169,6 +169,16 @@ def complexity() -> dict:
     return _published("complexity", "complexite.json")
 
 
+def privacy() -> dict:
+    """Ce qu'un curieux devine, et le prix de chaque défense (experiments/privacy_attack.py, A13)."""
+    return _published("privacy", "vie_privee.json")
+
+
+def gossip() -> dict:
+    """Apprendre avec ou sans serveur (experiments/decentralised_learning.py, A15)."""
+    return _published("learning", "commerage.json")
+
+
 def _published(*parts: str) -> dict:
     path = RESULTS_DIR.joinpath(*parts)
     if not path.exists():

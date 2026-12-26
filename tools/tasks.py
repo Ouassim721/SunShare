@@ -98,9 +98,9 @@ def replay() -> None:
     run(PYTHON, "tools/make_replay.py")
 
 
-EXPERIMENTS = (
-    "campaigns", "objectives", "comparisons", "ablation", "evidence", "graph_study", "complexity", "sensitivity", "runner_ray", "sizing_tune", "verifications",
-    "spade_demo", "plots",
+EXPERIMENTS = (  # evidence lit les autres résultats : elle vient après eux
+    "campaigns", "objectives", "comparisons", "ablation", "privacy_attack", "decentralised_learning", "graph_study", "complexity", "sensitivity",
+    "runner_ray", "sizing_tune", "verifications", "evidence", "spade_demo", "plots",
 )  # fmt: skip
 
 

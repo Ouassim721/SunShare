@@ -42,7 +42,7 @@ def open_ballots(model) -> dict[str, dict[str, set[str]]]:
 def test_without_failure_the_takeover_changes_nothing(scenario):
     """Pas de panne : aucun centime d'écart. Seul coût : quelques « es-tu là ? » au guichet, moins de 4 %."""
     watched, usual = (summarize(simulate("C6", scenario, takeover={"enabled": on})) for on in (True, False))
-    talk = {"messages", "messages_par_pas", "messages_releve"}
+    talk = {"messages", "messages_par_pas", "messages_releve", "accuses_reception"}
     assert {k: v for k, v in watched.items() if k not in talk} == pytest.approx(
         {k: v for k, v in usual.items() if k not in talk}, nan_ok=True
     )
@@ -90,7 +90,7 @@ def test_neighbours_trade_directly_until_the_new_host_is_ready():
 def test_a_single_host_even_when_messages_are_lost(loss):
     """Dans aucun scrutin deux candidats n'obtiennent la majorité ; à la fin, un seul carnet fonctionne."""
     for seed in range(1, 7):
-        model = at_noon(simulation={"seed": seed}, network={"loss_probability": loss})
+        model = at_noon(simulation={"seed": seed}, network={"loss_probability": loss, "retries": 0})
         ballots, half = open_ballots(model), len(model.trading_agents) / 2
         model.fail_service(MARKET)
         for _ in range(16):
@@ -103,7 +103,7 @@ def test_a_single_host_even_when_messages_are_lost(loss):
 
 @pytest.mark.parametrize("loss", [0.0, 0.3])
 def test_everybody_can_start_the_election_at_once(loss):
-    model = at_noon(network={"loss_probability": loss})
+    model = at_noon(network={"loss_probability": loss, "retries": 0})
     ballots, half = open_ballots(model), len(model.trading_agents) / 2
     model.fail_service(MARKET)
     assert run_election(model, MARKET, list(model.trading_agents))

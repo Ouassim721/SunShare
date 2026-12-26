@@ -132,7 +132,7 @@ def failures(plan: dict[str, Any]) -> dict[str, Any]:
 def _elect(job: tuple[str, int, float, int]) -> dict[str, Any]:
     """Coupe le carnet, puis surveille chaque scrutin et le nombre de carnets en service."""
     scenario, hour, loss, seed = job
-    overrides = {"simulation": {"seed": seed}, "network": {"loss_probability": loss}}
+    overrides = {"simulation": {"seed": seed}, "network": {"loss_probability": loss, "retries": 0}}
     model = NeighborhoodEngine(load_settings("C6", scenario, overrides=overrides))
     while model.t < model.clock.slot_of_hour(hour):
         model.step()
@@ -401,6 +401,38 @@ def reserve(plan: dict[str, Any]) -> dict[str, Any]:
     return {"lignes": lines}
 
 
+def endurance(plan: dict[str, Any]) -> dict[str, Any]:
+    """Temps écoulé avant le premier manque de vital selon la réserve gardée, et prix de cette réserve les jours normaux."""
+    cfg, trials = plan["duree"], []
+    days = 1 + int(np.ceil(cfg["duration_h"] / 24))
+    for name, c in cfg["seasons"].items():
+        for soc in cfg["reserve_soc"]:
+            for seed in range(cfg["first_seed"], cfg["first_seed"] + plan["seeds"]):
+                kept = {"community_battery": {"island_reserve_soc": soc}}
+                labels = {"saison": name, "reserve_pct": round(100 * soc), "graine": seed}
+                crisis = kept | {
+                    "simulation": {"seed": seed, "days": days}, "blackout": {"duration_h": cfg["duration_h"]},
+                    "weather": {"season": c["season"], "sky": c["sky"]},
+                }  # fmt: skip
+                trials.append(Trial(labels | {"cas": "panne"}, "C6", "blackout_soir", crisis))
+                trials.append(
+                    Trial(
+                        labels | {"cas": "normal"}, "C6", c["scenario"], kept | {"simulation": {"seed": seed}}
+                    )
+                )
+    frame = run_all(trials, plan["workers"])
+    by = ["saison", "reserve_pct"]
+    crisis, normal = frame[frame.cas == "panne"], frame[frame.cas == "normal"]
+    lines = means(crisis, by, ["vital_premier_manque_h", "vital_servi_pct"])
+    worst = crisis.groupby(by)["vital_premier_manque_h"].min()
+    cost = normal.groupby(by)["cout_total_dh_j"].mean()
+    for line in lines:
+        key = (line["saison"], line["reserve_pct"])
+        line["premier_manque_pire_h"] = round(float(worst[key]), 2)
+        line["cout_normal_dh_j"] = round(float(cost[key]), 2)
+    return {"duree_h": cfg["duration_h"], "lignes": lines}
+
+
 # --- 5. Mentir sur son prix rapporte-t-il ? (P1) -----------------------------------------------------------------
 
 
@@ -528,7 +560,7 @@ def scaling(plan: dict[str, Any]) -> dict[str, Any]:
 
 PARTS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "echelle": scaling, "pannes": failures, "election": election, "hiver": winter, "prix_batterie": battery_price, "reserve": reserve,
-    "mensonge": lying, "prevision": forecasts,
+    "duree": endurance, "mensonge": lying, "prevision": forecasts,
 }  # fmt: skip
 
 

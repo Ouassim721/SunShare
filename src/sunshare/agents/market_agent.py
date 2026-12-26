@@ -21,10 +21,14 @@ class MarketAgent(ServiceAgent):
     def __init__(self, model, house: EnergyAgent | None = None, term: int = 0) -> None:
         super().__init__(model, MARKET, "Carnet d'ordres", house, term)
         self.board: list[Order] = []  # le tableau noir du pas courant
+        self.masked: dict[str, dict[str, list[int]]] = {}  # rue -> maison -> vecteur illisible (A13)
 
     def on_marche_propose(self, message: ACLMessage) -> list[ACLMessage]:
         """Inscrit un ordre au tableau, sauf si le vendeur est exclu pour triche (P6)."""
         data = message.content
+        if "masque" in data:
+            self.masked.setdefault(data["rue"], {})[message.sender] = data["masque"]
+            return []
         if data["side"] == "vente" and not self.model.trust.is_trusted(message.sender, message.step):
             return [message.reply(Performative.REFUSE, {"reason": "réputation insuffisante"})]
         self.board.append(Order(message.sender, data["side"], data["kwh"], data["price"], data["purpose"]))

@@ -64,6 +64,8 @@ app.get("/api/tutorial")(results.tutorial)
 app.get("/api/evidence")(results.evidence)
 app.get("/api/graph")(results.graph)
 app.get("/api/complexity")(results.complexity)
+app.get("/api/privacy")(results.privacy)
+app.get("/api/gossip")(results.gossip)
 
 
 @app.get("/api/chain")

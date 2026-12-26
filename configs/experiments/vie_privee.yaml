@@ -1,0 +1,16 @@
+# Vie privée : ce qu'un curieux devine, et ce que coûte chaque défense (A13).
+seeds: 10
+workers: 4
+scenario: journee_ete_ensoleillee
+variantes:
+  Centralisée: {configuration: C3R}
+  SunShare: {configuration: C6}
+  SunShare, ordres arrondis à 0,1 kWh: {configuration: C6, privacy: {order_step_kwh: 0.1}}
+  SunShare, ordres arrondis à 0,25 kWh: {configuration: C6, privacy: {order_step_kwh: 0.25}}
+  SunShare, ordres regroupés par rue: {configuration: C6, privacy: {street_orders: true}}
+parametres:                  # apprentissage fédéré : reconnaître un foyer derrière son envoi
+  tours: 20
+  graines: 3
+  borne: 1.0                 # [HYP] norme maximale d'un envoi ; publique, fixée d'avance
+  bruits: [null, 0.0, 0.003, 0.01, 0.03, 0.1, 1.0]   # null : ni borne ni bruit ; sinon écart-type / borne
+  delta: 0.001               # [HYP] nettement plus petit que 1 / 23 foyers

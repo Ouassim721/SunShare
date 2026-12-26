@@ -43,10 +43,10 @@ pannes:
   - {vu: "« Modèles non entraînés »", faire: "Lancez make train une fois."}
 experiences:                 # un clic lance la journée dans le Laboratoire
   - cle: messages
-    question: "Que se passe-t-il si 20 % des messages se perdent ?"
+    question: "Que se passe-t-il si 20 % des messages se perdent sans être renvoyés ?"
     observer: "Comparez « Échangé entre voisins » et « Soleil perdu » avec le quartier de droite, où tous les messages arrivent."
-    explication: "Le quartier échange un peu moins, mais il ne s'arrête pas : sans réponse, une maison se rabat sur le réseau. Aucun usage n'est annulé."
-    lance: {configuration: C6, scenario: journee_ete_ensoleillee, overrides: {network: {loss_probability: 0.2}}, compare: C6, seul: true}
+    explication: "Le quartier échange un peu moins, mais il ne s'arrête pas : sans réponse, une maison se rabat sur le réseau. En temps normal, SunShare renvoie les messages perdus, et la différence disparaît presque."
+    lance: {configuration: C6, scenario: journee_ete_ensoleillee, overrides: {network: {loss_probability: 0.2, retries: 0}}, compare: C6, seul: true}
   - cle: chef
     question: "Et si le nœud le plus important tombe à midi ?"
     observer: "À midi, regardez l'étiquette « héberge » à gauche, et « Serveur en panne » à droite. Puis comparez le soleil perdu."

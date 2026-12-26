@@ -17,6 +17,7 @@ class ImperfectNetwork:
     def __init__(self, cfg: NetworkCfg, rng: np.random.Generator) -> None:
         self.loss_probability = cfg.loss_probability
         self.latency_ms = cfg.latency_ms
+        self.retries = cfg.retries
         self.rng = rng
         self.total_latency_ms = 0.0
 

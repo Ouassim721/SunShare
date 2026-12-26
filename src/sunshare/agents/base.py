@@ -275,6 +275,13 @@ class EnergyAgent(Elector, SunAgent):
 
     def on_marche_accept_proposal(self, message: ACLMessage) -> list[ACLMessage]:
         """Mon offre est retenue : je m'ENGAGE auprès de chaque acheteur [Cours SMA — COMMIT]."""
+        if (
+            "parts" in message.content
+        ):  # ordres regroupés par rue : mon engagement ne dit pas la quantité (A13)
+            mine = [t for t in self.model.open_trades.values() if t.seller == self.id and t.kind == "p2p"]
+            return [
+                self.message(Performative.COMMIT, t.buyer, Ontology.MARKET, {"trade": t.id}) for t in mine
+            ]
         if "trades" in message.content:  # M2 : le carnet a déjà apparié les échanges
             return self._commit_all(message, Ontology.MARKET)
         # M3 : l'acheteur m'a choisi ; je réserve l'énergie si elle est encore là.

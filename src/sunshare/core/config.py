@@ -199,6 +199,11 @@ class BlackoutCfg(Section):
     comfort_min_soc: float
 
 
+class PrivacyCfg(Section):
+    order_step_kwh: float
+    street_orders: bool
+
+
 class TakeoverCfg(Section):
     enabled: bool
     patience_steps: int
@@ -232,6 +237,7 @@ class ForecastingCfg(Section):
 class NetworkCfg(Section):
     loss_probability: float
     latency_ms: float
+    retries: int  # envois supplémentaires tant qu'aucun accusé n'est revenu (0 : pas d'accusé)
 
 
 class RLCfg(Section):
@@ -329,6 +335,7 @@ class Settings(Section):
     trust: TrustCfg
     cheaters: CheatersCfg
     blackout: BlackoutCfg
+    privacy: PrivacyCfg
     aggregator: AggregatorCfg
     takeover: TakeoverCfg
     humans: HumansCfg

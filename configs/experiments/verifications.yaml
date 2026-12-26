@@ -39,6 +39,15 @@ reserve:                     # que vaut la batterie commune pendant un blackout 
     hiver nuageux, 6 h: {season: hiver, sky: nuageux, duration_h: 6, days: 1}
     été, 24 h: {season: ete, sky: clair, duration_h: 24, days: 2}
     hiver nuageux, 24 h: {season: hiver, sky: nuageux, duration_h: 24, days: 2}
+    été, 48 h: {season: ete, sky: clair, duration_h: 48, days: 3}
+    hiver nuageux, 48 h: {season: hiver, sky: nuageux, duration_h: 48, days: 3}
+duree:                       # combien d'heures le vital tient-il, et que coûte la réserve ? (A22)
+  duration_h: 72
+  reserve_soc: [0.3, 0.5, 0.7, 0.9]
+  first_seed: 401            # le niveau est choisi sur ces tirages : aucun ne sert aux campagnes
+  seasons:
+    été: {season: ete, sky: clair, scenario: journee_ete_ensoleillee}
+    hiver nuageux: {season: hiver, sky: nuageux, scenario: journee_hiver_nuageuse}
 mensonge:                    # un seul agent ment sur son prix limite, tous les autres sont honnêtes
   lies_pct: [5, 10, 20, 40]
   price_change_dh: 0.001     # en dessous, on considère que le prix n'a pas bougé

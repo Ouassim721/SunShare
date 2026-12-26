@@ -91,8 +91,10 @@ experiments:
     scenarios: [journee_ete_ensoleillee]
     variants:
       0 % perdus: {configuration: C6}
-      5 % perdus: {configuration: C6, network: {loss_probability: 0.05}}
-      20 % perdus: {configuration: C6, network: {loss_probability: 0.20}}
+      5 % perdus: {configuration: C6, network: {loss_probability: 0.05, retries: 0}}   # sans relance : le défaut mesuré
+      20 % perdus: {configuration: C6, network: {loss_probability: 0.20, retries: 0}}
+      5 % perdus, relance: {configuration: C6, network: {loss_probability: 0.05}}      # accusé et relance (A21)
+      20 % perdus, relance: {configuration: C6, network: {loss_probability: 0.20}}
   batteries:
     proves: [D7, P7]
     days: 10                 # 30 tirages de 10 jours valent mieux que 5 tirages d'un mois : 30 météos indépendantes
@@ -132,15 +134,17 @@ experiments:
       C3R: {configuration: C3R}
       C6: {configuration: C6}
       C3R, serveur en panne: {configuration: C3R, blackout: {aggregator_fails: true}}
-  # Mêmes messages perdus pour les deux architectures : télémesure et consignes d'un côté, ordres de l'autre.
+  # Mêmes messages perdus pour les deux architectures, sans puis avec relance : télémesure et consignes d'un côté, ordres de l'autre.
   concurrents_messages:
     proves: [P9]
     scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
     variants:
-      C3R, 5 % perdus: {configuration: C3R, network: {loss_probability: 0.05}}
-      C6, 5 % perdus: {configuration: C6, network: {loss_probability: 0.05}}
-      C3R, 20 % perdus: {configuration: C3R, network: {loss_probability: 0.20}}
-      C6, 20 % perdus: {configuration: C6, network: {loss_probability: 0.20}}
+      C3R, 5 % perdus: {configuration: C3R, network: {loss_probability: 0.05, retries: 0}}
+      C6, 5 % perdus: {configuration: C6, network: {loss_probability: 0.05, retries: 0}}
+      C3R, 20 % perdus: {configuration: C3R, network: {loss_probability: 0.20, retries: 0}}
+      C6, 20 % perdus: {configuration: C6, network: {loss_probability: 0.20, retries: 0}}
+      C3R, 20 % perdus, relance: {configuration: C3R, network: {loss_probability: 0.20}}
+      C6, 20 % perdus, relance: {configuration: C6, network: {loss_probability: 0.20}}
   # La conclusion tient-elle si l'erreur du bulletin météo change au fil des heures ?
   concurrents_bulletin:
     proves: [P2]

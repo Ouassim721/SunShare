@@ -30,3 +30,6 @@
 | [ADR-026](ADR-026-mesurer-le-graphe-et-l-echelle.md) | Mesurer le graphe et le passage à l'échelle |
 | [ADR-027](ADR-027-un-tutoriel-valide-par-la-simulation.md) | Un tutoriel validé par la simulation |
 | [ADR-028](ADR-028-le-quartier-en-3d-a-la-demande.md) | Le quartier en 3D, à la demande |
+| [ADR-029](ADR-029-relancer-les-messages-et-garder-une-reserve.md) | Relancer les messages perdus, garder une plus grande réserve |
+| [ADR-030](ADR-030-mesurer-la-fuite-de-vie-privee.md) | Mesurer la fuite de vie privée |
+| [ADR-031](ADR-031-apprendre-sans-serveur.md) | Apprendre sans serveur : le commérage |
