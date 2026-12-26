@@ -213,6 +213,10 @@ def verified() -> dict[str, str]:
     out["panne.tirages"] = str(lines[0]["tirages"])
     for line in lines:
         put(f"panne.{FAILURES[line['scenario']]}.{slug(line['panne'])}", line, ("scenario", "panne"))
+    elections = read("verifications", "election.json")["lignes"]
+    out["election.tirages"] = str(elections[0]["tirages"])
+    for line in elections:
+        put(f"election.{line['perte_pct']:.0f}", line, ("perte_pct",))
     for line in read("verifications", "reserve.json")["lignes"]:
         put(f"reserve.{slug(line['condition'])}.{line['kwh']}", line, ("condition", "kwh"))
     for line in read("verifications", "prevision.json")["lignes"]:
@@ -281,6 +285,13 @@ def verified_tables() -> dict[str, str]:
         ["Table utilisée", "Coût, été (DH/j)", "Coût, hiver (DH/j)", "Cycles, été", "Cycles, hiver"],
         [[tex(t[0].upper() + t[1:])] + [tex(fr(cost.loc[t, s], 1)) for s in ("ete", "hiver")]
          + [tex(fr(cycles.loc[t, s], 2)) for s in ("ete", "hiver")] for t in causes["table"].unique()],
+    )  # fmt: skip
+    result["election"] = tabular(
+        r"@{}l" + r">{\centering\arraybackslash}X" * 4 + "@{}",
+        ["Messages perdus", "Délai moyen (h)", "Pire délai (h)", "Messages de l'élection", "Carnets à la fois, au plus"],
+        [[tex(f"{x['perte_pct']:.0f} %"), tex(fr(x["delai_h"], 2)), tex(fr(x["delai_h_pire"], 2)),
+          tex(fr(x["messages_election"])), tex(fr(x["carnets_ensemble_max_pire"]))]
+         for x in read("verifications", "election.json")["lignes"]],
     )  # fmt: skip
     facts = read("verifications", "hiver.json")
     cost = pd.DataFrame(facts["contexte"]).query("saison == 'hiver'").pivot(

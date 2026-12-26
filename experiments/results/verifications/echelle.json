@@ -3,24 +3,24 @@
  "lignes": [
   {
    "batiments": 28,
-   "duree_s": 0.34,
-   "min_s": 0.34,
-   "max_s": 0.38,
-   "messages_par_pas": 94.3
+   "duree_s": 0.35,
+   "min_s": 0.35,
+   "max_s": 0.39,
+   "messages_par_pas": 95.0
   },
   {
    "batiments": 40,
-   "duree_s": 0.47,
-   "min_s": 0.47,
-   "max_s": 0.52,
-   "messages_par_pas": 129.9
+   "duree_s": 0.48,
+   "min_s": 0.48,
+   "max_s": 0.53,
+   "messages_par_pas": 131.4
   },
   {
    "batiments": 500,
-   "duree_s": 9.46,
-   "min_s": 9.34,
-   "max_s": 9.69,
-   "messages_par_pas": 1678.8
+   "duree_s": 9.58,
+   "min_s": 9.51,
+   "max_s": 9.83,
+   "messages_par_pas": 1696.0
   }
  ]
 }

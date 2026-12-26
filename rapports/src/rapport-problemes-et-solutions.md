@@ -70,7 +70,7 @@ Les mesures viennent de {{ chaine[0].seeds }} tirages par variante (météo et h
 
 **Ce que cela crée.** Le quartier va mieux, mais le marché profite surtout à ceux qui ont des panneaux et des batteries : c'est P4.
 
-**Limites.** Le lissage dépend de l'agent transformateur : s'il tombe avant 7 h, la pointe de 22 h revient. Et le réseau est simplifié : on suit une puissance totale, sans tension ni pertes en ligne.
+**Limites.** Le lissage dépend de l'agent transformateur : s'il tombe avant 7 h, il faut le remplacer, sinon la pointe de 22 h revient (voir P8). Et le réseau est simplifié : on suit une puissance totale, sans tension ni pertes en ligne.
 
 # P4. L'inégalité énergétique
 
@@ -184,9 +184,13 @@ La politique calculée est instructive : la maison vend le matin ce qui reste da
 
 ![Besoins vitaux servis pendant six heures de blackout](docs/images/figures/d8_blackout.png "80%")
 
+**Et nos propres services communs ?** Le carnet d'ordres, l'agent transformateur et le guichet solidaire peuvent tomber aussi. Les maisons le remarquent, négocient entre voisines, puis élisent un remplaçant : algorithme de **Bully**, puis vote à la majorité (`coordination/election.py`, `run_election`). Le vote garantit un seul élu, même quand des messages se perdent. Carnet coupé à midi un jour d'été : {{ m("concurrents", ETE, "C6, carnet en panne", "cout_total_dh_j", 1) }} DH avec la relève, {{ m("concurrents", ETE, "C6, carnet en panne sans relève", "cout_total_dh_j", 1) }} sans, {{ m("concurrents", ETE, "C6", "cout_total_dh_j", 1) }} sans panne. La même panne coûte {{ m("concurrents", ETE, "C3R, serveur en panne", "cout_total_dh_j", 1) }} DH à une IA centralisée sans serveur de secours.
+
+![La même panne à midi, en centralisé et en distribué](docs/images/figures/releve.png "100%")
+
 **Ce que cela crée.** Sans chef, les agents doivent beaucoup se parler : {{ m("blackout", "blackout_soir", "C6", "messages_par_pas") }} messages par quart d'heure en moyenne ce jour-là, contre {{ m("configurations", ETE, "C6", "messages_par_pas") }} un jour normal. C'est P9.
 
-**Limites.** Passer en îlot demande un matériel adapté (onduleurs formeurs de réseau, interrupteur de couplage). La simulation suppose qu'il est installé.
+**Limites.** Passer en îlot demande un matériel adapté (onduleurs formeurs de réseau, interrupteur de couplage). La simulation suppose qu'il est installé. Pour élire un remplaçant, il faut joindre plus de la moitié des maisons.
 
 # P9. Le coût de la communication
 
@@ -202,7 +206,7 @@ La politique calculée est instructive : la maison vend le matin ce qui reste da
 
 **Et si des messages se perdent ?** Le quartier continue. Avec 5 % de pertes, le coût passe de {{ m("pannes_reseau_messages", ETE, "0 % perdus", "cout_total_dh_j") }} à {{ m("pannes_reseau_messages", ETE, "5 % perdus", "cout_total_dh_j") }} DH par jour ; avec 20 %, à {{ m("pannes_reseau_messages", ETE, "20 % perdus", "cout_total_dh_j") }} DH. Le confort reste à {{ m("pannes_reseau_messages", ETE, "20 % perdus", "confort_respecte_pct") }} % : un message perdu annule un échange, jamais un service.
 
-**Limites.** Le carnet commun doit rester accessible. Le consensus par bavardage (gossip) s'en passe, mais il est le plus bavard de tous.
+**Limites.** Le carnet commun doit rester accessible : s'il tombe, les maisons doivent élire un nouvel hôte (voir P8). Le consensus par bavardage (gossip) s'en passe, mais il est le plus bavard de tous.
 
 # P10. Le comportement humain
 

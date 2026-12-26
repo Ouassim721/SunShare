@@ -10,6 +10,7 @@
 | **COMMIT** | Message par lequel un vendeur s'engage à livrer. Ne pas le tenir casse la confiance. |
 | **Courbe du canard** | Forme de la demande nette : creux à midi (soleil), bosse le soir. |
 | **Effet rebond** | Quand tout le monde réagit au même signal de prix, un nouveau pic apparaît. |
+| **Élection (Bully)** | Quand un service commun tombe, la maison de plus haut rang qui répond prend la suite, si plus de la moitié votent pour elle. |
 | **Enchère double** | Vendeurs et acheteurs déposent leurs prix ; un prix d'équilibre unique est calculé. |
 | **FedAvg** | Moyenne des modèles appris dans chaque maison, pondérée par la quantité de données. |
 | **FIPA-ACL** | Langage standard de messages entre agents : performatif, expéditeur, contenu... |

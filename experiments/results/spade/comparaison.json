@@ -5,7 +5,7 @@
     "messages": 503,
     "echanges": 201,
     "kwh_echanges": 44.1098,
-    "ms_par_message": 0.023,
+    "ms_par_message": 0.02,
     "secondes": 0.01,
     "delais_depasses": 0
   },
@@ -15,8 +15,8 @@
     "messages": 503,
     "echanges": 201,
     "kwh_echanges": 44.1098,
-    "ms_par_message": 0.733,
-    "secondes": 0.37,
+    "ms_par_message": 0.68,
+    "secondes": 0.34,
     "delais_depasses": 0
   }
 ]

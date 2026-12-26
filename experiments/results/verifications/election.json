@@ -1,0 +1,69 @@
+{
+ "lignes": [
+  {
+   "perte_pct": 0.0,
+   "tirages": 40,
+   "delai_h": 0.25,
+   "messages_election": 924.0,
+   "elections": 1.0,
+   "delai_h_std": 0.0,
+   "messages_election_std": 0.0,
+   "elections_std": 0.0,
+   "delai_h_pire": 0.25,
+   "elections_pire": 1.0,
+   "carnets_ensemble_max_pire": 1.0
+  },
+  {
+   "perte_pct": 5.0,
+   "tirages": 40,
+   "delai_h": 0.25,
+   "messages_election": 915.425,
+   "elections": 1.0,
+   "delai_h_std": 0.0,
+   "messages_election_std": 13.9153,
+   "elections_std": 0.0,
+   "delai_h_pire": 0.25,
+   "elections_pire": 1.0,
+   "carnets_ensemble_max_pire": 1.0
+  },
+  {
+   "perte_pct": 20.0,
+   "tirages": 40,
+   "delai_h": 0.1188,
+   "messages_election": 686.6,
+   "elections": 1.0,
+   "delai_h_std": 0.1264,
+   "messages_election_std": 280.9779,
+   "elections_std": 0.0,
+   "delai_h_pire": 0.25,
+   "elections_pire": 1.0,
+   "carnets_ensemble_max_pire": 1.0
+  },
+  {
+   "perte_pct": 40.0,
+   "tirages": 40,
+   "delai_h": 0.0375,
+   "messages_election": 1296.525,
+   "elections": 1.0,
+   "delai_h_std": 0.0904,
+   "messages_election_std": 913.8367,
+   "elections_std": 0.0,
+   "delai_h_pire": 0.25,
+   "elections_pire": 1.0,
+   "carnets_ensemble_max_pire": 1.0
+  },
+  {
+   "perte_pct": 50.0,
+   "tirages": 40,
+   "delai_h": 0.5062,
+   "messages_election": 2477.625,
+   "elections": 1.0,
+   "delai_h_std": 0.6291,
+   "messages_election_std": 1199.914,
+   "elections_std": 0.0,
+   "delai_h_pire": 3.75,
+   "elections_pire": 1.0,
+   "carnets_ensemble_max_pire": 1.0
+  }
+ ]
+}

@@ -30,6 +30,7 @@ Chaque module commence par un commentaire qui cite la notion de cours et le prob
 | SPADE, XMPP | `communication/spade_bus.py`, `SpadeBus` | les mêmes messages, sur un vrai serveur |
 | Client-serveur | `agents/aggregator.py`, `market/centralized_lp.py` | optimal, mais point unique de défaillance |
 | P2P | `protocols/bilateral_cnp.py`, `protocols/islanding.py` | aucun nœud indispensable |
+| Tolérance aux pannes, élection de Bully | `coordination/election.py`, `run_election` ; `agents/service.py` | un vote à la majorité empêche deux élus quand des messages se perdent (ADR-023) |
 | Gossip | `market/consensus.py`, `gossip_price` | le prix circule de voisin en voisin |
 | Parameter Server | `learning/federated/parameter_server.py` | `pull`, `push`, synchrone ou asynchrone |
 | Ray, tâches (`test_ray.py`) | `experiments/runner_ray.py`, `run_parallel` | une simulation par tâche |

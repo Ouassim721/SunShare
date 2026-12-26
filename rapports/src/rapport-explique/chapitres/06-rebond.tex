@@ -142,7 +142,7 @@ Longtemps, notre propre chiffre nous a gênés : sans surcharge, l'agent transfo
 Dans C6, une maison qui hésite entre plusieurs heures de même prix les propose toutes au transformateur (REQUEST). Il répond par les moins chargées (AGREE) : c'est encore le remplissage des creux. La maison ne paie pas plus cher, donc personne n'est dédommagé (ADR-022). Résultat, sur la pointe de 24 h : \res{lissageete.C6sanslissage.pointe_jour_kw.1}\,kW sans lissage, \res{lissageete.C6.pointe_jour_kw.1} avec, un jour d'été ; \res{lissagehiver.C6sanslissage.pointe_jour_kw.1} et \res{lissagehiver.C6.pointe_jour_kw.1} en hiver.
 
 \begin{piege}[un point faible]
-Le lissage dépend de l'agent transformateur. S'il tombe en panne avant 7 h, la bosse de 22 h revient.
+Le lissage dépend de l'agent transformateur. S'il tombe en panne avant 7 h et que personne ne prend sa place, la bosse de 22 h revient. Le chapitre~\ref{chap:blackout} montre comment les maisons le remplacent.
 \end{piege}
 
 \section{Est-ce que ça marche, et grâce à quoi ?}

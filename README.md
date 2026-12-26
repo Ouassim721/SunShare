@@ -60,7 +60,7 @@ Pendant un blackout de six heures avec le serveur central en panne, 100 % des be
 |---|---|
 | `make demo` | lance la démo |
 | `make test` | vérifie le style et lance les tests |
-| `make experiments` | refait tous les résultats et toutes les figures (environ 64 minutes ; avec `--rapide`, vérifie la chaîne en moins de 10 minutes, dans un dossier à part) |
+| `make experiments` | refait tous les résultats et toutes les figures (environ 76 minutes ; avec `--rapide`, vérifie la chaîne en moins de 10 minutes, dans un dossier à part) |
 | `make report` | refait les rapports PDF, ce README et le bilan |
 | `make train` | réentraîne les prévisions et les politiques de batterie |
 | `make spade` | compare SPADE (XMPP) et le bus local |

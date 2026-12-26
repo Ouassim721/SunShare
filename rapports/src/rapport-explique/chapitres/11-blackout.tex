@@ -139,21 +139,39 @@ L'entraide n'est pas gratuite pour autant : elle est comptée au prix social, 0,
 \section{Et si c'est \emph{notre} service commun qui tombe ?}
 \label{sec:pannes}
 
-On a rendu un agent muet et sourd : il ne reçoit plus rien et n'envoie plus rien. Personne n'est prévenu, personne ne le remplace.
+On a rendu un agent muet et sourd : il ne reçoit plus rien et n'envoie plus rien. Personne n'est prévenu. Dans la première version, personne ne le remplaçait non plus. Maintenant, les maisons \textbf{élisent un remplaçant}.
 
-\tab{pannesagents}{Panne d'un service commun (C6, un jour d'été, \res{panne.tirages} tirages). La dernière ligne est la situation actuelle.}
+\begin{definition}{élection de Bully}
+Chaque maison a un rang. Celle qui n'entend plus le service demande à toutes celles de rang supérieur : « qui prend la suite ? » Si l'une répond « moi », elle s'efface. La plus haut placée qui répond se présente. (\emph{Bully} veut dire « petite brute » : le plus fort l'emporte.)
+\end{definition}
+
+\begin{description}
+  \item[1. S'inquiéter, mais pas trop vite] Pas de réponse ? La maison demande « es-tu là ? » jusqu'à trois fois. Un message peut simplement s'être perdu.
+  \item[2. Se débrouiller] En attendant, les maisons sans réponse négocient directement entre voisines.
+  \item[3. Élire] Au deuxième quart d'heure de silence, l'élection commence.
+  \item[4. Voter] Le candidat doit obtenir \textbf{plus de la moitié des voix}, et chacun ne vote qu'une fois par scrutin.
+  \item[5. Reprendre] L'élu relance le service chez lui et donne sa nouvelle adresse à tous.
+\end{description}
+
+\begin{choix}[pourquoi voter, si Bully désigne déjà quelqu'un ?]
+Parce que des messages se perdent. Si la réponse « moi » n'arrive pas, deux maisons peuvent se croire élues, et le quartier aurait deux carnets. Avec un vote, c'est impossible : deux candidats ne peuvent pas avoir \emph{chacun} plus de la moitié des voix. On l'a vérifié en perdant jusqu'à un message sur deux (tableau~\ref{tab:election}) : jamais deux carnets à la fois (ADR-023).
+\end{choix}
+
+\tab{election}{Le carnet tombe à midi : combien de temps faut-il pour le remplacer ? (C6, été, \res{election.tirages} tirages par ligne)}
+
+\tab{pannesagents}{Panne d'un service commun, avec et sans relève (C6, un jour d'été, \res{panne.tirages} tirages). La dernière ligne est la situation actuelle.}
 
 \begin{lecturetab}{tableau~\ref{tab:pannesagents}}
-La panne la plus chère est celle du \textbf{carnet d'ordres} : s'il tombe dès 7 h, la journée coûte \res{panne.ete.Carnetdes7h.cout_total_dh_j.0}\,DH au lieu de \res{panne.ete.Sanspanne.cout_total_dh_j.0}. C'est encore moins que la situation actuelle (\res{panne.ete.C1sanspanne.cout_total_dh_j.0}). S'il tombe à 18 h, le soleil est déjà partagé et la perte est bien plus petite. Sans le \textbf{guichet}, c'est l'effort des foyers modestes qui double.
+Compare chaque ligne à sa voisine « sans relève ». La panne la plus chère est celle du \textbf{carnet d'ordres} : s'il tombe dès 7 h et que personne ne le remplace, la journée coûte \res{panne.ete.Carnetdes7hsansreleve.cout_total_dh_j.0}\,DH au lieu de \res{panne.ete.Sanspanne.cout_total_dh_j.0}. Avec la relève, \res{panne.ete.Carnetdes7h.cout_total_dh_j.0}. Sans le \textbf{guichet}, c'est l'effort des foyers modestes qui passe de \res{panne.ete.Sanspanne.effort_modeste_pct.1} à \res{panne.ete.Guichetdes7hsansreleve.effort_modeste_pct.1}\,\%. Sans l'\textbf{agent transformateur}, la pointe sur 24 h remonte à \res{panne.ete.Transformateurdes7hsansreleve.pointe_jour_kw.0}\,kW, contre \res{panne.ete.Transformateurdes7h.pointe_jour_kw.0} quand il est remplacé.
 \end{lecturetab}
 
-\textbf{La lumière, elle, ne s'éteint jamais.} Le confort reste à \res{panne.ete.Carnetdes7h.confort_respecte_pct.0}\,\% dans tous les cas. Et si le réseau tombe à 19 h alors que le carnet est mort depuis le matin, \res{panne.blackout.Carnetdes7h.vital_servi_pct.0}\,\% des besoins vitaux sont servis : l'entraide ne passe pas par lui.
+\textbf{La lumière, elle, ne s'éteint jamais.} Le confort reste à \res{panne.ete.Carnetdes7hsansreleve.confort_respecte_pct.0}\,\% dans tous les cas. Et si le réseau tombe à 19 h alors que le carnet est mort depuis le matin, \res{panne.blackout.Carnetdes7hsansreleve.vital_servi_pct.0}\,\% des besoins vitaux sont servis, même sans relève : l'entraide ne passe pas par lui.
 
-\begin{piege}[le cas gênant : l'agent transformateur]
-Avec beaucoup de voitures électriques (scénario \code{effet_rebond_22h}), tout dépend de l'heure. S'il tombe à 18 h, il a déjà publié sa prévision : les maisons gardent leur plan, et il n'y a pas de surcharge. S'il tombe \textbf{avant 7 h}, les maisons font leur plan sans savoir ce que fera le quartier, et la surcharge \textbf{revient} : \res{panne.rebond.Transformateurdes7h.surcharge_h.2}\,h par jour, avec une charge maximale de \res{panne.rebond.Transformateurdes7h.charge_max_pct.0}\,\%. Pas de coupure dans la simulation, mais un transformateur qui souffre.
+\begin{piege}[la relève n'est pas gratuite]
+Une élection demande environ \res{election.0.messages_election.0} messages. Et il faut pouvoir joindre plus de la moitié des maisons : si le réseau de communication se coupait en deux, la plus petite moitié resterait sans carnet. C'est voulu : mieux vaut aucun carnet que deux.
 \end{piege}
 
-La conclusion doit donc être nuancée. Pour les besoins vitaux, SunShare n'a pas de point unique de défaillance. Pour l'\emph{argent}, le carnet en est un : il faudrait pouvoir élire un remplaçant. Ce n'est pas réalisé.
+La conclusion : pour les besoins vitaux comme pour l'argent, SunShare n'a plus de point unique de défaillance pendant la journée. Un système centralisé, lui, s'arrête avec son serveur, sauf s'il en a un second. Mais ce serveur de secours devrait, lui aussi, tout savoir de tout le monde.
 
 \section{Et un blackout plus dur ?}
 
@@ -176,7 +194,7 @@ Un voisin a encore 3\,kWh utiles dans sa batterie, et il en garde 2 pour ses pro
 \end{description}
 
 \begin{enbref}
-Sans \textbf{îlotage}, des panneaux ne servent à rien pendant une panne. En îlot, on oublie les prix : vital, puis essentiel, puis confort. En pair à pair, \res{blackout.C6.vital_servi_pct.0}\,\% des besoins vitaux sont servis, sans serveur. Le centralisé y arrive aussi, tant que son serveur est debout. D8 est atteint pour une panne de six heures, avec un matériel d'îlotage supposé installé ; une panne de 24 heures en hiver nuageux dépasse nos réserves. Si le carnet d'ordres tombe, on perd de l'argent, pas la lumière.
+Sans \textbf{îlotage}, des panneaux ne servent à rien pendant une panne. En îlot, on oublie les prix : vital, puis essentiel, puis confort. En pair à pair, \res{blackout.C6.vital_servi_pct.0}\,\% des besoins vitaux sont servis, sans serveur. Le centralisé y arrive aussi, tant que son serveur est debout. D8 est atteint pour une panne de six heures, avec un matériel d'îlotage supposé installé ; une panne de 24 heures en hiver nuageux dépasse nos réserves. Si un service commun tombe, les maisons élisent un remplaçant en un quart d'heure environ.
 \end{enbref}
 
 Il y a un prix à payer pour se passer de chef. On l'entend déjà : ça parle beaucoup.

@@ -1,13 +1,13 @@
 <!-- Généré par « make report » depuis rapports/src/markdown/docs/propositions_amelioration.md : modifier ce dernier. -->
 # Propositions d'amélioration de SunShare
 
-**Statut : propositions du 26 décembre 2026. B et D sont réalisées ; la suite est dans `CAHIER_DES_CHARGES_AMELIORATIONS.md`.** Les constats viennent du code, de la dernière campagne et des vérifications du même jour (`make experiments`, partie `verifications`). Ces vérifications ont mesuré la panne du carnet (A), les causes de l'échec en hiver (B), des blackouts plus durs (G) et la réserve de la batterie commune (H).
+**Statut : propositions du 26 décembre 2026. A, B et D sont réalisées ; la suite est dans `CAHIER_DES_CHARGES_AMELIORATIONS.md`.** Les constats viennent du code, de la dernière campagne et des vérifications du même jour (`make experiments`, partie `verifications`). Ces vérifications mesurent la panne des services communs (A), les causes de l'échec en hiver (B), des blackouts plus durs (G) et la réserve de la batterie commune (H).
 
 ## Vue d'ensemble
 
 | | Amélioration | Priorité | Cahier des charges |
 |---|---|---|---|
-| A | Services communs qui survivent à une panne | 1 | nouveau problème P11, F5, F11 |
+| A | Services communs qui survivent à une panne (réalisée) | 1 | nouveau problème P11, F5, F11 |
 | B | Batterie qui voit plus loin (réalisée, encore perdante en hiver) | 2 | §7.1, F8 |
 | C | Vie privée des ordres du marché | 1 | F5, F8 (COULD → MUST) |
 | D | Solidarité selon l'effort réel (réalisée) | 1 | F9 |
@@ -21,14 +21,12 @@
 
 ## Priorité 1 : corriger les points faibles
 
-### A. Des services communs qui survivent à une panne
+### A. Des services communs qui survivent à une panne — réalisée (A10, ADR-023)
 
-- **Constat.** Hors blackout, toutes les enchères passent par un seul agent, `MarketAgent`. Sa panne est maintenant mesurée : s'il tombe dès 7 h, un jour d'été coûte 224 DH au quartier, au lieu de 131 ; à 18 h, 148. Aucun service n'est coupé, et 100 % des besoins vitaux sont servis en blackout. On perd de l'argent, pas la lumière.
-- **Autre point fragile.** L'agent transformateur : s'il tombe avant 7 h, les maisons planifient sans son bilan et la surcharge revient (0,00 h par jour dans le scénario de l'effet rebond). S'il tombe à 18 h, il n'y a pas de surcharge.
-- **Proposition.** Élire une maison remplaçante, ou basculer sur le Contract Net bilatéral. Prévoir aussi un remplaçant pour la prévision du matin de l'agent transformateur.
-- **Mesures.** Temps de reprise, énergie non échangée, messages supplémentaires.
-- **Réussite.** Le marché reprend sans intervention, et le coût se rapproche de celui d'une journée sans panne.
-- **Où.** `agents/market_agent.py`, `communication/protocols/`, `core/engine.py`.
+- **Avant.** Carnet d'ordres en panne dès 7 h, personne ne le remplace : un jour d'été coûte 224 DH au quartier, au lieu de 131.
+- **Maintenant.** Les maisons élisent un remplaçant (Bully, puis vote à la majorité) : 132 DH. Même chose pour l'agent transformateur et le guichet solidaire.
+- **Prix.** Environ 924 messages par élection.
+- **Limite.** Il faut pouvoir joindre plus de la moitié des maisons.
 
 ### C. La vie privée des ordres du marché
 
@@ -58,7 +56,7 @@
 
 ### E. Relance des messages perdus
 
-Avec 5 % de messages perdus, le quartier paie 11 % de plus ; avec 20 %, 42 % de plus. Ajouter un accusé de réception et une relance, puis comparer le gain au nombre de messages supplémentaires.
+Avec 5 % de messages perdus, le quartier paie 12 % de plus ; avec 20 %, 42 % de plus. Ajouter un accusé de réception et une relance, puis comparer le gain au nombre de messages supplémentaires.
 
 ### F. Coût complet de la triche
 
@@ -86,9 +84,9 @@ Proposition : garder 60 kWh et écrire cette raison dans le cahier des charges.
 
 ## Recommandation
 
-1. Faire **A et C**. B et D sont faites.
+1. Faire **C**. A, B et D sont faites.
 2. Ajouter **la fin de G et J** s'il reste du temps.
-3. Si la soutenance est très proche, se limiter à **A** : les mesures de G et H sont déjà utilisables à l'oral.
+3. Si la soutenance est très proche, s'arrêter là : les mesures de G et H sont déjà utilisables à l'oral.
 
 ## Ce qui changerait
 

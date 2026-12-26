@@ -96,6 +96,9 @@ Le soleil et le tarif de base sont marocains ; la variation du tarif selon l'heu
 **Est-ce légal au Maroc ?**
 Pas encore pour la vente entre voisins. Nous supposons un cadre d'autoconsommation collective et nous le signalons.
 
+**Votre carnet d'ordres n'est-il pas un point unique de défaillance ?**
+Plus maintenant. Si son hôte tombe, les maisons négocient entre voisines, puis élisent un remplaçant : algorithme de Bully, puis vote à la majorité pour ne jamais avoir deux carnets. Le marché reprend au quart d'heure suivant, et la journée coûte presque le même prix. Il faut pouvoir joindre plus de la moitié des maisons.
+
 **Que se passe-t-il si des messages se perdent ?**
 Le quartier continue. Avec 5 % de messages perdus, il coûte un peu plus cher ; aucun service n'est interrompu. Chaque phase a un délai maximal et un repli sûr : acheter au réseau.
 
