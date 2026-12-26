@@ -39,8 +39,8 @@ acts:
     configuration: C5
     reference: C1
     problem: "Notre solution a créé un problème : un pic synchronisé à 22 h."
-    solution: "Les maisons coordonnent leurs plans, et le transformateur lance un appel à flexibilité (CFP) si un pic menace."
-    watch: "Les messages CFP, PROPOSE et AGREE, puis la courbe aplatie."
+    solution: "Les maisons coordonnent leurs plans, et le transformateur lance un appel à flexibilité si un pic menace."
+    watch: "Les étiquettes sur les maisons (qui propose, qui refuse), puis la courbe aplatie."
     problems: [P2, P3]
     focus: transformer
     kpi: [overload, moved]
@@ -57,7 +57,7 @@ acts:
     scenario: quartier_inegal      # 40 % de foyers modestes sans panneaux : le cas étudié pour P4
     problem: "Le marché profite surtout à ceux qui ont des panneaux : l'inégalité augmente."
     solution: "Dons, prix social et batterie commune (flux violets) : l'effort des foyers modestes est divisé par deux."
-    watch: "Les barres par catégorie de revenu et l'indice de Gini, comparés au repère sans solidarité."
+    watch: "Les barres par catégorie de revenu, comparées au repère sans solidarité."
     problems: [P4]
     focus: bills
     kpi: [solidarity, gini]

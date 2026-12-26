@@ -179,7 +179,7 @@ def test_same_election_on_both_transports():
     for spade in (False, True):
         model = at_noon()
         if spade:
-            bus = SpadeBus(model.bus.network, model.bus.keys)
+            bus = SpadeBus(model.bus.network, model.bus.keys, port=5422)  # pas celui de test_spade.py
             bus.handlers, bus.step = model.bus.handlers, model.bus.step
             model.bus = bus
             model.recorder._messages_before = 0

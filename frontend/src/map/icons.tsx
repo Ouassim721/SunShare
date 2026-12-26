@@ -20,10 +20,10 @@ export function KindIcon({ kind, size = 24, color = COLOR.ink }: { kind: Buildin
 
 /** Panneau solaire : jaune quand il produit, contour gris sinon. */
 export function PanelIcon({ x, y, producing }: { x: number; y: number; producing: boolean }) {
-  const color = producing ? COLOR.solar : "#c9c9c5";
+  const color = producing ? COLOR.solar : COLOR.off;
   return (
-    <g transform={`translate(${x} ${y})`} stroke={producing ? "#ffffff" : color} strokeWidth={1}>
-      <rect width={18} height={11} rx={2} fill={producing ? color : "#ffffff"} />
+    <g transform={`translate(${x} ${y})`} stroke={producing ? COLOR.solarEdge : color} strokeWidth={1}>
+      <rect width={18} height={11} rx={2} fill={producing ? color : COLOR.surface} />
       <path d="M6 0v11M12 0v11M0 5.5h18" fill="none" />
     </g>
   );
@@ -31,7 +31,7 @@ export function PanelIcon({ x, y, producing }: { x: number; y: number; producing
 
 export function PlugIcon({ x, y, active }: { x: number; y: number; active: boolean }) {
   return (
-    <g transform={`translate(${x} ${y})`} stroke={active ? COLOR.ink : "#b9b9b5"} strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <g transform={`translate(${x} ${y})`} stroke={active ? COLOR.ink : COLOR.off} strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 0v3M8 0v3M1 3h9v2.5a4.5 4.5 0 0 1-9 0zM5.5 10v3" fill={active ? COLOR.ink : "none"} />
     </g>
   );

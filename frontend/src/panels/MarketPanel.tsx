@@ -31,14 +31,14 @@ export function MarketPanel({ data }: { data?: MarketData }) {
             <svg width={width} height={height} role="img" aria-label="Courbes d'offre et de demande">
               {[0, 0.5, 1, 1.5].filter((p) => p < yMax).map((p) => (
                 <g key={p}>
-                  <line x1={PAD.left} x2={width - PAD.right} y1={y(p)} y2={y(p)} stroke={p ? COLOR.line : "#bdbdb9"} />
+                  <line x1={PAD.left} x2={width - PAD.right} y1={y(p)} y2={y(p)} stroke={p ? COLOR.line : COLOR.axis} />
                   <text x={PAD.left - 6} y={y(p) + 4} textAnchor="end" className="tick">{fr(p)}</text>
                 </g>
               ))}
               <text x={PAD.left} y={9} className="tick">DH/kWh</text>
               <text x={width - PAD.right} y={height - 6} textAnchor="end" className="tick">quantité cumulée : {fr(xMax / 1.03)} kWh</text>
               <path d={stairs(data.bids)} fill="none" stroke={COLOR.ink} strokeWidth={2} strokeLinejoin="round" />
-              <path d={stairs(data.sales)} fill="none" stroke={COLOR.solar} strokeWidth={2} strokeLinejoin="round" />
+              <path d={stairs(data.sales)} fill="none" stroke={COLOR.solarEdge} strokeWidth={2} strokeLinejoin="round" />
               {data.price !== null && (
                 <g>
                   <line x1={PAD.left} x2={width - PAD.right} y1={y(data.price)} y2={y(data.price)} stroke={COLOR.muted} strokeWidth={1.5} strokeDasharray="6 4" />
@@ -48,7 +48,7 @@ export function MarketPanel({ data }: { data?: MarketData }) {
             </svg>
           )}
         </div>
-        <ChartLegend items={[{ name: "Offre (ventes)", color: COLOR.solar }, { name: "Demande (achats)", color: COLOR.ink }]} />
+        <ChartLegend items={[{ name: "Offre (ventes)", color: COLOR.solarEdge }, { name: "Demande (achats)", color: COLOR.ink }]} />
       </div>
       <div className="orders">
         <p>{fr(data.traded_kwh)} kWh échangés ce quart d'heure, au même prix pour tous.</p>

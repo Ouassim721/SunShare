@@ -251,3 +251,32 @@ def test_only_a_connection_closed_by_the_browser_is_silent(caplog):
     asyncio.run(report(lost, ValueError("vraie panne")))
     asyncio.run(report("autre tâche", ConnectionResetError(10054, "coupée")))
     assert len(caplog.records) == 2
+
+
+def test_the_lexicon_comes_from_the_glossary():
+    """A8 : une seule source de définitions, et chaque nom a la sienne."""
+    entries = client.get("/api/lexicon").json()
+    names = [n for e in entries for n in e["names"]]
+    assert {"Gini", "Q-Learning", "CFP", "Pair à pair"} <= set(names) and len(names) == len(set(names))
+    assert all(len(e["definition"]) > 15 for e in entries)
+
+
+def test_proofs_publish_the_verdicts_of_the_campaign():
+    data = client.get("/api/proofs").json()
+    assert data["available"] and data["seeds"] == 30 and len(data["objectives"]) == 9
+    verdicts = {c["verdict"] for r in data["rows"] for c in r["cells"].values()}
+    assert "perd" in verdicts  # les défaites sont affichées
+    for row in data["rows"]:
+        assert set(row["cells"]) == set(data["rivals"])
+        for cell in row["cells"].values():
+            low, high = cell["interval"]
+            assert cell["verdict"] == "égalité" or not low <= 0 <= high
+
+
+@pytest.mark.parametrize(
+    "verdict, words", [("perd", "coûte plus cher"), ("gagne", "coûte moins cher"), ("égalité", "égalité")]
+)
+def test_the_conclusion_follows_the_data(verdict, words):
+    """La phrase n'est jamais écrite d'avance : un résultat défavorable donne une phrase défavorable."""
+    line = {"scenario": "x", "contre": "C3R", "indicateur": "cout_total_dh_j", "verdict": verdict}
+    assert words in results._duel_sentence("x", "Un jour", [line])

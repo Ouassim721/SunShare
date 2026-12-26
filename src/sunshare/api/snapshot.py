@@ -175,7 +175,10 @@ def _bubbles(model: NeighborhoodEngine, t: int) -> dict[str, str]:
         if message.step < t:
             break
         if message.ontology == Ontology.FLEXIBILITY and message.performative != Performative.INFORM:
-            bubbles.setdefault(message.sender, str(message.performative))
+            service = (
+                message.sender == model.transformer_agent.id
+            )  # son adresse change s'il est remplacé (A10)
+            bubbles.setdefault("transformateur" if service else message.sender, str(message.performative))
     if "transformateur" in bubbles:
         bubbles["transformateur"] = "CFP"
     return bubbles

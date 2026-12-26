@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useRest } from "../api/useSimulation";
+import { useExpert } from "../settings";
 import { COLOR } from "../theme";
 
 interface Policy {
@@ -12,10 +13,10 @@ interface Policy {
 
 // Les actions sont aussi écrites dans les cases : la couleur n'est jamais seule à porter le sens.
 const STYLE = [
-  { name: "Charger", letter: "C", fill: COLOR.battery, ink: "#ffffff" },
-  { name: "Décharger", letter: "D", fill: "#a9c8f2", ink: COLOR.ink },
-  { name: "Vendre", letter: "V", fill: COLOR.p2p, ink: "#ffffff" },
-  { name: "Attendre", letter: "", fill: "#f1f1ef", ink: COLOR.ink },
+  { name: "Charger", letter: "C", fill: COLOR.batteryCell, ink: COLOR.onColor },
+  { name: "Décharger", letter: "D", fill: COLOR.batteryHalf, ink: COLOR.ink },
+  { name: "Vendre", letter: "V", fill: COLOR.p2p, ink: COLOR.onColor },
+  { name: "Attendre", letter: "", fill: COLOR.street, ink: COLOR.ink },
 ];
 const SUN = ["soleil faible", "soleil moyen", "soleil fort"];
 const PRICE = ["prix bas", "prix moyen", "prix haut"];
@@ -23,6 +24,7 @@ const PRICE = ["prix bas", "prix moyen", "prix haut"];
 /** Carte de politique (P7) : l'action recommandée par l'algorithme selon l'heure et le niveau de batterie. */
 export function PolicyPanel() {
   const [name, setName] = useState<"B3-PD" | "B3">("B3-PD");
+  const expert = useExpert();
   const policy = useRest<Policy>(name === "B3" ? "policy?name=B3" : "policy");
   if (!policy) return <p className="empty">Chargement…</p>;
   if (!policy.available) return <p className="empty">Politiques non entraînées : lancez « make train ».</p>;
@@ -30,8 +32,8 @@ export function PolicyPanel() {
   return (
     <div>
       <div className="chips">
-        <button className={name === "B3-PD" ? "chip-button on" : "chip-button"} onClick={() => setName("B3-PD")}>Programmation dynamique</button>
-        <button className={name === "B3" ? "chip-button on" : "chip-button"} onClick={() => setName("B3")}>Q-Learning</button>
+        <button className={name === "B3-PD" ? "chip-button on" : "chip-button"} onClick={() => setName("B3-PD")}>{expert ? "Programmation dynamique" : "Calculée"}</button>
+        <button className={name === "B3" ? "chip-button on" : "chip-button"} onClick={() => setName("B3")}>{expert ? "Q-Learning" : "Apprise par essais"}</button>
         {STYLE.map((s) => <span key={s.name} className="key"><i style={{ background: s.fill }} />{s.name}</span>)}
       </div>
       <div className="policy" style={{ gridTemplateColumns: `84px repeat(${policy.hours.length}, 1fr)` }}>

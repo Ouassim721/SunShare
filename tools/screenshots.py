@@ -1,9 +1,11 @@
 """Captures de l'interface, acte par acte, pour le README, les rapports et le guide de l'interface.
 
-    python tools/screenshots.py [--only acte1 guide/plan] [--size 1600x900] [--out docs/images/avant_v2]
+    python tools/screenshots.py [--only acte1 guide/plan] [--size 1600x900] [--out docs/images/sombre] [--theme sombre]
 
 Les captures `guide/...` sont deux fois plus fines, recadrées sur une zone et numérotées : les numéros
 sont posés d'après la position réelle des éléments dans la page, puis expliqués dans le guide.
+
+Le niveau de lecture est « expert » par défaut : les rapports et le guide citent les codes affichés.
 
 Le script démarre son propre serveur, pilote un vrai Chrome (Playwright), enregistre les images dans
 docs/images/ (ou dans --out) et échoue si la page signale une erreur JavaScript : c'est aussi un test de bout en bout.
@@ -60,6 +62,13 @@ def panel(page: Page, name: str, wait: int = 500) -> None:
     page.wait_for_timeout(wait)
 
 
+def space(page: Page, address: str) -> None:
+    """Change d'espace : « preuves », « concepts/federe », « laboratoire »..."""
+    page.evaluate("address => { location.hash = '/' + address }", address)
+    page.locator(".page h2, .settings").first.wait_for()
+    page.wait_for_timeout(700)
+
+
 def house(page: Page, label: str) -> None:
     page.locator(f'.tile[aria-label^="{label}"]').click()
     page.wait_for_timeout(400)
@@ -96,7 +105,7 @@ SHOTS = {
     "acte3_nuit": lambda p: act(p, 3, "22 h"),
     "acte4_dons": lambda p: act(p, 4, "13 h"),
     "acte4": lambda p: act(p, 4, "Fin de journée"),
-    "acte5": lambda p: (act(p, 5, "13 h"), panel(p, "Apprentissage fédéré")),
+    "acte5": lambda p: (act(p, 5, "13 h"), space(p, "concepts/federe")),
     "acte6": lambda p: act(p, 6, "10 h 15"),
     "acte6_exclus": lambda p: act(p, 6, "11 h"),
     "acte7": lambda p: act(p, 7, "23 h"),
@@ -106,13 +115,10 @@ SHOTS = {
     "fiche": lambda p: (act(p, 4, "20 h"), house(p, "Maison 10")),
     "marche": lambda p: (act(p, 3, "13 h"), panel(p, "Marché")),
     "messages": lambda p: (act(p, 3, "L'appel"), panel(p, "Messages")),
-    "politique": lambda p: (act(p, 4, "13 h"), panel(p, "Politique")),
-    "chaine": lambda p: (
-        act(p, 1, "13 h"),
-        panel(p, "Chaîne"),
-        p.locator(".chain li").first.wait_for(timeout=60_000),
-    ),
-    "controles": lambda p: (act(p, 1, "13 h"), panel(p, "Contrôles")),
+    "politique": lambda p: space(p, "concepts/batterie"),
+    "chaine": lambda p: (space(p, "concepts/chaine"), p.locator(".chain li").first.wait_for(timeout=60_000)),
+    "preuves": lambda p: (space(p, "preuves"), p.locator(".proofs").wait_for()),
+    "laboratoire": lambda p: (act(p, 1, "13 h"), space(p, "laboratoire")),
     "partage": lambda p: split_screen(p),
 }
 
@@ -213,33 +219,42 @@ def annotate(path: Path, shot: Shot) -> None:
 def guide_plan(page: Page) -> Shot:
     """L'écran entier, découpé en huit zones."""
     act(page, 3, "L'appel")
-    zones = [".top", ".story", ".counters", ".map", ".dashboard", ".legend", ".bottom nav", ".bottom .event"]
+    zones = [
+        ".topbar",
+        ".story",
+        ".counters",
+        ".map",
+        ".dashboard",
+        ".legend",
+        ".bottom .event",
+        ".bottom nav",
+    ]
     return Shot(zones=[(n, box(page, s)) for n, s in enumerate(zones, 1)])
 
 
 def guide_header(page: Page) -> Shot:
     """Le bandeau du haut et celui de l'acte, de près : un écran étroit les rend lisibles sur une page."""
-    page.set_viewport_size({"width": 1120, "height": 900})
+    page.set_viewport_size({"width": 1340, "height": 900})
     act(page, 3, "L'appel")
     click(page, "Que regarder ?")
     page.wait_for_timeout(300)
     acts = union(*(box(page, ".story nav .act:not(.wide)", k) for k in range(8)))
     parts = [
-        box(page, ".top h1"), box(page, ".clock"), box(page, ".arc"), box(page, ".weather"), box(page, ".tariff"),
-        box(page, ".player"), acts, box(page, ".story nav .act.wide"), box(page, ".story nav .link"),
-        box(page, ".story-text h2"), union(*(box(page, ".story-text p", k) for k in range(2))),
+        box(page, ".spaces"), box(page, ".reading"), acts, box(page, ".story nav .act.wide"),
+        box(page, ".story-line h2"), box(page, ".clock"), box(page, ".arc"), box(page, ".weather"),
+        box(page, ".tariff"), box(page, ".player"), union(*(box(page, ".story-text p", k) for k in range(2))),
         box(page, ".story-text .watch"), box(page, ".moments"), box(page, ".story-actions .row"),
     ]  # fmt: skip
-    return Shot(clip=union(box(page, ".top"), box(page, ".story")), zones=list(enumerate(parts, 1)))
+    return Shot(clip=union(box(page, ".topbar"), box(page, ".story")), zones=list(enumerate(parts, 1)))
 
 
 TILES_JS = """() => [...document.querySelectorAll('.map .tile')].map(g => {
   const shape = g.querySelector('rect'), r = shape.getBoundingClientRect();
   const fills = [...g.querySelectorAll('rect')].map(x => x.getAttribute('fill'));
   return {label: g.getAttribute('aria-label'), x: r.x, y: r.y, w: r.width, h: r.height,
-    fill: shape.getAttribute('fill'), stroke: shape.getAttribute('stroke'), battery: fills.includes('#2a78d6'),
-    panel: fills.includes('#eda100'), lost: [...g.querySelectorAll('title')].some(t => t.textContent === 'Soleil perdu'),
-    car: !!g.querySelector('path[d^="M3 0v3"]'), carOn: !!g.querySelector('path[d^="M3 0v3"][fill="#191919"]'),
+    fill: shape.getAttribute('fill'), stroke: shape.getAttribute('stroke'), battery: fills.includes('var(--battery)'),
+    panel: fills.includes('var(--solar)'), lost: [...g.querySelectorAll('title')].some(t => t.textContent === 'Soleil perdu'),
+    car: !!g.querySelector('path[d^="M3 0v3"]'), carOn: !!g.querySelector('path[d^="M3 0v3"][fill="var(--ink)"]'),
     vital: (g.getAttribute('aria-label') || '').includes('charge vitale')};
 })"""
 
@@ -277,12 +292,12 @@ def guide_houses(page: Page) -> Shot:
                 return tile
         return None
 
-    purple = "#4a3aa7"
+    purple = "var(--solidarity)"
     unit = top[0]["w"] / 78  # une tuile mesure 78 x 62 unités du plan (map/layout.ts)
     wanted = [  # numéro, ce que la tuile doit montrer, point visé (unités de la tuile)
-        (1, lambda t: t["fill"] == "#fdf1c9" and t["battery"], (46, 38)),
-        (2, lambda t: t["fill"] == "#ececea" and t["stroke"] != purple, (46, 38)),
-        (3, lambda t: t["stroke"] == purple and t["fill"] == "#ffffff", (0, 20)),
+        (1, lambda t: t["fill"] == "var(--sun-soft)" and t["battery"], (46, 38)),
+        (2, lambda t: t["fill"] == "var(--buy-soft)" and t["stroke"] != purple, (46, 38)),
+        (3, lambda t: t["stroke"] == purple and t["fill"] == "var(--surface)", (0, 20)),
         (4, lambda t: t["panel"] and not t["lost"], (61, 13)),
         (5, lambda t: t["lost"], (61, 13)),
         (6, lambda t: t["car"], (61.5, 31.5)),
@@ -300,7 +315,7 @@ def guide_houses(page: Page) -> Shot:
     last = max(t["y"] + t["h"] for t in top)
     top_y = max(map_box["y"] + 16, first - 46)  # sans les compteurs au-dessus du plan
     clip = {"x": map_box["x"], "y": top_y, "width": map_box["width"], "height": last - top_y + 34}
-    for number, color, at in ((9, "#008300", 0.8), (10, "#7a7a78", 0.3)):
+    for number, color, at in ((9, "var(--p2p)", 0.8), (10, "var(--grid)", 0.3)):
         found = longest_line(page, color, clip, at)
         if found:
             points.append((number, *found, found[0] + 18, found[1] + 24))
@@ -354,7 +369,7 @@ def guide_nodes(page: Page) -> Shot:
                 refused["y"] - 16,
             )
         )
-    blue = longest_line(page, "#2a78d6", clip, 0.5)
+    blue = longest_line(page, "var(--battery)", clip, 0.5)
     if blue:
         points.append((10, *blue, blue[0] + 22, blue[1] - 22))
     return Shot(clip=clip, points=points)
@@ -363,7 +378,7 @@ def guide_nodes(page: Page) -> Shot:
 def guide_hover(page: Page) -> Shot:
     act(page, 2, "13 h")
     tiles = page.evaluate(TILES_JS)
-    seller = next(t for t in tiles if t["fill"] == "#fdf1c9" and t["label"].startswith("Maison 4"))
+    seller = next(t for t in tiles if t["fill"] == "var(--sun-soft)" and t["label"].startswith("Maison 4"))
     page.mouse.move(seller["x"] + seller["w"] / 2, seller["y"] + seller["h"] / 2)
     page.wait_for_timeout(700)
     return Shot(clip=box(page, ".map"))
@@ -396,6 +411,21 @@ def drawer(setup):
         setup(page)
         page.wait_for_timeout(600)
         return Shot(clip=box(page, ".drawer"))
+
+    return shot
+
+
+def reading(address: str, selector: str):
+    """Une partie d'un espace de lecture ou du Laboratoire."""
+
+    def shot(page: Page) -> Shot:
+        page.set_viewport_size({"width": 1280, "height": 1300})
+        space(page, address)
+        page.locator(selector).first.wait_for()
+        page.wait_for_timeout(900)
+        clip = union(box(page, selector), margin=14)
+        clip["height"] = min(clip["height"], 1300 - clip["y"])
+        return Shot(clip=clip)
 
     return shot
 
@@ -449,16 +479,11 @@ GUIDE = {
     "guide/fiche": guide_card,
     "guide/marche": drawer(lambda p: (act(p, 3, "13 h"), panel(p, "Marché"))),
     "guide/messages": drawer(lambda p: (act(p, 3, "L'appel"), panel(p, "Messages"))),
-    "guide/federe": drawer(lambda p: (act(p, 5, "13 h"), panel(p, "Apprentissage fédéré"))),
-    "guide/politique": drawer(lambda p: (act(p, 4, "13 h"), panel(p, "Politique"))),
-    "guide/chaine": drawer(
-        lambda p: (
-            act(p, 3, "13 h"),
-            panel(p, "Chaîne"),
-            p.locator(".chain li").first.wait_for(timeout=60_000),
-        )
-    ),
-    "guide/controles": drawer(lambda p: (act(p, 1, "13 h"), panel(p, "Contrôles"))),
+    "guide/federe": reading("concepts/federe", "article"),
+    "guide/politique": reading("concepts/batterie", "article"),
+    "guide/chaine": reading("concepts/chaine", "article"),
+    "guide/preuves": reading("preuves", ".table-scroll"),
+    "guide/reglages": reading("laboratoire", ".settings"),
     "guide/bilan": guide_bilan,
     "guide/jeu_plan": guide_game_plan,
     "guide/jeu_tour": guide_game_round,
@@ -467,11 +492,11 @@ GUIDE = {
 
 
 def split_screen(page: Page) -> None:
-    panel(page, "Contrôles")
-    page.get_by_label("Configuration").select_option("C1")
-    page.get_by_label("Écran partagé").select_option("C6")
+    space(page, "laboratoire")
+    page.get_by_label("Organisation du quartier").select_option("C1")
+    page.get_by_label("Comparer côte à côte").select_option("C6")
     click(page, "Lancer cette journée")
-    page.locator(".drawer").wait_for(state="detached")  # le panneau se ferme au lancement
+    page.wait_for_function("() => document.querySelectorAll('.map').length === 2")
     page.wait_for_timeout(900)
     click(page, "Lecture", exact=True)
     page.wait_for_timeout(6500)
@@ -485,6 +510,8 @@ def main() -> int:
     parser.add_argument("--only", nargs="*", default=list(SHOTS) + list(GUIDE))
     parser.add_argument("--size", default="1600x900")
     parser.add_argument("--port", type=int, default=PORT)
+    parser.add_argument("--theme", default="clair", choices=["clair", "sombre"])
+    parser.add_argument("--level", default="expert", choices=["simple", "expert"])
     parser.add_argument("--out", type=Path, default=IMAGES, help="dossier des images")
     args = parser.parse_args()
     IMAGES = args.out.resolve()
@@ -508,6 +535,10 @@ def main() -> int:
                 scale = GUIDE_SCALE if name in GUIDE else 1
                 page = browser.new_page(
                     viewport={"width": width, "height": height}, device_scale_factor=scale
+                )
+                page.add_init_script(
+                    f"localStorage.setItem('sunshare-theme', '{args.theme}');"
+                    f"localStorage.setItem('sunshare-niveau', '{args.level}')"
                 )
                 page.on("pageerror", lambda e, n=name: errors.append(f"{n} : {e}"))
                 page.on("console", lambda m, n=name: m.type == "error" and errors.append(f"{n} : {m.text}"))

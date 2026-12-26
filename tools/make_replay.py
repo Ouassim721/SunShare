@@ -47,6 +47,7 @@ def inline(html: str, data: dict) -> str:
     css = next(DIST.glob("assets/*.css")).read_text(encoding="utf-8")
     script = next(DIST.glob("assets/*.js")).read_text(encoding="utf-8").replace("</script", "<\\/script")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=float).replace("</", "<\\/")
+    # Le petit script du thème, écrit dans la page, est gardé : il évite l'éclair blanc.
     html = re.sub(r"<script[^>]*></script>|<link rel=\"(stylesheet|icon)\"[^>]*>", "", html)
     head, tail = html.split("</head>")
     body, end = tail.split("</body>")
@@ -72,6 +73,8 @@ def main() -> int:
         "policy?name=B3": results.policy_map("B3"),
         "chain": results.problem_chain(),
         "bilan": results.bilan(),
+        "lexicon": results.lexicon(),
+        "proofs": results.proofs(),
     }
     html = inline((DIST / "index.html").read_text(encoding="utf-8"), {"days": days, "rest": rest})
     OUTPUT.write_text(html, encoding="utf-8")

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Simulation } from "../api/useSimulation";
 import { ChartLegend, LineChart } from "../charts/LineChart";
+import { useExpert } from "../settings";
 import { COLOR, fr, hourLabel } from "../theme";
 
 const ACTIONS = [
@@ -13,6 +14,7 @@ const ACTIONS = [
 /** « Défiez l'IA » : le joueur planifie ses appareils, puis pilote sa batterie toutes les 3 heures. */
 export function GamePanel({ sim, onRestart }: { sim: Simulation; onRestart: () => void }) {
   const { game, gameResult, init, state, playing } = sim;
+  const expert = useExpert();
   const [starts, setStarts] = useState<Record<string, number>>({});
   const [begun, setBegun] = useState(false);
   if (!game || !init) return <aside className="house-card"><p className="empty">Préparation de votre maison…</p></aside>;
@@ -27,7 +29,7 @@ export function GamePanel({ sim, onRestart }: { sim: Simulation; onRestart: () =
   const act = (action: string) => sim.send({ cmd: "game_action", action });
   return (
     <aside className="house-card game" aria-label="Défiez l'IA">
-      <header><div><h2>Défiez l'IA</h2><p>{game.house.label} : {fr(game.house.pv_kwp)} kWc, batterie {fr(game.house.battery_kwh, 0)} kWh</p></div></header>
+      <header><div><h2>Défiez l'IA</h2><p>{game.house.label} : {expert ? `${fr(game.house.pv_kwp)} kWc` : "panneaux solaires"}, batterie {fr(game.house.battery_kwh, 0)} kWh</p></div></header>
       {gameResult ? (
         <Result sim={sim} onRestart={onRestart} />
       ) : (
@@ -37,10 +39,10 @@ export function GamePanel({ sim, onRestart }: { sim: Simulation; onRestart: () =
             <LineChart labels={labels} unit="kW" label="Prévision de la maison" ticks={3} now={state ? state.step : undefined}
               series={[
                 { name: "Consommation de base", values: game.forecast.load, color: COLOR.ink },
-                { name: "Solaire", values: game.forecast.pv, color: COLOR.solar, area: true },
+                { name: "Solaire", values: game.forecast.pv, color: COLOR.solarEdge, area: true },
               ]} />
           </div>
-          <ChartLegend items={[{ name: "Consommation de base", color: COLOR.ink }, { name: "Solaire", color: COLOR.solar }]} />
+          <ChartLegend items={[{ name: "Consommation de base", color: COLOR.ink }, { name: "Solaire", color: COLOR.solarEdge }]} />
           <p className="muted">Réseau : 1,07 DH/kWh le jour, plus cher de 18 h à 22 h, moins cher après 22 h. Le marché entre voisins est automatique.</p>
           {round < 0 ? (
             <>

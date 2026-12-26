@@ -1,4 +1,5 @@
-import { fr } from "../theme";
+import { useExpert } from "../settings";
+import { COLOR, fr } from "../theme";
 import type { State } from "../types";
 
 interface Counter {
@@ -18,6 +19,7 @@ const COUNTERS: Record<string, Counter> = {
   overload: { label: "Surcharge", unit: "h", value: (s) => fr(s.totals.overload_h, 2), alert: (s) => s.totals.overload_h > 0 },
   moved: { label: "Recharges décalées", unit: "kWh", value: (s) => fr(s.totals.moved_kwh, 1) },
   gini: { label: "Gini de l'effort", unit: "", value: (s) => fr(s.effort.gini, 2) },
+  modest: { label: "Effort des foyers modestes", unit: "% du revenu", value: (s) => fr(s.effort.modeste, 1) },
   raw: { label: "Courbes privées envoyées", unit: "octet", value: (s) => fr(s.totals.raw_kb * 1024, 0), alert: (s) => s.totals.raw_kb > 0 },
   cheat: { label: "Pertes dues à la triche", unit: "DH", value: (s) => fr(s.totals.cheat_loss_dh, 2), alert: (s) => s.totals.cheat_loss_dh > 1 },
   vital: { label: "Besoins vitaux servis", unit: "%", value: (s) => fr(vital(s), 0), alert: (s) => vital(s) < 99.5 },
@@ -26,22 +28,24 @@ const COUNTERS: Record<string, Counter> = {
 function AlertMark() {
   return (
     <svg className="alert-mark" width="18" height="18" viewBox="0 0 18 18" role="img" aria-label="Alerte">
-      <circle cx="9" cy="9" r="9" fill="#dc3c3d" />
-      <path d="M9 4.2v5.6M9 13.2v.1" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="9" cy="9" r="9" fill={COLOR.alert} />
+      <path d="M9 4.2v5.6M9 13.2v.1" stroke={COLOR.onColor} strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
 
 /** Quatre compteurs au plus : ceux de l'acte d'abord, les indicateurs de base ensuite. */
 export function Counters({ state, highlight }: { state: State; highlight: string[] }) {
-  const shown = [...new Set([...highlight, "lost", "shared", "overload", "self"])].slice(0, 4);
+  const expert = useExpert();
+  const focus = highlight.map((k) => (k === "gini" && !expert ? "modest" : k)); // un indice en Expert, une part du revenu en Simple
+  const shown = [...new Set([...focus, "lost", "shared", "overload", "self"])].slice(0, 4);
   return (
     <div className="counters">
       {shown.map((key) => {
         const c = COUNTERS[key];
         const alert = c.alert?.(state) ?? false;
         return (
-          <div key={key} className={`counter${highlight.includes(key) ? " focus" : ""}`}>
+          <div key={key} className={`counter${focus.includes(key) ? " focus" : ""}`}>
             <span>{c.label}</span>
             <strong>{c.value(state)}<small> {c.unit}</small></strong>
             {alert && <AlertMark />}

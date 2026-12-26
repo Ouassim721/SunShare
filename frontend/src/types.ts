@@ -246,7 +246,7 @@ export interface Act {
   problems: string[];
   focus: "duck" | "transformer" | "bills";
   kpi: string[];
-  panel?: PanelName;
+  panel?: PanelName | "federated" | "policy"; // les deux derniers renvoient aux Concepts
   game?: boolean;
   moments: Moment[];
   overrides?: Record<string, unknown>;
@@ -259,4 +259,4 @@ export interface Story {
   acts: Act[];
 }
 
-export type PanelName = "market" | "messages" | "federated" | "policy" | "chain" | "controls";
+export type PanelName = "market" | "messages";

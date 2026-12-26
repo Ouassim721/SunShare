@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Avant le premier affichage : applique le thème choisi, sinon celui du système. Pas d'éclair blanc.
+      (function () {
+        var choice = null;
+        try { choice = localStorage.getItem("sunshare-theme"); } catch (e) { /* stockage interdit : thème du système */ }
+        var dark = choice === "sombre" || (choice !== "clair" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
     <link rel="icon" href="./favicon.svg" />
     <title>SunShare — quartier solaire intelligent</title>
   </head>

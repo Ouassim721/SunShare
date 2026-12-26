@@ -25,6 +25,6 @@
 
 ## Interface
 
-Une couleur a un seul sens, le même dans les deux thèmes (clair / sombre) : solaire `#eda100` / `#f5b83d`, voisins `#008300` / `#3fb950`, batterie `#2a78d6` / `#5aa2f5`, solidaire `#4a3aa7` / `#a393f5`, réseau gris `#7a7a78` / `#9c9c98`, alerte rouge `#dc3c3d` / `#ff6b66`. Les valeurs sombres sont un point de départ, à ajuster aux contrôles de contraste (cahier v2, §3.3).
+Une couleur a un seul sens, le même dans les deux thèmes (clair / sombre) : solaire `#eda100` / `#f5b83d`, voisins `#008300` / `#219932`, batterie `#2a78d6` / `#94b9f8`, solidaire `#4a3aa7` / `#a393f5`, réseau gris `#7a7a78` / `#9c9c98`, alerte rouge `#dc3c3d` / `#ff6b66`. Toutes les valeurs sont en tête de `frontend/src/styles.css` ; `tests/test_theme.py` contrôle contraste et daltonisme.
 
 Trois graphiques au maximum **sur l'écran du quartier**. Les écrans Preuves et Concepts peuvent en avoir plus, avec un seul message par graphique. Les figures matplotlib utilisent la même palette (`experiments/plots.py`).

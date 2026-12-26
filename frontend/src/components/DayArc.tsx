@@ -31,12 +31,12 @@ export function DayArc({ description, state, onGoto }: { description: Descriptio
           const [h, m] = description.labels[Math.min(perDay - 1, Math.max(0, s))].split(":").map(Number);
           onGoto(h + m / 60);
         }}>
-        <line x1={8} x2={W - 8} y1={H - 10} y2={H - 10} stroke="#d7d7d3" />
-        <path d={path} fill="none" stroke="#e3cf93" strokeWidth={1.5} />
+        <line x1={8} x2={W - 8} y1={H - 10} y2={H - 10} stroke={COLOR.border} />
+        <path d={path} fill="none" stroke={COLOR.arc} strokeWidth={1.5} />
         {isDay ? (
-          <circle cx={toX(slot)} cy={height(slot)} r={7} fill={COLOR.solar} stroke="#ffffff" strokeWidth={2} />
+          <circle cx={toX(slot)} cy={height(slot)} r={7} fill={COLOR.solar} stroke={COLOR.solarEdge} strokeWidth={1.5} />
         ) : (
-          <circle cx={toX(slot)} cy={H - 10} r={5} fill="#ffffff" stroke={COLOR.muted} strokeWidth={1.8} />
+          <circle cx={toX(slot)} cy={H - 10} r={5} fill={COLOR.surface} stroke={COLOR.muted} strokeWidth={1.8} />
         )}
       </svg>
       <div className="weather">
@@ -58,9 +58,9 @@ function WeatherIcon({ cloud, night }: { cloud: number; night: boolean }) {
       {night ? (
         <path d="M17 4a7.5 7.5 0 1 0 5 12.5A8.5 8.5 0 0 1 17 4z" fill="none" stroke={COLOR.muted} strokeWidth={1.6} />
       ) : (
-        <circle cx={cloudy ? 18 : 15} cy={cloudy ? 9 : 12} r={5.5} fill={COLOR.solar} />
+        <circle cx={cloudy ? 18 : 15} cy={cloudy ? 9 : 12} r={5.5} fill={COLOR.solar} stroke={COLOR.solarEdge} />
       )}
-      {cloudy && <path d="M8 20h13a4 4 0 0 0 .5-8 6 6 0 0 0-11.5-1.4A4.8 4.8 0 0 0 8 20z" fill="#ffffff" stroke={COLOR.muted} strokeWidth={1.6} />}
+      {cloudy && <path d="M8 20h13a4 4 0 0 0 .5-8 6 6 0 0 0-11.5-1.4A4.8 4.8 0 0 0 8 20z" fill={COLOR.surface} stroke={COLOR.muted} strokeWidth={1.6} />}
     </svg>
   );
 }

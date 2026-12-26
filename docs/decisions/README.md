@@ -25,3 +25,4 @@
 | [ADR-021](ADR-021-aider-selon-l-effort-reel.md) | Aider selon l'effort réel |
 | [ADR-022](ADR-022-lisser-la-nuit-au-meme-prix.md) | Lisser la nuit, au même prix |
 | [ADR-023](ADR-023-elire-un-remplacant.md) | Élire un remplaçant quand un service commun tombe |
+| [ADR-024](ADR-024-une-interface-en-quatre-espaces.md) | Une interface en quatre espaces, deux niveaux et deux thèmes |

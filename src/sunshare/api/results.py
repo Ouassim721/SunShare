@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from functools import lru_cache
 from typing import Any, NamedTuple
 
 import numpy as np
 import yaml
 
-from sunshare.core.config import CONFIG_DIR, MODELS_DIR, RESULTS_DIR, available
+from sunshare.core.config import CONFIG_DIR, MODELS_DIR, RESULTS_DIR, ROOT, available
 from sunshare.core.engine import simulate
 from sunshare.learning.rl.policy import FILES
 from sunshare.metrics.summary import summarize
@@ -142,6 +143,76 @@ BILAN = [
     ("co2_kg_j", "CO₂ du quartier", "kg/j", 0),
 ]
 # fmt: on
+
+
+def lexicon() -> list[dict]:
+    """Lexique des infobulles : lu dans docs/glossaire.md, seule source des définitions (A8)."""
+    text = (ROOT / "docs" / "glossaire.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| \*\*(.+?)\*\* \| (.+) \|$", text, flags=re.M)
+    return [
+        {"names": [n.strip() for n in re.split(r" / | \(|\)", names) if n.strip()],
+         "definition": re.sub(r"[*`]", "", definition)}
+        for names, definition in rows
+    ]  # fmt: skip
+
+
+RIVALS = ("C1", "C2", "C2I", "C3R")
+PROOF_DAYS = (("journee_ete_ensoleillee", "Un jour d'été"), ("journee_hiver_nuageuse", "Un jour d'hiver"))
+PROOF_DIGITS = {"effort_modeste_pct": 1, "facture_moyenne_dh_j": 2, "surcharge_h": 2, "energie_perdue_kwh": 1}
+
+
+def proofs() -> dict:
+    """SunShare face à ses concurrents : moyennes et verdicts de la campagne, défaites comprises (A1, A12)."""
+    folder = RESULTS_DIR / "campaign"
+    if not (folder / "comparaisons.json").exists():
+        return {"available": False}
+    data = json.loads((folder / "comparaisons.json").read_text(encoding="utf-8"))
+    indicators = _read_yaml("experiments", "comparaisons.yaml")["indicateurs"]
+    lines = [x for x in data["lignes"] if x["famille"] == "concurrents" and x["variante"] == "C6"]
+    rows: dict[tuple[str, str], dict] = {}
+    for x in lines:
+        key = x["indicateur"]
+        row = rows.setdefault(
+            (x["scenario"], key),
+            {"scenario": x["scenario"], "label": indicators[key]["nom"], "unit": indicators[key]["unite"],
+             "digits": PROOF_DIGITS.get(key, 0), "ours": x["moyenne_variante"], "cells": {}},
+        )  # fmt: skip
+        row["cells"][x["contre"]] = {
+            "mean": x["moyenne_contre"], "verdict": x["verdict"], "gap": x["ecart"], "interval": x["intervalle"],
+            "p": x["p_holm"], "effect": x["effet"],
+        }  # fmt: skip
+    return {
+        "available": True,
+        "seeds": lines[0]["tirages"],
+        "confidence": data["confiance"],
+        "rivals": list(RIVALS),
+        "scenarios": [
+            {"name": name, "title": title, "summary": _duel_sentence(name, title, lines)}
+            for name, title in PROOF_DAYS
+        ],
+        "rows": list(rows.values()),
+        "objectives": json.loads((folder / "objectifs.json").read_text(encoding="utf-8")),
+    }
+
+
+def _duel_sentence(scenario: str, title: str, lines: list[dict]) -> str:
+    """Phrase de conclusion, écrite d'après les verdicts : elle dit aussi où SunShare perd."""
+    duel = [x["verdict"] for x in lines if x["scenario"] == scenario and x["contre"] == "C3R"]
+    cost = next(
+        x
+        for x in lines
+        if x["scenario"] == scenario and x["contre"] == "C3R" and x["indicateur"] == "cout_total_dh_j"
+    )
+    verdict = {
+        "gagne": "SunShare coûte moins cher",
+        "perd": "SunShare coûte plus cher",
+        "égalité": "le coût est à égalité",
+    }
+    won, lost = duel.count("gagne"), duel.count("perd")
+    return (
+        f"{title}, face à une IA centralisée : {verdict[cost['verdict']]}. "
+        f"Sur {len(duel)} critères, SunShare en gagne {won} et en perd {lost}."
+    )
 
 
 @lru_cache(maxsize=1)

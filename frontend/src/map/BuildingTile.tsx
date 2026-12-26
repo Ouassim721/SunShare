@@ -6,7 +6,7 @@ import { type Point, TILE } from "./layout";
 
 const BALANCE_KW = 0.2; // en dessous, la maison est « à l'équilibre »
 
-export const balanceFill = (net: number) => (net > BALANCE_KW ? "#fdf1c9" : net < -BALANCE_KW ? "#ececea" : "#ffffff");
+export const balanceFill = (net: number) => (net > BALANCE_KW ? COLOR.sunSoft : net < -BALANCE_KW ? COLOR.buySoft : COLOR.surface);
 
 const SHORT: Partial<Record<BuildingInfo["kind"], string>> = { ecole: "École", sante: "Santé", pompe: "Pompe" };
 
@@ -32,7 +32,7 @@ export const BuildingTile = memo(function BuildingTile(p: Props) {
   const threatened = p.blackout && info.vital && state?.vital_ok === false;
   const dark = p.blackout && (state?.unserved ?? 0) > 0.02;
   const cheating = state?.cheater && (state.excluded || (state.reputation ?? 1) < 0.995);
-  const border = threatened || cheating ? COLOR.alert : info.priority ? COLOR.solidarity : p.selected ? COLOR.ink : "#d7d7d3";
+  const border = threatened || cheating ? COLOR.alert : info.priority ? COLOR.solidarity : p.selected ? COLOR.ink : COLOR.border;
   const strong = threatened || cheating || p.selected;
   const name = `${info.label}${info.vital ? ", charge vitale" : ""}${info.priority ? ", foyer modeste" : ""}`;
   return (
@@ -51,7 +51,7 @@ export const BuildingTile = memo(function BuildingTile(p: Props) {
     >
       <rect
         x={x} y={y} width={TILE.w} height={TILE.h} rx={11}
-        fill={state ? (dark ? "#dededb" : balanceFill(state.net)) : "#ffffff"}
+        fill={state ? (dark ? COLOR.offTile : balanceFill(state.net)) : COLOR.surface}
         stroke={border} strokeWidth={strong ? 2.5 : info.priority ? 1.8 : 1}
         style={{ transition: "fill 300ms" }}
       />
@@ -73,12 +73,12 @@ export const BuildingTile = memo(function BuildingTile(p: Props) {
       )}
       {state?.soc !== undefined && info.battery_kwh > 0 && (
         <g>
-          <rect x={x + 9} y={y + TILE.h - 9} width={TILE.w - 18} height={4} rx={2} fill="#d5e4f8" />
+          <rect x={x + 9} y={y + TILE.h - 9} width={TILE.w - 18} height={4} rx={2} fill={COLOR.batterySoft} />
           <rect x={x + 9} y={y + TILE.h - 9} width={(TILE.w - 18) * state.soc} height={4} rx={2} fill={COLOR.battery} style={{ transition: "width 250ms" }} />
         </g>
       )}
-      {cheating && <Chip x={p.center.x} y={y} text={state?.excluded ? "écartée" : "triche"} color={COLOR.alert} />}
-      {threatened && !cheating && <Chip x={p.center.x} y={y} text="sans courant" color={COLOR.alert} />}
+      {cheating && <Chip x={p.center.x} y={y} text={state?.excluded ? "écartée" : "triche"} color={COLOR.alertCell} />}
+      {threatened && !cheating && <Chip x={p.center.x} y={y} text="sans courant" color={COLOR.alertCell} />}
       {p.bubble && !cheating && !threatened && <Chip x={p.center.x} y={y} text={p.bubble} color={COLOR.ink} />}
     </g>
   );
@@ -89,7 +89,7 @@ export function Chip({ x, y, text, color }: { x: number; y: number; text: string
   const width = text.length * 6.3 + 14;
   return (
     <g transform={`translate(${x - width / 2} ${y - 13})`} pointerEvents="none">
-      <rect width={width} height={17} rx={8.5} fill={color} stroke="#ffffff" strokeWidth={1.5} />
+      <rect width={width} height={17} rx={8.5} fill={color} stroke={COLOR.surface} strokeWidth={1.5} />
       <text x={width / 2} y={12} textAnchor="middle" className="chip">{text}</text>
     </g>
   );

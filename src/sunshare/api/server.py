@@ -59,6 +59,8 @@ app.get("/api/story")(results.story)
 app.get("/api/catalogue")(results.catalogue)
 app.get("/api/federated")(results.federated)
 app.get("/api/policy")(results.policy_map)
+app.get("/api/lexicon")(results.lexicon)
+app.get("/api/proofs")(results.proofs)
 
 
 @app.get("/api/chain")

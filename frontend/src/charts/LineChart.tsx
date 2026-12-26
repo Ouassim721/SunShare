@@ -64,7 +64,7 @@ export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 
           onMouseMove={(e) => move(e.clientX, e.currentTarget.getBoundingClientRect())} onMouseLeave={() => setHover(null)}>
           {niceTicks(lo, hi, ticks).map((t) => (
             <g key={t}>
-              <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke={t === 0 ? "#bdbdb9" : COLOR.line} />
+              <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke={t === 0 ? COLOR.axis : COLOR.line} />
               <text x={PAD.left - 6} y={y(t) + 3.5} textAnchor="end" className="tick">{fr(t, Number.isInteger(t) ? 0 : 1)}</text>
             </g>
           ))}
@@ -91,7 +91,7 @@ export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 
           )}
           {hover !== null && rows.length > 0 && (
             <g pointerEvents="none">
-              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + plot.h} stroke="#bdbdb9" />
+              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + plot.h} stroke={COLOR.axis} />
               {rows.map(({ s, v }) => <circle key={s.name} cx={x(hover)} cy={y(v)} r={4} fill={s.color} stroke={COLOR.surface} strokeWidth={2} />)}
             </g>
           )}

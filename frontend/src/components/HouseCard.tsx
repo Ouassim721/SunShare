@@ -1,6 +1,8 @@
 import { ChartLegend, LineChart } from "../charts/LineChart";
+import { useExpert } from "../settings";
 import { COLOR, fr, hourLabel, INCOME } from "../theme";
 import type { BuildingState, Description, HouseCardData } from "../types";
+import { about, said } from "../words";
 
 const KIND: Record<string, { text: string; color: string }> = {
   p2p: { text: "voisin", color: COLOR.p2p },
@@ -20,9 +22,10 @@ interface Props {
 /** Fiche d'une maison : sa journée, ses appareils, ses échanges et le « pourquoi » de sa dernière décision. */
 export function HouseCard({ card, description, live, step, onClose }: Props) {
   const { labels } = description;
+  const expert = useExpert();
   const tags = [
     card.income && `Revenus ${INCOME[card.income].toLowerCase()}`,
-    card.pv_kwp > 0 && `${fr(card.pv_kwp)} kWc`,
+    card.pv_kwp > 0 && (expert ? `${fr(card.pv_kwp)} kWc` : "panneaux solaires"),
     card.battery_kwh > 0 && `batterie ${fr(card.battery_kwh, 0)} kWh`,
   ].filter(Boolean);
   return (
@@ -43,10 +46,10 @@ export function HouseCard({ card, description, live, step, onClose }: Props) {
         <LineChart labels={labels} unit="kW" label="Production et consommation" ticks={3} now={step}
           series={[
             { name: "Consommation", values: card.load, color: COLOR.ink },
-            { name: "Solaire", values: card.pv, color: COLOR.solar, area: true },
+            { name: "Solaire", values: card.pv, color: COLOR.solarEdge, area: true },
           ]} />
       </div>
-      <ChartLegend items={[{ name: "Consommation", color: COLOR.ink }, { name: "Solaire", color: COLOR.solar }]} />
+      <ChartLegend items={[{ name: "Consommation", color: COLOR.ink }, { name: "Solaire", color: COLOR.solarEdge }]} />
       {card.soc.length > 0 && (
         <>
           <div className="card-chart small">
@@ -81,10 +84,10 @@ export function HouseCard({ card, description, live, step, onClose }: Props) {
           </tbody>
         </table>
       )}
-      <h3>Ses messages FIPA-ACL</h3>
+      <h3>Ses messages{expert && " FIPA-ACL"}</h3>
       <ul className="acl">
         {card.messages.map((m, i) => (
-          <li key={i}><code>{m.performative}</code> {m.sender} → {m.receiver} <small>{m.content}</small></li>
+          <li key={i}>{expert ? <><code>{m.performative}</code> {m.sender} → {m.receiver} <small>{m.content}</small></> : <>{m.sender} {said(m.performative)} <small>à {m.receiver} {about(m)}</small></>}</li>
         ))}
       </ul>
     </aside>
@@ -99,8 +102,8 @@ function Planning({ card, steps, step, labels }: { card: HouseCardData; steps: n
         <div key={i} className="plan-row" title={`${t.reason} ; échéance ${hourLabel(labels[t.deadline])}`}>
           <span>{t.label}</span>
           <svg viewBox={`0 0 ${steps} 10`} preserveAspectRatio="none" aria-hidden>
-            <rect width={steps} height={10} fill="#f1f1ef" />
-            {t.plan.map((s) => <rect key={s} x={s} width={1.02} height={10} fill={s <= step ? COLOR.ink : "#a9a9a5"} />)}
+            <rect width={steps} height={10} fill={COLOR.street} />
+            {t.plan.map((s) => <rect key={s} x={s} width={1.02} height={10} fill={s <= step ? COLOR.ink : COLOR.off} />)}
             <line x1={step + 1} x2={step + 1} y1={0} y2={10} stroke={COLOR.ink} strokeWidth={0.5} />
           </svg>
           <small>{t.plan.length > 0 ? hourLabel(labels[t.plan[0]]) : "–"}</small>
