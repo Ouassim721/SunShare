@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 
 import pytest
@@ -9,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from sunshare.api import results
 from sunshare.api.game import Game
-from sunshare.api.server import app
+from sunshare.api.server import app, ignore_lost_connection, lifespan
 from sunshare.api.session import Session
 
 client = TestClient(app)
@@ -233,3 +234,20 @@ def test_the_winning_recipe_of_the_guide_works():
     starts = {t["id"]: min(t["latest"], max(t["earliest"], at_three_pm)) for t in game.briefing()["tasks"]}
     recipe = ["attendre", "charger", "charger", "attendre", "vendre", "decharger", "vendre", "attendre"]
     assert play_game(starts, recipe)["winner"] == "vous"
+
+
+def test_only_a_connection_closed_by_the_browser_is_silent(caplog):
+    """Le filtre du serveur tait la coupure d'une page (Windows), et rien d'autre."""
+    lost = "Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)"
+
+    async def report(message: str, error: Exception) -> None:
+        async with lifespan(app):
+            loop = asyncio.get_running_loop()
+            assert loop.get_exception_handler() is ignore_lost_connection
+            loop.call_exception_handler({"message": message, "exception": error})
+
+    asyncio.run(report(lost, ConnectionResetError(10054, "coupée")))
+    assert not caplog.records
+    asyncio.run(report(lost, ValueError("vraie panne")))
+    asyncio.run(report("autre tâche", ConnectionResetError(10054, "coupée")))
+    assert len(caplog.records) == 2
