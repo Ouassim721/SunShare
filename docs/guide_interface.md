@@ -11,7 +11,7 @@
 2. Le navigateur s'ouvre sur `http://localhost:8000`. Pendant le chargement, la page affiche « Le quartier se réveille… ».
 3. L'acte 1 s'affiche tout seul, à 7 h du matin, en pause.
 
-**Sans rien installer**, ouvrez `demo_hors_ligne.html` d'un double-clic. Cette page rejoue les actes 1 à 7, leurs variantes, le bilan et la chaîne des problèmes. Elle ne permet ni d'ouvrir la fiche d'une maison, ni de jouer l'acte 8, ni de lancer une autre journée.
+**Sans rien installer**, ouvrez `demo_hors_ligne.html` d'un double-clic. Cette page rejoue les actes 1 à 7 et leurs variantes, et contient les espaces Preuves et Concepts. Elle ne permet ni d'ouvrir la fiche d'une maison, ni de jouer l'acte 8, ni de lancer une autre journée.
 
 ## Six notions pour tout comprendre
 
@@ -36,22 +36,35 @@ Une journée simulée va de 7 h du matin à 7 h le lendemain, par pas d'un quart
 | C5 | P2P coordonné | en plus, le transformateur négocie avec les maisons |
 | C6 | SunShare complet | en plus : solidarité, réputation, prévision partagée sans données, batterie pilotée par apprentissage, îlotage |
 
-Les codes P1 à P10 désignent les dix problèmes étudiés. Chaque acte indique ceux qu'il traite ; le panneau « Chaîne des problèmes » les présente tous.
+Les codes P1 à P10 désignent les dix problèmes étudiés ; l'espace Concepts, page « Chaîne des problèmes », les présente tous.
 
-# L'écran en un coup d'œil
+**Ces codes ne s'affichent qu'au niveau Expert.** Au niveau Simple, choisi au départ, l'écran dit « Aujourd'hui » ou « SunShare », et « demande de l'aide » au lieu de CFP. Les images de ce guide sont prises au niveau Expert, qui montre tout.
+
+# Quatre espaces
+
+| Espace | Pour quoi faire | Contenu |
+|---|---|---|
+| **Histoire** | présenter | les huit actes, puis le bilan |
+| **Laboratoire** | essayer | choisir le quartier, le scénario et les perturbations ; comparer deux quartiers côte à côte |
+| **Preuves** | convaincre | SunShare face à ses concurrents, sur les moyennes de la campagne |
+| **Concepts** | comprendre | la chaîne des problèmes, l'apprentissage fédéré, la batterie qui apprend, le lexique |
+
+Passer de l'un à l'autre ne relance pas la simulation. Seule exception : si le Laboratoire a lancé une autre journée, revenir à l'Histoire reprend l'acte quitté, depuis son début. Chaque espace a son adresse (`#/histoire`, `#/laboratoire`, `#/preuves`, `#/concepts`), que l'on peut garder en favori.
+
+# L'écran du quartier en un coup d'œil
 
 ![L'écran découpé en huit zones (acte 3, 19 h 15)](images/guide/plan.png "100%")
 
 | | Zone | Rôle |
 |---|---|---|
-| 1 | Bandeau du haut | l'heure, le soleil, la météo, le prix de l'électricité, les boutons de lecture |
-| 2 | Bandeau de l'acte | où l'on en est dans l'histoire, ce que l'acte montre, les moments à montrer |
+| 1 | Barre commune | les quatre espaces ; à droite, la façon de lire |
+| 2 | Bandeau de l'acte | où l'on en est, l'heure, la lecture, le problème, la solution et les moments à montrer |
 | 3 | Compteurs | quatre chiffres cumulés depuis 7 h |
 | 4 | Plan du quartier | les bâtiments et l'énergie qui circule entre eux |
 | 5 | Graphiques | trois graphiques sur la journée entière |
 | 6 | Légende | le sens de chaque couleur, toujours visible |
-| 7 | Panneaux | six vues détaillées qui s'ouvrent en bas de l'écran |
-| 8 | Journal | le dernier événement important, avec son heure |
+| 7 | Journal | le dernier événement important, avec son heure |
+| 8 | Panneaux | Marché et Messages, qui s'ouvrent en bas de l'écran |
 
 **Une couleur n'a qu'un seul sens**, partout dans l'interface :
 
@@ -72,22 +85,24 @@ Le **noir** sert à guider le regard : un compteur ou un graphique encadré de n
 
 | | Élément | Ce qu'il faut savoir |
 |---|---|---|
-| 1 | Nom et configuration | « Safi · C5 — P2P coordonné » : la ville et la configuration simulée en ce moment |
-| 2 | Horloge | l'heure simulée |
-| 3 | Arc du soleil | le point jaune suit le soleil ; la nuit, un rond blanc reste sur l'horizon. **Un clic sur l'arc saute à cette heure** |
-| 4 | Météo | soleil, nuage ou lune, et température |
-| 5 | Tarif | la période (heures creuses, pleines ou de pointe) et le prix du kWh acheté au réseau ; il est le plus cher de 18 h à 22 h, le moins cher après 22 h |
-| 6 | Lecture | ▶ lance ou met en pause ; « +15 min » avance d'un pas ; la liste règle la vitesse, de 1 minute à 1 heure simulée par seconde |
-| 7 | Actes | les huit actes ; l'acte en cours est en noir, les actes déjà vus sont grisés |
-| 8 | Bilan | le tableau final de la démonstration |
-| 9 | Mode libre | quitte l'histoire et ouvre les Contrôles |
-| 10 | Titre de l'acte | avec les problèmes traités, ici P2 et P3 |
+| 1 | Espaces | Histoire, Laboratoire, Preuves, Concepts |
+| 2 | Façon de lire | niveau **Simple** ou **Expert** ; thème **auto** (celui de l'ordinateur), **clair** ou **sombre** ; **Présenter** agrandit tout pour un vidéoprojecteur. Ces choix ne touchent pas à la simulation ; le niveau et le thème sont gardés pour la prochaine visite |
+| 3 | Actes | les huit actes ; l'acte en cours est en noir, les actes déjà vus sont grisés |
+| 4 | Bilan | le tableau final de la démonstration |
+| 5 | Titre de l'acte | avec, au niveau Expert, les problèmes traités, ici P2 et P3 |
+| 6 | Horloge | l'heure simulée |
+| 7 | Arc du soleil | le point jaune suit le soleil ; la nuit, un rond reste sur l'horizon. **Un clic sur l'arc saute à cette heure** |
+| 8 | Météo | soleil, nuage ou lune, et température |
+| 9 | Tarif | la période (heures creuses, pleines ou de pointe) et le prix du kWh acheté au réseau ; il est le plus cher de 18 h à 22 h, le moins cher après 22 h |
+| 10 | Lecture | ▶ lance ou met en pause ; « +15 min » avance d'un pas ; la liste règle la vitesse, de 1 minute à 1 heure simulée par seconde |
 | 11 | Deux phrases | le problème et la solution ; à l'acte 1 elles s'appellent « À midi » et « Le soir », à l'acte 2 « Solution » et « Nouveau problème » |
 | 12 | À regarder | ce que le public doit remarquer ; cette ligne apparaît avec « Que regarder ? » |
 | 13 | Moments clés | chaque bouton joue la journée jusqu'à un instant précis, puis met en pause |
 | 14 | Aide et acte suivant | « Que regarder ? » affiche l'aide, « Masquer l'aide » la retire ; « Acte suivant → » devient « Voir le bilan → » au dernier acte |
 
-Les actes 6 et 7 ont en plus, en haut à droite, deux boutons de **variante** : la même journée, avec ou sans la solution.
+Les actes 6 et 7 ont en plus, à droite, deux boutons de **variante** : la même journée, avec ou sans la solution.
+
+Un mot **souligné en pointillés** a une définition : survolez-le, ou atteignez-le avec la touche Tab.
 
 ## Le clavier
 
@@ -97,7 +112,9 @@ Les actes 6 et 7 ont en plus, en haut à droite, deux boutons de **variante** : 
 | → et ← | moment clé suivant ou précédent |
 | N | acte suivant |
 | S | avancer d'un quart d'heure |
-| Échap | fermer un panneau ou le bilan |
+| P | mode présentation : textes agrandis, éléments secondaires masqués |
+| Tab | passer d'un bouton, d'un bâtiment ou d'un mot expliqué au suivant |
+| Échap | fermer un panneau ou le bilan, quitter le mode présentation |
 
 On peut revenir en arrière : la simulation rejoue la journée depuis 7 h jusqu'à l'heure demandée. C'est toujours exactement la même journée, car la météo et les habitudes sont tirées d'une graine fixe.
 
@@ -113,7 +130,7 @@ Quatre compteurs au plus. Ce sont des **totaux depuis 7 h**, pas des valeurs ins
 | Surcharge (h) | durée pendant laquelle le transformateur dépasse sa capacité | 0 | dès qu'elle dépasse 0 |
 | Recharges décalées (kWh) | énergie déplacée à la demande du transformateur | — | — |
 | Énergie solidaire (kWh) | dons, prix social et batterie commune au profit des foyers dont l'effort est trop élevé | — | — |
-| Gini de l'effort | inégalité de la part du revenu dépensée en électricité : 0 si tous font le même effort | bas | — |
+| Effort des foyers modestes (% du revenu) | part de leur revenu dépensée en électricité ; au niveau Expert, ce compteur devient l'indice de Gini de l'effort | bas | — |
 | Courbes privées envoyées (octet) | courbes de consommation envoyées par les maisons, sans compter les ordres du marché | 0 | plus de 0 |
 | Pertes dues à la triche (DH) | argent perdu par les maisons honnêtes | 0 | plus de 1 DH |
 | Besoins vitaux servis (%) | énergie fournie aux besoins vitaux, rapportée à leur besoin | 100 | sous 99,5 |
@@ -155,7 +172,7 @@ Un contour **noir épais** marque le bâtiment sélectionné. Un contour **rouge
 | 3 | Trait vertical | la capacité ; la jauge monte jusqu'à 130 % |
 | 4 | Jauge | verte jusqu'à 80 % de la capacité, orange au-delà, rouge en surcharge |
 | 5 | État | « normal », « chargé » ou « surcharge » ; « exporte » quand le quartier renvoie du soleil au réseau ; « hors tension » pendant un blackout |
-| 6 | Étiquette CFP | le transformateur lance un appel d'offres (*Call For Proposals*) |
+| 6 | Étiquette CFP | le transformateur lance un appel d'offres (*Call For Proposals*) ; au niveau Simple : « demande de l'aide » |
 | 7 | Batterie commune | son niveau, et ce qu'elle fait : « se charge », « fournit » ou « au repos » |
 | 8 | PROPOSE | ce bâtiment propose de décaler un appareil |
 | 9 | REFUSE | ce bâtiment ne peut pas, ou ne veut pas, décaler |
@@ -195,11 +212,11 @@ Ils sont à droite du plan. Tous couvrent la journée entière, de 7 h à 7 h, e
 
 **Charge du transformateur.** La puissance qui traverse le transformateur, en surface grise. La ligne rouge en pointillés est sa capacité. En cas de surcharge, le sous-titre devient rouge et donne sa durée. En C5 et C6, des pointillés gris prolongent la courbe vers la droite : c'est la **prévision** de l'agent transformateur. Quand elle passe au-dessus de la capacité, il lance un appel d'offres.
 
-**Facture selon le revenu.** Pour chaque catégorie de foyers (modestes, moyens, aisés), la part du revenu du jour dépensée en électricité. Le petit trait vertical est la valeur de référence. En bas à droite, l'indice de Gini de cet effort, et sa référence entre parenthèses.
+**L'effort selon le revenu.** Pour chaque catégorie de foyers (modestes, moyens, aisés), la part du revenu du jour dépensée en électricité. Le petit trait vertical est la valeur de référence. Au niveau Expert, l'indice de Gini de cet effort s'ajoute en bas à droite, avec sa référence entre parenthèses.
 
-# Les six panneaux du bas
+# Les deux panneaux du bas
 
-Un clic sur un onglet ouvre le panneau sur la moitié basse de l'écran ; un second clic, ✕ ou Échap le referme. Quand un acte conseille un panneau, son onglet est entouré de noir et écrit en gras.
+Un clic sur un onglet ouvre le panneau sur la partie basse de l'écran ; un second clic, ✕ ou Échap le referme. Quand un acte conseille un panneau, son onglet est entouré de noir et écrit en gras.
 
 ## Marché
 
@@ -213,7 +230,7 @@ Chaque quart d'heure, les bâtiments déposent des ordres de vente et d'achat. L
 
 ![L'inspecteur de messages pendant l'appel d'offres (acte 3)](images/guide/messages.png "100%")
 
-Tous les messages échangés par les agents pendant le quart d'heure. Ils suivent la norme FIPA-ACL : chaque message dit **ce que veut** son expéditeur. Les boutons du haut filtrent par type ; à droite, le nombre de messages du quart d'heure et depuis 7 h.
+Tous les messages échangés par les agents pendant le quart d'heure. Au niveau Simple, chacun est résumé en français : « Maison 3 s'engage à livrer Maison 2 ». Au niveau Expert, on voit le message complet. Ils suivent la norme FIPA-ACL : chaque message dit **ce que veut** son expéditeur. Les boutons du haut filtrent par type ; à droite, le nombre de messages du quart d'heure et depuis 7 h.
 
 | Type | Sens |
 |---|---|
@@ -226,15 +243,19 @@ Tous les messages échangés par les agents pendant le quart d'heure. Ils suiven
 | INFORM | une information : prix du marché, état du réseau |
 | FAILURE | un engagement non tenu |
 
+# L'espace Concepts
+
+Une idée par page : une question, une phrase, un schéma. Le niveau Expert ajoute la formule, le coût de calcul, l'adresse du code et le lien avec le cours.
+
 ## Apprentissage fédéré
 
-![Le panneau Apprentissage fédéré (acte 5)](images/guide/federe.png "100%")
+![La page Apprentissage fédéré](images/guide/federe.png "100%")
 
 Pour planifier, chaque maison prévoit sa consommation des prochaines heures. **« 0 octet »** : aucune courbe de consommation n'a été envoyée ; seuls les paramètres du modèle de prévision ont circulé. Les ordres du marché ne sont pas comptés ici, alors que ceux d'un foyer sans panneaux ni batterie révèlent sa consommation.
 
 La courbe montre l'erreur du modèle partagé, tour d'apprentissage après tour, face à un modèle centralisé (pointillés) qui aurait reçu toutes les données. À droite, l'erreur de chaque méthode : plus la barre est courte, meilleure est la prévision. Les barres noires sont les méthodes fédérées ; la dernière colonne dit si des courbes sont envoyées.
 
-## Politique de batterie
+## Batterie qui apprend
 
 ![La règle de batterie calculée par programmation dynamique](images/guide/politique.png "100%")
 
@@ -250,17 +271,33 @@ Les dix problèmes, de P1 à P10. Chaque carte donne le problème, la solution, 
 
 Ces chiffres sont des moyennes sur 30 tirages de météo et d'habitudes. Ils diffèrent donc un peu de la journée affichée à l'écran.
 
-## Contrôles
+## Lexique
 
-![Le panneau Contrôles](images/guide/controles.png "100%")
+Toutes les définitions que montrent les mots soulignés en pointillés.
 
-À gauche, **une nouvelle journée** : la configuration, le scénario (été, hiver, blackout, tricheurs…), la taille du quartier (petit : 28 bâtiments, moyen : 40, grand : 500), l'écran partagé et la graine. Changer la graine change la météo et les habitudes. « Lancer cette journée » quitte le mode Histoire.
+# L'espace Preuves
 
-À droite, **perturber la journée en cours** : couper le réseau national pendant 6 heures, couper le serveur central (seulement en C3), injecter trois tricheurs à partir de 10 h, désactiver la réputation, et régler la part des habitants qui suivent les conseils de leur agent. La journée est alors rejouée depuis 7 h avec ce réglage, jusqu'à l'heure affichée.
+![SunShare face à quatre concurrents, un jour d'été](images/guide/preuves.png "100%")
+
+Une phrase donne la conclusion. Dessous, chaque ligne est un critère, chaque colonne un concurrent : la valeur, puis « SunShare gagne », « SunShare perd » ou « égalité ». **Égalité** veut dire que l'écart est trop petit pour être établi sur 30 journées. Les défaites sont affichées comme le reste. Le niveau Expert ajoute l'écart, son intervalle de confiance, le résultat du test et la taille de l'effet. Deux boutons choisissent l'été ou l'hiver. En bas de page, le verdict des neuf objectifs du projet.
+
+# L'espace Laboratoire
+
+![Les réglages du Laboratoire](images/guide/reglages.png "48%")
+
+On y retrouve l'écran du quartier. À droite, deux onglets : **Réglages** et **Courbes**.
+
+**Nouvelle journée.** L'organisation du quartier, le scénario (été, hiver, blackout, tricheurs…), la taille du quartier (petit : 28 bâtiments, moyen : 40, grand : 500), la comparaison côte à côte et le numéro de la météo. Changer ce numéro, la graine, change la météo et les habitudes.
+
+**Perturber la journée en cours.** Couper le réseau national pendant 6 heures, couper le serveur central (seulement pour une organisation centralisée), injecter trois tricheurs à partir de 10 h, désactiver la réputation, et régler la part des habitants qui suivent les conseils de leur agent. La journée est alors rejouée depuis 7 h avec ce réglage, jusqu'à l'heure affichée.
+
+![Deux quartiers côte à côte : C1 à gauche, C6 à droite, à la même heure](images/partage.png "100%")
+
+**Comparer côte à côte.** Choisissez un second quartier dans la liste, puis « Lancer cette journée ». Les deux vivent la même journée, chacun avec ses compteurs ; les graphiques sont masqués pour laisser la place aux deux plans.
 
 # Les huit actes, un par un
 
-Chaque acte se joue de la même façon : choisir l'acte, cliquer sur les moments clés dans l'ordre, regarder ce qui est encadré de noir. La configuration change d'un acte à l'autre ; elle est écrite en haut à gauche. Les pointillés des graphiques montrent la configuration de référence.
+Chaque acte se joue de la même façon : choisir l'acte, cliquer sur les moments clés dans l'ordre, regarder ce qui est encadré de noir. La configuration change d'un acte à l'autre ; son nom est écrit sous la courbe du canard. Les pointillés des graphiques montrent la configuration de référence.
 
 ## Acte 1. Le quartier aujourd'hui (P1, P2)
 
@@ -318,7 +355,7 @@ Chaque acte se joue de la même façon : choisir l'acte, cliquer sur les moments
 
 ![Acte 4 en fin de journée : l'équité](images/acte4.png "100%")
 
-**Fin de journée.** Dans « Facture selon le revenu », comparez chaque barre à son trait de référence : la part du revenu dépensée par les foyers modestes baisse nettement. L'indice de Gini se compare à sa référence, entre parenthèses.
+**Fin de journée.** Dans « L'effort selon le revenu », comparez chaque barre à son trait de référence : la part du revenu dépensée par les foyers modestes baisse nettement. Au niveau Expert, l'indice de Gini se compare à sa référence, entre parenthèses.
 
 **À retenir.** Le marché profite d'abord à ceux qui ont des panneaux (P4). Dons, prix social et batterie commune corrigent une partie de l'écart. Dans le quartier des autres actes, l'effort des foyers modestes baisse aussi, mais la baisse de l'indice de Gini n'est pas établie : un résultat mitigé, publié dans le bilan final.
 
@@ -326,9 +363,9 @@ Chaque acte se joue de la même façon : choisir l'acte, cliquer sur les moments
 
 **Configuration** : C6. Référence : C1.
 
-![Acte 5 : le panneau Apprentissage fédéré](images/acte5.png "100%")
+![Acte 5 : la page Apprentissage fédéré](images/acte5.png "100%")
 
-Cliquez sur **13 h**, puis sur l'onglet **Apprentissage fédéré**, entouré de noir. Le compteur « Courbes privées envoyées » reste à 0 octet.
+Cliquez sur **13 h**, regardez le compteur « Courbes privées envoyées », qui reste à 0 octet, puis suivez le lien **Comprendre l'apprentissage fédéré**. Revenir à l'Histoire retrouve la journée où vous l'aviez laissée.
 
 **À retenir.** Une courbe de consommation révèle quand on dort et quand on s'absente. Avec l'apprentissage fédéré, chaque maison apprend chez elle, et le quartier prévoit presque aussi bien qu'en rassemblant toutes les données (P5).
 
@@ -394,15 +431,7 @@ L'acte 8 est un jeu, **« Défiez l'IA »** : vous gérez la maison 1 pendant un
 
 ![Le bilan de la démonstration](images/guide/bilan.png "70%")
 
-Le bouton **Bilan** compare trois quartiers sur la même journée : aujourd'hui (C1), le partage naïf (C4) et SunShare (C6, colonne grisée). La dernière ligne reprend la question de l'acte 7, un soir de blackout. Ces valeurs viennent d'une seule journée simulée ; les moyennes sur plusieurs météos sont dans le rapport final.
-
-# Le mode libre et l'écran partagé
-
-« Mode libre », sous les numéros d'actes, ouvre les Contrôles : on y choisit n'importe quelle configuration, n'importe quel scénario et n'importe quelle graine.
-
-![L'écran partagé : C1 à gauche, C6 à droite, à la même heure](images/partage.png "100%")
-
-**Écran partagé.** Dans Contrôles, choisissez « comparer avec… » dans la liste « Écran partagé », puis « Lancer cette journée ». Les deux quartiers vivent la même journée côte à côte, chacun avec ses compteurs ; les graphiques sont masqués pour laisser la place aux deux plans. « Revenir au mode Histoire » ramène à l'acte 1.
+Le bouton **Bilan** compare trois quartiers sur la même journée : aujourd'hui (C1), le partage naïf (C4) et SunShare (C6, colonne grisée). La dernière ligne reprend la question de l'acte 7, un soir de blackout. Ces valeurs viennent d'une seule journée simulée ; les moyennes sur plusieurs météos sont dans l'espace Preuves.
 
 # En cas de problème
 

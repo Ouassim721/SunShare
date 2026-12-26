@@ -16,7 +16,7 @@ Commande & Ce qu'elle fait\\
 \code{make setup} & installe tout dans le dossier du projet (une seule fois ; il faut Python 3.11 et Node 24)\\
 \code{make demo} & lance la démo et ouvre \code{http://localhost:8000}\\
 \code{make test} & vérifie le code\\
-\code{make experiments} & refait tous les résultats et les figures (environ 20 minutes)\\
+\code{make experiments} & refait tous les résultats et les figures (plus d'une heure)\\
 \code{make train} & réentraîne les prévisions et la politique de batterie\\
 \code{make spade} & rejoue une partie de la journée avec SPADE et compare\\
 \code{make report} & refait les rapports PDF\\
@@ -33,10 +33,12 @@ Commande & Ce qu'elle fait\\
 
 \section{Lire l'écran}
 
+L'interface a quatre \textbf{espaces}, en haut à gauche : l'\emph{Histoire} (présenter), le \emph{Laboratoire} (essayer), les \emph{Preuves} (convaincre) et les \emph{Concepts} (comprendre). En haut à droite, on choisit comment lire : niveau \textbf{Simple} ou \textbf{Expert}, thème clair ou sombre, et un mode présentation (touche P). Au niveau Simple, aucun code ne s'affiche ; les images de ce rapport sont prises au niveau Expert.
+
 \fig{0.99}{g_plan}{L'écran pendant l'acte 3, découpé en huit zones.}{plan}
 
 \begin{lecture}[figure~\ref{fig:plan}]
-(1) L'heure, le soleil, le prix. (2) L'acte en cours et ses moments clés. (3) Des compteurs cumulés depuis 7 h. (4) Le quartier. (5) Trois graphiques, jamais plus : le canard, le transformateur, l'effort par revenu. (6) La légende. (7) Des panneaux pour creuser. (8) Le dernier événement. Un encadré \textbf{noir} veut dire « regarde ici ».
+(1) Les quatre espaces et la façon de lire. (2) L'acte en cours, l'heure, le problème, la solution et les moments clés. (3) Des compteurs cumulés depuis 7 h. (4) Le quartier. (5) Trois graphiques, jamais plus : le canard, le transformateur, l'effort par revenu. (6) La légende. (7) Le dernier événement. (8) Deux panneaux pour creuser : Marché et Messages. Un encadré \textbf{noir} veut dire « regarde ici ».
 \end{lecture}
 
 Une couleur n'a qu'un seul sens, partout, y compris dans les courbes de ce rapport :
@@ -110,7 +112,7 @@ Presque toutes les maisons sont grises : elles achètent. Le premier graphique m
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.94\linewidth]{g_federe}
-\caption{Acte 5 : le panneau « Apprentissage fédéré ».}
+\caption{Acte 5 : la page « Apprentissage fédéré » de l'espace Concepts.}
 \label{fig:acte5}
 \end{figure}
 

@@ -19,7 +19,8 @@ Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil c
 | → et ← | moment clé suivant ou précédent |
 | N | acte suivant |
 | S | avancer d'un quart d'heure |
-| Échap | fermer un panneau |
+| P | mode présentation : textes agrandis pour le vidéoprojecteur |
+| Échap | fermer un panneau, quitter le mode présentation |
 
 ## Le déroulé
 
@@ -45,7 +46,7 @@ Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil c
 **Préciser** : « Cet acte utilise un quartier plus inégal que les autres. Dans le quartier des autres actes, l'effort des modestes baisse aussi, mais l'indice de Gini ne baisse pas de façon établie. Le rapport l'explique. »
 
 ### Acte 5. Sans espionner personne (1 min)
-**Faire** : le panneau « Apprentissage fédéré » s'ouvre.
+**Faire** : 13 h, puis le lien « Comprendre l'apprentissage fédéré ». Revenir par « Histoire », en haut.
 **Dire** : « Chaque maison apprend chez elle et n'envoie que les paramètres de son modèle. Nous prévoyons presque aussi bien qu'avec toutes les données, et aucune courbe n'est envoyée. »
 **Préciser si on le demande** : les ordres du marché d'un foyer sans panneaux ni batterie révèlent sa consommation. « 0 octet » ne les compte pas.
 
@@ -64,7 +65,7 @@ Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil c
 **Expliquer** : l'agent décide sans connaître les prix à venir ; un joueur qui a déjà vu la journée a un avantage.
 
 ### Bilan (1 min)
-**Faire** : bouton « Bilan », puis panneau « Chaîne des problèmes ».
+**Faire** : bouton « Bilan », puis l'espace « Preuves », puis « Concepts », page « Chaîne des problèmes ».
 **Dire** : « Dix problèmes, dix mesures. Huit fois la solution fonctionne dans tous nos tests, deux fois seulement en partie. Nous vous disons lesquelles. »
 
 ## Les questions probables

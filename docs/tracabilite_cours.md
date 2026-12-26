@@ -73,7 +73,7 @@ Les agents planifient avec une prévision de la consommation de chaque maison (P
 | Mesure de la vie privée | `metrics/privacy.py` ; `learning/forecasting/dataset.py`, `HouseData.raw_bytes` | octets de données brutes sortis des maisons : 0 en fédéré |
 | Utilisation par les agents | `learning/forecasting/service.py`, `FederatedForecaster` | en C6, chaque maison applique le modèle global à ses propres données |
 
-Dans l'interface : acte 5, panneau « Apprentissage fédéré » et compteur « Courbes privées envoyées ».
+Dans l'interface : acte 5, espace Concepts, page « Apprentissage fédéré » et compteur « Courbes privées envoyées ».
 
 ## Apprentissage par renforcement (Introduction, MDP, PD, TP)
 
@@ -91,7 +91,7 @@ Dans l'interface : acte 5, panneau « Apprentissage fédéré » et compteur « 
 | Épisodes tirés de la simulation | `learning/rl/traces.py`, `record_traces` | les heures vécues estiment P (programmation dynamique) et nourrissent le Q-Learning |
 | Politique utilisée par les maisons | `learning/rl/policy.py`, `LearnedPolicy` | en C6, la table du Q-Learning (B3), apprise sur les journées de toutes les maisons réunies, et non la version fédérée ; celle de la programmation dynamique sert de comparaison |
 
-Dans l'interface : panneau « Politique de batterie », boutons « Programmation dynamique » et « Q-Learning ».
+Dans l'interface : espace Concepts, page « Batterie qui apprend », boutons « Programmation dynamique » et « Q-Learning ».
 
 ## Configurations et notions
 
