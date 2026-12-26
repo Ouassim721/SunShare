@@ -244,6 +244,29 @@ Dans la configuration C3, un cadre « Serveur central » s'ajoute sous le transf
 | 6 | Derniers échanges | heure, partenaire, quantité, prix, et nature : voisin (vert) ou solidarité (violet : don, prix social, batterie solidaire) |
 | 7 | Messages | les derniers messages envoyés ou reçus par l'agent (voir le panneau Messages) |
 
+# Le quartier en 3D
+
+![Le quartier en 3D, le soir du blackout](images/guide/trois_d.png "95%")
+
+Le bouton **2D | 3D**, en haut à droite du quartier, change de vue sans relancer la journée. Le choix est gardé pour la prochaine visite.
+
+| Ce que l'on voit | Ce que cela veut dire |
+|---|---|
+| Le sol d'une maison est jaune, ou gris | elle produit plus qu'elle ne consomme, ou elle achète |
+| Le tour du sol est violet | foyer modeste |
+| Les panneaux brillent | ils produisent ; ils sont tournés dans leur vraie direction |
+| Les panneaux sont barrés | une partie du soleil est perdue |
+| Les fenêtres s'éclairent la nuit | la maison consomme ; plus c'est vif, plus elle consomme |
+| Une colonne bleue contre le mur | le niveau de la batterie |
+| Une boule bleue près de la voiture | la voiture se recharge |
+| La jauge sur le transformateur | sa charge ; le trait du haut est sa capacité |
+
+Quatre vues sont prêtes : Ensemble, Rue, Transformateur, Santé. Dans l'histoire, certains moments choisissent la bonne vue tout seuls. On peut aussi tourner en glissant la souris et s'approcher avec la molette. Un clic sur une maison ouvre la même fiche qu'en 2D.
+
+Le soleil est à sa vraie place dans le ciel de Safi, à l'heure de la simulation. **Les ombres, elles, sont seulement visuelles** : le calcul de la production ne compte pas l'ombre d'un bâtiment sur un autre.
+
+La comparaison côte à côte reste en 2D. Sans WebGL 2, le bouton 3D est grisé et le plan reste complet. Au clavier, utilisez la vue 2D : elle donne les mêmes informations.
+
 # Les trois graphiques
 
 Ils sont à droite du plan. Tous couvrent la journée entière, de 7 h à 7 h, et un point noir marque l'heure actuelle. Le graphique utile pour l'acte est encadré de noir.

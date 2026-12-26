@@ -13,7 +13,7 @@
 | 3 | convaincre : A1 ✅, A9 ✅ | ✅ | `v2-lot-3` |
 | 4 | comprendre : A7 ✅, A11 ✅, bouton de panne de A10 ✅ | ✅ | `v2-lot-4` |
 | 5 | guider : A4 ✅ | ✅ | `v2-lot-5` |
-| 6 | le quartier en 3D : A3 | à faire | |
+| 6 | le quartier en 3D : A3 ✅ | ✅ | `v2-lot-6` |
 | 7 | science des données : A13, A21, A15, A16, A22 | à faire | |
 | 8 | bonus : A17 à A20 | à faire | |
 | 9 | clôture | à faire | |
