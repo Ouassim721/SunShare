@@ -27,7 +27,7 @@ interface Props {
 const PAD = { left: 34, right: 10, top: 12, bottom: 18 };
 
 /** Graduations rondes : 0, 20, 40... */
-function niceTicks(lo: number, hi: number, count: number): number[] {
+export function niceTicks(lo: number, hi: number, count: number): number[] {
   const raw = (hi - lo) / count;
   const base = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * base).find((s) => s >= raw) ?? raw;

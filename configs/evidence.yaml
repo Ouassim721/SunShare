@@ -1,0 +1,127 @@
+# Page « Preuves » : critères, ordre et justification (A1). L'interface affiche, elle ne décide rien.
+# L'ordre va du plus vital au plus technique ; un bouton permet de trier par écart mesuré.
+reference: C6
+concurrents: [C1, C2, C2I, C3R]
+limite: C3                   # connaît l'avenir : un repère, pas un concurrent
+journees:
+  ete: {nom: Un jour d'été, scenario: journee_ete_ensoleillee}
+  hiver: {nom: Un jour d'hiver, scenario: journee_hiver_nuageuse}
+criteres:                    # sens : bas = le plus petit est le meilleur
+  - cle: vital_servi_pct
+    nom: Besoins vitaux servis pendant un blackout
+    unite: "%"
+    digits: 0
+    sens: haut
+    experience: concurrents_blackout
+    scenario: blackout_soir  # la même mesure, un soir de blackout, vaut pour les deux saisons
+    pourquoi: "Un centre de santé sans courant met des vies en danger : rien ne passe avant."
+  - cle: cout_total_dh_j
+    nom: Coût quand le nœud le plus important tombe en panne
+    unite: DH/j
+    digits: 0
+    sens: bas
+    experience: concurrents
+    variantes: {C6: "C6, carnet en panne", C3R: "C3R, serveur en panne"}  # les autres n'ont aucun nœud commun
+    pourquoi: "Un système qui ne marche que quand tout va bien n'est pas un service public."
+  - cle: cout_total_dh_j
+    nom: Coût total du quartier
+    unite: DH/j
+    digits: 0
+    sens: bas
+    experience: concurrents
+    pourquoi: "C'est ce que le quartier paie vraiment, usure des batteries comprise."
+  - cle: facture_moyenne_dh_j
+    nom: Facture moyenne d'un foyer
+    unite: DH/j
+    digits: 2
+    sens: bas
+    experience: concurrents
+    pourquoi: "C'est ce que chaque habitant voit."
+  - cle: effort_modeste_pct
+    nom: Part du revenu des foyers modestes dépensée en électricité
+    unite: "%"
+    digits: 1
+    sens: bas
+    experience: concurrents
+    pourquoi: "Une économie qui oublie les plus modestes n'est pas un progrès."
+  - cle: donnees_brutes_ko
+    nom: Courbes de consommation envoyées
+    unite: Ko/j
+    digits: 0
+    sens: bas
+    experience: concurrents
+    pourquoi: "Une courbe révèle quand on dort et quand on part. La fuite réelle sera mesurée plus tard (A13)."
+  - cle: energie_perdue_kwh
+    nom: Énergie solaire perdue
+    unite: kWh/j
+    digits: 1
+    sens: bas
+    experience: concurrents
+    pourquoi: "Du soleil perdu, c'est un panneau payé pour rien."
+  - cle: pointe_jour_kw
+    nom: Pointe sur 24 h
+    unite: kW
+    digits: 0
+    sens: bas
+    experience: concurrents
+    pourquoi: "Elle décide de la taille du transformateur."
+  - cle: surcharge_h
+    nom: Surcharge du transformateur
+    unite: h/j
+    digits: 2
+    sens: bas
+    experience: concurrents
+    pourquoi: "Elle use le transformateur et peut couper la rue."
+  - cle: co2_kg_j
+    nom: CO₂ du quartier
+    unite: kg/j
+    digits: 0
+    sens: bas
+    experience: concurrents
+    pourquoi: "Il suit de près l'énergie achetée au réseau."
+  - cle: messages_par_pas
+    nom: Messages par quart d'heure
+    unite: ""
+    digits: 0
+    sens: bas
+    experience: concurrents
+    pourquoi: "C'est le prix à payer pour se coordonner ; il ne gêne aucun habitant."
+courbes:                     # la même journée, cinq quartiers : puissance et coût cumulé
+  seeds: 30
+  variantes: [C1, C2, C2I, C3R, C6, C3]
+  scenarios:
+    ete: {nom: Été, scenario: journee_ete_ensoleillee}
+    hiver: {nom: Hiver, scenario: journee_hiver_nuageuse}
+    panne:
+      nom: Nœud central en panne à midi
+      scenario: journee_ete_ensoleillee
+      heure: 12
+      reglages: {C3R: {aggregator: {fail_hour: 12.0}}, C3: {aggregator: {fail_hour: 12.0}}, C6: {market: {fail_hour: 12.0}}}
+    blackout: {nom: Blackout de 19 h à 1 h, scenario: blackout_soir, heure: 19}
+    messages:
+      nom: Un message sur cinq perdu
+      scenario: journee_ete_ensoleillee
+      pour_tous: {network: {loss_probability: 0.2}}
+degradation:                 # et si ça tourne mal ?
+  seeds: 30
+  variantes: [C2I, C3R, C6]
+  messages:
+    pertes: [0.0, 0.05, 0.1, 0.2, 0.3, 0.4]
+    cout: journee_ete_ensoleillee
+    vital: blackout_soir
+  panne:
+    heures: [7, 10, 13, 16, 19, 22]
+    scenario: journee_ete_ensoleillee
+    reglages: {C3R: aggregator, C6: market}
+causes:                      # pourquoi ? chaque cause a son bouton « Voir dans le quartier »
+  - {cle: cooperation, titre: La coopération, contre: C2I, critere: cout_total_dh_j, scenario: journee_ete_ensoleillee, comparer: C2I,
+     texte: "Même intelligence, mêmes batteries : une maison seule jette le soleil que sa voisine achèterait."}
+  - {cle: chef, titre: L'absence de chef, contre: C3R, critere: panne, scenario: journee_ete_ensoleillee, comparer: C3R,
+     reglages: {market: {fail_hour: 12.0}, aggregator: {fail_hour: 12.0}},
+     texte: "Quand le serveur central tombe, plus personne ne décide. Dans SunShare, les maisons élisent un remplaçant."}
+  - {cle: entraide, titre: L'entraide pendant une coupure, contre: C2I, critere: vital_servi_pct, scenario: blackout_soir, comparer: C2I,
+     texte: "Le centre de santé n'a pas de batterie. Ses voisins en ont."}
+  - {cle: solidarite, titre: La solidarité, contre: C3R, critere: effort_modeste_pct, scenario: quartier_inegal, comparer: C5,
+     texte: "Le chef minimise la dépense totale, sans regarder qui paie. SunShare aide d'abord ceux qui dépensent une trop grande part de leur revenu."}
+  - {cle: prive, titre: La vie privée, contre: C3R, critere: donnees_brutes_ko, scenario: journee_ete_ensoleillee, comparer: C3R,
+     texte: "Chaque maison prévoit sa consommation chez elle. Le chef, lui, a besoin de toutes les courbes."}

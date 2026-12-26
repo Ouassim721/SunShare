@@ -26,3 +26,4 @@
 | [ADR-022](ADR-022-lisser-la-nuit-au-meme-prix.md) | Lisser la nuit, au même prix |
 | [ADR-023](ADR-023-elire-un-remplacant.md) | Élire un remplaçant quand un service commun tombe |
 | [ADR-024](ADR-024-une-interface-en-quatre-espaces.md) | Une interface en quatre espaces, deux niveaux et deux thèmes |
+| [ADR-025](ADR-025-prouver-et-expliquer-le-gain.md) | Prouver le gain, puis dire d'où il vient |

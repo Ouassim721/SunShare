@@ -261,22 +261,9 @@ def test_the_lexicon_comes_from_the_glossary():
     assert all(len(e["definition"]) > 15 for e in entries)
 
 
-def test_proofs_publish_the_verdicts_of_the_campaign():
-    data = client.get("/api/proofs").json()
-    assert data["available"] and data["seeds"] == 30 and len(data["objectives"]) == 9
-    verdicts = {c["verdict"] for r in data["rows"] for c in r["cells"].values()}
-    assert "perd" in verdicts  # les défaites sont affichées
-    for row in data["rows"]:
-        assert set(row["cells"]) == set(data["rivals"])
-        for cell in row["cells"].values():
-            low, high = cell["interval"]
-            assert cell["verdict"] == "égalité" or not low <= 0 <= high
-
-
-@pytest.mark.parametrize(
-    "verdict, words", [("perd", "coûte plus cher"), ("gagne", "coûte moins cher"), ("égalité", "égalité")]
-)
-def test_the_conclusion_follows_the_data(verdict, words):
-    """La phrase n'est jamais écrite d'avance : un résultat défavorable donne une phrase défavorable."""
-    line = {"scenario": "x", "contre": "C3R", "indicateur": "cout_total_dh_j", "verdict": verdict}
-    assert words in results._duel_sentence("x", "Un jour", [line])
+def test_the_proofs_page_reads_the_published_file():
+    """A1 : l'API sert le fichier calculé, avec les neuf objectifs ; l'interface n'en déduit rien."""
+    data = client.get("/api/evidence").json()
+    assert data["available"] and data["tirages"] == 30 and len(data["objectifs"]) == 9
+    assert {c["verdict"] for r in data["criteres"] for c in r["cases"].values()} >= {"gagne", "perd"}
+    assert data["pertes"] and data["causes"]

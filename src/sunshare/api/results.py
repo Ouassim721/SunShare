@@ -131,17 +131,6 @@ CHAIN = [
     Problem("P10", "Comportement humain", "Confort garanti, l'habitant décide", "",
             "facture_moyenne_dh_j", "Facture moyenne", "DH/j", "adhesion_humaine", ("H", {}), ("C6", {})),
 ]
-
-BILAN = [
-    ("energie_perdue_kwh", "Énergie solaire perdue", "kWh/j", 1),
-    ("autoconsommation_pct", "Soleil utilisé dans le quartier", "%", 0),
-    ("pointe_soir_kw", "Pointe du soir au transformateur", "kW", 1),
-    ("pointe_jour_kw", "Pointe sur 24 h au transformateur", "kW", 1),
-    ("surcharge_h", "Surcharge du transformateur", "h/j", 2),
-    ("facture_moyenne_dh_j", "Facture moyenne d'un foyer", "DH/j", 2),
-    ("effort_modeste_pct", "Part du revenu des foyers modestes", "%", 2),
-    ("co2_kg_j", "CO₂ du quartier", "kg/j", 0),
-]
 # fmt: on
 
 
@@ -156,63 +145,13 @@ def lexicon() -> list[dict]:
     ]  # fmt: skip
 
 
-RIVALS = ("C1", "C2", "C2I", "C3R")
-PROOF_DAYS = (("journee_ete_ensoleillee", "Un jour d'été"), ("journee_hiver_nuageuse", "Un jour d'hiver"))
-PROOF_DIGITS = {"effort_modeste_pct": 1, "facture_moyenne_dh_j": 2, "surcharge_h": 2, "energie_perdue_kwh": 1}
-
-
-def proofs() -> dict:
-    """SunShare face à ses concurrents : moyennes et verdicts de la campagne, défaites comprises (A1, A12)."""
-    folder = RESULTS_DIR / "campaign"
-    if not (folder / "comparaisons.json").exists():
+def evidence() -> dict:
+    """Page « Preuves » : tout est calculé par experiments/evidence.py ; ici, on lit (A1)."""
+    path = RESULTS_DIR / "evidence" / "evidence.json"
+    if not path.exists():
         return {"available": False}
-    data = json.loads((folder / "comparaisons.json").read_text(encoding="utf-8"))
-    indicators = _read_yaml("experiments", "comparaisons.yaml")["indicateurs"]
-    lines = [x for x in data["lignes"] if x["famille"] == "concurrents" and x["variante"] == "C6"]
-    rows: dict[tuple[str, str], dict] = {}
-    for x in lines:
-        key = x["indicateur"]
-        row = rows.setdefault(
-            (x["scenario"], key),
-            {"scenario": x["scenario"], "label": indicators[key]["nom"], "unit": indicators[key]["unite"],
-             "digits": PROOF_DIGITS.get(key, 0), "ours": x["moyenne_variante"], "cells": {}},
-        )  # fmt: skip
-        row["cells"][x["contre"]] = {
-            "mean": x["moyenne_contre"], "verdict": x["verdict"], "gap": x["ecart"], "interval": x["intervalle"],
-            "p": x["p_holm"], "effect": x["effet"],
-        }  # fmt: skip
-    return {
-        "available": True,
-        "seeds": lines[0]["tirages"],
-        "confidence": data["confiance"],
-        "rivals": list(RIVALS),
-        "scenarios": [
-            {"name": name, "title": title, "summary": _duel_sentence(name, title, lines)}
-            for name, title in PROOF_DAYS
-        ],
-        "rows": list(rows.values()),
-        "objectives": json.loads((folder / "objectifs.json").read_text(encoding="utf-8")),
-    }
-
-
-def _duel_sentence(scenario: str, title: str, lines: list[dict]) -> str:
-    """Phrase de conclusion, écrite d'après les verdicts : elle dit aussi où SunShare perd."""
-    duel = [x["verdict"] for x in lines if x["scenario"] == scenario and x["contre"] == "C3R"]
-    cost = next(
-        x
-        for x in lines
-        if x["scenario"] == scenario and x["contre"] == "C3R" and x["indicateur"] == "cout_total_dh_j"
-    )
-    verdict = {
-        "gagne": "SunShare coûte moins cher",
-        "perd": "SunShare coûte plus cher",
-        "égalité": "le coût est à égalité",
-    }
-    won, lost = duel.count("gagne"), duel.count("perd")
-    return (
-        f"{title}, face à une IA centralisée : {verdict[cost['verdict']]}. "
-        f"Sur {len(duel)} critères, SunShare en gagne {won} et en perd {lost}."
-    )
+    goals = json.loads((RESULTS_DIR / "campaign" / "objectifs.json").read_text(encoding="utf-8"))
+    return {"available": True, **json.loads(path.read_text(encoding="utf-8")), "objectifs": goals}
 
 
 @lru_cache(maxsize=1)
@@ -233,29 +172,6 @@ def problem_chain() -> list[dict]:
         row = {k: getattr(p, k) for k in ("code", "problem", "solution", "creates", "indicator", "unit")}
         rows.append(row | {"before": round(values[0], 3), "after": round(values[1], 3), "seeds": 1})
     return rows
-
-
-@lru_cache(maxsize=4)
-def bilan(scenario: str = "histoire_soutenance", seed: int = 1) -> dict:
-    """Tableau final de la démo : C1 (aujourd'hui), C4 (partage naïf) et C6 (SunShare complet)."""
-    columns = ("C1", "C4", "C6")
-    data = {c: summarize(simulate(c, scenario, simulation={"seed": seed})) for c in columns}
-    rows = [
-        {
-            "label": label,
-            "unit": unit,
-            "digits": digits,
-            **{c: round(float(data[c][key]), 3) for c in columns},
-        }
-        for key, label, unit, digits in BILAN
-    ]
-    # Dernière ligne : la même question un soir de blackout (scénario dédié).
-    vital = {c: summarize(simulate(c, "blackout_soir"))["vital_servi_pct"] for c in columns}
-    label = "Besoins vitaux servis pendant un blackout de 6 h"
-    rows.append(
-        {"label": label, "unit": "%", "digits": 0, **{c: round(float(v), 1) for c, v in vital.items()}}
-    )
-    return {"scenario": scenario, "seed": seed, "rows": rows}
 
 
 def _read_csv(path) -> list[dict]:

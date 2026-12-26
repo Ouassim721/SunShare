@@ -7,7 +7,8 @@ import { type Entry, LexiconContext } from "./components/Term";
 import { TopBar } from "./components/TopBar";
 import { Dashboard } from "./charts/Dashboard";
 import { ControlsPanel } from "./panels/ControlsPanel";
-import { useRoute } from "./route";
+import type { Cause } from "./evidence";
+import { go, useRoute } from "./route";
 import { LevelContext, LEVELS, useStored, useTheme } from "./settings";
 import { Concepts } from "./spaces/Concepts";
 import { Neighborhood } from "./spaces/Neighborhood";
@@ -108,6 +109,14 @@ export function App() {
     setSelected(next);
     send({ cmd: "select", house: next });
   };
+  /** « Voir dans le quartier » : la preuve, rejouée côte à côte dans le Laboratoire. */
+  const show = (cause: Cause) => {
+    setFree(true);
+    setSelected(null);
+    setSide("settings");
+    send({ cmd: "start", configuration: "C6", scenario: cause.scenario, seed: 1, reference: "C1", compare: cause.comparer, overrides: cause.reglages });
+    go("laboratoire");
+  };
   const changeSpeed = (value: number) => {
     setSpeed(value);
     send({ cmd: "speed", value });
@@ -174,7 +183,7 @@ export function App() {
             <Neighborhood sim={sim} act={shown} selected={selected} panel={panel} onSelect={select} onPanel={setPanel} onRestart={() => act && startAct(act)}
               aside={telling ? undefined : side === "settings" || !state || init.other ? settings : <Dashboard description={init} state={state} focus={null} />} />
           )}
-          {route.space === "preuves" && <Proofs />}
+          {route.space === "preuves" && <Proofs live={sim.status === "direct"} onShow={show} />}
           {route.space === "concepts" && <Concepts topic={route.topic} problems={act?.problems ?? []} />}
           {bilan && telling && <BilanDialog onClose={() => setBilan(false)} />}
         </div>

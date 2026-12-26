@@ -99,7 +99,7 @@ def replay() -> None:
 
 
 EXPERIMENTS = (
-    "campaigns", "objectives", "comparisons", "sensitivity", "runner_ray", "sizing_tune", "verifications",
+    "campaigns", "objectives", "comparisons", "ablation", "evidence", "sensitivity", "runner_ray", "sizing_tune", "verifications",
     "spade_demo", "plots",
 )  # fmt: skip
 

@@ -72,9 +72,8 @@ def main() -> int:
         "policy": results.policy_map(),
         "policy?name=B3": results.policy_map("B3"),
         "chain": results.problem_chain(),
-        "bilan": results.bilan(),
         "lexicon": results.lexicon(),
-        "proofs": results.proofs(),
+        "evidence": results.evidence(),
     }
     html = inline((DIST / "index.html").read_text(encoding="utf-8"), {"days": days, "rest": rest})
     OUTPUT.write_text(html, encoding="utf-8")

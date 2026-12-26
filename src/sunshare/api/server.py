@@ -60,17 +60,12 @@ app.get("/api/catalogue")(results.catalogue)
 app.get("/api/federated")(results.federated)
 app.get("/api/policy")(results.policy_map)
 app.get("/api/lexicon")(results.lexicon)
-app.get("/api/proofs")(results.proofs)
+app.get("/api/evidence")(results.evidence)
 
 
 @app.get("/api/chain")
 def get_chain() -> list[dict]:
     return results.problem_chain()
-
-
-@app.get("/api/bilan")
-def get_bilan() -> dict:
-    return results.bilan()
 
 
 @app.get("/api/health")

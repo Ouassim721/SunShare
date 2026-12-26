@@ -1,0 +1,26 @@
+# Quelle brique apporte quoi ? Les 32 combinaisons de cinq briques, sur les mêmes graines (A9, ADR-025).
+# Toutes les briques éteintes = C2 (« Règles simples ») ; toutes allumées = C6 (« SunShare »).
+seeds: 30
+configuration: C6
+scenarios: [journee_ete_ensoleillee, journee_hiver_nuageuse]
+briques:
+  echanges:
+    nom: Échanges entre voisins
+    eteinte: {market: {mechanism: aucun}}
+  coordination:
+    nom: Appareils coordonnés avec le transformateur
+    eteinte: {flexibility: {strategy: habitude, smoothing_dh_per_kwh: null}}
+  batterie:
+    nom: Batterie qui apprend
+    eteinte: {storage: {policy: B0}}
+  commune:
+    nom: Batterie commune et solidarité
+    eteinte: {community_battery: {enabled: false}, solidarity: {mechanism: aucun}}
+  prevision:
+    nom: Prévision fédérée
+    eteinte: {forecasting: {method: naif}}
+indicateurs:                 # digits : décimales affichées ; petit = mieux pour tous
+  cout_total_dh_j: {nom: Coût du quartier, unite: DH/j, digits: 1}
+  effort_modeste_pct: {nom: Effort des foyers modestes, unite: "% du revenu", digits: 2}
+  pointe_jour_kw: {nom: Pointe sur 24 h, unite: kW, digits: 1}
+  energie_perdue_kwh: {nom: Énergie solaire perdue, unite: kWh/j, digits: 1}

@@ -1,0 +1,589 @@
+{
+ "tirages": 30,
+ "lignes": [
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "cout_total_dh_j",
+   "nom": "Coût du quartier",
+   "unite": "DH/j",
+   "digits": 1,
+   "sans": 325.7078,
+   "avec": 131.5853,
+   "retrait": {
+    "echanges": 94.7234,
+    "coordination": 94.7131,
+    "batterie": 19.1122,
+    "commune": 10.289,
+    "prevision": -0.1901
+   },
+   "parts": [
+    {
+     "brique": "echanges",
+     "nom": "Échanges entre voisins",
+     "part": -76.0076,
+     "intervalle": [
+      -77.5363,
+      -74.4667
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "coordination",
+     "nom": "Appareils coordonnés avec le transformateur",
+     "part": -82.2278,
+     "intervalle": [
+      -84.3751,
+      -80.0309
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "batterie",
+     "nom": "Batterie qui apprend",
+     "part": -7.868,
+     "intervalle": [
+      -8.1558,
+      -7.5986
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "commune",
+     "nom": "Batterie commune et solidarité",
+     "part": -28.0712,
+     "intervalle": [
+      -29.2684,
+      -26.9233
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "prevision",
+     "nom": "Prévision fédérée",
+     "part": 0.0521,
+     "intervalle": [
+      -0.2165,
+      0.3256
+     ],
+     "p_holm": 1.0,
+     "verdict": "sans effet établi"
+    }
+   ]
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "effort_modeste_pct",
+   "nom": "Effort des foyers modestes",
+   "unite": "% du revenu",
+   "digits": 2,
+   "sans": 4.7127,
+   "avec": 1.4027,
+   "retrait": {
+    "echanges": 1.6575,
+    "coordination": 0.7208,
+    "batterie": 0.064,
+    "commune": 1.6087,
+    "prevision": -0.0224
+   },
+   "parts": [
+    {
+     "brique": "echanges",
+     "nom": "Échanges entre voisins",
+     "part": -1.2643,
+     "intervalle": [
+      -1.3234,
+      -1.2092
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "coordination",
+     "nom": "Appareils coordonnés avec le transformateur",
+     "part": -0.663,
+     "intervalle": [
+      -0.7024,
+      -0.6224
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "batterie",
+     "nom": "Batterie qui apprend",
+     "part": -0.0304,
+     "intervalle": [
+      -0.0402,
+      -0.0204
+     ],
+     "p_holm": 2.4e-05,
+     "verdict": "utile"
+    },
+    {
+     "brique": "commune",
+     "nom": "Batterie commune et solidarité",
+     "part": -1.3586,
+     "intervalle": [
+      -1.4373,
+      -1.2814
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "prevision",
+     "nom": "Prévision fédérée",
+     "part": 0.0063,
+     "intervalle": [
+      -0.0016,
+      0.0144
+     ],
+     "p_holm": 0.852992,
+     "verdict": "sans effet établi"
+    }
+   ]
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "pointe_jour_kw",
+   "nom": "Pointe sur 24 h",
+   "unite": "kW",
+   "digits": 1,
+   "sans": 43.6711,
+   "avec": 17.6231,
+   "retrait": {
+    "echanges": 1.2167,
+    "coordination": 20.1554,
+    "batterie": -0.6388,
+    "commune": 2.1,
+    "prevision": -0.0098
+   },
+   "parts": [
+    {
+     "brique": "echanges",
+     "nom": "Échanges entre voisins",
+     "part": -1.3058,
+     "intervalle": [
+      -1.6069,
+      -0.9905
+     ],
+     "p_holm": 1e-06,
+     "verdict": "utile"
+    },
+    {
+     "brique": "coordination",
+     "nom": "Appareils coordonnés avec le transformateur",
+     "part": -24.1927,
+     "intervalle": [
+      -25.9474,
+      -22.4934
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "batterie",
+     "nom": "Batterie qui apprend",
+     "part": 1.5028,
+     "intervalle": [
+      0.738,
+      2.2604
+     ],
+     "p_holm": 0.014575,
+     "verdict": "nuisible"
+    },
+    {
+     "brique": "commune",
+     "nom": "Batterie commune et solidarité",
+     "part": -1.9323,
+     "intervalle": [
+      -2.2088,
+      -1.6574
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "prevision",
+     "nom": "Prévision fédérée",
+     "part": -0.12,
+     "intervalle": [
+      -0.3083,
+      0.0632
+     ],
+     "p_holm": 1.0,
+     "verdict": "sans effet établi"
+    }
+   ]
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "energie_perdue_kwh",
+   "nom": "Énergie solaire perdue",
+   "unite": "kWh/j",
+   "digits": 1,
+   "sans": 106.9673,
+   "avec": 0.0841,
+   "retrait": {
+    "echanges": 56.2762,
+    "coordination": 18.5084,
+    "batterie": 0.108,
+    "commune": 16.0451,
+    "prevision": -0.0159
+   },
+   "parts": [
+    {
+     "brique": "echanges",
+     "nom": "Échanges entre voisins",
+     "part": -52.0653,
+     "intervalle": [
+      -53.6514,
+      -50.5374
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "coordination",
+     "nom": "Appareils coordonnés avec le transformateur",
+     "part": -25.2841,
+     "intervalle": [
+      -27.1167,
+      -23.5272
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "batterie",
+     "nom": "Batterie qui apprend",
+     "part": -0.7242,
+     "intervalle": [
+      -0.8515,
+      -0.5923
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "commune",
+     "nom": "Batterie commune et solidarité",
+     "part": -28.881,
+     "intervalle": [
+      -30.3988,
+      -27.4392
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "prevision",
+     "nom": "Prévision fédérée",
+     "part": 0.0714,
+     "intervalle": [
+      0.0148,
+      0.129
+     ],
+     "p_holm": 0.17061,
+     "verdict": "sans effet établi"
+    }
+   ]
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "cout_total_dh_j",
+   "nom": "Coût du quartier",
+   "unite": "DH/j",
+   "digits": 1,
+   "sans": 365.5546,
+   "avec": 251.5219,
+   "retrait": {
+    "echanges": 38.4471,
+    "coordination": 72.7993,
+    "batterie": 14.787,
+    "commune": 5.2224,
+    "prevision": -0.0618
+   },
+   "parts": [
+    {
+     "brique": "echanges",
+     "nom": "Échanges entre voisins",
+     "part": -30.3176,
+     "intervalle": [
+      -35.0871,
+      -25.3236
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "coordination",
+     "nom": "Appareils coordonnés avec le transformateur",
+     "part": -68.8612,
+     "intervalle": [
+      -71.0316,
+      -66.6789
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "batterie",
+     "nom": "Batterie qui apprend",
+     "part": -4.4444,
+     "intervalle": [
+      -5.5438,
+      -3.4053
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "commune",
+     "nom": "Batterie commune et solidarité",
+     "part": -10.4491,
+     "intervalle": [
+      -12.5818,
+      -8.2526
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "prevision",
+     "nom": "Prévision fédérée",
+     "part": 0.0396,
+     "intervalle": [
+      -0.0786,
+      0.2003
+     ],
+     "p_holm": 1.0,
+     "verdict": "sans effet établi"
+    }
+   ]
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "effort_modeste_pct",
+   "nom": "Effort des foyers modestes",
+   "unite": "% du revenu",
+   "digits": 2,
+   "sans": 4.9435,
+   "avec": 3.1503,
+   "retrait": {
+    "echanges": 0.7697,
+    "coordination": -0.0131,
+    "batterie": 0.5317,
+    "commune": 0.753,
+    "prevision": -0.0076
+   },
+   "parts": [
+    {
+     "brique": "echanges",
+     "nom": "Échanges entre voisins",
+     "part": -0.6314,
+     "intervalle": [
+      -0.7219,
+      -0.5326
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "coordination",
+     "nom": "Appareils coordonnés avec le transformateur",
+     "part": -0.2789,
+     "intervalle": [
+      -0.3069,
+      -0.2503
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "batterie",
+     "nom": "Batterie qui apprend",
+     "part": -0.1764,
+     "intervalle": [
+      -0.2021,
+      -0.1511
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "commune",
+     "nom": "Batterie commune et solidarité",
+     "part": -0.7092,
+     "intervalle": [
+      -0.8277,
+      -0.585
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "prevision",
+     "nom": "Prévision fédérée",
+     "part": 0.0026,
+     "intervalle": [
+      -0.0016,
+      0.0082
+     ],
+     "p_holm": 1.0,
+     "verdict": "sans effet établi"
+    }
+   ]
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "pointe_jour_kw",
+   "nom": "Pointe sur 24 h",
+   "unite": "kW",
+   "digits": 1,
+   "sans": 48.886,
+   "avec": 23.7725,
+   "retrait": {
+    "echanges": 4.2176,
+    "coordination": 28.0903,
+    "batterie": 0.4048,
+    "commune": 0.2891,
+    "prevision": -0.8928
+   },
+   "parts": [
+    {
+     "brique": "echanges",
+     "nom": "Échanges entre voisins",
+     "part": -1.8974,
+     "intervalle": [
+      -2.5753,
+      -1.2365
+     ],
+     "p_holm": 0.000201,
+     "verdict": "utile"
+    },
+    {
+     "brique": "coordination",
+     "nom": "Appareils coordonnés avec le transformateur",
+     "part": -23.4301,
+     "intervalle": [
+      -25.4579,
+      -21.2783
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "batterie",
+     "nom": "Batterie qui apprend",
+     "part": 0.4879,
+     "intervalle": [
+      0.1141,
+      0.8725
+     ],
+     "p_holm": 0.229046,
+     "verdict": "sans effet établi"
+    },
+    {
+     "brique": "commune",
+     "nom": "Batterie commune et solidarité",
+     "part": -0.6995,
+     "intervalle": [
+      -0.9237,
+      -0.4893
+     ],
+     "p_holm": 4e-06,
+     "verdict": "utile"
+    },
+    {
+     "brique": "prevision",
+     "nom": "Prévision fédérée",
+     "part": 0.4255,
+     "intervalle": [
+      -0.1051,
+      1.2795
+     ],
+     "p_holm": 0.350845,
+     "verdict": "sans effet établi"
+    }
+   ]
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "energie_perdue_kwh",
+   "nom": "Énergie solaire perdue",
+   "unite": "kWh/j",
+   "digits": 1,
+   "sans": 25.5061,
+   "avec": 0.0,
+   "retrait": {
+    "echanges": 10.5834,
+    "coordination": 0.1411,
+    "batterie": -0.0,
+    "commune": 1.1363,
+    "prevision": 0.0
+   },
+   "parts": [
+    {
+     "brique": "echanges",
+     "nom": "Échanges entre voisins",
+     "part": -14.7205,
+     "intervalle": [
+      -17.4488,
+      -11.8993
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "coordination",
+     "nom": "Appareils coordonnés avec le transformateur",
+     "part": -4.727,
+     "intervalle": [
+      -5.9245,
+      -3.5749
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "batterie",
+     "nom": "Batterie qui apprend",
+     "part": 0.5405,
+     "intervalle": [
+      0.3726,
+      0.7206
+     ],
+     "p_holm": 2e-06,
+     "verdict": "nuisible"
+    },
+    {
+     "brique": "commune",
+     "nom": "Batterie commune et solidarité",
+     "part": -6.589,
+     "intervalle": [
+      -8.1949,
+      -5.0434
+     ],
+     "p_holm": 0.0,
+     "verdict": "utile"
+    },
+    {
+     "brique": "prevision",
+     "nom": "Prévision fédérée",
+     "part": -0.01,
+     "intervalle": [
+      -0.0181,
+      -0.0033
+     ],
+     "p_holm": 0.17061,
+     "verdict": "sans effet établi"
+    }
+   ]
+  }
+ ]
+}

@@ -28,6 +28,7 @@
 | **Prix social** | Prix réduit, réservé aux foyers qui dépensent une trop grande part de leur revenu en électricité. |
 | **Prosommateur** | Foyer qui produit et consomme de l'électricité. |
 | **Q-Learning** | Apprentissage par essais et erreurs de la valeur de chaque action dans chaque état. |
+| **Valeur de Shapley** | Part juste de chaque membre d'une équipe : ce qu'il ajoute en moyenne, quel que soit l'ordre d'arrivée. |
 | **SOC** | *State of charge* : niveau de la batterie, de 0 à 100 %. |
 | **Taux d'effort** | Part du revenu d'un foyer dépensée en électricité. |
 | **Value / Policy Iteration** | Deux algorithmes de programmation dynamique qui calculent la politique optimale. |
