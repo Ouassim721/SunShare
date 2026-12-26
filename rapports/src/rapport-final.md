@@ -16,7 +16,7 @@ outline: true
 | {{ o.code }} | {{ o.goal }} | **{{ o.verdict }}** | {{ o.proof }} |
 {% endfor %}
 
-Chaque verdict est calculé par une règle écrite dans `experiments/objectives.py` : un objectif n'est « atteint » que si la solution gagne à tous les tirages, dans tous les cas prévus.
+Chaque verdict est calculé par une règle écrite dans `experiments/objectives.py` : un objectif n'est « atteint » que si l'avantage est établi dans tous les cas prévus. Établi veut dire que l'intervalle de confiance à 95 % de l'écart exclut zéro et que le test de Wilcoxon, corrigé pour le nombre de tests (Holm), est sous 5 %.
 
 # Pourquoi l'intelligence artificielle distribuée
 

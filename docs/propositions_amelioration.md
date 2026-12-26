@@ -41,7 +41,7 @@
 
 ### D. Une solidarité selon l'effort réel
 
-- **Constat.** Dans le quartier de la démo, la solidarité fait passer le Gini de l'effort de 0,20 à 0,25. L'effort des foyers modestes baisse bien, mais les foyers moyens deviennent les plus chargés (2,7 % du revenu, contre 1,5 % pour les modestes).
+- **Constat.** Dans le quartier de la démo, la solidarité fait passer le Gini de l'effort de 0,21 à 0,25. L'effort des foyers modestes baisse bien, mais les foyers moyens deviennent les plus chargés (2,7 % du revenu, contre 1,5 % pour les modestes).
 - **Proposition.** Répartir l'aide selon la part du revenu réellement dépensée en électricité, et non selon une liste fixe de foyers prioritaires.
 - **Mesures.** Gini de l'effort, effort par catégorie, gain des producteurs.
 - **Réussite.** Le Gini baisse dans les deux quartiers, sans que l'effort des modestes dépasse celui d'aujourd'hui.
@@ -52,7 +52,7 @@
 
 ### B. Une batterie qui utilise la prévision
 
-- **Constat.** La prévision fédérée est précise, mais ne réduit pas le coût du quartier : 136,6 DH par jour, contre 135,8 avec la prévision naïve et 135,7 avec une prévision parfaite. L'état du MDP contient la charge de la batterie, l'heure, le soleil et le prix, mais ni la prévision ni la saison. En hiver, la politique apprise perd contre une règle simple (D7).
+- **Constat.** La prévision fédérée est précise, mais ne réduit pas le coût du quartier : 129,2 DH par jour, contre 128,4 avec la prévision naïve et 128,4 avec une prévision parfaite. L'état du MDP contient la charge de la batterie, l'heure, le soleil et le prix, mais ni la prévision ni la saison. En hiver, la politique apprise perd contre une règle simple (D7).
 - **Ce que les vérifications ont montré.** Coût du quartier en hiver : 203,6 DH par jour avec la règle B1, 205,2 avec la table actuelle. Sans la prime de réserve, la table descend à 204,3 : la prime explique une partie de l'écart. Une table apprise sur l'hiver seul, avec autant de journées, monte à 207,5 : **ajouter la saison seule n'aide pas**. Le reste de l'écart est inexpliqué.
 - **Proposition.** Ajouter à l'état le soleil prévu pour le lendemain (non testé) et régler la prime de réserve, puis réentraîner. Ne plus compter sur la saison.
 - **Mesures.** Coût par saison face à B1 ; écart entre prévision naïve, fédérée et parfaite.
@@ -62,11 +62,11 @@
 
 ### E. Relance des messages perdus
 
-Avec 5 % de messages perdus, le quartier paie 12 % de plus ; avec 20 %, 42 % de plus. Ajouter un accusé de réception et une relance, puis comparer le gain au nombre de messages supplémentaires.
+Avec 5 % de messages perdus, le quartier paie 12 % de plus ; avec 20 %, 43 % de plus. Ajouter un accusé de réception et une relance, puis comparer le gain au nombre de messages supplémentaires.
 
 ### F. Coût complet de la triche
 
-Avec la réputation, les pertes directes des voisins tombent à 0,0 DH par jour. Mais le quartier paie encore 130 DH par jour, contre 119 sans tricheur. Publier ce coût, et ajouter la collusion de deux vendeurs.
+Avec la réputation, les pertes directes des voisins tombent à 0,0 DH par jour. Mais le quartier paie encore 129 DH par jour, contre 118 sans tricheur. Publier ce coût, et ajouter la collusion de deux vendeurs.
 
 Surveiller aussi les gros vendeurs. Une maison qui ment de 10 % sur son prix y perd en moyenne, mais la batterie commune gagnerait 5,4 DH de plus par jour en demandant 40 % de plus.
 

@@ -1,7 +1,7 @@
 <!-- Généré par « make report » depuis rapports/src/markdown/docs/impact.md : modifier ce dernier. -->
 # Impact : économie, emploi, climat, éthique
 
-Les chiffres viennent de la campagne de simulation (10 tirages). Ce sont des ordres de grandeur, pas des promesses : voir les hypothèses dans [sources.md](sources.md).
+Les chiffres viennent de la campagne de simulation (30 tirages). Ce sont des ordres de grandeur, pas des promesses : voir les hypothèses dans [sources.md](sources.md).
 
 ## Ce que gagne chaque foyer
 
@@ -9,9 +9,9 @@ Facture moyenne, en DH par jour :
 
 | Catégorie | Été, aujourd'hui (C1) | Été, SunShare (C6) | Hiver, aujourd'hui (C1) | Hiver, SunShare (C6) |
 |---|---|---|---|---|
-| Foyers modestes | 6,23 | 1,77 | 6,47 | 3,84 |
-| Foyers moyens | 14,92 | 6,66 | 13,99 | 8,85 |
-| Foyers aisés | 23,96 | 3,60 | 25,51 | 11,78 |
+| Foyers modestes | 6,28 | 1,79 | 6,59 | 3,87 |
+| Foyers moyens | 15,02 | 6,71 | 14,10 | 8,78 |
+| Foyers aisés | 24,22 | 3,69 | 24,74 | 10,66 |
 
 Les foyers aisés gagnent plus en dirhams, car ils possèdent les panneaux. Les foyers modestes gagnent plus en proportion de leur revenu : 4,7 % dépensés en électricité en été aujourd'hui, 1,5 % avec SunShare.
 
@@ -19,7 +19,7 @@ Ces factures ne comptent pas l'achat des panneaux et des batteries. Le [rapport 
 
 ## L'énergie qui n'est plus perdue
 
-Un jour d'été, 166 kWh de soleil sont perdus aujourd'hui, et 0,0 avec SunShare. Au tarif domestique de 1,07 DH/kWh, ce soleil perdu vaut environ 178 DH par jour pour 28 bâtiments.
+Un jour d'été, 167 kWh de soleil sont perdus aujourd'hui, et 0,0 avec SunShare. Au tarif domestique de 1,07 DH/kWh, ce soleil perdu vaut environ 179 DH par jour pour 28 bâtiments.
 
 ## Le réseau
 
@@ -29,8 +29,8 @@ La surcharge du transformateur disparaît. Son remplacement peut donc attendre, 
 
 | | Aujourd'hui (C1) | SunShare (C6) |
 |---|---|---|
-| CO₂ du quartier, jour d'été (kg) | 142 | 62 |
-| CO₂ du quartier, jour d'hiver (kg) | 177 | 138 |
+| CO₂ du quartier, jour d'été (kg) | 143 | 62 |
+| CO₂ du quartier, jour d'hiver (kg) | 174 | 133 |
 
 Calcul avec l'intensité moyenne du réseau marocain (565 g par kWh). Le gain réel est sans doute plus fort le soir, quand les centrales les plus polluantes démarrent ; nous n'avons pas de donnée horaire pour le prouver.
 

@@ -65,7 +65,7 @@ ADR-011 (décision horaire, énergie en fraction de la capacité).
 
 Le Q-Learning dépasse très légèrement la programmation dynamique. Ce n'est pas une erreur : la programmation dynamique est optimale pour le **modèle** estimé, pas pour la réalité, qui est plus riche.
 
-**Dans le quartier complet**, pendant 30 jours :
+**Dans le quartier complet**, pendant 10 jours, sur {{ chaine[6].seeds }} tirages :
 
 ![Coût total et usure, par politique](docs/images/figures/d7_batteries.png "100%")
 

@@ -49,15 +49,15 @@ Plan B sans serveur : double-cliquez sur `demo_hors_ligne.html` (actes 1 à 7 ; 
 
 | | Objectif | Verdict | Preuve |
 |---|---|---|---|
-| D1 | Le partage augmente l'usage local du soleil | **atteint** | Soleil utilisé sur place en été : 38 % (C1) → 95 % (C6) ; en hiver : 45 → 100 %. Mieux que C1 dans 10 tirages sur 10. |
-| D2 | Batteries et usages décalés aplatissent la pointe du soir | **atteint** | Pointe du soir en été : 53,8 → 2,2 kW ; en hiver : 56,5 → 15,9 kW. |
+| D1 | Le partage augmente l'usage local du soleil | **atteint** | Soleil utilisé sur place en été : 37 % (C1) → 95 % (C6) ; en hiver : 43 → 100 %. Mieux que C1 dans 30 tirages sur 30. |
+| D2 | Batteries et usages décalés aplatissent la pointe du soir | **atteint** | Pointe du soir en été : 54,4 → 2,4 kW ; en hiver : 56,3 → 15,5 kW. |
 | D3 | La coordination supprime les surcharges du transformateur | **atteint** | Soirée d'été avec beaucoup de voitures électriques, surcharge : 1,13 h par jour avec un partage naïf (C4), 0,00 h avec la coordination (C6). |
-| D4 | La solidarité réduit les inégalités sans ruiner les producteurs | **partiellement atteint** | Quartier inégal : Gini de l'effort 0,29 → 0,21 (baisse dans 9 tirages sur 10) ; effort des foyers modestes 3,1 → 1,2 % du revenu. Mais dans le quartier de la démo, le Gini monte : 0,20 → 0,25. |
+| D4 | La solidarité réduit les inégalités sans ruiner les producteurs | **partiellement atteint** | Quartier inégal : Gini de l'effort 0,29 → 0,21 (baisse dans 27 tirages sur 30) ; effort des foyers modestes 3,1 → 1,2 % du revenu. Mais dans le quartier de la démo, le Gini monte : 0,21 → 0,25. |
 | D5 | Le fédéré prédit presque aussi bien que le centralisé | **atteint** | Erreur à 24 h : 42,2 % en fédéré, 41,9 % en centralisé, 43,7 % chacun pour soi. Aucun octet de courbe ne sort des maisons. |
-| D6 | La réputation neutralise les tricheurs | **atteint** | Pertes des voisins honnêtes : 40,3 → 0,0 DH par jour. |
-| D7 | La politique de batterie apprise bat les règles simples | **partiellement atteint** | Été : 135,3 DH par jour contre 140,1 pour la meilleure règle (B1), gagnant dans 5 tirages sur 5. Hiver : 205,2 contre 203,6, gagnant dans 0 tirages sur 5. |
+| D6 | La réputation neutralise les tricheurs | **atteint** | Pertes des voisins honnêtes : 40,0 → 0,0 DH par jour. |
+| D7 | La politique de batterie apprise bat les règles simples | **partiellement atteint** | Été : 132,3 DH par jour contre 137,8 pour la meilleure règle (B1), gagnant dans 30 tirages sur 30. Hiver : 204,4 contre 202,4, gagnant dans 3 tirages sur 30. |
 | D8 | Pendant un blackout, le pair à pair garde les charges vitales | **atteint** | Serveur central en panne : 100 % des besoins vitaux servis en pair à pair (pire tirage), 5,6 % en centralisé. |
-| D9 | Les agents font mieux que des foyers gérés à la main | **atteint** | Facture moyenne : 9,79 DH par jour sans conseil, 6,59 si 60 % des conseils sont suivis, 4,84 avec les agents (humains suivant tout : 4,81). |
+| D9 | Les agents font mieux que des foyers gérés à la main | **atteint** | Facture moyenne : 9,93 DH par jour sans conseil, 6,68 si 60 % des conseils sont suivis, 4,95 avec les agents (humains suivant tout : 4,81). |
 
 Les figures sont dans `docs/images/figures/`.
 
@@ -65,16 +65,16 @@ Les figures sont dans `docs/images/figures/`.
 
 | | Problème | Indicateur | Sans | Avec | État |
 |---|---|---|---|---|---|
-| P1 | Surplus solaire perdu à midi | Énergie perdue (kWh/j) | 166 | 0,02 | résolu |
-| P2 | Pointe du soir | Pointe du soir (kW) | 54 | 2,17 | résolu |
+| P1 | Surplus solaire perdu à midi | Énergie perdue (kWh/j) | 167 | 0,01 | résolu |
+| P2 | Pointe du soir | Pointe du soir (kW) | 54 | 2,37 | résolu |
 | P3 | Effet rebond à 22 h | Surcharge (h/j) | 1,13 | 0 | résolu |
-| P4 | Inégalité énergétique | Gini de l'effort | 0,29 | 0,21 | résolu en partie |
+| P4 | Inégalité énergétique | Gini de l'effort | 0,29 | 0,22 | résolu en partie |
 | P5 | Vie privée | Données brutes sorties (Ko/j) | 64 | 0 | résolu |
 | P6 | Triche | Pertes des voisins (DH/j) | 40 | 0 | résolu |
 | P7 | Usure des batteries | Usure (DH/j) | 43 | 34 | résolu en partie |
-| P8 | Panne du réseau | Besoins vitaux servis (%) | 5,61 | 100 | résolu |
-| P9 | Coût de la communication | Messages par quart d'heure | 511 | 57 | mesuré et réduit |
-| P10 | Comportement humain | Facture moyenne (DH/j) | 9,79 | 4,84 | mesuré et réduit |
+| P8 | Panne du réseau | Besoins vitaux servis (%) | 5,60 | 100 | résolu |
+| P9 | Coût de la communication | Messages par quart d'heure | 513 | 57 | mesuré et réduit |
+| P10 | Comportement humain | Facture moyenne (DH/j) | 9,93 | 4,95 | mesuré et réduit |
 
 - **P4** : l'effort des foyers modestes baisse dans les deux quartiers étudiés, mais l'indice de Gini monte dans celui de la démo, car les foyers moyens deviennent les plus chargés. Dans le quartier inégal, la solidarité corrige une partie de l'écart créé par le marché, sans revenir au niveau d'aujourd'hui (0,12).
 - **P7** : la politique apprise gagne à tous les tirages en été ; en hiver, une règle simple fait un peu mieux.

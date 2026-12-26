@@ -1,0 +1,9474 @@
+{
+ "mondes": 200,
+ "reference": "C6",
+ "duels": [
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "cout_total_dh_j",
+   "contre": "C1",
+   "mondes": 200,
+   "gagnes_pct": 100.0,
+   "gagnes_intervalle": [
+    100.0,
+    100.0
+   ],
+   "ecart_moyen": -188.093,
+   "ecart_intervalle": [
+    -193.006,
+    -183.293
+   ],
+   "tornade": {
+    "ecart_au_milieu": -188.103,
+    "part_expliquee": 0.879,
+    "lignes": [
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -146.605,
+      "ecart_haut": -229.601,
+      "amplitude": -82.996,
+      "intervalle": [
+       -89.738,
+       -75.788
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -157.461,
+      "ecart_haut": -218.745,
+      "amplitude": -61.284,
+      "intervalle": [
+       -68.168,
+       -53.94
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -207.169,
+      "ecart_haut": -169.037,
+      "amplitude": 38.132,
+      "intervalle": [
+       30.127,
+       45.622
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -175.106,
+      "ecart_haut": -201.1,
+      "amplitude": -25.994,
+      "intervalle": [
+       -32.29,
+       -19.381
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -178.887,
+      "ecart_haut": -197.319,
+      "amplitude": -18.431,
+      "intervalle": [
+       -25.406,
+       -11.93
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -196.714,
+      "ecart_haut": -179.492,
+      "amplitude": 17.222,
+      "intervalle": [
+       8.969,
+       24.915
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -179.913,
+      "ecart_haut": -196.293,
+      "amplitude": -16.38,
+      "intervalle": [
+       -23.581,
+       -10.073
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -181.307,
+      "ecart_haut": -194.899,
+      "amplitude": -13.593,
+      "intervalle": [
+       -20.596,
+       -7.405
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -193.398,
+      "ecart_haut": -182.808,
+      "amplitude": 10.591,
+      "intervalle": [
+       4.465,
+       17.141
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -183.714,
+      "ecart_haut": -192.491,
+      "amplitude": -8.777,
+      "intervalle": [
+       -15.61,
+       -2.23
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -192.225,
+      "ecart_haut": -183.981,
+      "amplitude": 8.244,
+      "intervalle": [
+       1.68,
+       15.349
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -184.107,
+      "ecart_haut": -192.099,
+      "amplitude": -7.992,
+      "intervalle": [
+       -15.992,
+       -0.494
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -191.559,
+      "ecart_haut": -184.647,
+      "amplitude": 6.912,
+      "intervalle": [
+       -0.134,
+       14.092
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -184.688,
+      "ecart_haut": -191.518,
+      "amplitude": -6.829,
+      "intervalle": [
+       -13.4,
+       0.184
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -190.681,
+      "ecart_haut": -185.525,
+      "amplitude": 5.156,
+      "intervalle": [
+       -1.715,
+       12.181
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -190.169,
+      "ecart_haut": -186.037,
+      "amplitude": 4.132,
+      "intervalle": [
+       -2.423,
+       10.246
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -190.115,
+      "ecart_haut": -186.091,
+      "amplitude": 4.024,
+      "intervalle": [
+       -3.433,
+       11.821
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -186.122,
+      "ecart_haut": -190.084,
+      "amplitude": -3.962,
+      "intervalle": [
+       -11.203,
+       3.643
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -186.314,
+      "ecart_haut": -189.892,
+      "amplitude": -3.578,
+      "intervalle": [
+       -10.698,
+       2.818
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -186.511,
+      "ecart_haut": -189.695,
+      "amplitude": -3.184,
+      "intervalle": [
+       -9.744,
+       3.496
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -189.687,
+      "ecart_haut": -186.519,
+      "amplitude": 3.169,
+      "intervalle": [
+       -3.341,
+       10.231
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -186.638,
+      "ecart_haut": -189.568,
+      "amplitude": -2.93,
+      "intervalle": [
+       -9.784,
+       2.884
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -189.47,
+      "ecart_haut": -186.736,
+      "amplitude": 2.735,
+      "intervalle": [
+       -4.294,
+       10.176
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -186.825,
+      "ecart_haut": -189.38,
+      "amplitude": -2.555,
+      "intervalle": [
+       -9.319,
+       4.657
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -188.911,
+      "ecart_haut": -187.295,
+      "amplitude": 1.615,
+      "intervalle": [
+       -5.193,
+       9.084
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -188.617,
+      "ecart_haut": -187.589,
+      "amplitude": 1.028,
+      "intervalle": [
+       -6.35,
+       8.405
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -187.592,
+      "ecart_haut": -188.614,
+      "amplitude": -1.022,
+      "intervalle": [
+       -7.622,
+       5.57
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -188.304,
+      "ecart_haut": -187.902,
+      "amplitude": 0.403,
+      "intervalle": [
+       -6.026,
+       7.036
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "cout_total_dh_j",
+   "contre": "C2I",
+   "mondes": 200,
+   "gagnes_pct": 100.0,
+   "gagnes_intervalle": [
+    100.0,
+    100.0
+   ],
+   "ecart_moyen": -101.335,
+   "ecart_intervalle": [
+    -103.585,
+    -99.115
+   ],
+   "tornade": {
+    "ecart_au_milieu": -101.335,
+    "part_expliquee": 0.732,
+    "lignes": [
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -87.326,
+      "ecart_haut": -115.345,
+      "amplitude": -28.019,
+      "intervalle": [
+       -33.092,
+       -23.23
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -113.536,
+      "ecart_haut": -89.134,
+      "amplitude": 24.402,
+      "intervalle": [
+       19.705,
+       29.1
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -109.495,
+      "ecart_haut": -93.175,
+      "amplitude": 16.32,
+      "intervalle": [
+       10.701,
+       21.4
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -108.021,
+      "ecart_haut": -94.649,
+      "amplitude": 13.372,
+      "intervalle": [
+       7.916,
+       18.42
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -95.498,
+      "ecart_haut": -107.172,
+      "amplitude": -11.673,
+      "intervalle": [
+       -15.796,
+       -6.893
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -107.15,
+      "ecart_haut": -95.52,
+      "amplitude": 11.63,
+      "intervalle": [
+       6.928,
+       16.611
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -97.646,
+      "ecart_haut": -105.025,
+      "amplitude": -7.379,
+      "intervalle": [
+       -12.174,
+       -2.759
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -97.98,
+      "ecart_haut": -104.691,
+      "amplitude": -6.711,
+      "intervalle": [
+       -10.589,
+       -2.0
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -104.627,
+      "ecart_haut": -98.044,
+      "amplitude": 6.583,
+      "intervalle": [
+       2.197,
+       11.28
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -98.373,
+      "ecart_haut": -104.297,
+      "amplitude": -5.924,
+      "intervalle": [
+       -10.523,
+       -1.498
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -103.201,
+      "ecart_haut": -99.469,
+      "amplitude": 3.732,
+      "intervalle": [
+       -0.725,
+       8.118
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -103.133,
+      "ecart_haut": -99.537,
+      "amplitude": 3.596,
+      "intervalle": [
+       -0.819,
+       8.093
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -103.062,
+      "ecart_haut": -99.609,
+      "amplitude": 3.453,
+      "intervalle": [
+       -0.841,
+       8.392
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -102.747,
+      "ecart_haut": -99.923,
+      "amplitude": 2.824,
+      "intervalle": [
+       -1.717,
+       7.581
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -102.635,
+      "ecart_haut": -100.035,
+      "amplitude": 2.6,
+      "intervalle": [
+       -2.035,
+       7.32
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -100.146,
+      "ecart_haut": -102.524,
+      "amplitude": -2.378,
+      "intervalle": [
+       -7.298,
+       2.239
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -100.264,
+      "ecart_haut": -102.407,
+      "amplitude": -2.143,
+      "intervalle": [
+       -6.965,
+       2.527
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -102.344,
+      "ecart_haut": -100.326,
+      "amplitude": 2.018,
+      "intervalle": [
+       -2.855,
+       6.732
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -102.228,
+      "ecart_haut": -100.442,
+      "amplitude": 1.786,
+      "intervalle": [
+       -2.987,
+       6.491
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -100.545,
+      "ecart_haut": -102.126,
+      "amplitude": -1.581,
+      "intervalle": [
+       -6.502,
+       3.558
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -100.672,
+      "ecart_haut": -101.998,
+      "amplitude": -1.326,
+      "intervalle": [
+       -5.805,
+       3.244
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -101.919,
+      "ecart_haut": -100.752,
+      "amplitude": 1.167,
+      "intervalle": [
+       -3.589,
+       6.626
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -100.763,
+      "ecart_haut": -101.908,
+      "amplitude": -1.145,
+      "intervalle": [
+       -5.621,
+       3.207
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -101.808,
+      "ecart_haut": -100.862,
+      "amplitude": 0.946,
+      "intervalle": [
+       -4.391,
+       5.772
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -101.065,
+      "ecart_haut": -101.606,
+      "amplitude": -0.541,
+      "intervalle": [
+       -5.222,
+       4.349
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -101.133,
+      "ecart_haut": -101.538,
+      "amplitude": -0.405,
+      "intervalle": [
+       -4.859,
+       4.344
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -101.523,
+      "ecart_haut": -101.148,
+      "amplitude": 0.375,
+      "intervalle": [
+       -4.384,
+       4.827
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -101.482,
+      "ecart_haut": -101.189,
+      "amplitude": 0.293,
+      "intervalle": [
+       -5.67,
+       5.465
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "cout_total_dh_j",
+   "contre": "C3R",
+   "mondes": 200,
+   "gagnes_pct": 22.5,
+   "gagnes_intervalle": [
+    17.0,
+    28.5
+   ],
+   "ecart_moyen": 6.107,
+   "ecart_intervalle": [
+    4.851,
+    7.383
+   ],
+   "tornade": {
+    "ecart_au_milieu": 6.104,
+    "part_expliquee": 0.444,
+    "lignes": [
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 11.8,
+      "ecart_haut": 0.408,
+      "amplitude": -11.392,
+      "intervalle": [
+       -14.945,
+       -7.558
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": 1.937,
+      "ecart_haut": 10.271,
+      "amplitude": 8.334,
+      "intervalle": [
+       4.816,
+       11.968
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": 10.196,
+      "ecart_haut": 2.012,
+      "amplitude": -8.184,
+      "intervalle": [
+       -12.621,
+       -4.372
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": 2.232,
+      "ecart_haut": 9.976,
+      "amplitude": 7.744,
+      "intervalle": [
+       3.516,
+       11.606
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 2.339,
+      "ecart_haut": 9.87,
+      "amplitude": 7.531,
+      "intervalle": [
+       3.556,
+       11.404
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": 3.353,
+      "ecart_haut": 8.855,
+      "amplitude": 5.501,
+      "intervalle": [
+       1.736,
+       9.158
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 3.548,
+      "ecart_haut": 8.66,
+      "amplitude": 5.112,
+      "intervalle": [
+       1.478,
+       8.821
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": 4.181,
+      "ecart_haut": 8.027,
+      "amplitude": 3.846,
+      "intervalle": [
+       0.152,
+       7.662
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": 7.735,
+      "ecart_haut": 4.473,
+      "amplitude": -3.262,
+      "intervalle": [
+       -7.251,
+       0.453
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 4.514,
+      "ecart_haut": 7.694,
+      "amplitude": 3.18,
+      "intervalle": [
+       -1.25,
+       7.237
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": 7.529,
+      "ecart_haut": 4.679,
+      "amplitude": -2.85,
+      "intervalle": [
+       -6.59,
+       1.041
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.148,
+      "ecart_haut": 7.061,
+      "amplitude": 1.913,
+      "intervalle": [
+       -1.691,
+       5.734
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.347,
+      "ecart_haut": 6.861,
+      "amplitude": 1.513,
+      "intervalle": [
+       -2.419,
+       5.902
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 5.368,
+      "ecart_haut": 6.84,
+      "amplitude": 1.472,
+      "intervalle": [
+       -1.903,
+       5.47
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": 5.395,
+      "ecart_haut": 6.813,
+      "amplitude": 1.417,
+      "intervalle": [
+       -2.617,
+       5.039
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 6.801,
+      "ecart_haut": 5.407,
+      "amplitude": -1.394,
+      "intervalle": [
+       -5.233,
+       2.677
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.436,
+      "ecart_haut": 6.772,
+      "amplitude": 1.337,
+      "intervalle": [
+       -2.999,
+       5.381
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.503,
+      "ecart_haut": 6.705,
+      "amplitude": 1.202,
+      "intervalle": [
+       -2.522,
+       5.33
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 6.478,
+      "ecart_haut": 5.73,
+      "amplitude": -0.747,
+      "intervalle": [
+       -4.668,
+       3.464
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": 6.472,
+      "ecart_haut": 5.736,
+      "amplitude": -0.737,
+      "intervalle": [
+       -4.103,
+       3.238
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.749,
+      "ecart_haut": 6.46,
+      "amplitude": 0.711,
+      "intervalle": [
+       -3.334,
+       4.877
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.837,
+      "ecart_haut": 6.371,
+      "amplitude": 0.534,
+      "intervalle": [
+       -3.447,
+       4.711
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.841,
+      "ecart_haut": 6.367,
+      "amplitude": 0.526,
+      "intervalle": [
+       -3.459,
+       4.227
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.912,
+      "ecart_haut": 6.296,
+      "amplitude": 0.383,
+      "intervalle": [
+       -3.289,
+       4.908
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.946,
+      "ecart_haut": 6.262,
+      "amplitude": 0.316,
+      "intervalle": [
+       -4.4,
+       4.082
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": 5.95,
+      "ecart_haut": 6.258,
+      "amplitude": 0.308,
+      "intervalle": [
+       -3.16,
+       4.228
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": 6.002,
+      "ecart_haut": 6.206,
+      "amplitude": 0.204,
+      "intervalle": [
+       -3.649,
+       4.452
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": 6.076,
+      "ecart_haut": 6.132,
+      "amplitude": 0.056,
+      "intervalle": [
+       -3.891,
+       3.881
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "effort_modeste_pct",
+   "contre": "C1",
+   "mondes": 200,
+   "gagnes_pct": 100.0,
+   "gagnes_intervalle": [
+    100.0,
+    100.0
+   ],
+   "ecart_moyen": -2.648,
+   "ecart_intervalle": [
+    -2.735,
+    -2.562
+   ],
+   "tornade": {
+    "ecart_au_milieu": -2.648,
+    "part_expliquee": 0.729,
+    "lignes": [
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.154,
+      "ecart_haut": -3.142,
+      "amplitude": -0.988,
+      "intervalle": [
+       -1.183,
+       -0.795
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.244,
+      "ecart_haut": -3.052,
+      "amplitude": -0.807,
+      "intervalle": [
+       -1.021,
+       -0.616
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -3.029,
+      "ecart_haut": -2.267,
+      "amplitude": 0.763,
+      "intervalle": [
+       0.601,
+       0.929
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.304,
+      "ecart_haut": -2.992,
+      "amplitude": -0.689,
+      "intervalle": [
+       -0.89,
+       -0.483
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.896,
+      "ecart_haut": -2.4,
+      "amplitude": 0.496,
+      "intervalle": [
+       0.296,
+       0.679
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.458,
+      "ecart_haut": -2.838,
+      "amplitude": -0.381,
+      "intervalle": [
+       -0.57,
+       -0.195
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.481,
+      "ecart_haut": -2.815,
+      "amplitude": -0.334,
+      "intervalle": [
+       -0.5,
+       -0.151
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.795,
+      "ecart_haut": -2.501,
+      "amplitude": 0.293,
+      "intervalle": [
+       0.087,
+       0.49
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.505,
+      "ecart_haut": -2.791,
+      "amplitude": -0.285,
+      "intervalle": [
+       -0.48,
+       -0.098
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.528,
+      "ecart_haut": -2.768,
+      "amplitude": -0.241,
+      "intervalle": [
+       -0.452,
+       -0.016
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.533,
+      "ecart_haut": -2.763,
+      "amplitude": -0.23,
+      "intervalle": [
+       -0.417,
+       -0.032
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.557,
+      "ecart_haut": -2.739,
+      "amplitude": -0.183,
+      "intervalle": [
+       -0.345,
+       0.001
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.725,
+      "ecart_haut": -2.571,
+      "amplitude": 0.153,
+      "intervalle": [
+       -0.029,
+       0.342
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.711,
+      "ecart_haut": -2.585,
+      "amplitude": 0.127,
+      "intervalle": [
+       -0.078,
+       0.329
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.701,
+      "ecart_haut": -2.595,
+      "amplitude": 0.106,
+      "intervalle": [
+       -0.082,
+       0.299
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.697,
+      "ecart_haut": -2.6,
+      "amplitude": 0.097,
+      "intervalle": [
+       -0.063,
+       0.26
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.686,
+      "ecart_haut": -2.61,
+      "amplitude": 0.076,
+      "intervalle": [
+       -0.101,
+       0.247
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.683,
+      "ecart_haut": -2.613,
+      "amplitude": 0.07,
+      "intervalle": [
+       -0.108,
+       0.255
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.681,
+      "ecart_haut": -2.615,
+      "amplitude": 0.066,
+      "intervalle": [
+       -0.124,
+       0.232
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.618,
+      "ecart_haut": -2.678,
+      "amplitude": -0.06,
+      "intervalle": [
+       -0.242,
+       0.115
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.622,
+      "ecart_haut": -2.674,
+      "amplitude": -0.053,
+      "intervalle": [
+       -0.215,
+       0.12
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.673,
+      "ecart_haut": -2.623,
+      "amplitude": 0.05,
+      "intervalle": [
+       -0.13,
+       0.236
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -2.626,
+      "ecart_haut": -2.67,
+      "amplitude": -0.044,
+      "intervalle": [
+       -0.25,
+       0.156
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.669,
+      "ecart_haut": -2.627,
+      "amplitude": 0.043,
+      "intervalle": [
+       -0.137,
+       0.213
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.666,
+      "ecart_haut": -2.63,
+      "amplitude": 0.035,
+      "intervalle": [
+       -0.175,
+       0.255
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.66,
+      "ecart_haut": -2.636,
+      "amplitude": 0.024,
+      "intervalle": [
+       -0.16,
+       0.197
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.654,
+      "ecart_haut": -2.642,
+      "amplitude": 0.013,
+      "intervalle": [
+       -0.165,
+       0.204
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.644,
+      "ecart_haut": -2.652,
+      "amplitude": -0.008,
+      "intervalle": [
+       -0.189,
+       0.173
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "effort_modeste_pct",
+   "contre": "C2I",
+   "mondes": 200,
+   "gagnes_pct": 100.0,
+   "gagnes_intervalle": [
+    100.0,
+    100.0
+   ],
+   "ecart_moyen": -2.268,
+   "ecart_intervalle": [
+    -2.348,
+    -2.19
+   ],
+   "tornade": {
+    "ecart_au_milieu": -2.268,
+    "part_expliquee": 0.699,
+    "lignes": [
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.65,
+      "ecart_haut": -1.887,
+      "amplitude": 0.763,
+      "intervalle": [
+       0.608,
+       0.918
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.922,
+      "ecart_haut": -2.615,
+      "amplitude": -0.693,
+      "intervalle": [
+       -0.884,
+       -0.494
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.957,
+      "ecart_haut": -2.58,
+      "amplitude": -0.622,
+      "intervalle": [
+       -0.819,
+       -0.438
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.983,
+      "ecart_haut": -2.554,
+      "amplitude": -0.571,
+      "intervalle": [
+       -0.745,
+       -0.389
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.525,
+      "ecart_haut": -2.012,
+      "amplitude": 0.514,
+      "intervalle": [
+       0.325,
+       0.69
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.065,
+      "ecart_haut": -2.471,
+      "amplitude": -0.406,
+      "intervalle": [
+       -0.585,
+       -0.221
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.12,
+      "ecart_haut": -2.417,
+      "amplitude": -0.298,
+      "intervalle": [
+       -0.487,
+       -0.115
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.416,
+      "ecart_haut": -2.121,
+      "amplitude": 0.294,
+      "intervalle": [
+       0.098,
+       0.484
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.131,
+      "ecart_haut": -2.406,
+      "amplitude": -0.276,
+      "intervalle": [
+       -0.462,
+       -0.066
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.133,
+      "ecart_haut": -2.404,
+      "amplitude": -0.271,
+      "intervalle": [
+       -0.431,
+       -0.095
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.184,
+      "ecart_haut": -2.353,
+      "amplitude": -0.169,
+      "intervalle": [
+       -0.326,
+       0.006
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.349,
+      "ecart_haut": -2.188,
+      "amplitude": 0.161,
+      "intervalle": [
+       -0.015,
+       0.339
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.216,
+      "ecart_haut": -2.32,
+      "amplitude": -0.104,
+      "intervalle": [
+       -0.293,
+       0.078
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.318,
+      "ecart_haut": -2.219,
+      "amplitude": 0.098,
+      "intervalle": [
+       -0.077,
+       0.275
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.314,
+      "ecart_haut": -2.223,
+      "amplitude": 0.09,
+      "intervalle": [
+       -0.097,
+       0.28
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.313,
+      "ecart_haut": -2.223,
+      "amplitude": 0.09,
+      "intervalle": [
+       -0.067,
+       0.246
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.309,
+      "ecart_haut": -2.228,
+      "amplitude": 0.081,
+      "intervalle": [
+       -0.094,
+       0.261
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.307,
+      "ecart_haut": -2.23,
+      "amplitude": 0.077,
+      "intervalle": [
+       -0.084,
+       0.232
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.299,
+      "ecart_haut": -2.238,
+      "amplitude": 0.061,
+      "intervalle": [
+       -0.118,
+       0.244
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.239,
+      "ecart_haut": -2.298,
+      "amplitude": -0.059,
+      "intervalle": [
+       -0.228,
+       0.096
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.288,
+      "ecart_haut": -2.249,
+      "amplitude": 0.039,
+      "intervalle": [
+       -0.129,
+       0.204
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.287,
+      "ecart_haut": -2.25,
+      "amplitude": 0.038,
+      "intervalle": [
+       -0.138,
+       0.202
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.282,
+      "ecart_haut": -2.255,
+      "amplitude": 0.028,
+      "intervalle": [
+       -0.142,
+       0.207
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -2.255,
+      "ecart_haut": -2.282,
+      "amplitude": -0.026,
+      "intervalle": [
+       -0.215,
+       0.164
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.256,
+      "ecart_haut": -2.281,
+      "amplitude": -0.025,
+      "intervalle": [
+       -0.202,
+       0.148
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.261,
+      "ecart_haut": -2.276,
+      "amplitude": -0.015,
+      "intervalle": [
+       -0.213,
+       0.198
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.262,
+      "ecart_haut": -2.274,
+      "amplitude": -0.012,
+      "intervalle": [
+       -0.167,
+       0.154
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.266,
+      "ecart_haut": -2.271,
+      "amplitude": -0.006,
+      "intervalle": [
+       -0.181,
+       0.167
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "effort_modeste_pct",
+   "contre": "C3R",
+   "mondes": 200,
+   "gagnes_pct": 99.0,
+   "gagnes_intervalle": [
+    97.5,
+    100.0
+   ],
+   "ecart_moyen": -1.092,
+   "ecart_intervalle": [
+    -1.149,
+    -1.033
+   ],
+   "tornade": {
+    "ecart_au_milieu": -1.092,
+    "part_expliquee": 0.598,
+    "lignes": [
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.443,
+      "ecart_haut": -0.741,
+      "amplitude": 0.702,
+      "intervalle": [
+       0.568,
+       0.834
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.876,
+      "ecart_haut": -1.307,
+      "amplitude": -0.431,
+      "intervalle": [
+       -0.572,
+       -0.288
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.918,
+      "ecart_haut": -1.265,
+      "amplitude": -0.348,
+      "intervalle": [
+       -0.517,
+       -0.174
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.264,
+      "ecart_haut": -0.919,
+      "amplitude": 0.345,
+      "intervalle": [
+       0.18,
+       0.51
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.95,
+      "ecart_haut": -1.234,
+      "amplitude": -0.284,
+      "intervalle": [
+       -0.453,
+       -0.132
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.952,
+      "ecart_haut": -1.232,
+      "amplitude": -0.28,
+      "intervalle": [
+       -0.433,
+       -0.106
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.954,
+      "ecart_haut": -1.229,
+      "amplitude": -0.275,
+      "intervalle": [
+       -0.437,
+       -0.122
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.986,
+      "ecart_haut": -1.197,
+      "amplitude": -0.211,
+      "intervalle": [
+       -0.364,
+       -0.045
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.178,
+      "ecart_haut": -1.005,
+      "amplitude": 0.173,
+      "intervalle": [
+       0.006,
+       0.334
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.144,
+      "ecart_haut": -1.039,
+      "amplitude": 0.106,
+      "intervalle": [
+       -0.05,
+       0.262
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.042,
+      "ecart_haut": -1.141,
+      "amplitude": -0.099,
+      "intervalle": [
+       -0.237,
+       0.058
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.136,
+      "ecart_haut": -1.047,
+      "amplitude": 0.089,
+      "intervalle": [
+       -0.053,
+       0.227
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.135,
+      "ecart_haut": -1.049,
+      "amplitude": 0.086,
+      "intervalle": [
+       -0.064,
+       0.236
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.054,
+      "ecart_haut": -1.129,
+      "amplitude": -0.075,
+      "intervalle": [
+       -0.223,
+       0.069
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.054,
+      "ecart_haut": -1.129,
+      "amplitude": -0.074,
+      "intervalle": [
+       -0.229,
+       0.075
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.126,
+      "ecart_haut": -1.057,
+      "amplitude": 0.069,
+      "intervalle": [
+       -0.064,
+       0.204
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.062,
+      "ecart_haut": -1.121,
+      "amplitude": -0.059,
+      "intervalle": [
+       -0.21,
+       0.091
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.119,
+      "ecart_haut": -1.064,
+      "amplitude": 0.055,
+      "intervalle": [
+       -0.088,
+       0.196
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.117,
+      "ecart_haut": -1.066,
+      "amplitude": 0.051,
+      "intervalle": [
+       -0.098,
+       0.211
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.074,
+      "ecart_haut": -1.11,
+      "amplitude": -0.036,
+      "intervalle": [
+       -0.188,
+       0.108
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.109,
+      "ecart_haut": -1.075,
+      "amplitude": 0.034,
+      "intervalle": [
+       -0.121,
+       0.186
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.107,
+      "ecart_haut": -1.077,
+      "amplitude": 0.03,
+      "intervalle": [
+       -0.119,
+       0.187
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.105,
+      "ecart_haut": -1.078,
+      "amplitude": 0.028,
+      "intervalle": [
+       -0.117,
+       0.18
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -1.078,
+      "ecart_haut": -1.105,
+      "amplitude": -0.027,
+      "intervalle": [
+       -0.184,
+       0.134
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.078,
+      "ecart_haut": -1.105,
+      "amplitude": -0.027,
+      "intervalle": [
+       -0.161,
+       0.136
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.083,
+      "ecart_haut": -1.1,
+      "amplitude": -0.018,
+      "intervalle": [
+       -0.152,
+       0.133
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.088,
+      "ecart_haut": -1.095,
+      "amplitude": -0.007,
+      "intervalle": [
+       -0.167,
+       0.148
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.091,
+      "ecart_haut": -1.092,
+      "amplitude": -0.001,
+      "intervalle": [
+       -0.167,
+       0.177
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "pointe_jour_kw",
+   "contre": "C1",
+   "mondes": 200,
+   "gagnes_pct": 84.0,
+   "gagnes_intervalle": [
+    79.0,
+    89.0
+   ],
+   "ecart_moyen": -7.733,
+   "ecart_intervalle": [
+    -8.915,
+    -6.571
+   ],
+   "tornade": {
+    "ecart_au_milieu": -7.732,
+    "part_expliquee": 0.487,
+    "lignes": [
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -12.866,
+      "ecart_haut": -2.598,
+      "amplitude": 10.268,
+      "intervalle": [
+       6.635,
+       13.775
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.571,
+      "ecart_haut": -2.893,
+      "amplitude": 9.678,
+      "intervalle": [
+       6.333,
+       13.11
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.966,
+      "ecart_haut": -12.498,
+      "amplitude": -9.532,
+      "intervalle": [
+       -13.591,
+       -5.657
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -3.896,
+      "ecart_haut": -11.568,
+      "amplitude": -7.672,
+      "intervalle": [
+       -11.442,
+       -3.97
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -5.185,
+      "ecart_haut": -10.278,
+      "amplitude": -5.093,
+      "intervalle": [
+       -8.911,
+       -1.141
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -5.522,
+      "ecart_haut": -9.942,
+      "amplitude": -4.42,
+      "intervalle": [
+       -7.724,
+       -1.269
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -5.705,
+      "ecart_haut": -9.759,
+      "amplitude": -4.055,
+      "intervalle": [
+       -7.452,
+       -0.589
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -9.753,
+      "ecart_haut": -5.711,
+      "amplitude": 4.042,
+      "intervalle": [
+       0.757,
+       7.306
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -9.635,
+      "ecart_haut": -5.829,
+      "amplitude": 3.805,
+      "intervalle": [
+       0.322,
+       7.183
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -9.578,
+      "ecart_haut": -5.886,
+      "amplitude": 3.692,
+      "intervalle": [
+       0.136,
+       7.397
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -6.01,
+      "ecart_haut": -9.454,
+      "amplitude": -3.444,
+      "intervalle": [
+       -6.822,
+       -0.016
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -9.338,
+      "ecart_haut": -6.126,
+      "amplitude": 3.211,
+      "intervalle": [
+       -0.645,
+       6.733
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -9.021,
+      "ecart_haut": -6.443,
+      "amplitude": 2.578,
+      "intervalle": [
+       -1.04,
+       6.017
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -6.552,
+      "ecart_haut": -8.912,
+      "amplitude": -2.36,
+      "intervalle": [
+       -5.637,
+       1.263
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -6.588,
+      "ecart_haut": -8.876,
+      "amplitude": -2.289,
+      "intervalle": [
+       -5.872,
+       0.88
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -6.712,
+      "ecart_haut": -8.752,
+      "amplitude": -2.041,
+      "intervalle": [
+       -5.852,
+       1.773
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -6.972,
+      "ecart_haut": -8.492,
+      "amplitude": -1.52,
+      "intervalle": [
+       -5.114,
+       1.957
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.394,
+      "ecart_haut": -7.07,
+      "amplitude": 1.324,
+      "intervalle": [
+       -1.61,
+       4.185
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -7.289,
+      "ecart_haut": -8.175,
+      "amplitude": -0.885,
+      "intervalle": [
+       -4.693,
+       3.037
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -7.328,
+      "ecart_haut": -8.136,
+      "amplitude": -0.807,
+      "intervalle": [
+       -4.451,
+       2.967
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -7.328,
+      "ecart_haut": -8.135,
+      "amplitude": -0.807,
+      "intervalle": [
+       -4.617,
+       2.948
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -7.38,
+      "ecart_haut": -8.084,
+      "amplitude": -0.703,
+      "intervalle": [
+       -4.212,
+       2.823
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -8.079,
+      "ecart_haut": -7.385,
+      "amplitude": 0.694,
+      "intervalle": [
+       -2.772,
+       4.3
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -7.506,
+      "ecart_haut": -7.958,
+      "amplitude": -0.452,
+      "intervalle": [
+       -4.142,
+       3.075
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -7.879,
+      "ecart_haut": -7.585,
+      "amplitude": 0.294,
+      "intervalle": [
+       -3.082,
+       3.339
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -7.587,
+      "ecart_haut": -7.877,
+      "amplitude": -0.291,
+      "intervalle": [
+       -3.527,
+       2.772
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -7.595,
+      "ecart_haut": -7.869,
+      "amplitude": -0.274,
+      "intervalle": [
+       -3.568,
+       2.946
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -7.821,
+      "ecart_haut": -7.643,
+      "amplitude": 0.177,
+      "intervalle": [
+       -3.19,
+       3.277
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "pointe_jour_kw",
+   "contre": "C2I",
+   "mondes": 200,
+   "gagnes_pct": 100.0,
+   "gagnes_intervalle": [
+    100.0,
+    100.0
+   ],
+   "ecart_moyen": -16.695,
+   "ecart_intervalle": [
+    -17.737,
+    -15.706
+   ],
+   "tornade": {
+    "ecart_au_milieu": -16.694,
+    "part_expliquee": 0.627,
+    "lignes": [
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -11.97,
+      "ecart_haut": -21.417,
+      "amplitude": -9.447,
+      "intervalle": [
+       -12.309,
+       -6.935
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -12.917,
+      "ecart_haut": -20.47,
+      "amplitude": -7.553,
+      "intervalle": [
+       -10.311,
+       -4.879
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -20.035,
+      "ecart_haut": -13.352,
+      "amplitude": 6.683,
+      "intervalle": [
+       3.847,
+       9.483
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -13.594,
+      "ecart_haut": -19.793,
+      "amplitude": -6.199,
+      "intervalle": [
+       -8.96,
+       -3.538
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -19.307,
+      "ecart_haut": -14.08,
+      "amplitude": 5.226,
+      "intervalle": [
+       2.691,
+       7.599
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -18.789,
+      "ecart_haut": -14.598,
+      "amplitude": 4.191,
+      "intervalle": [
+       1.83,
+       6.638
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -18.761,
+      "ecart_haut": -14.626,
+      "amplitude": 4.135,
+      "intervalle": [
+       1.606,
+       6.809
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -18.619,
+      "ecart_haut": -14.768,
+      "amplitude": 3.851,
+      "intervalle": [
+       1.302,
+       6.59
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -18.463,
+      "ecart_haut": -14.924,
+      "amplitude": 3.539,
+      "intervalle": [
+       1.073,
+       5.803
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -17.927,
+      "ecart_haut": -15.46,
+      "amplitude": 2.466,
+      "intervalle": [
+       -0.066,
+       5.147
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -15.621,
+      "ecart_haut": -17.766,
+      "amplitude": -2.145,
+      "intervalle": [
+       -4.788,
+       0.157
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -15.66,
+      "ecart_haut": -17.727,
+      "amplitude": -2.067,
+      "intervalle": [
+       -4.8,
+       0.313
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -17.687,
+      "ecart_haut": -15.7,
+      "amplitude": 1.986,
+      "intervalle": [
+       -0.485,
+       4.587
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -17.644,
+      "ecart_haut": -15.743,
+      "amplitude": 1.901,
+      "intervalle": [
+       -0.896,
+       4.507
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -15.805,
+      "ecart_haut": -17.582,
+      "amplitude": -1.777,
+      "intervalle": [
+       -4.512,
+       1.073
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -15.805,
+      "ecart_haut": -17.582,
+      "amplitude": -1.777,
+      "intervalle": [
+       -4.171,
+       0.661
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -17.505,
+      "ecart_haut": -15.882,
+      "amplitude": 1.623,
+      "intervalle": [
+       -0.695,
+       4.124
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -15.908,
+      "ecart_haut": -17.479,
+      "amplitude": -1.571,
+      "intervalle": [
+       -3.897,
+       1.284
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -15.996,
+      "ecart_haut": -17.391,
+      "amplitude": -1.394,
+      "intervalle": [
+       -4.175,
+       1.493
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -16.114,
+      "ecart_haut": -17.274,
+      "amplitude": -1.16,
+      "intervalle": [
+       -3.923,
+       1.445
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -16.184,
+      "ecart_haut": -17.203,
+      "amplitude": -1.019,
+      "intervalle": [
+       -3.732,
+       1.683
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -16.261,
+      "ecart_haut": -17.126,
+      "amplitude": -0.864,
+      "intervalle": [
+       -3.531,
+       1.75
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -16.376,
+      "ecart_haut": -17.011,
+      "amplitude": -0.634,
+      "intervalle": [
+       -2.988,
+       1.825
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -16.795,
+      "ecart_haut": -16.592,
+      "amplitude": 0.202,
+      "intervalle": [
+       -2.676,
+       2.787
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -16.593,
+      "ecart_haut": -16.795,
+      "amplitude": -0.202,
+      "intervalle": [
+       -2.695,
+       2.572
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -16.593,
+      "ecart_haut": -16.794,
+      "amplitude": -0.201,
+      "intervalle": [
+       -2.601,
+       2.181
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -16.774,
+      "ecart_haut": -16.613,
+      "amplitude": 0.161,
+      "intervalle": [
+       -2.507,
+       2.716
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -16.751,
+      "ecart_haut": -16.636,
+      "amplitude": 0.116,
+      "intervalle": [
+       -2.53,
+       2.819
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_ete_ensoleillee",
+   "indicateur": "pointe_jour_kw",
+   "contre": "C3R",
+   "mondes": 200,
+   "gagnes_pct": 15.0,
+   "gagnes_intervalle": [
+    10.5,
+    20.0
+   ],
+   "ecart_moyen": 9.211,
+   "ecart_intervalle": [
+    7.967,
+    10.454
+   ],
+   "tornade": {
+    "ecart_au_milieu": 9.21,
+    "part_expliquee": 0.203,
+    "lignes": [
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": 12.529,
+      "ecart_haut": 5.89,
+      "amplitude": -6.639,
+      "intervalle": [
+       -10.823,
+       -2.326
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 6.101,
+      "ecart_haut": 12.319,
+      "amplitude": 6.218,
+      "intervalle": [
+       2.026,
+       10.772
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 7.125,
+      "ecart_haut": 11.294,
+      "amplitude": 4.168,
+      "intervalle": [
+       0.063,
+       8.939
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 7.543,
+      "ecart_haut": 10.877,
+      "amplitude": 3.334,
+      "intervalle": [
+       -1.076,
+       8.224
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 10.733,
+      "ecart_haut": 7.686,
+      "amplitude": -3.046,
+      "intervalle": [
+       -7.269,
+       1.582
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": 10.707,
+      "ecart_haut": 7.712,
+      "amplitude": -2.995,
+      "intervalle": [
+       -7.646,
+       1.676
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": 10.67,
+      "ecart_haut": 7.749,
+      "amplitude": -2.921,
+      "intervalle": [
+       -7.589,
+       2.004
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 10.631,
+      "ecart_haut": 7.788,
+      "amplitude": -2.843,
+      "intervalle": [
+       -8.152,
+       2.142
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": 10.589,
+      "ecart_haut": 7.83,
+      "amplitude": -2.759,
+      "intervalle": [
+       -7.398,
+       1.781
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": 10.581,
+      "ecart_haut": 7.838,
+      "amplitude": -2.744,
+      "intervalle": [
+       -7.32,
+       1.79
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": 7.935,
+      "ecart_haut": 10.484,
+      "amplitude": 2.548,
+      "intervalle": [
+       -2.057,
+       6.578
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": 8.025,
+      "ecart_haut": 10.394,
+      "amplitude": 2.369,
+      "intervalle": [
+       -2.041,
+       6.881
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.079,
+      "ecart_haut": 10.34,
+      "amplitude": 2.261,
+      "intervalle": [
+       -2.277,
+       6.863
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": 10.172,
+      "ecart_haut": 8.247,
+      "amplitude": -1.925,
+      "intervalle": [
+       -6.359,
+       2.524
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": 8.489,
+      "ecart_haut": 9.93,
+      "amplitude": 1.441,
+      "intervalle": [
+       -3.398,
+       6.081
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.618,
+      "ecart_haut": 9.801,
+      "amplitude": 1.183,
+      "intervalle": [
+       -3.77,
+       5.849
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.664,
+      "ecart_haut": 9.755,
+      "amplitude": 1.092,
+      "intervalle": [
+       -4.087,
+       6.187
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 9.751,
+      "ecart_haut": 8.668,
+      "amplitude": -1.083,
+      "intervalle": [
+       -5.19,
+       3.151
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.73,
+      "ecart_haut": 9.69,
+      "amplitude": 0.96,
+      "intervalle": [
+       -3.661,
+       5.024
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.625,
+      "ecart_haut": 8.795,
+      "amplitude": -0.83,
+      "intervalle": [
+       -5.738,
+       3.479
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.828,
+      "ecart_haut": 9.591,
+      "amplitude": 0.762,
+      "intervalle": [
+       -3.422,
+       5.375
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.547,
+      "ecart_haut": 8.872,
+      "amplitude": -0.674,
+      "intervalle": [
+       -5.202,
+       4.308
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.536,
+      "ecart_haut": 8.883,
+      "amplitude": -0.652,
+      "intervalle": [
+       -5.511,
+       4.149
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": 9.511,
+      "ecart_haut": 8.908,
+      "amplitude": -0.603,
+      "intervalle": [
+       -5.587,
+       4.548
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.935,
+      "ecart_haut": 9.484,
+      "amplitude": 0.549,
+      "intervalle": [
+       -4.487,
+       5.994
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.034,
+      "ecart_haut": 9.385,
+      "amplitude": 0.351,
+      "intervalle": [
+       -4.341,
+       5.101
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.109,
+      "ecart_haut": 9.31,
+      "amplitude": 0.201,
+      "intervalle": [
+       -4.608,
+       4.861
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.138,
+      "ecart_haut": 9.281,
+      "amplitude": 0.143,
+      "intervalle": [
+       -4.38,
+       5.07
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "cout_total_dh_j",
+   "contre": "C1",
+   "mondes": 200,
+   "gagnes_pct": 100.0,
+   "gagnes_intervalle": [
+    100.0,
+    100.0
+   ],
+   "ecart_moyen": -120.466,
+   "ecart_intervalle": [
+    -126.238,
+    -114.879
+   ],
+   "tornade": {
+    "ecart_au_milieu": -120.477,
+    "part_expliquee": 0.409,
+    "lignes": [
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -95.333,
+      "ecart_haut": -145.62,
+      "amplitude": -50.286,
+      "intervalle": [
+       -67.083,
+       -32.424
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -101.589,
+      "ecart_haut": -139.364,
+      "amplitude": -37.775,
+      "intervalle": [
+       -54.139,
+       -20.923
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -104.153,
+      "ecart_haut": -136.8,
+      "amplitude": -32.647,
+      "intervalle": [
+       -51.736,
+       -12.612
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -135.917,
+      "ecart_haut": -105.036,
+      "amplitude": 30.881,
+      "intervalle": [
+       12.786,
+       47.602
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -109.81,
+      "ecart_haut": -131.143,
+      "amplitude": -21.333,
+      "intervalle": [
+       -39.525,
+       -4.582
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -131.105,
+      "ecart_haut": -109.848,
+      "amplitude": 21.257,
+      "intervalle": [
+       2.085,
+       39.844
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -112.421,
+      "ecart_haut": -128.532,
+      "amplitude": -16.11,
+      "intervalle": [
+       -33.804,
+       2.827
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -127.177,
+      "ecart_haut": -113.776,
+      "amplitude": 13.401,
+      "intervalle": [
+       -3.221,
+       29.277
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -126.983,
+      "ecart_haut": -113.97,
+      "amplitude": 13.013,
+      "intervalle": [
+       -4.583,
+       31.665
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -126.579,
+      "ecart_haut": -114.374,
+      "amplitude": 12.204,
+      "intervalle": [
+       -4.937,
+       30.76
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -114.47,
+      "ecart_haut": -126.483,
+      "amplitude": -12.013,
+      "intervalle": [
+       -29.973,
+       6.033
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -114.811,
+      "ecart_haut": -126.142,
+      "amplitude": -11.33,
+      "intervalle": [
+       -26.809,
+       7.298
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -114.993,
+      "ecart_haut": -125.961,
+      "amplitude": -10.968,
+      "intervalle": [
+       -26.924,
+       5.247
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -115.297,
+      "ecart_haut": -125.656,
+      "amplitude": -10.359,
+      "intervalle": [
+       -28.402,
+       7.281
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -115.831,
+      "ecart_haut": -125.122,
+      "amplitude": -9.291,
+      "intervalle": [
+       -27.536,
+       7.156
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -124.923,
+      "ecart_haut": -116.03,
+      "amplitude": 8.892,
+      "intervalle": [
+       -9.212,
+       27.636
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -116.117,
+      "ecart_haut": -124.836,
+      "amplitude": -8.72,
+      "intervalle": [
+       -24.662,
+       7.523
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -123.735,
+      "ecart_haut": -117.218,
+      "amplitude": 6.518,
+      "intervalle": [
+       -11.132,
+       25.156
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -122.992,
+      "ecart_haut": -117.961,
+      "amplitude": 5.031,
+      "intervalle": [
+       -13.903,
+       23.539
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -118.257,
+      "ecart_haut": -122.696,
+      "amplitude": -4.438,
+      "intervalle": [
+       -21.15,
+       13.214
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -118.546,
+      "ecart_haut": -122.407,
+      "amplitude": -3.861,
+      "intervalle": [
+       -20.167,
+       12.51
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -122.371,
+      "ecart_haut": -118.582,
+      "amplitude": 3.789,
+      "intervalle": [
+       -14.106,
+       22.054
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -118.67,
+      "ecart_haut": -122.283,
+      "amplitude": -3.613,
+      "intervalle": [
+       -21.226,
+       14.631
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -122.161,
+      "ecart_haut": -118.792,
+      "amplitude": 3.37,
+      "intervalle": [
+       -14.414,
+       20.719
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -122.052,
+      "ecart_haut": -118.901,
+      "amplitude": 3.15,
+      "intervalle": [
+       -14.608,
+       21.798
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -121.847,
+      "ecart_haut": -119.107,
+      "amplitude": 2.74,
+      "intervalle": [
+       -13.789,
+       19.781
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -119.197,
+      "ecart_haut": -121.756,
+      "amplitude": -2.559,
+      "intervalle": [
+       -20.428,
+       14.774
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -121.658,
+      "ecart_haut": -119.295,
+      "amplitude": 2.363,
+      "intervalle": [
+       -15.628,
+       19.149
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "cout_total_dh_j",
+   "contre": "C2I",
+   "mondes": 200,
+   "gagnes_pct": 96.0,
+   "gagnes_intervalle": [
+    93.0,
+    98.5
+   ],
+   "ecart_moyen": -39.515,
+   "ecart_intervalle": [
+    -42.701,
+    -36.311
+   ],
+   "tornade": {
+    "ecart_au_milieu": -39.517,
+    "part_expliquee": 0.227,
+    "lignes": [
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -31.111,
+      "ecart_haut": -47.923,
+      "amplitude": -16.812,
+      "intervalle": [
+       -27.789,
+       -6.109
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -47.753,
+      "ecart_haut": -31.281,
+      "amplitude": 16.472,
+      "intervalle": [
+       5.217,
+       28.103
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -46.909,
+      "ecart_haut": -32.125,
+      "amplitude": 14.785,
+      "intervalle": [
+       2.45,
+       27.259
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -45.439,
+      "ecart_haut": -33.595,
+      "amplitude": 11.843,
+      "intervalle": [
+       1.077,
+       22.557
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -34.032,
+      "ecart_haut": -45.002,
+      "amplitude": -10.97,
+      "intervalle": [
+       -23.179,
+       0.415
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -44.088,
+      "ecart_haut": -34.946,
+      "amplitude": 9.142,
+      "intervalle": [
+       -1.386,
+       19.753
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -43.55,
+      "ecart_haut": -35.484,
+      "amplitude": 8.065,
+      "intervalle": [
+       -2.363,
+       19.671
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -35.598,
+      "ecart_haut": -43.436,
+      "amplitude": -7.838,
+      "intervalle": [
+       -19.483,
+       3.622
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -36.018,
+      "ecart_haut": -43.016,
+      "amplitude": -6.999,
+      "intervalle": [
+       -17.485,
+       5.077
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -36.257,
+      "ecart_haut": -42.777,
+      "amplitude": -6.52,
+      "intervalle": [
+       -18.086,
+       5.271
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -42.768,
+      "ecart_haut": -36.267,
+      "amplitude": 6.501,
+      "intervalle": [
+       -5.517,
+       18.664
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -36.418,
+      "ecart_haut": -42.616,
+      "amplitude": -6.198,
+      "intervalle": [
+       -18.14,
+       5.491
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -42.557,
+      "ecart_haut": -36.477,
+      "amplitude": 6.081,
+      "intervalle": [
+       -6.272,
+       17.418
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -42.341,
+      "ecart_haut": -36.694,
+      "amplitude": 5.647,
+      "intervalle": [
+       -6.566,
+       17.57
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -42.126,
+      "ecart_haut": -36.908,
+      "amplitude": 5.219,
+      "intervalle": [
+       -6.872,
+       17.309
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -41.756,
+      "ecart_haut": -37.278,
+      "amplitude": 4.479,
+      "intervalle": [
+       -6.844,
+       16.417
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -37.403,
+      "ecart_haut": -41.631,
+      "amplitude": -4.228,
+      "intervalle": [
+       -15.355,
+       6.951
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -41.49,
+      "ecart_haut": -37.544,
+      "amplitude": 3.946,
+      "intervalle": [
+       -6.774,
+       15.62
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -37.836,
+      "ecart_haut": -41.199,
+      "amplitude": -3.363,
+      "intervalle": [
+       -15.664,
+       8.729
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -38.045,
+      "ecart_haut": -40.989,
+      "amplitude": -2.944,
+      "intervalle": [
+       -13.468,
+       8.29
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -38.267,
+      "ecart_haut": -40.767,
+      "amplitude": -2.5,
+      "intervalle": [
+       -13.836,
+       8.532
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -40.737,
+      "ecart_haut": -38.297,
+      "amplitude": 2.44,
+      "intervalle": [
+       -9.236,
+       14.354
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -40.32,
+      "ecart_haut": -38.714,
+      "amplitude": 1.605,
+      "intervalle": [
+       -8.582,
+       12.629
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -40.049,
+      "ecart_haut": -38.986,
+      "amplitude": 1.063,
+      "intervalle": [
+       -10.042,
+       12.347
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -40.011,
+      "ecart_haut": -39.024,
+      "amplitude": 0.987,
+      "intervalle": [
+       -10.183,
+       13.195
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -39.814,
+      "ecart_haut": -39.22,
+      "amplitude": 0.594,
+      "intervalle": [
+       -10.684,
+       11.967
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -39.751,
+      "ecart_haut": -39.284,
+      "amplitude": 0.467,
+      "intervalle": [
+       -10.028,
+       11.735
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -39.539,
+      "ecart_haut": -39.495,
+      "amplitude": 0.044,
+      "intervalle": [
+       -10.841,
+       11.882
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "cout_total_dh_j",
+   "contre": "C3R",
+   "mondes": 200,
+   "gagnes_pct": 5.0,
+   "gagnes_intervalle": [
+    2.0,
+    8.0
+   ],
+   "ecart_moyen": 8.819,
+   "ecart_intervalle": [
+    8.024,
+    9.612
+   ],
+   "tornade": {
+    "ecart_au_milieu": 8.821,
+    "part_expliquee": 0.345,
+    "lignes": [
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": 12.586,
+      "ecart_haut": 5.056,
+      "amplitude": -7.529,
+      "intervalle": [
+       -10.343,
+       -4.92
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 6.453,
+      "ecart_haut": 11.189,
+      "amplitude": 4.736,
+      "intervalle": [
+       1.988,
+       7.481
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": 7.096,
+      "ecart_haut": 10.547,
+      "amplitude": 3.451,
+      "intervalle": [
+       0.695,
+       6.07
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": 7.12,
+      "ecart_haut": 10.522,
+      "amplitude": 3.403,
+      "intervalle": [
+       0.663,
+       6.275
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 7.419,
+      "ecart_haut": 10.223,
+      "amplitude": 2.804,
+      "intervalle": [
+       0.154,
+       5.444
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": 10.165,
+      "ecart_haut": 7.477,
+      "amplitude": -2.689,
+      "intervalle": [
+       -5.346,
+       -0.246
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": 7.793,
+      "ecart_haut": 9.849,
+      "amplitude": 2.056,
+      "intervalle": [
+       -0.487,
+       4.536
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": 7.938,
+      "ecart_haut": 9.704,
+      "amplitude": 1.767,
+      "intervalle": [
+       -1.314,
+       4.658
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 7.956,
+      "ecart_haut": 9.686,
+      "amplitude": 1.73,
+      "intervalle": [
+       -0.866,
+       4.373
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": 7.98,
+      "ecart_haut": 9.662,
+      "amplitude": 1.681,
+      "intervalle": [
+       -1.263,
+       4.447
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": 9.626,
+      "ecart_haut": 8.016,
+      "amplitude": -1.61,
+      "intervalle": [
+       -4.221,
+       1.394
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": 8.076,
+      "ecart_haut": 9.566,
+      "amplitude": 1.491,
+      "intervalle": [
+       -1.073,
+       4.27
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 8.31,
+      "ecart_haut": 9.332,
+      "amplitude": 1.022,
+      "intervalle": [
+       -1.647,
+       3.749
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 9.318,
+      "ecart_haut": 8.325,
+      "amplitude": -0.993,
+      "intervalle": [
+       -3.721,
+       1.915
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.317,
+      "ecart_haut": 8.326,
+      "amplitude": -0.991,
+      "intervalle": [
+       -3.53,
+       1.833
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.473,
+      "ecart_haut": 9.17,
+      "amplitude": 0.697,
+      "intervalle": [
+       -1.752,
+       3.338
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.497,
+      "ecart_haut": 9.145,
+      "amplitude": 0.648,
+      "intervalle": [
+       -1.944,
+       3.23
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.498,
+      "ecart_haut": 9.145,
+      "amplitude": 0.647,
+      "intervalle": [
+       -2.113,
+       3.47
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": 8.54,
+      "ecart_haut": 9.102,
+      "amplitude": 0.562,
+      "intervalle": [
+       -2.1,
+       3.402
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.568,
+      "ecart_haut": 9.075,
+      "amplitude": 0.507,
+      "intervalle": [
+       -1.934,
+       2.849
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.595,
+      "ecart_haut": 9.048,
+      "amplitude": 0.453,
+      "intervalle": [
+       -2.419,
+       3.36
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.597,
+      "ecart_haut": 9.045,
+      "amplitude": 0.448,
+      "intervalle": [
+       -2.006,
+       2.959
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 8.612,
+      "ecart_haut": 9.03,
+      "amplitude": 0.418,
+      "intervalle": [
+       -2.392,
+       3.11
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.019,
+      "ecart_haut": 8.623,
+      "amplitude": -0.396,
+      "intervalle": [
+       -2.925,
+       2.316
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": 8.624,
+      "ecart_haut": 9.018,
+      "amplitude": 0.393,
+      "intervalle": [
+       -2.417,
+       3.139
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.002,
+      "ecart_haut": 8.64,
+      "amplitude": -0.362,
+      "intervalle": [
+       -2.984,
+       2.16
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": 9.0,
+      "ecart_haut": 8.643,
+      "amplitude": -0.357,
+      "intervalle": [
+       -3.221,
+       2.501
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 8.835,
+      "ecart_haut": 8.807,
+      "amplitude": -0.028,
+      "intervalle": [
+       -2.652,
+       2.671
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "effort_modeste_pct",
+   "contre": "C1",
+   "mondes": 200,
+   "gagnes_pct": 100.0,
+   "gagnes_intervalle": [
+    100.0,
+    100.0
+   ],
+   "ecart_moyen": -1.601,
+   "ecart_intervalle": [
+    -1.716,
+    -1.489
+   ],
+   "tornade": {
+    "ecart_au_milieu": -1.601,
+    "part_expliquee": 0.363,
+    "lignes": [
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.143,
+      "ecart_haut": -2.059,
+      "amplitude": -0.916,
+      "intervalle": [
+       -1.294,
+       -0.56
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.893,
+      "ecart_haut": -1.309,
+      "amplitude": 0.583,
+      "intervalle": [
+       0.233,
+       0.901
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.316,
+      "ecart_haut": -1.886,
+      "amplitude": -0.57,
+      "intervalle": [
+       -0.902,
+       -0.212
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.876,
+      "ecart_haut": -1.327,
+      "amplitude": 0.549,
+      "intervalle": [
+       0.151,
+       0.936
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.829,
+      "ecart_haut": -1.374,
+      "amplitude": 0.455,
+      "intervalle": [
+       0.058,
+       0.832
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.391,
+      "ecart_haut": -1.811,
+      "amplitude": -0.421,
+      "intervalle": [
+       -0.801,
+       -0.056
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.801,
+      "ecart_haut": -1.401,
+      "amplitude": 0.4,
+      "intervalle": [
+       0.049,
+       0.759
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.778,
+      "ecart_haut": -1.425,
+      "amplitude": 0.353,
+      "intervalle": [
+       0.003,
+       0.711
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.436,
+      "ecart_haut": -1.766,
+      "amplitude": -0.33,
+      "intervalle": [
+       -0.683,
+       0.036
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.75,
+      "ecart_haut": -1.452,
+      "amplitude": 0.298,
+      "intervalle": [
+       -0.068,
+       0.686
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.482,
+      "ecart_haut": -1.72,
+      "amplitude": -0.238,
+      "intervalle": [
+       -0.576,
+       0.117
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.698,
+      "ecart_haut": -1.505,
+      "amplitude": 0.193,
+      "intervalle": [
+       -0.188,
+       0.572
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.687,
+      "ecart_haut": -1.516,
+      "amplitude": 0.171,
+      "intervalle": [
+       -0.181,
+       0.549
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.516,
+      "ecart_haut": -1.687,
+      "amplitude": -0.171,
+      "intervalle": [
+       -0.553,
+       0.192
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.678,
+      "ecart_haut": -1.524,
+      "amplitude": 0.154,
+      "intervalle": [
+       -0.222,
+       0.539
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.529,
+      "ecart_haut": -1.673,
+      "amplitude": -0.145,
+      "intervalle": [
+       -0.508,
+       0.225
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.674,
+      "ecart_haut": -1.529,
+      "amplitude": 0.145,
+      "intervalle": [
+       -0.223,
+       0.525
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.531,
+      "ecart_haut": -1.671,
+      "amplitude": -0.14,
+      "intervalle": [
+       -0.504,
+       0.198
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.544,
+      "ecart_haut": -1.658,
+      "amplitude": -0.114,
+      "intervalle": [
+       -0.477,
+       0.249
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -1.554,
+      "ecart_haut": -1.648,
+      "amplitude": -0.094,
+      "intervalle": [
+       -0.433,
+       0.28
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.64,
+      "ecart_haut": -1.563,
+      "amplitude": 0.077,
+      "intervalle": [
+       -0.316,
+       0.467
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.572,
+      "ecart_haut": -1.631,
+      "amplitude": -0.059,
+      "intervalle": [
+       -0.442,
+       0.331
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.578,
+      "ecart_haut": -1.625,
+      "amplitude": -0.047,
+      "intervalle": [
+       -0.421,
+       0.314
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.616,
+      "ecart_haut": -1.587,
+      "amplitude": 0.029,
+      "intervalle": [
+       -0.312,
+       0.355
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.587,
+      "ecart_haut": -1.616,
+      "amplitude": -0.029,
+      "intervalle": [
+       -0.424,
+       0.359
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.607,
+      "ecart_haut": -1.595,
+      "amplitude": 0.012,
+      "intervalle": [
+       -0.342,
+       0.351
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.595,
+      "ecart_haut": -1.607,
+      "amplitude": -0.012,
+      "intervalle": [
+       -0.36,
+       0.355
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.606,
+      "ecart_haut": -1.597,
+      "amplitude": 0.009,
+      "intervalle": [
+       -0.328,
+       0.385
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "effort_modeste_pct",
+   "contre": "C2I",
+   "mondes": 200,
+   "gagnes_pct": 98.0,
+   "gagnes_intervalle": [
+    96.0,
+    99.5
+   ],
+   "ecart_moyen": -1.237,
+   "ecart_intervalle": [
+    -1.348,
+    -1.129
+   ],
+   "tornade": {
+    "ecart_au_milieu": -1.238,
+    "part_expliquee": 0.354,
+    "lignes": [
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.802,
+      "ecart_haut": -1.673,
+      "amplitude": -0.871,
+      "intervalle": [
+       -1.223,
+       -0.52
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.538,
+      "ecart_haut": -0.937,
+      "amplitude": 0.602,
+      "intervalle": [
+       0.262,
+       0.911
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.513,
+      "ecart_haut": -0.962,
+      "amplitude": 0.552,
+      "intervalle": [
+       0.166,
+       0.938
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.465,
+      "ecart_haut": -1.01,
+      "amplitude": 0.455,
+      "intervalle": [
+       0.06,
+       0.824
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.029,
+      "ecart_haut": -1.447,
+      "amplitude": -0.418,
+      "intervalle": [
+       -0.783,
+       -0.068
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.441,
+      "ecart_haut": -1.034,
+      "amplitude": 0.407,
+      "intervalle": [
+       0.07,
+       0.761
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.415,
+      "ecart_haut": -1.06,
+      "amplitude": 0.354,
+      "intervalle": [
+       0.006,
+       0.704
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.071,
+      "ecart_haut": -1.404,
+      "amplitude": -0.332,
+      "intervalle": [
+       -0.679,
+       0.016
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.387,
+      "ecart_haut": -1.088,
+      "amplitude": 0.3,
+      "intervalle": [
+       -0.051,
+       0.679
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.106,
+      "ecart_haut": -1.37,
+      "amplitude": -0.264,
+      "intervalle": [
+       -0.576,
+       0.071
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.334,
+      "ecart_haut": -1.142,
+      "amplitude": 0.192,
+      "intervalle": [
+       -0.139,
+       0.516
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.149,
+      "ecart_haut": -1.326,
+      "amplitude": -0.177,
+      "intervalle": [
+       -0.538,
+       0.177
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.317,
+      "ecart_haut": -1.158,
+      "amplitude": 0.158,
+      "intervalle": [
+       -0.203,
+       0.533
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.159,
+      "ecart_haut": -1.316,
+      "amplitude": -0.157,
+      "intervalle": [
+       -0.47,
+       0.193
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.316,
+      "ecart_haut": -1.159,
+      "amplitude": 0.156,
+      "intervalle": [
+       -0.2,
+       0.527
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.31,
+      "ecart_haut": -1.165,
+      "amplitude": 0.145,
+      "intervalle": [
+       -0.22,
+       0.5
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.168,
+      "ecart_haut": -1.307,
+      "amplitude": -0.138,
+      "intervalle": [
+       -0.497,
+       0.212
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.297,
+      "ecart_haut": -1.178,
+      "amplitude": 0.119,
+      "intervalle": [
+       -0.228,
+       0.472
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.185,
+      "ecart_haut": -1.29,
+      "amplitude": -0.105,
+      "intervalle": [
+       -0.456,
+       0.227
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.278,
+      "ecart_haut": -1.197,
+      "amplitude": 0.081,
+      "intervalle": [
+       -0.303,
+       0.462
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -1.2,
+      "ecart_haut": -1.275,
+      "amplitude": -0.074,
+      "intervalle": [
+       -0.4,
+       0.289
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.206,
+      "ecart_haut": -1.269,
+      "amplitude": -0.063,
+      "intervalle": [
+       -0.424,
+       0.291
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.212,
+      "ecart_haut": -1.263,
+      "amplitude": -0.051,
+      "intervalle": [
+       -0.42,
+       0.327
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.216,
+      "ecart_haut": -1.259,
+      "amplitude": -0.044,
+      "intervalle": [
+       -0.425,
+       0.335
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.221,
+      "ecart_haut": -1.254,
+      "amplitude": -0.033,
+      "intervalle": [
+       -0.375,
+       0.322
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.226,
+      "ecart_haut": -1.25,
+      "amplitude": -0.024,
+      "intervalle": [
+       -0.362,
+       0.352
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.232,
+      "ecart_haut": -1.243,
+      "amplitude": -0.01,
+      "intervalle": [
+       -0.355,
+       0.323
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.239,
+      "ecart_haut": -1.236,
+      "amplitude": 0.002,
+      "intervalle": [
+       -0.328,
+       0.365
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "effort_modeste_pct",
+   "contre": "C3R",
+   "mondes": 200,
+   "gagnes_pct": 81.5,
+   "gagnes_intervalle": [
+    76.0,
+    87.0
+   ],
+   "ecart_moyen": -0.456,
+   "ecart_intervalle": [
+    -0.531,
+    -0.383
+   ],
+   "tornade": {
+    "ecart_au_milieu": -0.456,
+    "part_expliquee": 0.323,
+    "lignes": [
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.218,
+      "ecart_haut": -0.693,
+      "amplitude": -0.474,
+      "intervalle": [
+       -0.75,
+       -0.202
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.645,
+      "ecart_haut": -0.266,
+      "amplitude": 0.379,
+      "intervalle": [
+       0.13,
+       0.629
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.608,
+      "ecart_haut": -0.303,
+      "amplitude": 0.306,
+      "intervalle": [
+       0.07,
+       0.559
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.607,
+      "ecart_haut": -0.305,
+      "amplitude": 0.302,
+      "intervalle": [
+       0.074,
+       0.522
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.607,
+      "ecart_haut": -0.305,
+      "amplitude": 0.302,
+      "intervalle": [
+       0.059,
+       0.538
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.595,
+      "ecart_haut": -0.316,
+      "amplitude": 0.279,
+      "intervalle": [
+       0.044,
+       0.519
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.336,
+      "ecart_haut": -0.575,
+      "amplitude": -0.239,
+      "intervalle": [
+       -0.458,
+       -0.015
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.575,
+      "ecart_haut": -0.336,
+      "amplitude": 0.239,
+      "intervalle": [
+       -0.019,
+       0.509
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.572,
+      "ecart_haut": -0.34,
+      "amplitude": 0.232,
+      "intervalle": [
+       -0.037,
+       0.468
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.346,
+      "ecart_haut": -0.566,
+      "amplitude": -0.22,
+      "intervalle": [
+       -0.464,
+       0.01
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.557,
+      "ecart_haut": -0.354,
+      "amplitude": 0.203,
+      "intervalle": [
+       -0.02,
+       0.424
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.547,
+      "ecart_haut": -0.364,
+      "amplitude": 0.182,
+      "intervalle": [
+       -0.073,
+       0.429
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.383,
+      "ecart_haut": -0.528,
+      "amplitude": -0.145,
+      "intervalle": [
+       -0.385,
+       0.124
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.384,
+      "ecart_haut": -0.527,
+      "amplitude": -0.143,
+      "intervalle": [
+       -0.37,
+       0.111
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.389,
+      "ecart_haut": -0.522,
+      "amplitude": -0.134,
+      "intervalle": [
+       -0.396,
+       0.128
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.398,
+      "ecart_haut": -0.514,
+      "amplitude": -0.116,
+      "intervalle": [
+       -0.365,
+       0.137
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.51,
+      "ecart_haut": -0.402,
+      "amplitude": 0.108,
+      "intervalle": [
+       -0.142,
+       0.359
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.401,
+      "ecart_haut": -0.51,
+      "amplitude": -0.108,
+      "intervalle": [
+       -0.355,
+       0.112
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.417,
+      "ecart_haut": -0.494,
+      "amplitude": -0.078,
+      "intervalle": [
+       -0.314,
+       0.159
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.492,
+      "ecart_haut": -0.419,
+      "amplitude": 0.074,
+      "intervalle": [
+       -0.171,
+       0.346
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -0.421,
+      "ecart_haut": -0.49,
+      "amplitude": -0.069,
+      "intervalle": [
+       -0.306,
+       0.187
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.477,
+      "ecart_haut": -0.434,
+      "amplitude": 0.043,
+      "intervalle": [
+       -0.188,
+       0.262
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.44,
+      "ecart_haut": -0.471,
+      "amplitude": -0.031,
+      "intervalle": [
+       -0.286,
+       0.204
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.442,
+      "ecart_haut": -0.469,
+      "amplitude": -0.027,
+      "intervalle": [
+       -0.276,
+       0.226
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.466,
+      "ecart_haut": -0.445,
+      "amplitude": 0.021,
+      "intervalle": [
+       -0.221,
+       0.257
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.463,
+      "ecart_haut": -0.448,
+      "amplitude": 0.015,
+      "intervalle": [
+       -0.22,
+       0.264
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.461,
+      "ecart_haut": -0.45,
+      "amplitude": 0.012,
+      "intervalle": [
+       -0.21,
+       0.272
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.461,
+      "ecart_haut": -0.45,
+      "amplitude": 0.01,
+      "intervalle": [
+       -0.224,
+       0.268
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "pointe_jour_kw",
+   "contre": "C1",
+   "mondes": 200,
+   "gagnes_pct": 89.5,
+   "gagnes_intervalle": [
+    85.0,
+    93.5
+   ],
+   "ecart_moyen": -9.133,
+   "ecart_intervalle": [
+    -10.224,
+    -8.019
+   ],
+   "tornade": {
+    "ecart_au_milieu": -9.132,
+    "part_expliquee": 0.628,
+    "lignes": [
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -16.62,
+      "ecart_haut": -1.643,
+      "amplitude": 14.977,
+      "intervalle": [
+       12.07,
+       17.792
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -14.33,
+      "ecart_haut": -3.934,
+      "amplitude": 10.396,
+      "intervalle": [
+       7.744,
+       13.047
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -4.71,
+      "ecart_haut": -13.553,
+      "amplitude": -8.844,
+      "intervalle": [
+       -11.853,
+       -5.861
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -6.276,
+      "ecart_haut": -11.987,
+      "amplitude": -5.711,
+      "intervalle": [
+       -8.796,
+       -2.933
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -6.555,
+      "ecart_haut": -11.708,
+      "amplitude": -5.153,
+      "intervalle": [
+       -7.872,
+       -2.24
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -11.174,
+      "ecart_haut": -7.089,
+      "amplitude": 4.086,
+      "intervalle": [
+       1.24,
+       6.913
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -10.75,
+      "ecart_haut": -7.513,
+      "amplitude": 3.237,
+      "intervalle": [
+       0.744,
+       5.616
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -10.623,
+      "ecart_haut": -7.64,
+      "amplitude": 2.983,
+      "intervalle": [
+       0.153,
+       5.61
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -10.316,
+      "ecart_haut": -7.947,
+      "amplitude": 2.369,
+      "intervalle": [
+       -0.406,
+       5.107
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -10.127,
+      "ecart_haut": -8.136,
+      "amplitude": 1.991,
+      "intervalle": [
+       -0.589,
+       4.43
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.202,
+      "ecart_haut": -10.061,
+      "amplitude": -1.859,
+      "intervalle": [
+       -4.783,
+       1.077
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.284,
+      "ecart_haut": -9.979,
+      "amplitude": -1.695,
+      "intervalle": [
+       -4.608,
+       1.207
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -9.95,
+      "ecart_haut": -8.314,
+      "amplitude": 1.636,
+      "intervalle": [
+       -1.155,
+       4.488
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.363,
+      "ecart_haut": -9.9,
+      "amplitude": -1.536,
+      "intervalle": [
+       -4.155,
+       1.207
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -8.447,
+      "ecart_haut": -9.816,
+      "amplitude": -1.368,
+      "intervalle": [
+       -4.004,
+       1.293
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -8.46,
+      "ecart_haut": -9.803,
+      "amplitude": -1.344,
+      "intervalle": [
+       -4.205,
+       1.928
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -9.746,
+      "ecart_haut": -8.517,
+      "amplitude": 1.229,
+      "intervalle": [
+       -1.559,
+       3.992
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.521,
+      "ecart_haut": -9.742,
+      "amplitude": -1.221,
+      "intervalle": [
+       -3.847,
+       1.461
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.548,
+      "ecart_haut": -9.715,
+      "amplitude": -1.166,
+      "intervalle": [
+       -4.007,
+       1.669
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.573,
+      "ecart_haut": -9.69,
+      "amplitude": -1.118,
+      "intervalle": [
+       -3.82,
+       1.641
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -8.623,
+      "ecart_haut": -9.64,
+      "amplitude": -1.017,
+      "intervalle": [
+       -3.741,
+       1.853
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.67,
+      "ecart_haut": -9.593,
+      "amplitude": -0.924,
+      "intervalle": [
+       -3.844,
+       2.059
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.693,
+      "ecart_haut": -9.57,
+      "amplitude": -0.877,
+      "intervalle": [
+       -3.482,
+       1.49
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.727,
+      "ecart_haut": -9.536,
+      "amplitude": -0.809,
+      "intervalle": [
+       -3.311,
+       1.9
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.76,
+      "ecart_haut": -9.503,
+      "amplitude": -0.743,
+      "intervalle": [
+       -3.589,
+       2.239
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.767,
+      "ecart_haut": -9.496,
+      "amplitude": -0.729,
+      "intervalle": [
+       -3.745,
+       2.247
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.796,
+      "ecart_haut": -9.467,
+      "amplitude": -0.67,
+      "intervalle": [
+       -3.4,
+       2.329
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.909,
+      "ecart_haut": -9.354,
+      "amplitude": -0.445,
+      "intervalle": [
+       -3.103,
+       2.149
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "pointe_jour_kw",
+   "contre": "C2I",
+   "mondes": 200,
+   "gagnes_pct": 97.0,
+   "gagnes_intervalle": [
+    94.5,
+    99.0
+   ],
+   "ecart_moyen": -12.989,
+   "ecart_intervalle": [
+    -13.939,
+    -12.073
+   ],
+   "tornade": {
+    "ecart_au_milieu": -12.987,
+    "part_expliquee": 0.582,
+    "lignes": [
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -8.18,
+      "ecart_haut": -17.795,
+      "amplitude": -9.615,
+      "intervalle": [
+       -12.35,
+       -7.065
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -8.409,
+      "ecart_haut": -17.566,
+      "amplitude": -9.157,
+      "intervalle": [
+       -12.063,
+       -6.387
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -15.438,
+      "ecart_haut": -10.537,
+      "amplitude": 4.902,
+      "intervalle": [
+       2.036,
+       7.407
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -14.857,
+      "ecart_haut": -11.117,
+      "amplitude": 3.74,
+      "intervalle": [
+       0.868,
+       6.526
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -11.32,
+      "ecart_haut": -14.655,
+      "amplitude": -3.335,
+      "intervalle": [
+       -6.027,
+       -0.613
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -14.286,
+      "ecart_haut": -11.689,
+      "amplitude": 2.597,
+      "intervalle": [
+       0.17,
+       4.967
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -11.724,
+      "ecart_haut": -14.251,
+      "amplitude": -2.527,
+      "intervalle": [
+       -4.959,
+       0.298
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -11.755,
+      "ecart_haut": -14.22,
+      "amplitude": -2.465,
+      "intervalle": [
+       -4.993,
+       -0.047
+      ],
+      "effet_etabli": true,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -14.169,
+      "ecart_haut": -11.806,
+      "amplitude": 2.364,
+      "intervalle": [
+       -0.079,
+       4.835
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -14.133,
+      "ecart_haut": -11.842,
+      "amplitude": 2.291,
+      "intervalle": [
+       -0.477,
+       5.076
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -13.914,
+      "ecart_haut": -12.061,
+      "amplitude": 1.854,
+      "intervalle": [
+       -0.646,
+       4.362
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.08,
+      "ecart_haut": -13.895,
+      "amplitude": -1.816,
+      "intervalle": [
+       -4.125,
+       0.467
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.09,
+      "ecart_haut": -13.885,
+      "amplitude": -1.795,
+      "intervalle": [
+       -4.609,
+       1.266
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -13.784,
+      "ecart_haut": -12.191,
+      "amplitude": 1.593,
+      "intervalle": [
+       -1.106,
+       4.4
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.191,
+      "ecart_haut": -13.784,
+      "amplitude": -1.593,
+      "intervalle": [
+       -4.012,
+       0.504
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.21,
+      "ecart_haut": -13.765,
+      "amplitude": -1.556,
+      "intervalle": [
+       -3.849,
+       0.942
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -13.684,
+      "ecart_haut": -12.291,
+      "amplitude": 1.394,
+      "intervalle": [
+       -1.295,
+       3.834
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.312,
+      "ecart_haut": -13.663,
+      "amplitude": -1.351,
+      "intervalle": [
+       -3.75,
+       0.884
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.432,
+      "ecart_haut": -13.543,
+      "amplitude": -1.111,
+      "intervalle": [
+       -3.811,
+       1.684
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -13.508,
+      "ecart_haut": -12.467,
+      "amplitude": 1.041,
+      "intervalle": [
+       -1.47,
+       3.483
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -13.447,
+      "ecart_haut": -12.527,
+      "amplitude": 0.92,
+      "intervalle": [
+       -1.605,
+       3.442
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -13.34,
+      "ecart_haut": -12.635,
+      "amplitude": 0.705,
+      "intervalle": [
+       -1.971,
+       3.089
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -12.721,
+      "ecart_haut": -13.254,
+      "amplitude": -0.532,
+      "intervalle": [
+       -2.863,
+       1.758
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -12.772,
+      "ecart_haut": -13.203,
+      "amplitude": -0.431,
+      "intervalle": [
+       -3.063,
+       2.134
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.792,
+      "ecart_haut": -13.183,
+      "amplitude": -0.391,
+      "intervalle": [
+       -2.601,
+       2.177
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -12.839,
+      "ecart_haut": -13.136,
+      "amplitude": -0.298,
+      "intervalle": [
+       -2.805,
+       2.15
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -13.018,
+      "ecart_haut": -12.956,
+      "amplitude": 0.062,
+      "intervalle": [
+       -2.323,
+       2.797
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -12.977,
+      "ecart_haut": -12.997,
+      "amplitude": -0.02,
+      "intervalle": [
+       -2.371,
+       2.537
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  },
+  {
+   "scenario": "journee_hiver_nuageuse",
+   "indicateur": "pointe_jour_kw",
+   "contre": "C3R",
+   "mondes": 200,
+   "gagnes_pct": 49.5,
+   "gagnes_intervalle": [
+    42.5,
+    56.5
+   ],
+   "ecart_moyen": -1.464,
+   "ecart_intervalle": [
+    -2.849,
+    -0.074
+   ],
+   "tornade": {
+    "ecart_au_milieu": -1.466,
+    "part_expliquee": 0.199,
+    "lignes": [
+     {
+      "hypothese": "heures_pointe",
+      "nom": "Tarif des heures de pointe",
+      "plage": [
+       1.05,
+       1.6
+      ],
+      "mode": "valeur",
+      "ecart_bas": 3.993,
+      "ecart_haut": -6.925,
+      "amplitude": -10.918,
+      "intervalle": [
+       -16.666,
+       -5.309
+      ],
+      "effet_etabli": true,
+      "fait_basculer": true
+     },
+     {
+      "hypothese": "prix_batterie",
+      "nom": "Prix des batteries",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -4.736,
+      "ecart_haut": 1.805,
+      "amplitude": 6.541,
+      "intervalle": [
+       1.258,
+       11.889
+      ],
+      "effet_etabli": true,
+      "fait_basculer": true
+     },
+     {
+      "hypothese": "voitures",
+      "nom": "Part de voitures électriques",
+      "plage": [
+       0.0,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 0.743,
+      "ecart_haut": -3.674,
+      "amplitude": -4.417,
+      "intervalle": [
+       -9.778,
+       0.616
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "climatisation",
+      "nom": "Puissance de climatisation",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": 0.384,
+      "ecart_haut": -3.316,
+      "amplitude": -3.7,
+      "intervalle": [
+       -8.538,
+       1.252
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "seuil_clim",
+      "nom": "Température de mise en route",
+      "plage": [
+       -2,
+       2
+      ],
+      "mode": "ajout",
+      "ecart_bas": -3.125,
+      "ecart_haut": 0.194,
+      "amplitude": 3.32,
+      "intervalle": [
+       -1.587,
+       8.264
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "inclinaison",
+      "nom": "Inclinaison des panneaux",
+      "plage": [
+       15,
+       45
+      ],
+      "mode": "valeur",
+      "ecart_bas": -3.084,
+      "ecart_haut": 0.152,
+      "amplitude": 3.236,
+      "intervalle": [
+       -2.059,
+       8.96
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "nuages",
+      "nom": "Variabilité des nuages",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": 0.133,
+      "ecart_haut": -3.064,
+      "amplitude": -3.197,
+      "intervalle": [
+       -9.414,
+       2.742
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "marge",
+      "nom": "Marge du vendeur",
+      "plage": [
+       0.0,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.919,
+      "ecart_haut": -0.012,
+      "amplitude": 2.908,
+      "intervalle": [
+       -1.886,
+       8.195
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "temperature",
+      "nom": "Température",
+      "plage": [
+       -1.0,
+       3.0
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.699,
+      "ecart_haut": -0.232,
+      "amplitude": 2.466,
+      "intervalle": [
+       -2.252,
+       7.027
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "heures_creuses",
+      "nom": "Tarif des heures creuses",
+      "plage": [
+       0.6,
+       0.95
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.671,
+      "ecart_haut": -0.26,
+      "amplitude": 2.411,
+      "intervalle": [
+       -2.776,
+       7.281
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "remise",
+      "nom": "Remise demandée par l'acheteur",
+      "plage": [
+       0.0,
+       0.1
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.606,
+      "ecart_haut": -0.325,
+      "amplitude": 2.28,
+      "intervalle": [
+       -3.136,
+       7.618
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "consommation",
+      "nom": "Consommation des foyers",
+      "plage": [
+       0.7,
+       1.3
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.412,
+      "ecart_haut": -2.519,
+      "amplitude": -2.106,
+      "intervalle": [
+       -6.826,
+       2.798
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "rachat",
+      "nom": "Prix de rachat du surplus",
+      "plage": [
+       0.5,
+       2.0
+      ],
+      "mode": "facteur",
+      "ecart_bas": -2.476,
+      "ecart_haut": -0.455,
+      "amplitude": 2.021,
+      "intervalle": [
+       -3.195,
+       7.056
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "habitudes",
+      "nom": "Dispersion des habitudes",
+      "plage": [
+       15,
+       120
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.391,
+      "ecart_haut": -0.541,
+      "amplitude": 1.85,
+      "intervalle": [
+       -2.996,
+       6.436
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "duree_batterie",
+      "nom": "Durée de vie des batteries",
+      "plage": [
+       4000,
+       8000
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.652,
+      "ecart_haut": -2.279,
+      "amplitude": -1.627,
+      "intervalle": [
+       -6.36,
+       3.516
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "dons",
+      "nom": "Part donnée",
+      "plage": [
+       0.0,
+       0.2
+      ],
+      "mode": "valeur",
+      "ecart_bas": -2.249,
+      "ecart_haut": -0.682,
+      "amplitude": 1.568,
+      "intervalle": [
+       -3.71,
+       6.98
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batteries",
+      "nom": "Part de foyers avec batterie",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -0.715,
+      "ecart_haut": -2.216,
+      "amplitude": -1.502,
+      "intervalle": [
+       -6.522,
+       4.006
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "transformateur",
+      "nom": "Capacité du transformateur",
+      "plage": [
+       50,
+       100
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.742,
+      "ecart_haut": -2.189,
+      "amplitude": -1.447,
+      "intervalle": [
+       -6.891,
+       3.107
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "lessives",
+      "nom": "Fréquence des lessives",
+      "plage": [
+       0.3,
+       0.9
+      ],
+      "mode": "valeur",
+      "ecart_bas": -0.925,
+      "ecart_haut": -2.007,
+      "amplitude": -1.082,
+      "intervalle": [
+       -6.604,
+       4.311
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "toits_solaires",
+      "nom": "Part de toits solaires",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.972,
+      "ecart_haut": -0.959,
+      "amplitude": 1.014,
+      "intervalle": [
+       -4.247,
+       5.872
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "part_sociale",
+      "nom": "Part vendue au prix social",
+      "plage": [
+       0.05,
+       0.3
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.031,
+      "ecart_haut": -1.9,
+      "amplitude": -0.87,
+      "intervalle": [
+       -5.938,
+       3.799
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "batterie_commune",
+      "nom": "Taille de la batterie commune",
+      "plage": [
+       0.5,
+       1.5
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.036,
+      "ecart_haut": -1.895,
+      "amplitude": -0.86,
+      "intervalle": [
+       -5.739,
+       3.849
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "trajets",
+      "nom": "Énergie d'une recharge",
+      "plage": [
+       6,
+       14
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.068,
+      "ecart_haut": -1.863,
+      "amplitude": -0.794,
+      "intervalle": [
+       -6.221,
+       4.217
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "prix_social",
+      "nom": "Prix social",
+      "plage": [
+       0.2,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.104,
+      "ecart_haut": -1.827,
+      "amplitude": -0.723,
+      "intervalle": [
+       -5.57,
+       3.89
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "reserve",
+      "nom": "Réserve pour blackout",
+      "plage": [
+       0.1,
+       0.5
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.693,
+      "ecart_haut": -1.238,
+      "amplitude": 0.454,
+      "intervalle": [
+       -4.677,
+       5.479
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "horaires",
+      "nom": "Décalage des horaires",
+      "plage": [
+       15,
+       90
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.345,
+      "ecart_haut": -1.586,
+      "amplitude": -0.24,
+      "intervalle": [
+       -4.656,
+       4.482
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "chauffe_eau",
+      "nom": "Part de chauffe-eau électriques",
+      "plage": [
+       0.3,
+       1.2
+      ],
+      "mode": "facteur",
+      "ecart_bas": -1.407,
+      "ecart_haut": -1.525,
+      "amplitude": -0.118,
+      "intervalle": [
+       -5.11,
+       4.448
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     },
+     {
+      "hypothese": "erreur_meteo",
+      "nom": "Erreur du bulletin météo",
+      "plage": [
+       0.05,
+       0.25
+      ],
+      "mode": "valeur",
+      "ecart_bas": -1.487,
+      "ecart_haut": -1.444,
+      "amplitude": 0.043,
+      "intervalle": [
+       -5.059,
+       5.217
+      ],
+      "effet_etabli": false,
+      "fait_basculer": false
+     }
+    ]
+   }
+  }
+ ]
+}

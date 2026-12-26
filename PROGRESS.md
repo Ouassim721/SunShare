@@ -7,7 +7,7 @@
 | Lot | Contenu | État | Étiquette git |
 |---|---|---|---|
 | 0 | préparation : règles, résultats de référence, captures « avant » | ✅ | `v2-lot-0` |
-| 1 | mesurer juste : A2 ✅, A12, A14 | en cours | |
+| 1 | mesurer juste : A2 ✅, A12 ✅, A14 | en cours | |
 | 1 bis | tenir sans chef : A10 | à faire | |
 | 2 | socle de l'interface : A5, A6, A8 | à faire | |
 | 3 | convaincre : A1, A9 | à faire | |
@@ -31,7 +31,7 @@ Point de départ : `experiments/reference/v1/` (résultats) et `docs/images/avan
 
 ## Environnement détecté
 
-Windows 11, processeur i5-1335U (12 fils), 32 Go de mémoire, Python 3.11 et 3.14, Node 24.19, Docker 29.8. Dépôt git présent, branches `main` et `badreddine` (`dev` n'est plus utilisée).
+Windows 11, processeur i5-1335U (12 fils), 8 Go de mémoire, Python 3.11 et 3.14, Node 24.19, Docker 29.8. Dépôt git présent, branches `main` et `badreddine` (`dev` n'est plus utilisée).
 
 ## Version 1 : sprints
 
@@ -62,4 +62,4 @@ Les étiquettes désignent le commit où le contenu du sprint est complet. L'ord
 
 ## Refaire les résultats
 
-`make experiments` (environ 20 minutes), puis `make report`. Les graines sont fixées : les chiffres doivent être identiques, sauf les temps de calcul.
+`make experiments` (durée exacte dans `experiments/results/durees.json`), puis `make report`. Les graines sont fixées : les chiffres doivent être identiques, sauf les temps de calcul.

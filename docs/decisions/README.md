@@ -20,3 +20,4 @@
 | [ADR-016](ADR-016-les-dons-sont-regroupes-par-seance.md) | Les dons sont regroupés par séance |
 | [ADR-017](ADR-017-une-copie-figee-des-resultats-avant.md) | Une copie figée des résultats avant la version 2 |
 | [ADR-018](ADR-018-des-concurrents-a-armes-egales.md) | Des concurrents à armes égales |
+| [ADR-019](ADR-019-quand-un-ecart-est-il-etabli.md) | Quand un écart est-il établi ? |

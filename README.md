@@ -36,16 +36,16 @@ Il faut Python 3.11 et Node 24. Sous Windows, ces commandes marchent telles quel
 
 ## Les résultats
 
-Un jour d'été, moyenne de 10 tirages :
+Un jour d'été, moyenne de 30 tirages :
 
 | | Aujourd'hui (C1) | Partage naïf (C4) | SunShare (C6) |
 |---|---|---|---|
-| Soleil utilisé sur place (%) | 38 | 63 | **95** |
-| Pointe du soir (kW) | 53,8 | 6,2 | **2,2** |
-| Surcharge du transformateur (h) | 0,00 | 1,00 | **0,00** |
-| Facture moyenne (DH) | 13,88 | 7,65 | **3,95** |
+| Soleil utilisé sur place (%) | 37 | 62 | **95** |
+| Pointe du soir (kW) | 54,4 | 8,6 | **2,4** |
+| Surcharge du transformateur (h) | 0,01 | 1,00 | **0,00** |
+| Facture moyenne (DH) | 14,00 | 7,77 | **4,00** |
 | Revenu des modestes dépensé en électricité (%) | 4,7 | 3,5 | **1,5** |
-| CO₂ du quartier (kg) | 142 | 111 | **62** |
+| CO₂ du quartier (kg) | 143 | 112 | **62** |
 
 ![La courbe du canard s'aplatit](docs/images/figures/d2_canard.png)
 
@@ -59,7 +59,7 @@ Pendant un blackout de six heures avec le serveur central en panne, 100 % des be
 |---|---|
 | `make demo` | lance la démo |
 | `make test` | vérifie le style et lance les tests |
-| `make experiments` | refait tous les résultats et toutes les figures (environ 20 minutes) |
+| `make experiments` | refait tous les résultats et toutes les figures (environ 60 minutes ; avec `--rapide`, vérifie la chaîne en moins de 10 minutes, dans un dossier à part) |
 | `make report` | refait les rapports PDF, ce README et le bilan |
 | `make train` | réentraîne les prévisions et les politiques de batterie |
 | `make spade` | compare SPADE (XMPP) et le bus local |

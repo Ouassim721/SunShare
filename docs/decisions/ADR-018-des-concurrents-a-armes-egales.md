@@ -26,13 +26,14 @@ SunShare (C6) était comparé à un optimiseur central (C3) qui lit la consommat
 
 `tests/test_competitors.py` change la météo et la consommation futures : aucune décision déjà prise par C2I, C3R ou C6 ne bouge, alors que celles de C3 changent. Avec une prévision parfaite, C3R retrouve le coût de C3 à 2 % près.
 
-Les mesures sont dans `experiments/results/campaign/summary.csv`, y compris celles qui sont défavorables à SunShare :
+Les mesures sont dans `experiments/results/campaign/summary.csv` et les verdicts, sur 30 tirages et selon la règle de l'[ADR-019](ADR-019-quand-un-ecart-est-il-etabli.md), dans `comparaisons.json`, y compris celles qui sont défavorables à SunShare :
 
-- **Coût, tout va bien** (`concurrents`) : l'IA centralisée fait un peu mieux en été et nettement mieux en hiver.
+- **Coût, tout va bien** (`concurrents`) : l'IA centralisée gagne en hiver. En été, elle est un peu moins chère en moyenne, mais l'écart n'est pas établi : égalité.
 - **Nœud le plus chargé en panne** (`concurrents`) : SunShare coûte moins cher dans tous les tirages, mais sa propre panne reste coûteuse tant que A10 n'est pas faite.
-- **Messages perdus** (`concurrents_messages`) : SunShare résiste mieux en été, pas en hiver.
+- **Messages perdus** (`concurrents_messages`) : en été, SunShare gagne. En hiver, il perd avec 5 % de pertes et fait jeu égal avec 20 %.
 - **D'où vient le gain sur l'IA isolée ?** `C6 sans batterie commune` a le même équipement que C2I : l'essentiel de l'écart vient des échanges, le reste de la batterie commune.
-- **Bulletin météo dont l'erreur change au fil des heures** (`concurrents_bulletin`, `forecasting.pv_error_hours`) : les conclusions ne changent pas.
+- **Bulletin météo dont l'erreur change au fil des heures** (`concurrents_bulletin`, `forecasting.pv_error_hours`) : SunShare garde son avance sur l'IA isolée, mais l'IA centralisée gagne alors aussi en été.
+- **Pointe sur 24 h** : en été, l'IA centralisée fait nettement mieux (A14 s'en occupe). En hiver, égalité.
 
 Contre une IA centralisée bien réglée, SunShare ne se défend donc pas sur le coût d'une journée normale, mais sur la vie privée, les pannes et l'effort des foyers modestes.
 

@@ -1,0 +1,3138 @@
+{
+ "confiance": 0.95,
+ "seuil": 0.05,
+ "lignes": [
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 137.2207,
+   "intervalle_variante": [
+    130.7548,
+    143.8716
+   ],
+   "moyenne_contre": 379.2409,
+   "intervalle_contre": [
+    370.2861,
+    388.3595
+   ],
+   "ecart": -242.0202,
+   "intervalle": [
+    -244.8567,
+    -239.2889
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -30.78,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "facture_moyenne_dh_j",
+   "moyenne_variante": 3.9976,
+   "intervalle_variante": [
+    3.6873,
+    4.3098
+   ],
+   "moyenne_contre": 14.0015,
+   "intervalle_contre": [
+    13.6188,
+    14.3907
+   ],
+   "ecart": -10.0039,
+   "intervalle": [
+    -10.1048,
+    -9.9064
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -36.06,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 1.4677,
+   "intervalle_variante": [
+    1.4241,
+    1.51
+   ],
+   "moyenne_contre": 4.7127,
+   "intervalle_contre": [
+    4.5929,
+    4.8292
+   ],
+   "ecart": -3.245,
+   "intervalle": [
+    -3.3281,
+    -3.1607
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -13.47,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "donnees_brutes_ko",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 0.0109,
+   "intervalle_variante": [
+    0.0,
+    0.0292
+   ],
+   "moyenne_contre": 167.0943,
+   "intervalle_contre": [
+    163.3622,
+    170.9077
+   ],
+   "ecart": -167.0834,
+   "intervalle": [
+    -170.8848,
+    -163.3564
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -15.22,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "pointe_jour_kw",
+   "moyenne_variante": 47.7027,
+   "intervalle_variante": [
+    46.5071,
+    48.9817
+   ],
+   "moyenne_contre": 54.3759,
+   "intervalle_contre": [
+    53.0268,
+    55.7808
+   ],
+   "ecart": -6.6733,
+   "intervalle": [
+    -7.7974,
+    -5.5673
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.12,
+   "effet_rang": -1.0,
+   "gagnes": 29,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "surcharge_h",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0083,
+   "intervalle_contre": [
+    0.0,
+    0.025
+   ],
+   "ecart": -0.0083,
+   "intervalle": [
+    -0.025,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": -0.18,
+   "effet_rang": -1.0,
+   "gagnes": 1,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "co2_kg_j",
+   "moyenne_variante": 62.0486,
+   "intervalle_variante": [
+    57.4145,
+    66.6276
+   ],
+   "moyenne_contre": 142.8098,
+   "intervalle_contre": [
+    138.84,
+    146.7912
+   ],
+   "ecart": -80.7612,
+   "intervalle": [
+    -82.0795,
+    -79.3924
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -21.06,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "messages_par_pas",
+   "moyenne_variante": 81.1705,
+   "intervalle_variante": [
+    80.8038,
+    81.5712
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 81.1705,
+   "intervalle": [
+    80.8038,
+    81.5712
+   ],
+   "p": 2e-06,
+   "p_holm": 5.4e-05,
+   "effet": 74.17,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 137.2207,
+   "intervalle_variante": [
+    130.7548,
+    143.8716
+   ],
+   "moyenne_contre": 325.7078,
+   "intervalle_contre": [
+    317.1371,
+    334.3645
+   ],
+   "ecart": -188.4871,
+   "intervalle": [
+    -190.9393,
+    -186.1126
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -27.62,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "facture_moyenne_dh_j",
+   "moyenne_variante": 3.9976,
+   "intervalle_variante": [
+    3.6873,
+    4.3098
+   ],
+   "moyenne_contre": 10.5162,
+   "intervalle_contre": [
+    10.1615,
+    10.8748
+   ],
+   "ecart": -6.5186,
+   "intervalle": [
+    -6.6009,
+    -6.4362
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -28.14,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 1.4677,
+   "intervalle_variante": [
+    1.4241,
+    1.51
+   ],
+   "moyenne_contre": 4.7127,
+   "intervalle_contre": [
+    4.5929,
+    4.8292
+   ],
+   "ecart": -3.245,
+   "intervalle": [
+    -3.3281,
+    -3.1607
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -13.47,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "donnees_brutes_ko",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 0.0109,
+   "intervalle_variante": [
+    0.0,
+    0.0292
+   ],
+   "moyenne_contre": 106.9673,
+   "intervalle_contre": [
+    103.1683,
+    110.8308
+   ],
+   "ecart": -106.9565,
+   "intervalle": [
+    -110.8164,
+    -103.1672
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -9.62,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "pointe_jour_kw",
+   "moyenne_variante": 47.7027,
+   "intervalle_variante": [
+    46.5071,
+    48.9817
+   ],
+   "moyenne_contre": 43.6711,
+   "intervalle_contre": [
+    41.5851,
+    45.8824
+   ],
+   "ecart": 4.0316,
+   "intervalle": [
+    2.5308,
+    5.5602
+   ],
+   "p": 4.4e-05,
+   "p_holm": 0.000882,
+   "effet": 0.92,
+   "effet_rang": 0.79,
+   "gagnes": 5,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "surcharge_h",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "co2_kg_j",
+   "moyenne_variante": 62.0486,
+   "intervalle_variante": [
+    57.4145,
+    66.6276
+   ],
+   "moyenne_contre": 111.2891,
+   "intervalle_contre": [
+    107.4893,
+    115.1122
+   ],
+   "ecart": -49.2405,
+   "intervalle": [
+    -50.6122,
+    -47.8329
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -12.37,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "messages_par_pas",
+   "moyenne_variante": 81.1705,
+   "intervalle_variante": [
+    80.8038,
+    81.5712
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 81.1705,
+   "intervalle": [
+    80.8038,
+    81.5712
+   ],
+   "p": 2e-06,
+   "p_holm": 5.4e-05,
+   "effet": 74.17,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 137.2207,
+   "intervalle_variante": [
+    130.7548,
+    143.8716
+   ],
+   "moyenne_contre": 255.4926,
+   "intervalle_contre": [
+    248.7456,
+    262.3845
+   ],
+   "ecart": -118.2719,
+   "intervalle": [
+    -119.7919,
+    -116.7199
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -27.1,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "facture_moyenne_dh_j",
+   "moyenne_variante": 3.9976,
+   "intervalle_variante": [
+    3.6873,
+    4.3098
+   ],
+   "moyenne_contre": 7.9885,
+   "intervalle_contre": [
+    7.7455,
+    8.2338
+   ],
+   "ecart": -3.9909,
+   "intervalle": [
+    -4.1053,
+    -3.877
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -12.4,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 1.4677,
+   "intervalle_variante": [
+    1.4241,
+    1.51
+   ],
+   "moyenne_contre": 4.2253,
+   "intervalle_contre": [
+    4.1194,
+    4.3314
+   ],
+   "ecart": -2.7576,
+   "intervalle": [
+    -2.829,
+    -2.689
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -13.68,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "donnees_brutes_ko",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 0.0109,
+   "intervalle_variante": [
+    0.0,
+    0.0292
+   ],
+   "moyenne_contre": 90.1459,
+   "intervalle_contre": [
+    86.8076,
+    93.5741
+   ],
+   "ecart": -90.135,
+   "intervalle": [
+    -93.5516,
+    -86.7968
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -9.19,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "pointe_jour_kw",
+   "moyenne_variante": 47.7027,
+   "intervalle_variante": [
+    46.5071,
+    48.9817
+   ],
+   "moyenne_contre": 68.3205,
+   "intervalle_contre": [
+    67.112,
+    69.542
+   ],
+   "ecart": -20.6178,
+   "intervalle": [
+    -21.8301,
+    -19.408
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -5.92,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "surcharge_h",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.525,
+   "intervalle_contre": [
+    0.4333,
+    0.6167
+   ],
+   "ecart": -0.525,
+   "intervalle": [
+    -0.6167,
+    -0.4333
+   ],
+   "p": 3e-06,
+   "p_holm": 7.7e-05,
+   "effet": -1.98,
+   "effet_rang": -1.0,
+   "gagnes": 27,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "co2_kg_j",
+   "moyenne_variante": 62.0486,
+   "intervalle_variante": [
+    57.4145,
+    66.6276
+   ],
+   "moyenne_contre": 105.8034,
+   "intervalle_contre": [
+    102.532,
+    109.1047
+   ],
+   "ecart": -43.7547,
+   "intervalle": [
+    -45.4662,
+    -42.0569
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -8.82,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "messages_par_pas",
+   "moyenne_variante": 81.1705,
+   "intervalle_variante": [
+    80.8038,
+    81.5712
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 81.1705,
+   "intervalle": [
+    80.8038,
+    81.5712
+   ],
+   "p": 2e-06,
+   "p_holm": 5.4e-05,
+   "effet": 74.17,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 137.2207,
+   "intervalle_variante": [
+    130.7548,
+    143.8716
+   ],
+   "moyenne_contre": 133.664,
+   "intervalle_contre": [
+    126.6094,
+    140.8992
+   ],
+   "ecart": 3.5567,
+   "intervalle": [
+    1.3514,
+    5.6184
+   ],
+   "p": 0.00664,
+   "p_holm": 0.126151,
+   "effet": 0.59,
+   "effet_rang": 0.56,
+   "gagnes": 9,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "facture_moyenne_dh_j",
+   "moyenne_variante": 3.9976,
+   "intervalle_variante": [
+    3.6873,
+    4.3098
+   ],
+   "moyenne_contre": 4.4302,
+   "intervalle_contre": [
+    4.1267,
+    4.7424
+   ],
+   "ecart": -0.4325,
+   "intervalle": [
+    -0.5159,
+    -0.356
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.9,
+   "effet_rang": -1.0,
+   "gagnes": 29,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 1.4677,
+   "intervalle_variante": [
+    1.4241,
+    1.51
+   ],
+   "moyenne_contre": 2.8746,
+   "intervalle_contre": [
+    2.8032,
+    2.9453
+   ],
+   "ecart": -1.4069,
+   "intervalle": [
+    -1.4413,
+    -1.373
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -14.47,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "donnees_brutes_ko",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 42.5902,
+   "intervalle_contre": [
+    42.5817,
+    42.5984
+   ],
+   "ecart": -42.5902,
+   "intervalle": [
+    -42.5984,
+    -42.5817
+   ],
+   "p": 2e-06,
+   "p_holm": 5.3e-05,
+   "effet": -1809.28,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 0.0109,
+   "intervalle_variante": [
+    0.0,
+    0.0292
+   ],
+   "moyenne_contre": 1.1085,
+   "intervalle_contre": [
+    0.3147,
+    2.0881
+   ],
+   "ecart": -1.0976,
+   "intervalle": [
+    -2.0684,
+    -0.3107
+   ],
+   "p": 0.019531,
+   "p_holm": 0.351562,
+   "effet": -0.43,
+   "effet_rang": -0.87,
+   "gagnes": 8,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "pointe_jour_kw",
+   "moyenne_variante": 47.7027,
+   "intervalle_variante": [
+    46.5071,
+    48.9817
+   ],
+   "moyenne_contre": 34.0576,
+   "intervalle_contre": [
+    32.4022,
+    35.5165
+   ],
+   "ecart": 13.6451,
+   "intervalle": [
+    12.2803,
+    15.1038
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": 3.41,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "surcharge_h",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "co2_kg_j",
+   "moyenne_variante": 62.0486,
+   "intervalle_variante": [
+    57.4145,
+    66.6276
+   ],
+   "moyenne_contre": 57.7747,
+   "intervalle_contre": [
+    52.19,
+    63.409
+   ],
+   "ecart": 4.274,
+   "intervalle": [
+    2.9009,
+    5.6396
+   ],
+   "p": 1.6e-05,
+   "p_holm": 0.000352,
+   "effet": 1.11,
+   "effet_rang": 0.83,
+   "gagnes": 5,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "messages_par_pas",
+   "moyenne_variante": 81.1705,
+   "intervalle_variante": [
+    80.8038,
+    81.5712
+   ],
+   "moyenne_contre": 73.1281,
+   "intervalle_contre": [
+    72.9045,
+    73.3354
+   ],
+   "ecart": 8.0424,
+   "intervalle": [
+    7.5351,
+    8.5879
+   ],
+   "p": 2e-06,
+   "p_holm": 5.4e-05,
+   "effet": 5.31,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 252.2655,
+   "intervalle_variante": [
+    233.5222,
+    272.4255
+   ],
+   "moyenne_contre": 408.682,
+   "intervalle_contre": [
+    401.4326,
+    416.0564
+   ],
+   "ecart": -156.4165,
+   "intervalle": [
+    -169.1464,
+    -142.8013
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -4.16,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "facture_moyenne_dh_j",
+   "moyenne_variante": 7.3514,
+   "intervalle_variante": [
+    6.7045,
+    8.0403
+   ],
+   "moyenne_contre": 13.9375,
+   "intervalle_contre": [
+    13.7498,
+    14.127
+   ],
+   "ecart": -6.5861,
+   "intervalle": [
+    -7.1239,
+    -6.0156
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -4.13,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 2.9077,
+   "intervalle_variante": [
+    2.6308,
+    3.1994
+   ],
+   "moyenne_contre": 4.9435,
+   "intervalle_contre": [
+    4.8432,
+    5.0416
+   ],
+   "ecart": -2.0358,
+   "intervalle": [
+    -2.3268,
+    -1.7246
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.39,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "donnees_brutes_ko",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 72.987,
+   "intervalle_contre": [
+    61.5109,
+    83.5348
+   ],
+   "ecart": -72.987,
+   "intervalle": [
+    -83.5348,
+    -61.5109
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.32,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "pointe_jour_kw",
+   "moyenne_variante": 49.8436,
+   "intervalle_variante": [
+    49.0575,
+    50.6066
+   ],
+   "moyenne_contre": 56.2665,
+   "intervalle_contre": [
+    55.4243,
+    57.0867
+   ],
+   "ecart": -6.4229,
+   "intervalle": [
+    -7.4721,
+    -5.3483
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.13,
+   "effet_rang": -1.0,
+   "gagnes": 29,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "surcharge_h",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "co2_kg_j",
+   "moyenne_variante": 132.6113,
+   "intervalle_variante": [
+    122.3197,
+    143.7868
+   ],
+   "moyenne_contre": 174.1863,
+   "intervalle_contre": [
+    168.8481,
+    179.7567
+   ],
+   "ecart": -41.575,
+   "intervalle": [
+    -46.9804,
+    -35.6939
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.58,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "messages_par_pas",
+   "moyenne_variante": 76.0128,
+   "intervalle_variante": [
+    75.2757,
+    76.7007
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 76.0128,
+   "intervalle": [
+    75.2757,
+    76.7007
+   ],
+   "p": 2e-06,
+   "p_holm": 5.4e-05,
+   "effet": 37.38,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 252.2655,
+   "intervalle_variante": [
+    233.5222,
+    272.4255
+   ],
+   "moyenne_contre": 365.5546,
+   "intervalle_contre": [
+    354.2504,
+    377.7502
+   ],
+   "ecart": -113.2891,
+   "intervalle": [
+    -121.6618,
+    -104.6401
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -4.68,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "facture_moyenne_dh_j",
+   "moyenne_variante": 7.3514,
+   "intervalle_variante": [
+    6.7045,
+    8.0403
+   ],
+   "moyenne_contre": 11.0132,
+   "intervalle_contre": [
+    10.598,
+    11.4729
+   ],
+   "ecart": -3.6618,
+   "intervalle": [
+    -3.9562,
+    -3.3775
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -4.44,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 2.9077,
+   "intervalle_variante": [
+    2.6308,
+    3.1994
+   ],
+   "moyenne_contre": 4.9435,
+   "intervalle_contre": [
+    4.8432,
+    5.0416
+   ],
+   "ecart": -2.0358,
+   "intervalle": [
+    -2.3268,
+    -1.7246
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.39,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "donnees_brutes_ko",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 25.5061,
+   "intervalle_contre": [
+    20.0752,
+    30.9157
+   ],
+   "ecart": -25.5061,
+   "intervalle": [
+    -30.9157,
+    -20.0752
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.65,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "pointe_jour_kw",
+   "moyenne_variante": 49.8436,
+   "intervalle_variante": [
+    49.0575,
+    50.6066
+   ],
+   "moyenne_contre": 48.886,
+   "intervalle_contre": [
+    47.332,
+    50.4034
+   ],
+   "ecart": 0.9576,
+   "intervalle": [
+    -0.2976,
+    2.32
+   ],
+   "p": 0.32847,
+   "p_holm": 1.0,
+   "effet": 0.26,
+   "effet_rang": 0.21,
+   "gagnes": 15,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "surcharge_h",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "co2_kg_j",
+   "moyenne_variante": 132.6113,
+   "intervalle_variante": [
+    122.3197,
+    143.7868
+   ],
+   "moyenne_contre": 149.225,
+   "intervalle_contre": [
+    141.4834,
+    157.5373
+   ],
+   "ecart": -16.6137,
+   "intervalle": [
+    -19.5981,
+    -13.5973
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.95,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2",
+   "indicateur": "messages_par_pas",
+   "moyenne_variante": 76.0128,
+   "intervalle_variante": [
+    75.2757,
+    76.7007
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 76.0128,
+   "intervalle": [
+    75.2757,
+    76.7007
+   ],
+   "p": 2e-06,
+   "p_holm": 5.4e-05,
+   "effet": 37.38,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 252.2655,
+   "intervalle_variante": [
+    233.5222,
+    272.4255
+   ],
+   "moyenne_contre": 295.4235,
+   "intervalle_contre": [
+    284.8048,
+    307.1715
+   ],
+   "ecart": -43.158,
+   "intervalle": [
+    -51.773,
+    -34.3382
+   ],
+   "p": 0.0,
+   "p_holm": 1e-06,
+   "effet": -1.75,
+   "effet_rang": -0.98,
+   "gagnes": 28,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "facture_moyenne_dh_j",
+   "moyenne_variante": 7.3514,
+   "intervalle_variante": [
+    6.7045,
+    8.0403
+   ],
+   "moyenne_contre": 8.5683,
+   "intervalle_contre": [
+    8.1976,
+    8.9827
+   ],
+   "ecart": -1.2169,
+   "intervalle": [
+    -1.5245,
+    -0.9125
+   ],
+   "p": 0.0,
+   "p_holm": 4e-06,
+   "effet": -1.4,
+   "effet_rang": -0.95,
+   "gagnes": 26,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 2.9077,
+   "intervalle_variante": [
+    2.6308,
+    3.1994
+   ],
+   "moyenne_contre": 4.4665,
+   "intervalle_contre": [
+    4.3908,
+    4.5396
+   ],
+   "ecart": -1.5587,
+   "intervalle": [
+    -1.8354,
+    -1.2619
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.92,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "donnees_brutes_ko",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 20.5482,
+   "intervalle_contre": [
+    16.1286,
+    25.0185
+   ],
+   "ecart": -20.5482,
+   "intervalle": [
+    -25.0185,
+    -16.1286
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.62,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "pointe_jour_kw",
+   "moyenne_variante": 49.8436,
+   "intervalle_variante": [
+    49.0575,
+    50.6066
+   ],
+   "moyenne_contre": 65.4939,
+   "intervalle_contre": [
+    64.3227,
+    66.7124
+   ],
+   "ecart": -15.6503,
+   "intervalle": [
+    -16.4614,
+    -14.817
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -6.62,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "surcharge_h",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.375,
+   "intervalle_contre": [
+    0.2583,
+    0.5
+   ],
+   "ecart": -0.375,
+   "intervalle": [
+    -0.5,
+    -0.2583
+   ],
+   "p": 3e-05,
+   "p_holm": 0.000622,
+   "effet": -1.07,
+   "effet_rang": -1.0,
+   "gagnes": 22,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "co2_kg_j",
+   "moyenne_variante": 132.6113,
+   "intervalle_variante": [
+    122.3197,
+    143.7868
+   ],
+   "moyenne_contre": 146.5595,
+   "intervalle_contre": [
+    138.601,
+    155.1894
+   ],
+   "ecart": -13.9481,
+   "intervalle": [
+    -16.5876,
+    -11.2771
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.84,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "messages_par_pas",
+   "moyenne_variante": 76.0128,
+   "intervalle_variante": [
+    75.2757,
+    76.7007
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 76.0128,
+   "intervalle": [
+    75.2757,
+    76.7007
+   ],
+   "p": 2e-06,
+   "p_holm": 5.4e-05,
+   "effet": 37.38,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 252.2655,
+   "intervalle_variante": [
+    233.5222,
+    272.4255
+   ],
+   "moyenne_contre": 240.9092,
+   "intervalle_contre": [
+    222.2333,
+    261.3726
+   ],
+   "ecart": 11.3563,
+   "intervalle": [
+    9.5918,
+    13.0358
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": 2.32,
+   "effet_rang": 1.0,
+   "gagnes": 1,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "facture_moyenne_dh_j",
+   "moyenne_variante": 7.3514,
+   "intervalle_variante": [
+    6.7045,
+    8.0403
+   ],
+   "moyenne_contre": 7.2976,
+   "intervalle_contre": [
+    6.6754,
+    7.9858
+   ],
+   "ecart": 0.0538,
+   "intervalle": [
+    -0.0523,
+    0.1463
+   ],
+   "p": 0.076721,
+   "p_holm": 1.0,
+   "effet": 0.19,
+   "effet_rang": 0.37,
+   "gagnes": 9,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 2.9077,
+   "intervalle_variante": [
+    2.6308,
+    3.1994
+   ],
+   "moyenne_contre": 3.4804,
+   "intervalle_contre": [
+    3.3449,
+    3.6293
+   ],
+   "ecart": -0.5727,
+   "intervalle": [
+    -0.745,
+    -0.3982
+   ],
+   "p": 3e-06,
+   "p_holm": 6.6e-05,
+   "effet": -1.16,
+   "effet_rang": -0.88,
+   "gagnes": 24,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "donnees_brutes_ko",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 42.5902,
+   "intervalle_contre": [
+    42.5817,
+    42.5984
+   ],
+   "ecart": -42.5902,
+   "intervalle": [
+    -42.5984,
+    -42.5817
+   ],
+   "p": 2e-06,
+   "p_holm": 5.3e-05,
+   "effet": -1809.28,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "pointe_jour_kw",
+   "moyenne_variante": 49.8436,
+   "intervalle_variante": [
+    49.0575,
+    50.6066
+   ],
+   "moyenne_contre": 51.3949,
+   "intervalle_contre": [
+    49.3641,
+    53.3441
+   ],
+   "ecart": -1.5514,
+   "intervalle": [
+    -3.3632,
+    0.2859
+   ],
+   "p": 0.145999,
+   "p_holm": 1.0,
+   "effet": -0.3,
+   "effet_rang": -0.31,
+   "gagnes": 19,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "surcharge_h",
+   "moyenne_variante": 0.0,
+   "intervalle_variante": [
+    0.0,
+    0.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "co2_kg_j",
+   "moyenne_variante": 132.6113,
+   "intervalle_variante": [
+    122.3197,
+    143.7868
+   ],
+   "moyenne_contre": 137.2767,
+   "intervalle_contre": [
+    126.9913,
+    148.3513
+   ],
+   "ecart": -4.6653,
+   "intervalle": [
+    -4.9767,
+    -4.3496
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -5.19,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "concurrents",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "messages_par_pas",
+   "moyenne_variante": 76.0128,
+   "intervalle_variante": [
+    75.2757,
+    76.7007
+   ],
+   "moyenne_contre": 76.059,
+   "intervalle_contre": [
+    75.6534,
+    76.4437
+   ],
+   "ecart": -0.0462,
+   "intervalle": [
+    -0.8806,
+    0.7375
+   ],
+   "p": 0.614305,
+   "p_holm": 1.0,
+   "effet": -0.02,
+   "effet_rang": 0.11,
+   "gagnes": 14,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6, carnet en panne",
+   "contre": "C3R, serveur en panne",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 222.0996,
+   "intervalle_variante": [
+    214.4202,
+    229.7514
+   ],
+   "moyenne_contre": 246.3269,
+   "intervalle_contre": [
+    236.6928,
+    256.1322
+   ],
+   "ecart": -24.2273,
+   "intervalle": [
+    -28.0504,
+    -20.588
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.31,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6, carnet en panne",
+   "contre": "C3R, serveur en panne",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 1.9545,
+   "intervalle_variante": [
+    1.8614,
+    2.0548
+   ],
+   "moyenne_contre": 3.7626,
+   "intervalle_contre": [
+    3.6735,
+    3.8512
+   ],
+   "ecart": -1.8081,
+   "intervalle": [
+    -1.8849,
+    -1.724
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -7.88,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6, carnet en panne",
+   "contre": "C3R, serveur en panne",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 42.3677,
+   "intervalle_variante": [
+    40.8191,
+    43.9156
+   ],
+   "moyenne_contre": 52.7935,
+   "intervalle_contre": [
+    50.3151,
+    55.3867
+   ],
+   "ecart": -10.4258,
+   "intervalle": [
+    -12.2821,
+    -8.7091
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.06,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6, carnet en panne",
+   "contre": "C2I",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 222.0996,
+   "intervalle_variante": [
+    214.4202,
+    229.7514
+   ],
+   "moyenne_contre": 255.4926,
+   "intervalle_contre": [
+    248.7456,
+    262.3845
+   ],
+   "ecart": -33.393,
+   "intervalle": [
+    -34.8518,
+    -31.9729
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -8.1,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6, carnet en panne",
+   "contre": "C2I",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 1.9545,
+   "intervalle_variante": [
+    1.8614,
+    2.0548
+   ],
+   "moyenne_contre": 4.2253,
+   "intervalle_contre": [
+    4.1194,
+    4.3314
+   ],
+   "ecart": -2.2707,
+   "intervalle": [
+    -2.3563,
+    -2.1756
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -8.83,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6, carnet en panne",
+   "contre": "C2I",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 42.3677,
+   "intervalle_variante": [
+    40.8191,
+    43.9156
+   ],
+   "moyenne_contre": 90.1459,
+   "intervalle_contre": [
+    86.8076,
+    93.5741
+   ],
+   "ecart": -47.7782,
+   "intervalle": [
+    -49.978,
+    -45.5673
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -7.63,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6, carnet en panne",
+   "contre": "C3R, serveur en panne",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 290.4489,
+   "intervalle_variante": [
+    278.452,
+    303.5769
+   ],
+   "moyenne_contre": 345.5303,
+   "intervalle_contre": [
+    332.2666,
+    359.6556
+   ],
+   "ecart": -55.0814,
+   "intervalle": [
+    -58.061,
+    -52.0576
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -6.5,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6, carnet en panne",
+   "contre": "C3R, serveur en panne",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 3.8643,
+   "intervalle_variante": [
+    3.7214,
+    4.0022
+   ],
+   "moyenne_contre": 4.66,
+   "intervalle_contre": [
+    4.5308,
+    4.7842
+   ],
+   "ecart": -0.7957,
+   "intervalle": [
+    -0.9172,
+    -0.6683
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.26,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6, carnet en panne",
+   "contre": "C3R, serveur en panne",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 11.102,
+   "intervalle_variante": [
+    8.3259,
+    14.0232
+   ],
+   "moyenne_contre": 17.7589,
+   "intervalle_contre": [
+    13.5748,
+    22.0156
+   ],
+   "ecart": -6.6569,
+   "intervalle": [
+    -8.2016,
+    -5.1417
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.54,
+   "effet_rang": -1.0,
+   "gagnes": 29,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6, carnet en panne",
+   "contre": "C2I",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 290.4489,
+   "intervalle_variante": [
+    278.452,
+    303.5769
+   ],
+   "moyenne_contre": 295.4235,
+   "intervalle_contre": [
+    284.8048,
+    307.1715
+   ],
+   "ecart": -4.9746,
+   "intervalle": [
+    -6.7902,
+    -3.1244
+   ],
+   "p": 3e-05,
+   "p_holm": 3e-05,
+   "effet": -0.95,
+   "effet_rang": -0.81,
+   "gagnes": 23,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6, carnet en panne",
+   "contre": "C2I",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 3.8643,
+   "intervalle_variante": [
+    3.7214,
+    4.0022
+   ],
+   "moyenne_contre": 4.4665,
+   "intervalle_contre": [
+    4.3908,
+    4.5396
+   ],
+   "ecart": -0.6021,
+   "intervalle": [
+    -0.7184,
+    -0.484
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.83,
+   "effet_rang": -0.99,
+   "gagnes": 29,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "pannes",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6, carnet en panne",
+   "contre": "C2I",
+   "indicateur": "energie_perdue_kwh",
+   "moyenne_variante": 11.102,
+   "intervalle_variante": [
+    8.3259,
+    14.0232
+   ],
+   "moyenne_contre": 20.5482,
+   "intervalle_contre": [
+    16.1286,
+    25.0185
+   ],
+   "ecart": -9.4462,
+   "intervalle": [
+    -11.5026,
+    -7.4308
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.64,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "equipement_egal",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6 sans batterie commune",
+   "contre": "C2I",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 160.2159,
+   "intervalle_variante": [
+    152.842,
+    167.5776
+   ],
+   "moyenne_contre": 255.4926,
+   "intervalle_contre": [
+    248.7456,
+    262.3845
+   ],
+   "ecart": -95.2767,
+   "intervalle": [
+    -96.9405,
+    -93.728
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -20.85,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "equipement_egal",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6 sans batterie commune",
+   "contre": "C2I",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 2.5493,
+   "intervalle_variante": [
+    2.4758,
+    2.6188
+   ],
+   "moyenne_contre": 4.2253,
+   "intervalle_contre": [
+    4.1194,
+    4.3314
+   ],
+   "ecart": -1.6759,
+   "intervalle": [
+    -1.7358,
+    -1.6207
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -10.19,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "equipement_egal",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C6 sans batterie commune",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 137.2207,
+   "intervalle_variante": [
+    130.7548,
+    143.8716
+   ],
+   "moyenne_contre": 160.2159,
+   "intervalle_contre": [
+    152.842,
+    167.5776
+   ],
+   "ecart": -22.9952,
+   "intervalle": [
+    -24.215,
+    -21.8305
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -6.74,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "equipement_egal",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C6 sans batterie commune",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 1.4677,
+   "intervalle_variante": [
+    1.4241,
+    1.51
+   ],
+   "moyenne_contre": 2.5493,
+   "intervalle_contre": [
+    2.4758,
+    2.6188
+   ],
+   "ecart": -1.0817,
+   "intervalle": [
+    -1.1189,
+    -1.0428
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -9.87,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "equipement_egal",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6 sans batterie commune",
+   "contre": "C2I",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 255.8356,
+   "intervalle_variante": [
+    237.7468,
+    275.2657
+   ],
+   "moyenne_contre": 295.4235,
+   "intervalle_contre": [
+    284.8048,
+    307.1715
+   ],
+   "ecart": -39.5878,
+   "intervalle": [
+    -47.4211,
+    -31.6003
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.77,
+   "effet_rang": -0.98,
+   "gagnes": 28,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "equipement_egal",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6 sans batterie commune",
+   "contre": "C2I",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 3.5806,
+   "intervalle_variante": [
+    3.4327,
+    3.7367
+   ],
+   "moyenne_contre": 4.4665,
+   "intervalle_contre": [
+    4.3908,
+    4.5396
+   ],
+   "ecart": -0.8859,
+   "intervalle": [
+    -1.028,
+    -0.7342
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.14,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "equipement_egal",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C6 sans batterie commune",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 252.2655,
+   "intervalle_variante": [
+    233.5222,
+    272.4255
+   ],
+   "moyenne_contre": 255.8356,
+   "intervalle_contre": [
+    237.7468,
+    275.2657
+   ],
+   "ecart": -3.5701,
+   "intervalle": [
+    -4.738,
+    -2.4559
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.11,
+   "effet_rang": -1.0,
+   "gagnes": 26,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "equipement_egal",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C6 sans batterie commune",
+   "indicateur": "effort_modeste_pct",
+   "moyenne_variante": 2.9077,
+   "intervalle_variante": [
+    2.6308,
+    3.1994
+   ],
+   "moyenne_contre": 3.5806,
+   "intervalle_contre": [
+    3.4327,
+    3.7367
+   ],
+   "ecart": -0.6729,
+   "intervalle": [
+    -0.8431,
+    -0.502
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.39,
+   "effet_rang": -1.0,
+   "gagnes": 26,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "prix_de_la_decentralisation",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 137.2207,
+   "intervalle_variante": [
+    130.7548,
+    143.8716
+   ],
+   "moyenne_contre": 126.9663,
+   "intervalle_contre": [
+    121.196,
+    132.793
+   ],
+   "ecart": 10.2544,
+   "intervalle": [
+    9.2456,
+    11.3339
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": 3.46,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "prix_de_la_decentralisation",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C3R",
+   "contre": "C3",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 133.664,
+   "intervalle_variante": [
+    126.6094,
+    140.8992
+   ],
+   "moyenne_contre": 126.9663,
+   "intervalle_contre": [
+    121.196,
+    132.793
+   ],
+   "ecart": 6.6977,
+   "intervalle": [
+    4.4037,
+    9.1509
+   ],
+   "p": 4e-06,
+   "p_holm": 8e-06,
+   "effet": 1.0,
+   "effet_rang": 0.87,
+   "gagnes": 6,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "prix_de_la_decentralisation",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 252.2655,
+   "intervalle_variante": [
+    233.5222,
+    272.4255
+   ],
+   "moyenne_contre": 239.7972,
+   "intervalle_contre": [
+    221.1188,
+    260.3875
+   ],
+   "ecart": 12.4684,
+   "intervalle": [
+    11.0341,
+    13.9242
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": 3.02,
+   "effet_rang": 1.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "prix_de_la_decentralisation",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C3R",
+   "contre": "C3",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 240.9092,
+   "intervalle_variante": [
+    222.2333,
+    261.3726
+   ],
+   "moyenne_contre": 239.7972,
+   "intervalle_contre": [
+    221.1188,
+    260.3875
+   ],
+   "ecart": 1.1121,
+   "intervalle": [
+    0.3537,
+    2.0006
+   ],
+   "p": 0.036435,
+   "p_holm": 0.036435,
+   "effet": 0.47,
+   "effet_rang": 0.44,
+   "gagnes": 11,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "blackout",
+   "scenario": "blackout_soir",
+   "variante": "C6",
+   "contre": "C1",
+   "indicateur": "vital_servi_pct",
+   "moyenne_variante": 100.0,
+   "intervalle_variante": [
+    100.0,
+    100.0
+   ],
+   "moyenne_contre": 0.0,
+   "intervalle_contre": [
+    0.0,
+    0.0
+   ],
+   "ecart": 100.0,
+   "intervalle": [
+    100.0,
+    100.0
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": null,
+   "effet_rang": 1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "blackout",
+   "scenario": "blackout_soir",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "vital_servi_pct",
+   "moyenne_variante": 100.0,
+   "intervalle_variante": [
+    100.0,
+    100.0
+   ],
+   "moyenne_contre": 5.6003,
+   "intervalle_contre": [
+    5.5861,
+    5.6152
+   ],
+   "ecart": 94.3997,
+   "intervalle": [
+    94.3848,
+    94.4139
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": 2303.22,
+   "effet_rang": 1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "blackout",
+   "scenario": "blackout_soir",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "vital_servi_pct",
+   "moyenne_variante": 100.0,
+   "intervalle_variante": [
+    100.0,
+    100.0
+   ],
+   "moyenne_contre": 100.0,
+   "intervalle_contre": [
+    100.0,
+    100.0
+   ],
+   "ecart": 0.0,
+   "intervalle": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "effet": 0.0,
+   "effet_rang": 0.0,
+   "gagnes": 0,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "blackout",
+   "scenario": "blackout_soir",
+   "variante": "C6",
+   "contre": "C3R, serveur en panne",
+   "indicateur": "vital_servi_pct",
+   "moyenne_variante": 100.0,
+   "intervalle_variante": [
+    100.0,
+    100.0
+   ],
+   "moyenne_contre": 5.385,
+   "intervalle_contre": [
+    5.0211,
+    5.601
+   ],
+   "ecart": 94.615,
+   "intervalle": [
+    94.399,
+    94.9789
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": 108.09,
+   "effet_rang": 1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "messages_perdus",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6, 5 % perdus",
+   "contre": "C3R, 5 % perdus",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 153.4629,
+   "intervalle_variante": [
+    146.863,
+    160.1461
+   ],
+   "moyenne_contre": 159.9513,
+   "intervalle_contre": [
+    152.9894,
+    166.9126
+   ],
+   "ecart": -6.4884,
+   "intervalle": [
+    -8.3027,
+    -4.598
+   ],
+   "p": 2e-06,
+   "p_holm": 5e-06,
+   "effet": -1.23,
+   "effet_rang": -0.88,
+   "gagnes": 25,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "messages_perdus",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6, 20 % perdus",
+   "contre": "C3R, 20 % perdus",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 195.8763,
+   "intervalle_variante": [
+    188.2396,
+    203.6133
+   ],
+   "moyenne_contre": 220.2252,
+   "intervalle_contre": [
+    212.8074,
+    227.9505
+   ],
+   "ecart": -24.349,
+   "intervalle": [
+    -27.578,
+    -20.9742
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -2.6,
+   "effet_rang": -1.0,
+   "gagnes": 29,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "messages_perdus",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6, 5 % perdus",
+   "contre": "C3R, 5 % perdus",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 259.2189,
+   "intervalle_variante": [
+    241.4957,
+    278.2749
+   ],
+   "moyenne_contre": 250.2279,
+   "intervalle_contre": [
+    233.053,
+    269.0475
+   ],
+   "ecart": 8.991,
+   "intervalle": [
+    6.6258,
+    11.2037
+   ],
+   "p": 1e-06,
+   "p_holm": 2e-06,
+   "effet": 1.38,
+   "effet_rang": 0.91,
+   "gagnes": 2,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "messages_perdus",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6, 20 % perdus",
+   "contre": "C3R, 20 % perdus",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 274.2625,
+   "intervalle_variante": [
+    259.1221,
+    290.6842
+   ],
+   "moyenne_contre": 272.3045,
+   "intervalle_contre": [
+    258.8804,
+    287.2974
+   ],
+   "ecart": 1.958,
+   "intervalle": [
+    -1.8795,
+    5.593
+   ],
+   "p": 0.212933,
+   "p_holm": 0.212933,
+   "effet": 0.18,
+   "effet_rang": 0.26,
+   "gagnes": 11,
+   "tirages": 30,
+   "verdict": "égalité"
+  },
+  {
+   "famille": "bulletin_variable",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 140.3516,
+   "intervalle_variante": [
+    133.3831,
+    147.4211
+   ],
+   "moyenne_contre": 255.5191,
+   "intervalle_contre": [
+    248.7337,
+    262.4067
+   ],
+   "ecart": -115.1675,
+   "intervalle": [
+    -117.0165,
+    -113.2688
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -21.36,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "bulletin_variable",
+   "scenario": "journee_ete_ensoleillee",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 140.3516,
+   "intervalle_variante": [
+    133.3831,
+    147.4211
+   ],
+   "moyenne_contre": 133.2119,
+   "intervalle_contre": [
+    126.1558,
+    140.6013
+   ],
+   "ecart": 7.1397,
+   "intervalle": [
+    4.7766,
+    9.4857
+   ],
+   "p": 5e-06,
+   "p_holm": 5e-06,
+   "effet": 1.08,
+   "effet_rang": 0.86,
+   "gagnes": 4,
+   "tirages": 30,
+   "verdict": "perd"
+  },
+  {
+   "famille": "bulletin_variable",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C2I",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 252.0934,
+   "intervalle_variante": [
+    233.9511,
+    271.7118
+   ],
+   "moyenne_contre": 295.4853,
+   "intervalle_contre": [
+    284.8201,
+    307.2227
+   ],
+   "ecart": -43.3919,
+   "intervalle": [
+    -51.5662,
+    -35.0132
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": -1.86,
+   "effet_rang": -1.0,
+   "gagnes": 30,
+   "tirages": 30,
+   "verdict": "gagne"
+  },
+  {
+   "famille": "bulletin_variable",
+   "scenario": "journee_hiver_nuageuse",
+   "variante": "C6",
+   "contre": "C3R",
+   "indicateur": "cout_total_dh_j",
+   "moyenne_variante": 252.0934,
+   "intervalle_variante": [
+    233.9511,
+    271.7118
+   ],
+   "moyenne_contre": 240.3477,
+   "intervalle_contre": [
+    221.5524,
+    260.9672
+   ],
+   "ecart": 11.7456,
+   "intervalle": [
+    9.9385,
+    13.4501
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "effet": 2.33,
+   "effet_rang": 0.99,
+   "gagnes": 1,
+   "tirages": 30,
+   "verdict": "perd"
+  }
+ ]
+}

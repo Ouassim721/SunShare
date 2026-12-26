@@ -248,7 +248,7 @@ Lecture : la batterie se remplit en fin d'après-midi, juste avant la pointe du 
 
 Les dix problèmes, de P1 à P10. Chaque carte donne le problème, la solution, un indicateur mesuré **sans** et **avec** la solution, et, après la flèche ↳, le nouveau problème que cette solution crée. Les cartes encadrées de noir sont celles de l'acte en cours.
 
-Ces chiffres sont des moyennes sur dix tirages de météo et d'habitudes. Ils diffèrent donc un peu de la journée affichée à l'écran.
+Ces chiffres sont des moyennes sur 30 tirages de météo et d'habitudes. Ils diffèrent donc un peu de la journée affichée à l'écran.
 
 ## Contrôles
 
@@ -413,4 +413,4 @@ Le bouton **Bilan** compare trois quartiers sur la même journée : aujourd'hui 
 | « Cette journée n'a pas été enregistrée (mode hors ligne) » | la page hors ligne ne contient que les journées des actes 1 à 7 |
 | « Modèles non entraînés : lancez « make train » » | lancer `make train` une fois |
 | « Mesure des dix problèmes en cours » | normal à la première ouverture de la chaîne : quelques secondes |
-| Un chiffre diffère du rapport | normal : l'écran montre une journée, le rapport des moyennes sur dix tirages |
+| Un chiffre diffère du rapport | normal : l'écran montre une journée, le rapport des moyennes sur 30 tirages |

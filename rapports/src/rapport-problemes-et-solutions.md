@@ -6,7 +6,7 @@ outline: true
 ---
 > **L'idée en une phrase.** Un système qui résout des problèmes en crée d'autres. SunShare suit cette chaîne, de P1 à P10 : chaque solution est mesurée, puis le problème qu'elle crée est traité à son tour.
 
-Les mesures viennent de {{ chaine[0].seeds }} tirages par variante (météo et habitudes différentes), sauf pour les batteries : {{ chaine[6].seeds }} tirages de 30 jours. Les valeurs sont des moyennes, suivies de l'écart-type quand il est utile. « 10 tirages sur 10 » signifie que la solution gagne à chaque fois. Les hypothèses et les sources sont dans `docs/sources.md`.
+Les mesures viennent de {{ chaine[0].seeds }} tirages par variante (météo et habitudes différentes) ; pour les batteries, chaque tirage dure 10 jours. Les valeurs sont des moyennes, suivies de l'écart-type quand il est utile. « {{ chaine[0].seeds }} tirages sur {{ chaine[0].seeds }} » signifie que la solution gagne à chaque fois. Les hypothèses et les sources sont dans `docs/sources.md`.
 
 | | Problème | Indicateur | Sans | Avec |
 |---|---|---|---|---|
