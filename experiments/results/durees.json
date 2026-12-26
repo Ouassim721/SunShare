@@ -1,14 +1,14 @@
 {
  "etapes_s": {
-  "campaigns": 1502,
+  "campaigns": 1603,
   "objectives": 2,
   "comparisons": 3,
-  "sensitivity": 888,
-  "runner_ray": 421,
-  "sizing_tune": 99,
-  "verifications": 656,
-  "spade_demo": 18,
-  "plots": 8
+  "sensitivity": 913,
+  "runner_ray": 436,
+  "sizing_tune": 103,
+  "verifications": 771,
+  "spade_demo": 16,
+  "plots": 7
  },
- "total_min": 60
+ "total_min": 64
 }

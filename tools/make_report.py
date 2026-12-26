@@ -77,6 +77,12 @@ def context() -> dict:
         (line,) = [x for x in lines if all(x[k] == v for k, v in where.items())]
         return fr(line[key], digits)
 
+    def winter_context(season: str, name: str) -> str:
+        """Table apprise contre règle B1, quand on retire une nouveauté de la version 2 (verifications, hiver)."""
+        duels = read("verifications", "hiver.json")["duels_contexte"]
+        (duel,) = [d for d in duels if d["saison"] == season and d["contexte"] == name]
+        return f"{duel['gagnes']} tirages sur {duel['tirages']}"
+
     scores = pd.read_csv(RESULTS_DIR / "forecasting" / "scores.csv").set_index("methode")
     offline = pd.read_csv(RESULTS_DIR / "rl" / "offline_scores.csv").set_index("politique")
     return {
@@ -84,7 +90,7 @@ def context() -> dict:
         "HIVER": WINTER, "objectifs": read("campaign", "objectifs.json"), "chaine": read("campaign", "chaine.json"),
         "previsions": scores, "politiques": offline, "confidentialite": read("forecasting", "privacy.json"),
         "rl": read("rl", "facts.json"), "ray": read("ray", "benchmark.json"), "spade": read("spade", "comparaison.json"),
-        "taille": read("sizing", "sizing.json"), "verif": checked, "durees": read("durees.json"),
+        "taille": read("sizing", "sizing.json"), "verif": checked, "contexte": winter_context, "durees": read("durees.json"),
     }  # fmt: skip
 
 

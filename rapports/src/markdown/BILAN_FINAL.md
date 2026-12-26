@@ -63,8 +63,8 @@ Les figures sont dans `docs/images/figures/`.
 | {{ p.code }} | {{ p.problem }} | {{ p.indicator }}{% if p.unit %} ({{ p.unit }}){% endif %} | {{ fr(p.before, 2 if p.before < 10 else 0) }} | {{ fr(p.after, 2 if p.after < 10 and p.after > 0 else 0) }} | {{ etats[p.code] }} |
 {% endfor %}
 
-- **P4** : l'effort des foyers modestes baisse dans les deux quartiers étudiés, mais l'indice de Gini monte dans celui de la démo, car les foyers moyens deviennent les plus chargés. Dans le quartier inégal, la solidarité corrige une partie de l'écart créé par le marché, sans revenir au niveau d'aujourd'hui ({{ m("solidarite", "quartier_inegal", "Statu quo (C1)", "gini_effort", 2) }}).
-- **P7** : la politique apprise gagne à tous les tirages en été ; en hiver, une règle simple fait un peu mieux.
+- **P4** : l'effort des foyers modestes baisse nettement dans les deux quartiers étudiés. L'inégalité (Gini de l'effort) baisse dans le quartier inégal, sans revenir au niveau d'aujourd'hui ({{ m("solidarite", "quartier_inegal", "Statu quo (C1)", "gini_effort", 2) }}). Dans celui de la démo, elle baisse à peine et l'écart n'est pas établi.
+- **P7** : la politique apprise bat la meilleure règle simple dans {{ duel("batteries", "usure_batteries (ete)", "B3 Q-Learning", "B1 tarif", "cout_total_dh_j") }} en été, mais dans {{ duel("batteries", "usure_batteries (hiver)", "B3 Q-Learning", "B1 tarif", "cout_total_dh_j") }} seulement en hiver.
 
 ## 4. Où trouver quoi
 
@@ -96,7 +96,7 @@ Les figures sont dans `docs/images/figures/`.
 - Les équipements d'îlotage sont supposés installés, et leur coût n'est pas compté.
 - Les rapports de sprint ont été rédigés à la clôture, et non au fil des sprints.
 
-**Améliorations possibles** : des données réelles d'un quartier marocain, une politique de batterie par saison, la confidentialité différentielle, plusieurs quartiers reliés.
+**Améliorations possibles** : des données réelles d'un quartier marocain, une batterie qui réapprend dans le quartier où elle vit, la confidentialité différentielle, plusieurs quartiers reliés.
 
 ## 7. Conseils
 

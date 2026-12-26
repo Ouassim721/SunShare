@@ -42,6 +42,8 @@ Les mesures viennent de {{ chaine[0].seeds }} tirages par variante (météo et h
 
 **Le résultat.** La pointe du soir passe à {{ v("configurations", ETE, "C6", "pointe_soir_kw", 1) }} kW en été et à {{ v("configurations", HIVER, "C6", "pointe_soir_kw", 1) }} kW en hiver. C6 fait mieux que C1 dans {{ duel("configurations", ETE, "C6", "C1", "pointe_soir_kw") }} en été, et dans {{ duel("configurations", HIVER, "C6", "C1", "pointe_soir_kw") }} en hiver.
 
+**Et sur 24 heures ?** Regarder seulement le soir serait flatteur : dans la version 1, la pointe s'était déplacée juste après 22 h. Sans lissage, elle atteint {{ m("lissage", ETE, "C6 sans lissage", "pointe_jour_kw", 1) }} kW en été et {{ m("lissage", HIVER, "C6 sans lissage", "pointe_jour_kw", 1) }} kW en hiver. Avec le lissage de la nuit (voir P3), elle descend à {{ m("lissage", ETE, "C6", "pointe_jour_kw", 1) }} et {{ m("lissage", HIVER, "C6", "pointe_jour_kw", 1) }} kW, contre {{ m("configurations", ETE, "C1", "pointe_jour_kw", 1) }} et {{ m("configurations", HIVER, "C1", "pointe_jour_kw", 1) }} aujourd'hui.
+
 ![La courbe du canard, moyenne des journées d'été](docs/images/figures/d2_canard.png "80%")
 
 **Ce que cela crée.** Toutes les maisons lisent le même tarif. Elles attendent donc toutes 22 h, l'heure creuse : c'est P3.
@@ -60,13 +62,15 @@ Les mesures viennent de {{ chaine[0].seeds }} tirages par variante (météo et h
 
 **Le résultat.** La surcharge tombe à {{ m("effet_rebond", "effet_rebond_22h", "C6", "surcharge_h", 2) }} h sur tous les tirages. Sans coordination ni appel d'offres, le même quartier reste en surcharge {{ m("effet_rebond", "effet_rebond_22h", "C5 sans CFP", "surcharge_h", 2) }} h par jour. **Attention à la lecture** : cette variante, « C5 sans CFP », retire l'appel d'offres *et* la planification coordonnée. En ne coupant que l'appel d'offres, la surcharge reste nulle avec notre transformateur de 63 kW : la planification suffit, et l'appel d'offres apporte une marge de sécurité. Il devient nécessaire avec un transformateur plus petit (mesure dans le « rapport expliqué », chapitre 6). Coût de l'opération : {{ m("effet_rebond", "effet_rebond_22h", "C6", "flexibilite_dh", 2) }} DH de dédommagement par jour pour {{ m("effet_rebond", "effet_rebond_22h", "C6", "flexibilite_kwh", 1) }} kWh déplacés, payés par le gestionnaire du réseau (hypothèse).
 
+**Le lissage de la nuit.** Après 22 h, toutes les heures coûtent le même prix, et chacun prenait la première. Dans C6, une maison qui hésite entre plusieurs heures de même prix les propose toutes au transformateur, qui répond par les moins chargées (`coordination/charging_slots.py`, `smooth_slot`). Elle ne paie pas plus cher, donc personne n'est dédommagé. C6 bat C5 sur la pointe de 24 h dans {{ duel("lissage", ETE, "C6", "C5", "pointe_jour_kw") }} en été et dans {{ duel("lissage", HIVER, "C6", "C5", "pointe_jour_kw") }} en hiver.
+
 ![Acte 3 : l'appel d'offres du transformateur et les réponses des maisons](docs/images/acte3.png "88%")
 
 ![L'effet rebond, avec et sans coordination](docs/images/figures/d3_rebond.png "100%")
 
 **Ce que cela crée.** Le quartier va mieux, mais le marché profite surtout à ceux qui ont des panneaux et des batteries : c'est P4.
 
-**Limites.** Le réseau est simplifié : on suit une puissance totale, sans tension ni pertes en ligne.
+**Limites.** Le lissage dépend de l'agent transformateur : s'il tombe avant 7 h, la pointe de 22 h revient. Et le réseau est simplifié : on suit une puissance totale, sans tension ni pertes en ligne.
 
 # P4. L'inégalité énergétique
 
@@ -76,9 +80,11 @@ Les mesures viennent de {{ chaine[0].seeds }} tirages par variante (météo et h
 
 **Notre solution.** Trois mécanismes, qui passent avant le marché (`solidarity/desk.py`, `SolidarityDesk.run_round`) :
 
-- un **prix social** : 15 % du surplus est vendu à 0,30 DH/kWh aux foyers prioritaires ;
-- un **don** volontaire : 10 % du surplus des maisons qui l'acceptent ;
-- une **batterie commune**, qui sert d'abord les foyers prioritaires le soir.
+- un **prix social** : 30 % du surplus est réservé, à 0,30 DH/kWh, aux foyers aidés ;
+- un **don** volontaire : 50 % du surplus des maisons qui l'acceptent ;
+- une **batterie commune**, qui sert d'abord les foyers modestes le soir.
+
+**Qui est aidé ?** Plus de liste fixe : tout foyer qui dépense plus de 1,5 % de son revenu en électricité, au prorata de son effort et de sa tranche de revenu (`solidarity/targeting.py`). Il utilise d'abord sa propre batterie. Il calcule son effort chez lui et n'envoie qu'un pourcentage arrondi et sa tranche, jamais son revenu.
 
 C'est la **négociation coopérative** du cours, à côté de la négociation compétitive du marché.
 
@@ -93,7 +99,9 @@ C'est la **négociation coopérative** du cours, à côté de la négociation co
 **Limites, à dire franchement.**
 
 - Le Gini ne revient pas à son niveau de départ. Après solidarité, ce sont les foyers **moyens** qui font le plus gros effort, à cause de leurs voitures électriques et de leur climatisation.
-- Dans le quartier de la démo, où ces foyers sont nombreux, la solidarité fait même passer le Gini de {{ m("solidarite", "histoire_soutenance", "Sans solidarité", "gini_effort", 2) }} à {{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "gini_effort", 2) }}, alors que l'effort des modestes baisse de {{ m("solidarite", "histoire_soutenance", "Sans solidarité", "effort_modeste_pct", 1) }} à {{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "effort_modeste_pct", 1) }} %. L'acte 4 de la démo utilise donc un autre quartier, et nous le disons. Un indice unique ne suffit pas à juger l'équité.
+- La solidarité n'est pas gratuite : le quartier paie {{ fr(m_brut("solidarite", "quartier_inegal", "Les trois (C6)", "cout_total_dh_j") - m_brut("solidarite", "quartier_inegal", "Sans solidarité", "cout_total_dh_j"), 1) }} DH de plus par jour, et {{ fr(m_brut("solidarite", "histoire_soutenance", "Les trois (C6)", "cout_total_dh_j") - m_brut("solidarite", "histoire_soutenance", "Sans solidarité", "cout_total_dh_j"), 1) }} dans celui de la démo.
+- Dans le quartier de la démo, où ces foyers sont nombreux, le Gini passe seulement de {{ m("solidarite", "histoire_soutenance", "Sans solidarité", "gini_effort", 2) }} à {{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "gini_effort", 2) }}, alors que l'effort des modestes baisse de {{ m("solidarite", "histoire_soutenance", "Sans solidarité", "effort_modeste_pct", 1) }} à {{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "effort_modeste_pct", 1) }} %. Il baisse dans {{ duel("solidarite", "histoire_soutenance", "Les trois (C6)", "Sans solidarité", "gini_effort") }} : l'écart n'est pas établi. L'ancienne liste fixe, elle, le faisait monter ({{ m("solidarite", "histoire_soutenance", "Liste fixe (version 1)", "gini_effort", 2) }}). L'acte 4 de la démo utilise donc un autre quartier, et nous le disons.
+- Il y a un arbitrage : aider aussi les foyers moyens laisse un peu moins aux modestes de ce quartier ({{ m("solidarite", "histoire_soutenance", "Liste fixe (version 1)", "effort_modeste_pct", 1) }} % d'effort avec l'ancienne liste). Un indice unique ne suffit pas à juger l'équité.
 
 # P5. La vie privée
 
@@ -147,7 +155,7 @@ C'est la **négociation coopérative** du cours, à côté de la négociation co
 
 ![La politique optimale et la politique apprise, pour un soleil et un prix moyens](docs/images/figures/d7_politiques.png "100%")
 
-La politique calculée est instructive : la maison vend son soleil directement à midi, sans user la batterie, et ne la remplit qu'entre 16 h et 19 h, juste avant la pointe.
+La politique calculée est instructive : la maison vend le matin ce qui reste dans la batterie, la remplit surtout entre 15 h et 19 h, juste avant la pointe, puis revend entre 19 h et 22 h. La nuit, elle attend.
 
 **Le résultat.** En été, la politique apprise ramène l'usure à {{ m("batteries", "usure_batteries (ete)", "B3 Q-Learning", "usure_dh_j", 1) }} DH par jour et le coût total à {{ m("batteries", "usure_batteries (ete)", "B3 Q-Learning", "cout_total_dh_j", 1) }} DH, contre {{ m("batteries", "usure_batteries (ete)", "B0 immédiate", "cout_total_dh_j", 1) }} avec B0. Elle gagne contre B0 dans {{ duel("batteries", "usure_batteries (ete)", "B3 Q-Learning", "B0 immédiate", "cout_total_dh_j") }}, et contre la meilleure règle simple (B1) dans {{ duel("batteries", "usure_batteries (ete)", "B3 Q-Learning", "B1 tarif", "cout_total_dh_j") }}.
 
@@ -157,7 +165,8 @@ La politique calculée est instructive : la maison vend son soleil directement �
 
 **Limites.**
 
-- En hiver, la règle B1 fait un peu mieux, à chaque tirage : {{ m("batteries", "usure_batteries (hiver)", "B1 tarif", "cout_total_dh_j", 1) }} DH par jour contre {{ m("batteries", "usure_batteries (hiver)", "B3 Q-Learning", "cout_total_dh_j", 1) }}. La politique apprise garde une réserve contre les coupures, et cette réserve a un prix.
+- En hiver, la règle B1 fait un peu mieux : {{ m("batteries", "usure_batteries (hiver)", "B1 tarif", "cout_total_dh_j", 1) }} DH par jour contre {{ m("batteries", "usure_batteries (hiver)", "B3 Q-Learning", "cout_total_dh_j", 1) }}. La politique apprise n'y gagne que dans {{ duel("batteries", "usure_batteries (hiver)", "B3 Q-Learning", "B1 tarif", "cout_total_dh_j") }}. La cause surprend : sans le lissage de la nuit, elle gagnerait ({{ contexte("hiver", "Sans lissage") }}). Le lissage fait baisser le coût des deux politiques, mais il profite davantage à la règle simple ; la nouvelle aide aux foyers joue dans le même sens, plus faiblement (ADR-020).
+- La table est apprise pour le prix de batterie de 2024. Avec des batteries deux fois moins chères, la règle B1 gagne aussi en été.
 - La table utilisée en C6 est apprise avant la simulation, sur les journées de toutes les maisons à batterie réunies. La version fédérée existe, elle est un peu moins bonne, et ce n'est pas elle qui pilote C6.
 - Les écarts sont de quelques pour cent. L'apprentissage améliore le résultat, il ne le transforme pas.
 
@@ -236,4 +245,4 @@ La politique calculée est instructive : la maison vend son soleil directement �
 
 1. **Mesurer après chaque solution, et pas seulement ce qu'elle améliore.** Le marché seul semblait parfait tant qu'on ne regardait que l'énergie perdue. C'est l'indice d'équité qui a montré son défaut.
 2. **Garder une référence simple.** Sans la règle B1, nous aurions cru que le Q-Learning gagne partout. Sans le centralisé, nous aurions cru que le pair à pair est le plus efficace : il ne l'est pas, il est plus robuste et plus discret.
-3. **Publier aussi ce qui ne marche pas.** Le Gini qui monte dans le quartier de la démo, la prévision qui change peu la facture et l'hiver où la règle simple suffit font partie du résultat.
+3. **Publier aussi ce qui ne marche pas.** Le Gini qui ne baisse presque pas dans le quartier de la démo, la prévision qui change peu la facture et l'hiver où la règle simple suffit font partie du résultat.

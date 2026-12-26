@@ -39,7 +39,7 @@ Un jour d'été, moyenne de {{ chaine[0].seeds }} tirages :
 
 | | Aujourd'hui (C1) | Partage naïf (C4) | SunShare (C6) |
 |---|---|---|---|
-{% for nom, cle, d in [("Soleil utilisé sur place (%)", "autoconsommation_pct", 0), ("Pointe du soir (kW)", "pointe_soir_kw", 1), ("Surcharge du transformateur (h)", "surcharge_h", 2), ("Facture moyenne (DH)", "facture_moyenne_dh_j", 2), ("Revenu des modestes dépensé en électricité (%)", "effort_modeste_pct", 1), ("CO₂ du quartier (kg)", "co2_kg_j", 0)] %}
+{% for nom, cle, d in [("Soleil utilisé sur place (%)", "autoconsommation_pct", 0), ("Pointe du soir (kW)", "pointe_soir_kw", 1), ("Pointe sur 24 h (kW)", "pointe_jour_kw", 1), ("Surcharge du transformateur (h)", "surcharge_h", 2), ("Facture moyenne (DH)", "facture_moyenne_dh_j", 2), ("Revenu des modestes dépensé en électricité (%)", "effort_modeste_pct", 1), ("CO₂ du quartier (kg)", "co2_kg_j", 0)] %}
 | {{ nom }} | {{ m("configurations", ETE, "C1", cle, d) }} | {{ m("configurations", ETE, "C4", cle, d) }} | **{{ m("configurations", ETE, "C6", cle, d) }}** |
 {% endfor %}
 
@@ -47,7 +47,7 @@ Un jour d'été, moyenne de {{ chaine[0].seeds }} tirages :
 
 Pendant un blackout de six heures avec le serveur central en panne, {{ m("blackout", "blackout_soir", "C6, serveur en panne", "vital_servi_pct") }} % des besoins vitaux sont servis en pair à pair, et {{ m("blackout", "blackout_soir", "C3, serveur en panne", "vital_servi_pct") }} % avec un système centralisé.
 
-**Ce qui marche moins bien** : l'indice d'équité monte dans un des deux quartiers étudiés, et la politique de batterie apprise perd contre une règle simple en hiver. Le rapport « Problèmes et solutions » l'explique.
+**Ce qui marche moins bien** : une IA centralisée reste moins chère en hiver ; la politique de batterie apprise perd contre une règle simple en hiver ; et dans un des deux quartiers étudiés, la baisse de l'indice d'inégalité n'est pas établie. Le rapport « Problèmes et solutions » l'explique.
 
 ## Les commandes
 

@@ -4,16 +4,16 @@
 {% set t60 = (taille.essais | selectattr("pv", "equalto", 1.0) | selectattr("kwh", "equalto", 60) | first).cout_dh_j %}
 # Propositions d'amélioration de SunShare
 
-**Statut : propositions du 26 décembre 2026, aucune amélioration n'est encore réalisée.** Le cahier des charges n'est pas modifié. Les constats viennent du code, de la campagne de la version 1.0 et des vérifications du même jour (`make experiments`, partie `verifications`). Ces vérifications ont mesuré la panne du carnet (A), les causes de l'échec en hiver (B), des blackouts plus durs (G) et la réserve de la batterie commune (H).
+**Statut : propositions du 26 décembre 2026. B et D sont réalisées ; la suite est dans `CAHIER_DES_CHARGES_AMELIORATIONS.md`.** Les constats viennent du code, de la dernière campagne et des vérifications du même jour (`make experiments`, partie `verifications`). Ces vérifications ont mesuré la panne du carnet (A), les causes de l'échec en hiver (B), des blackouts plus durs (G) et la réserve de la batterie commune (H).
 
 ## Vue d'ensemble
 
 | | Amélioration | Priorité | Cahier des charges |
 |---|---|---|---|
 | A | Services communs qui survivent à une panne | 1 | nouveau problème P11, F5, F11 |
-| B | Batterie qui utilise la prévision (la saison seule n'aide pas) | 2 | §7.1, F8 |
+| B | Batterie qui voit plus loin (réalisée, encore perdante en hiver) | 2 | §7.1, F8 |
 | C | Vie privée des ordres du marché | 1 | F5, F8 (COULD → MUST) |
-| D | Solidarité selon l'effort réel | 1 | F9 |
+| D | Solidarité selon l'effort réel (réalisée) | 1 | F9 |
 | E | Relance des messages perdus | 2 | F13 |
 | F | Coût complet de la triche, collusion, gros vendeur | 2 | F10 |
 | G | Blackouts plus difficiles (en partie mesuré) | 2 | F11, §8 |
@@ -42,27 +42,23 @@
 - **Risque.** Il faut encore répartir l'énergie et les paiements à l'intérieur de la rue sans tout révéler. La vérification des tricheurs devra aussi être adaptée.
 - **Où.** `market/`, `trust/verification.py`, `metrics/privacy.py`, `learning/federated/`.
 
-### D. Une solidarité selon l'effort réel
+### D. Une solidarité selon l'effort réel — réalisée (A14, ADR-021)
 
-- **Constat.** Dans le quartier de la démo, la solidarité fait passer le Gini de l'effort de {{ m("solidarite", "histoire_soutenance", "Sans solidarité", "gini_effort", 2) }} à {{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "gini_effort", 2) }}. L'effort des foyers modestes baisse bien, mais les foyers moyens deviennent les plus chargés ({{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "effort_moyen_pct", 1) }} % du revenu, contre {{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "effort_modeste_pct", 1) }} % pour les modestes).
-- **Proposition.** Répartir l'aide selon la part du revenu réellement dépensée en électricité, et non selon une liste fixe de foyers prioritaires.
-- **Mesures.** Gini de l'effort, effort par catégorie, gain des producteurs.
-- **Réussite.** Le Gini baisse dans les deux quartiers, sans que l'effort des modestes dépasse celui d'aujourd'hui.
-- **Risque.** Le revenu est une donnée sensible : chaque foyer devrait déclarer une tranche, pas un montant.
-- **Où.** `solidarity/desk.py`, `solidarity/community_battery_policy.py`.
+- **Avant.** Une liste fixe de foyers prioritaires. Dans le quartier de la démo, le Gini de l'effort montait à {{ m("solidarite", "histoire_soutenance", "Liste fixe (version 1)", "gini_effort", 2) }}, contre {{ m("solidarite", "histoire_soutenance", "Sans solidarité", "gini_effort", 2) }} sans solidarité.
+- **Maintenant.** L'aide suit la part du revenu dépensée en électricité. Le Gini est de {{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "gini_effort", 2) }} dans ce quartier ; dans le quartier inégal, il passe de {{ m("solidarite", "quartier_inegal", "Sans solidarité", "gini_effort", 2) }} à {{ m("solidarite", "quartier_inegal", "Les trois (C6)", "gini_effort", 2) }}.
+- **Réussite en partie.** La baisse est établie dans le quartier inégal, pas dans celui de la démo. L'effort des modestes y est de {{ m("solidarite", "histoire_soutenance", "Les trois (C6)", "effort_modeste_pct", 1) }} %, contre {{ m("solidarite", "histoire_soutenance", "Liste fixe (version 1)", "effort_modeste_pct", 1) }} avec l'ancienne liste : c'est l'arbitrage.
+- **Vie privée.** Chaque foyer déclare une tranche de revenu et un pourcentage arrondi, jamais un montant.
 
 ## Priorité 2 : rendre les preuves plus solides
 
-### B. Une batterie qui utilise la prévision
+### B. Une batterie qui voit plus loin — réalisée (A14, ADR-020)
 
-- **Constat.** La prévision fédérée est précise, mais ne réduit pas le coût du quartier : {{ m("previsions", "donnees_privees", "Fédérée", "cout_total_dh_j", 1) }} DH par jour, contre {{ m("previsions", "donnees_privees", "Naïve", "cout_total_dh_j", 1) }} avec la prévision naïve et {{ m("previsions", "donnees_privees", "Parfaite", "cout_total_dh_j", 1) }} avec une prévision parfaite. L'état du MDP contient la charge de la batterie, l'heure, le soleil et le prix, mais ni la prévision ni la saison. En hiver, la politique apprise perd contre une règle simple (D7).
 {% set H = "hiver" %}
-- **Ce que les vérifications ont montré.** Coût du quartier en hiver : {{ verif(H, "cout_total_dh_j", 1, saison=H, table="B1 tarif") }} DH par jour avec la règle B1, {{ verif(H, "cout_total_dh_j", 1, saison=H, table="commune, avec prime") }} avec la table actuelle. Sans la prime de réserve, la table descend à {{ verif(H, "cout_total_dh_j", 1, saison=H, table="commune, sans prime") }} : la prime explique une partie de l'écart. Une table apprise sur l'hiver seul, avec autant de journées, monte à {{ verif(H, "cout_total_dh_j", 1, saison=H, table="de saison, plus de jours, avec prime") }} : **ajouter la saison seule n'aide pas**. Le reste de l'écart est inexpliqué.
-- **Proposition.** Ajouter à l'état le soleil prévu pour le lendemain (non testé) et régler la prime de réserve, puis réentraîner. Ne plus compter sur la saison.
-- **Mesures.** Coût par saison face à B1 ; écart entre prévision naïve, fédérée et parfaite.
-- **Réussite.** B3 fait au moins aussi bien que B1 en hiver, sans perdre son avance en été.
-- **Risque.** Seuls {{ rl.etats_observes }} des {{ rl.etats }} états actuels sont observés : un état plus grand demande plus de journées d'apprentissage.
-- **Où.** `learning/rl/mdp.py`, `traces.py`, `policy.py`.
+- **Essayé, une cause à la fois** (coût du quartier en hiver, en DH par jour) : règle B1, {{ verif(H, "cout_total_dh_j", 1, saison=H, table="B1 tarif") }} ; table du dépôt, {{ verif(H, "cout_total_dh_j", 1, saison=H, table="commune, avec prime") }} ; sans la prime de réserve, {{ verif(H, "cout_total_dh_j", 1, saison=H, table="commune, sans prime") }} ; avec le soleil annoncé dans l'état, {{ verif(H, "cout_total_dh_j", 1, saison=H, table="commune, avec soleil annoncé") }} ; avec gamma = 0,9, {{ verif(H, "cout_total_dh_j", 1, saison=H, table="commune, gamma 0,9") }} ; une table d'hiver avec autant de journées, {{ verif(H, "cout_total_dh_j", 1, saison=H, table="de saison, plus de jours, avec prime") }}.
+- **Ce qui a aidé.** Regarder plus loin (gamma de 0,99) et compter la valeur d'un kWh pour le quartier, pas pour la maison. Le soleil annoncé et la saison n'aident pas.
+- **Réussite en partie.** L'avance d'été est gardée. En hiver, la table perd encore contre B1. Sans le lissage de la nuit, elle gagnerait ({{ contexte("hiver", "Sans lissage") }}).
+- **Reste à essayer.** Apprendre dans un quartier où le lissage et la solidarité existent déjà.
+- **Prévision.** Elle change toujours peu le coût : {{ m("previsions", "donnees_privees", "Fédérée", "cout_total_dh_j", 1) }} DH par jour avec la prévision fédérée, {{ m("previsions", "donnees_privees", "Naïve", "cout_total_dh_j", 1) }} avec la naïve et {{ m("previsions", "donnees_privees", "Parfaite", "cout_total_dh_j", 1) }} avec une prévision parfaite.
 
 ### E. Relance des messages perdus
 
@@ -95,14 +91,12 @@ Proposition : garder 60 kWh et écrire cette raison dans le cahier des charges.
 
 ## Recommandation
 
-1. Faire **A, C et D**.
-2. Ajouter **B, la fin de G et J** s'il reste du temps. B passe en priorité 2 : sa piste principale, la saison, n'a rien donné.
+1. Faire **A et C**. B et D sont faites.
+2. Ajouter **la fin de G et J** s'il reste du temps.
 3. Si la soutenance est très proche, se limiter à **A** : les mesures de G et H sont déjà utilisables à l'oral.
-
-B et D peuvent ne pas donner le gain espéré : le résultat sera publié dans tous les cas.
 
 ## Ce qui changerait
 
 - **Cahier des charges, version 1.1** : problème P11, sections F5, F8, F9, F11 et §7.1, nouveaux scénarios et critères d'acceptation.
-- **Résultats** : `make train` pour B, puis `make experiments` et `make report`. Les chiffres des rapports et du guide de soutenance changeront.
+- **Résultats** : `make experiments` et `make report`. Les chiffres des rapports et du guide de soutenance changeront.
 - **Ce document** : ses chiffres sont régénérés par `make report`. Une fois une amélioration réalisée, son constat devra être réécrit.

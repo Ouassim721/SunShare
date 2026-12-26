@@ -3,13 +3,13 @@
   "code": "D1",
   "goal": "Le partage augmente l'usage local du soleil",
   "verdict": "atteint",
-  "proof": "Soleil utilisé sur place en été : 37 % (C1) → 95 % (C6) ; en hiver : 43 → 100 %. Mieux que C1 dans 30 tirages sur 30."
+  "proof": "Soleil utilisé sur place en été : 37 % (C1) → 96 % (C6) ; en hiver : 43 → 100 %. Mieux que C1 dans 30 tirages sur 30."
  },
  {
   "code": "D2",
   "goal": "Batteries et usages décalés aplatissent la pointe du soir",
   "verdict": "atteint",
-  "proof": "Pointe du soir en été : 54,4 → 2,4 kW ; en hiver : 56,3 → 15,5 kW."
+  "proof": "Pointe du soir en été : 54,4 → 2,7 kW ; en hiver : 56,3 → 16,5 kW. Pointe sur 24 h : 54,4 → 17,6 kW en été, 56,3 → 23,8 kW en hiver."
  },
  {
   "code": "D3",
@@ -21,7 +21,7 @@
   "code": "D4",
   "goal": "La solidarité réduit les inégalités sans ruiner les producteurs",
   "verdict": "partiellement atteint",
-  "proof": "Quartier inégal : Gini de l'effort 0,29 → 0,21 (baisse dans 27 tirages sur 30) ; effort des foyers modestes 3,1 → 1,2 % du revenu. Mais dans le quartier de la démo, le Gini monte : 0,21 → 0,25."
+  "proof": "Quartier inégal : Gini de l'effort 0,28 → 0,16 (baisse dans 30 tirages sur 30) ; effort des foyers modestes 2,9 → 1,2 % du revenu. Quartier de la démo : Gini 0,211 → 0,199 (baisse dans 18 tirages sur 30), effort des modestes 2,8 → 1,6 %."
  },
  {
   "code": "D5",
@@ -33,13 +33,13 @@
   "code": "D6",
   "goal": "La réputation neutralise les tricheurs",
   "verdict": "atteint",
-  "proof": "Pertes des voisins honnêtes : 40,0 → 0,0 DH par jour."
+  "proof": "Pertes des voisins honnêtes : 31,5 → 0,0 DH par jour."
  },
  {
   "code": "D7",
   "goal": "La politique de batterie apprise bat les règles simples",
   "verdict": "partiellement atteint",
-  "proof": "Été : 132,3 DH par jour contre 137,8 pour la meilleure règle (B1), gagnant dans 30 tirages sur 30. Hiver : 204,4 contre 202,4, gagnant dans 3 tirages sur 30."
+  "proof": "Été : 125,4 DH par jour contre 128,2 pour la meilleure règle (B1), gagnant dans 30 tirages sur 30. Hiver : 198,9 contre 197,7, gagnant dans 4 tirages sur 30."
  },
  {
   "code": "D8",

@@ -15,7 +15,7 @@ date: 2026-12-20
 
 # Ce qui a été construit
 
-- **Le guichet solidaire** (`solidarity/desk.py`) sert les foyers prioritaires avant l'ouverture du marché : don, prix social, batterie commune.
+- **Le guichet solidaire** (`solidarity/desk.py`) sert les foyers dont l'effort est trop élevé avant l'ouverture du marché : don, prix social, batterie commune. La règle est dans `solidarity/targeting.py`.
 - **Le compteur vérificateur** (`trust/verification.py`) compare l'énergie promise et l'énergie livrée, puis met à jour la réputation.
 - **Le foyer humain** (`agents/human_household.py`) suit ses habitudes, écoute une partie des conseils, et oublie parfois.
 
@@ -25,7 +25,7 @@ date: 2026-12-20
 
 # Décisions
 
-ADR-009 (mesurer l'équité par le taux d'effort), ADR-014 (l'acte 4 utilise un autre quartier), ADR-016 (dons regroupés).
+ADR-009 (mesurer l'équité par le taux d'effort), ADR-014 (l'acte 4 utilise un autre quartier), ADR-016 (dons regroupés), ADR-021 (version 2 : aider selon l'effort réel, sans liste fixe).
 
 # Lien avec le cours
 
@@ -41,7 +41,7 @@ ADR-009 (mesurer l'équité par le taux d'effort), ADR-014 (l'acte 4 utilise un 
 
 **Le compromis.** La solidarité coûte aux producteurs {{ fr(m_brut("solidarite", "quartier_inegal", "Les trois (C6)", "facture_producteurs_dh_j") - m_brut("solidarite", "quartier_inegal", "Sans solidarité", "facture_producteurs_dh_j"), 2) }} DH par jour. Ils restent très loin de leur facture d'aujourd'hui : installer des panneaux reste intéressant.
 
-La batterie commune est le mécanisme le plus efficace. Les trois ensemble donnent l'effort le plus bas aux foyers modestes, qui passent même sous les foyers moyens ; le Gini remonte alors un peu.
+La batterie commune est le mécanisme le plus efficace. Les trois ensemble donnent le Gini le plus bas après solidarité. « Liste fixe » est l'ancienne règle : elle aidait autant les modestes, mais laissait les foyers moyens avec l'effort le plus lourd.
 
 **Confiance** :
 
@@ -56,7 +56,8 @@ La batterie commune est le mécanisme le plus efficace. Les trois ensemble donne
 | Problème | Solution |
 |---|---|
 | Le Gini des factures montait quand on aidait les modestes | leurs factures sont déjà les plus petites : on mesure l'effort, c'est-à-dire la part du revenu |
-| Dans le quartier de la démo, la solidarité fait monter l'indice | cas publié dans le rapport, et non caché |
+| Dans le quartier de la démo, la solidarité faisait monter l'indice | aide selon l'effort réel (ADR-021) : l'indice ne monte plus, mais sa baisse n'est pas établie ({{ duel("solidarite", "histoire_soutenance", "Les trois (C6)", "Sans solidarité", "gini_effort") }}) |
+| Un foyer aidé laissait sa propre batterie pleine | il doit d'abord utiliser sa batterie |
 | Un tricheur exclu avant d'avoir triché | il se rétractait trop tôt ; corrigé et testé |
 
 # Fonctions clés

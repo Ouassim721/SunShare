@@ -64,7 +64,7 @@ Les codes P1 à P10 désignent les dix problèmes étudiés. Chaque acte indique
 | Vert | l'énergie échangée entre voisins |
 | Bleu | les batteries |
 | Gris | le réseau national |
-| Violet | la solidarité : dons, prix social, foyers prioritaires |
+| Violet | la solidarité : dons, prix social, foyers modestes |
 | Rouge | une alerte : surcharge, triche, panne, besoin vital non couvert |
 
 Le **noir** sert à guider le regard : un compteur ou un graphique encadré de noir est celui qu'il faut regarder dans l'acte en cours.
@@ -115,7 +115,7 @@ Quatre compteurs au plus. Ce sont des **totaux depuis 7 h**, pas des valeurs ins
 | Échangé entre voisins (kWh) | énergie vendue d'un bâtiment à un autre | élevé | — |
 | Surcharge (h) | durée pendant laquelle le transformateur dépasse sa capacité | 0 | dès qu'elle dépasse 0 |
 | Recharges décalées (kWh) | énergie déplacée à la demande du transformateur | — | — |
-| Énergie solidaire (kWh) | dons, prix social et batterie commune au profit des foyers prioritaires | — | — |
+| Énergie solidaire (kWh) | dons, prix social et batterie commune au profit des foyers dont l'effort est trop élevé | — | — |
 | Gini de l'effort | inégalité de la part du revenu dépensée en électricité : 0 si tous font le même effort | bas | — |
 | Courbes privées envoyées (octet) | courbes de consommation envoyées par les maisons, sans compter les ordres du marché | 0 | plus de 0 |
 | Pertes dues à la triche (DH) | argent perdu par les maisons honnêtes | 0 | plus de 1 DH |
@@ -134,7 +134,7 @@ Le plan est vu de dessus : les bâtiments le long des rues, et à gauche le rés
 | 1 | Fond jaune pâle | le bâtiment produit plus qu'il ne consomme en ce moment |
 | 2 | Fond gris | il achète : il consomme plus qu'il ne produit |
 | — | Fond blanc | il est à l'équilibre |
-| 3 | Contour violet | foyer prioritaire : revenus modestes, personne malade ou âgée |
+| 3 | Contour violet | foyer modeste : servi en premier par la batterie commune |
 | 4 | Panneau jaune | les panneaux solaires produisent ; ils sont gris quand ils ne produisent pas |
 | 5 | Panneau barré | une partie du soleil est perdue : personne ne peut la prendre |
 | 6 | Prise | une voiture électrique ; la prise devient noire et pleine quand la voiture charge |
@@ -315,15 +315,15 @@ Chaque acte se joue de la même façon : choisir l'acte, cliquer sur les moments
 
 ![Acte 4 à 13 h : les dons](docs/images/acte4_dons.png "100%")
 
-**À 13 h.** Des lignes violettes apparaissent : dons et énergie à prix social vers les foyers prioritaires, entourés de violet. Le compteur « Énergie solidaire » monte.
+**À 13 h.** Des lignes violettes apparaissent : dons et énergie à prix social vers les foyers qui dépensent une trop grande part de leur revenu en électricité. Les foyers modestes sont entourés de violet. Le compteur « Énergie solidaire » monte.
 
-**À 20 h.** La batterie commune rend le soleil de midi, d'abord aux foyers prioritaires.
+**À 20 h.** La batterie commune rend le soleil de midi, d'abord aux foyers modestes.
 
 ![Acte 4 en fin de journée : l'équité](docs/images/acte4.png "100%")
 
 **Fin de journée.** Dans « Facture selon le revenu », comparez chaque barre à son trait de référence : la part du revenu dépensée par les foyers modestes baisse nettement. L'indice de Gini se compare à sa référence, entre parenthèses.
 
-**À retenir.** Le marché profite d'abord à ceux qui ont des panneaux (P4). Dons, prix social et batterie commune corrigent une partie de l'écart. Dans le quartier des autres actes, l'effort des foyers modestes baisse aussi, mais l'indice de Gini monte, car les foyers moyens deviennent les plus chargés : un résultat défavorable, publié dans le bilan final.
+**À retenir.** Le marché profite d'abord à ceux qui ont des panneaux (P4). Dons, prix social et batterie commune corrigent une partie de l'écart. Dans le quartier des autres actes, l'effort des foyers modestes baisse aussi, mais la baisse de l'indice de Gini n'est pas établie : un résultat mitigé, publié dans le bilan final.
 
 ## Acte 5. Sans espionner personne (P5)
 

@@ -84,7 +84,7 @@ Dans l'interface : acte 5, panneau « Apprentissage fédéré » et compteur « 
 | Équation de Bellman | `learning/rl/dynamic_programming.py`, `q_values` | une ligne |
 | Value Iteration | `dynamic_programming.py`, `value_iteration` | arrêt quand delta < theta |
 | Policy Iteration | `dynamic_programming.py`, `policy_iteration` | évaluation puis amélioration |
-| Q-Learning | `learning/rl/q_learning.py`, `train_q_learning` | alpha = 0,1 et gamma = 0,9, comme le TP |
+| Q-Learning | `learning/rl/q_learning.py`, `train_q_learning` | alpha part de 0,1 (TP) et diminue à chaque visite ; gamma = 0,99, car 0,9 (TP) rend la batterie myope (ADR-020) |
 | Epsilon-glouton | `q_learning.py`, `epsilon_at` | de 1 à 0,05 |
 | Apprentissage puis évaluation | `learning/rl/train.py`, `main` ; `learning/rl/q_learning.py`, `evaluate_policy` | journées de test séparées |
 | Épisodes tirés de la simulation | `learning/rl/traces.py`, `record_traces` | les heures vécues estiment P (programmation dynamique) et nourrissent le Q-Learning |
