@@ -9,6 +9,7 @@ const STREET = 58; // hauteur d'une rue
 const BLOCK_GAP = 22; // espace entre deux pâtés de maisons
 const LEFT = 214; // largeur de la colonne technique
 const TOP = 18;
+const FAINT_KW = 0.05; // en dessous, le serveur n'envoie pas le flux
 const TRUNK_X = LEFT - 18; // câble vertical qui relie les rues au transformateur
 
 export interface Point {
@@ -65,6 +66,9 @@ export function computeLayout(buildings: BuildingInfo[], columns: number): Layou
 /** Épaisseur d'un trait selon la puissance (racine carrée : les petits flux restent visibles). */
 export const strokeFor = (kw: number) => Math.min(8, 1.1 + 1.15 * Math.sqrt(kw));
 
+/** Même épaisseur, mais un flux qui naît ou s'éteint part de zéro au lieu de surgir. */
+export const widthFor = (kw: number) => strokeFor(kw) * Math.min(1, kw / FAINT_KW);
+
 export interface Route {
   key: string;
   kind: FlowKind;
@@ -100,10 +104,11 @@ export function route(layout: Layout, from: string, to: string, kind: FlowKind, 
 /** Tous les trajets du pas : échanges entre bâtiments et énergie venue du réseau (ou qui y repart). */
 export function routesOf(layout: Layout, state: State): Route[] {
   const routes = state.flows.map((f) => route(layout, f.from, f.to, f.kind, f.kw));
+  const gliding = state.at !== undefined && state.at !== state.step;
   for (const b of state.buildings) {
     const kw = b.import - b.export;
-    if (kw > 0.05) routes.push(route(layout, "reseau", b.id, "reseau", kw));
-    if (kw < -0.05) routes.push(route(layout, b.id, "reseau", "reseau", -kw));
+    if (kw > (gliding ? 0 : FAINT_KW)) routes.push(route(layout, "reseau", b.id, "reseau", kw));
+    if (kw < (gliding ? 0 : -FAINT_KW)) routes.push(route(layout, b.id, "reseau", "reseau", -kw));
   }
   return routes.filter((r): r is Route => r !== null);
 }

@@ -9,6 +9,7 @@ export interface Series {
   dashed?: boolean;
   area?: boolean;
   from?: number; // premier pas de la série (prévision)
+  live?: boolean; // courbe en train de s'écrire : elle s'arrête à `now`, même entre deux pas
   digits?: number;
   band?: { low: number[]; high: number[] }; // fourchette autour de la courbe (A18)
 }
@@ -38,10 +39,18 @@ export function niceTicks(lo: number, hi: number, count: number): number[] {
 }
 
 /** Courbes sur une journée, avec curseur de lecture au survol. Un seul axe vertical. */
-export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 4, label }: Props) {
+export function LineChart({ labels, series: given, unit, now, limit, min, max, ticks = 4, label }: Props) {
   const { ref, width, height } = useSize<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
-  const all = series.flatMap((s) => [...s.values, ...(s.band ? [...s.band.low, ...s.band.high] : [])]);
+  const whole = now === undefined ? 0 : Math.floor(now);
+  // Point d'arrivée d'une courbe vivante, entre les deux derniers pas.
+  const reached = (s: Series, at: number) => {
+    const [a, b] = [s.values[Math.floor(at)], s.values[Math.floor(at) + 1]];
+    return a === undefined || b === undefined ? a : a + (b - a) * (at - Math.floor(at));
+  };
+  const tip = (s: Series) => (s.live && now !== undefined && now > whole && s.values.length > whole + 1 ? reached(s, now) : undefined);
+  const series = given.map((s) => (s.live ? { ...s, values: s.values.slice(0, whole + 1) } : s));
+  const all = given.flatMap((s) => [...s.values, ...(s.band ? [...s.band.low, ...s.band.high] : [])]);
   const hi = Math.max(max ?? -Infinity, limit ? limit.value * 1.08 : -Infinity, ...all, 1);
   const lo = Math.min(min ?? 0, ...all);
   const pad = (hi - lo) * 0.04;
@@ -49,7 +58,9 @@ export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 
   const last = Math.max(1, labels.length - 1);
   const x = (step: number) => PAD.left + (plot.w * step) / last;
   const y = (v: number) => PAD.top + plot.h * (1 - (v - lo + (lo < 0 ? pad : 0)) / (hi - lo + pad + (lo < 0 ? pad : 0)));
-  const line = (s: Series) => s.values.map((v, i) => `${i ? "L" : "M"}${x(i + (s.from ?? 0)).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+  const tipOf = new Map(given.flatMap((s) => { const v = tip(s); return v === undefined ? [] : [[s.name, v] as const]; }));
+  const end = (s: Series) => (tipOf.has(s.name) ? now! : s.values.length - 1 + (s.from ?? 0));
+  const line = (s: Series) => s.values.map((v, i) => `${i ? "L" : "M"}${x(i + (s.from ?? 0)).toFixed(1)} ${y(v).toFixed(1)}`).join("") + (tipOf.has(s.name) ? `L${x(now!).toFixed(1)} ${y(tipOf.get(s.name)!).toFixed(1)}` : "");
   const at = (s: Series, step: number) => s.values[step - (s.from ?? 0)];
   const move = (clientX: number, box: DOMRect) => {
     const step = Math.round(((clientX - box.left - PAD.left) / plot.w) * last);
@@ -84,14 +95,14 @@ export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 
                 <path d={`${line({ ...s, values: s.band.high })}L${s.band.low.map((v, i) => `${x(i + (s.from ?? 0)).toFixed(1)} ${y(v).toFixed(1)}`).reverse().join("L")}Z`} fill={s.color} fillOpacity={0.22} />
               )}
               {s.area && s.values.length > 1 && (
-                <path d={`${line(s)}L${x(s.values.length - 1 + (s.from ?? 0))} ${y(0)}L${x(s.from ?? 0)} ${y(0)}Z`} fill={s.color} fillOpacity={0.1} />
+                <path d={`${line(s)}L${x(end(s))} ${y(0)}L${x(s.from ?? 0)} ${y(0)}Z`} fill={s.color} fillOpacity={0.1} />
               )}
               <path d={line(s)} fill="none" stroke={s.color} strokeWidth={s.dashed ? 1.5 : 2} strokeDasharray={s.dashed ? "5 4" : undefined} strokeLinejoin="round" strokeLinecap="round" />
             </g>
           ))}
           {limit && series.slice(0, 1).map((s) => <OverLimit key={s.name} s={s} limit={limit.value} x={x} y={y} />)}
-          {now !== undefined && series[0]?.values[now] !== undefined && hover === null && (
-            <circle cx={x(now)} cy={y(series[0].values[now])} r={4.5} fill={series[0].color} stroke={COLOR.surface} strokeWidth={2} />
+          {now !== undefined && series[0] && reached(given[0], now) !== undefined && hover === null && (
+            <circle cx={x(now)} cy={y(reached(given[0], now))} r={4.5} fill={series[0].color} stroke={COLOR.surface} strokeWidth={2} />
           )}
           {hover !== null && rows.length > 0 && (
             <g pointerEvents="none">

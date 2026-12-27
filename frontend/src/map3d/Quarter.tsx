@@ -1,5 +1,6 @@
-import { Component, lazy, type ReactNode, Suspense, useEffect, useState } from "react";
-import { NeighborhoodMap } from "../map/NeighborhoodMap";
+import { Component, lazy, type ReactNode, Suspense, useCallback, useEffect, useState } from "react";
+import { type Glide, Live } from "../api/glide";
+import { HouseTip, NeighborhoodMap } from "../map/NeighborhoodMap";
 import { useExpert, useStored } from "../settings";
 import type { Description, State } from "../types";
 import { said } from "../words";
@@ -35,6 +36,7 @@ interface Props {
   state: State | null;
   selected: string | null;
   playing: boolean;
+  glide: Glide;
   view?: View; // cadrage du moment choisi dans l'histoire
   onSelect: (id: string | null) => void;
 }
@@ -47,7 +49,10 @@ export function Quarter(props: Props) {
   const [view, setView] = useState<View>(props.view ?? "ensemble");
   useEffect(() => setView(props.view ?? "ensemble"), [props.view]);
   const deep = mode === "3d" && canDraw();
-  const plan = <NeighborhoodMap {...props} />;
+  const plan = state ? <Live glide={props.glide} state={state}>{(live) => <NeighborhoodMap {...props} state={live} />}</Live> : <NeighborhoodMap {...props} />;
+  const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
+  const point = useCallback((id: string | null, x: number, y: number) => setHover(id ? { id, x, y } : null), []);
+  const pointed = hover && { info: description.buildings.find((b) => b.id === hover.id), state: state?.buildings.find((b) => b.id === hover.id) };
   const chips: Record<string, { text: string; alert: boolean }> = {};
   const word = (bubble: string) => (expert ? bubble : said(bubble));
   Object.entries(state?.bubbles ?? {}).forEach(([id, b]) => { chips[id] = { text: word(b), alert: false }; });
@@ -60,7 +65,8 @@ export function Quarter(props: Props) {
     <div className="quarter">
       {deep ? (
         <Fallback instead={plan}>
-          <Suspense fallback={<p className="empty">Chargement de la 3D…</p>}><Scene {...props} view={view} chips={chips} /></Suspense>
+          <Suspense fallback={<p className="empty">Chargement de la 3D…</p>}><Scene {...props} view={view} chips={chips} onHover={point} /></Suspense>
+          {hover && pointed?.info && pointed.state && <HouseTip info={pointed.info} state={pointed.state} at={{ left: hover.x + 18, top: hover.y + 14 }} />}
           <p className="scene-note">Ombres visuelles : la production ne compte pas l'ombre d'un bâtiment sur un autre.</p>
         </Fallback>
       ) : plan}

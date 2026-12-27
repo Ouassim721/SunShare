@@ -1,3 +1,4 @@
+import { Live } from "../api/glide";
 import type { Simulation } from "../api/useSimulation";
 import { Dashboard } from "../charts/Dashboard";
 import { Counters } from "../components/Counters";
@@ -37,7 +38,7 @@ export function Neighborhood({ sim, act, view, selected, panel, aside, onSelect,
     // Avant le premier pas du jeu, il n'y a pas encore d'état : on montre la planification seule.
     return act?.game && sim.game ? (
       <main className="main">
-        <div className="stage"><div /><Quarter description={init} state={null} selected={sim.game.house.id} playing={false} onSelect={() => undefined} /></div>
+        <div className="stage"><div /><Quarter description={init} state={null} selected={sim.game.house.id} playing={false} glide={sim.glide} onSelect={() => undefined} /></div>
         <GamePanel key={`${sim.game.role}/${sim.game.opponent}`} sim={sim} />
       </main>
     ) : <main className="main waiting" aria-busy="true"><p className="empty">Le quartier se réveille…</p></main>;
@@ -52,13 +53,13 @@ export function Neighborhood({ sim, act, view, selected, panel, aside, onSelect,
         <div className="stage">
           {split ? (
             <>
-              <Pane title={configName(init.configuration, expert)}><Counters state={state} highlight={[]} /><NeighborhoodMap description={init} state={state} selected={selected} playing={sim.playing} onSelect={onSelect} /></Pane>
-              <Pane title={configName(init.other!.configuration, expert)}><Counters state={state.other!} highlight={[]} /><NeighborhoodMap description={init.other!} state={state.other!} selected={null} playing={sim.playing} onSelect={() => undefined} /></Pane>
+              <Pane title={configName(init.configuration, expert)}><Live glide={sim.glide} state={state}>{(live) => <><Counters state={live} highlight={[]} /><NeighborhoodMap description={init} state={live} selected={selected} playing={sim.playing} onSelect={onSelect} /></>}</Live></Pane>
+              <Pane title={configName(init.other!.configuration, expert)}><Live glide={sim.glide} state={state.other!} pick={(all) => all.other}>{(live) => <><Counters state={live} highlight={[]} /><NeighborhoodMap description={init.other!} state={live} selected={null} playing={sim.playing} onSelect={() => undefined} /></>}</Live></Pane>
             </>
           ) : (
             <>
-              <Counters state={state} highlight={act?.kpi ?? []} />
-              <Quarter description={init} state={state} selected={selected} playing={sim.playing} view={view} onSelect={onSelect} />
+              <Live glide={sim.glide} state={state}>{(live) => <Counters state={live} highlight={act?.kpi ?? []} />}</Live>
+              <Quarter description={init} state={state} selected={selected} playing={sim.playing} glide={sim.glide} view={view} onSelect={onSelect} />
             </>
           )}
         </div>
@@ -66,7 +67,7 @@ export function Neighborhood({ sim, act, view, selected, panel, aside, onSelect,
           <GamePanel key={init.seed} sim={sim} />
         ) : selected && state.card && !split ? (
           <HouseCard card={state.card} description={init} live={live} step={state.step} onClose={() => onSelect(null)} />
-        ) : aside ? aside : !split && <Dashboard description={init} state={state} focus={act?.focus ?? null} />}
+        ) : aside ? aside : !split && <Live glide={sim.glide} state={state}>{(live) => <Dashboard description={init} state={live} focus={act?.focus ?? null} />}</Live>}
       </main>
 
       {open && (

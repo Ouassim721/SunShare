@@ -75,7 +75,7 @@ export const BuildingTile = memo(function BuildingTile(p: Props) {
       {state?.soc !== undefined && info.battery_kwh > 0 && (
         <g>
           <rect x={x + 9} y={y + TILE.h - 9} width={TILE.w - 18} height={4} rx={2} fill={COLOR.batterySoft} />
-          <rect x={x + 9} y={y + TILE.h - 9} width={(TILE.w - 18) * state.soc} height={4} rx={2} fill={COLOR.battery} style={{ transition: "width 250ms" }} />
+          <rect x={x + 9} y={y + TILE.h - 9} width={(TILE.w - 18) * state.soc} height={4} rx={2} fill={COLOR.battery} />
         </g>
       )}
       {cheating && <Chip x={p.center.x} y={y} text={state?.excluded ? "écartée" : "triche"} color={COLOR.alertCell} />}

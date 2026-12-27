@@ -21,9 +21,9 @@ export function Dashboard({ description, state, focus }: { description: Descript
       <section className={card("duck")}>
         <header><h3><Rich>La courbe du canard</Rich></h3><p>Puissance achetée au réseau (négative : exportée)</p></header>
         <LineChart
-          labels={description.labels} unit="kW" now={state.step} label="Charge nette du quartier dans la journée"
+          labels={description.labels} unit="kW" now={state.at ?? state.step} label="Charge nette du quartier dans la journée"
           series={[
-            { name: current, values: state.series_kw, color: COLOR.ink },
+            { name: current, values: state.series_kw, color: COLOR.ink, live: true },
             { name: reference, values: description.reference_kw, color: COLOR.grid, dashed: true },
           ]}
         />
@@ -35,10 +35,10 @@ export function Dashboard({ description, state, focus }: { description: Descript
           <p>{over > 0 ? <span className="alert-text">{fr(over, 2)} h de surcharge aujourd'hui</span> : "Jamais au-dessus de sa capacité"}</p>
         </header>
         <LineChart
-          labels={description.labels} unit="kW" now={state.step} label="Charge du transformateur et capacité"
+          labels={description.labels} unit="kW" now={state.at ?? state.step} label="Charge du transformateur et capacité"
           limit={{ value: description.capacity_kw, name: "Capacité" }} ticks={3}
           series={[
-            { name: "Charge", values: load, color: COLOR.ink, area: true },
+            { name: "Charge", values: load, color: COLOR.ink, area: true, live: true },
             ...(forecast.length > 1 ? [{ name: "Prévue", values: forecast, from: state.step + 1, color: COLOR.grid, dashed: true }] : []),
           ]}
         />

@@ -1,11 +1,11 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { COLOR, FLOW, fr } from "../theme";
 import { useExpert } from "../settings";
-import type { Description, State } from "../types";
+import type { BuildingInfo, BuildingState, Description, State } from "../types";
 import { said } from "../words";
 import { BuildingTile } from "./BuildingTile";
 import { CentralServer, CommunityBattery, NationalGrid, Transformer } from "./Equipment";
-import { computeLayout, lengthOf, pathOf, routesOf, segmentsOf, strokeFor } from "./layout";
+import { computeLayout, lengthOf, pathOf, routesOf, segmentsOf, strokeFor, widthFor } from "./layout";
 
 const MAX_MOVING = 16; // seuls les flux les plus forts portent un point mobile : l'écran reste calme
 const SERVICE: Record<string, string> = { marche: "carnet", transformateur: "transfo", solidarite: "guichet" };
@@ -40,7 +40,9 @@ export function NeighborhoodMap({ description, state, selected, playing, onSelec
   const routes = useMemo(() => (state ? routesOf(layout, state) : []), [layout, state]);
   const shown = focus ? routes.filter((r) => r.ends.includes(focus)) : routes;
   const segments = segmentsOf(layout, shown);
-  const moving = [...shown].sort((a, b) => b.kw - a.kw).slice(0, MAX_MOVING);
+  // Choix refait à chaque pas mesuré, pas à chaque image : un point ne saute pas d'un flux à l'autre.
+  const strongest = useMemo(() => new Set([...routes].sort((a, b) => b.kw - a.kw).slice(0, MAX_MOVING).map((r) => r.key)), [layout, state?.step]);
+  const moving = focus ? shown.slice(0, MAX_MOVING) : shown.filter((r) => strongest.has(r.key));
   const partners = new Set(shown.flatMap((r) => r.ends));
   const byId = new Map(state?.buildings.map((b) => [b.id, b]));
   const hoveredInfo = description.buildings.find((b) => b.id === hovered);
@@ -60,7 +62,7 @@ export function NeighborhoodMap({ description, state, selected, playing, onSelec
           <rect key={y} x={layout.transformer.x + 50} y={y - 12} width={layout.trunkX - layout.transformer.x - 50} height={24} fill={COLOR.street} />
         ))}
         {segments.map((s) => (
-          <line key={s.key} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke={FLOW[s.kind].color} strokeOpacity={0.5} strokeWidth={strokeFor(s.kw)} strokeLinecap="round" />
+          <line key={s.key} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke={FLOW[s.kind].color} strokeOpacity={0.5} strokeWidth={widthFor(s.kw)} strokeLinecap="round" />
         ))}
         <g className={playing || focus ? "dots" : "dots still"}>
           {moving.map((r) => (
@@ -82,16 +84,21 @@ export function NeighborhoodMap({ description, state, selected, playing, onSelec
           />
         ))}
       </svg>
-      {hoveredInfo && hoveredState && (
-        <div className="map-tip" role="status" style={tipAt}>
-          <strong>{hoveredInfo.label}</strong>
-          <span><i className="solar-key" style={{ background: COLOR.solar }} />produit {fr(hoveredState.pv)} kW</span>
-          <span><i style={{ background: COLOR.ink }} />consomme {fr(hoveredState.load)} kW</span>
-          {hoveredState.soc !== undefined && hoveredInfo.battery_kwh > 0 && <span><i style={{ background: COLOR.battery }} />batterie {fr(hoveredState.soc * 100, 0)} %</span>}
-          {hoveredState.lost > 0.05 && <span className="alert-text">perd {fr(hoveredState.lost)} kW</span>}
-          <em>Cliquez pour la fiche</em>
-        </div>
-      )}
+      {hoveredInfo && hoveredState && <HouseTip info={hoveredInfo} state={hoveredState} at={tipAt} />}
+    </div>
+  );
+}
+
+/** Infobulle d'un bâtiment survolé, la même en 2D et en 3D. */
+export function HouseTip({ info, state, at }: { info: BuildingInfo; state: BuildingState; at: { left: number; top: number } }) {
+  return (
+    <div className="map-tip" role="status" style={at}>
+      <strong>{info.label}</strong>
+      <span><i className="solar-key" style={{ background: COLOR.solar }} />produit {fr(state.pv)} kW</span>
+      <span><i style={{ background: COLOR.ink }} />consomme {fr(state.load)} kW</span>
+      {state.soc !== undefined && info.battery_kwh > 0 && <span><i style={{ background: COLOR.battery }} />batterie {fr(state.soc * 100, 0)} %</span>}
+      {state.lost > 0.05 && <span className="alert-text">perd {fr(state.lost)} kW</span>}
+      <em>Cliquez pour la fiche</em>
     </div>
   );
 }

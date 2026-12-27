@@ -2,8 +2,9 @@
 import { useEffect, useState } from "react";
 import { Color } from "three";
 
-const NAMES = ["ink", "muted", "surface", "border", "off", "solar", "solar-edge", "p2p", "battery", "battery-soft", "grid", "solidarity", "alert", "good", "warning",
-  "sun-soft", "buy-soft", "sky-day", "sky-night", "ground", "road", "wall", "roof", "glass", "lamp", "leaf"] as const;
+const NAMES = ["ink", "surface", "border", "solar", "p2p", "battery", "battery-soft", "grid", "solidarity", "alert", "good", "warning", "off", "sun-soft", "buy-soft",
+  "sky-day", "sky-day-high", "sky-dusk", "sky-dusk-high", "sky-night", "sky-night-high", "sunlight", "sunlight-low", "moonlight",
+  "ground", "soil", "road", "curb", "trim", "wall", "wall-warm", "wall-cool", "roof", "deck", "door", "metal", "glass", "panel-off", "lamp"] as const;
 export type Paint = Record<(typeof NAMES)[number], Color>;
 
 function read(): Paint {
