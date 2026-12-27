@@ -12,7 +12,7 @@
                               batteries, panneaux, compteurs (objets passifs)
 ```
 
-- **Le moteur** (`core/engine.py`) est un modèle Mesa. Un pas dure 15 minutes, une journée va de 7 h à 7 h.
+- **Le moteur** (`core/engine.py`) est un modèle Mesa. Un pas dure 15 minutes, une journée va de 7 h à 7 h. L'interface glisse d'un pas au suivant (`frontend/src/api/glide.ts`, ADR-037) ; à l'arrêt, elle montre toujours un état calculé.
 - **Les agents** (`agents/`) décident. Les objets physiques (`energy/`) obéissent : une batterie refuse d'être trop vidée, mais ne choisit rien.
 - **Le bus** (`communication/`) transporte les messages. `LocalBus` et `SpadeBus` (XMPP) ont la même interface : les agents ne savent pas lequel est utilisé.
 - **Les mécanismes** (marché, coordination, solidarité, confiance) sont interchangeables par simple réglage YAML.
