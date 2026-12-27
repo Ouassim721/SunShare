@@ -1,6 +1,6 @@
 # ADR-028 — Le quartier en 3D, à la demande
 
-**Statut** : acceptée, décembre 2026.
+**Statut** : acceptée, décembre 2026. Complétée par l'ADR-037 (rendu, cadrage, fluidité).
 
 ## Contexte
 

@@ -90,6 +90,16 @@ def page(browser, site):
     assert not errors
 
 
+QUARTERS = re.compile(r"^\d{1,2} h( 15| 30| 45)?$")  # heures des états mesurés, telles que l'horloge les écrit à l'arrêt
+
+
+def _at_rest(page) -> None:
+    """Attend la fin du glissement : l'horloge ne bouge plus."""
+    page.wait_for_function("""() => {
+      const now = document.querySelector('.clock').innerText, still = now === window.lastClock;
+      window.lastClock = now; return still; }""", polling=200)
+
+
 def visit(page, space: str) -> None:
     page.evaluate("space => { location.hash = '/' + space }", space)
     ready = ".map" if space in ("histoire", "laboratoire") else ".page h2"
@@ -139,6 +149,7 @@ def test_expert_level_shows_codes_without_restarting(page):
     start = page.locator(".clock").inner_text()
     page.keyboard.press("s")
     page.wait_for_function("old => document.querySelector('.clock').innerText !== old", arg=start)
+    _at_rest(page)
     clock = page.locator(".clock").inner_text()
     page.get_by_role("button", name="Expert").click()
     assert any(c.startswith("C1") for c in codes(page))
@@ -333,3 +344,54 @@ def test_without_webgl_the_plan_stays(page):
     page.reload()
     page.locator(".map").wait_for()
     assert page.get_by_role("button", name="3D", exact=True).is_disabled()
+
+
+WATCH_CLOCK = """() => { window.seen = []; const look = () => { const t = document.querySelector('.clock')?.innerText;
+  if (t && t !== window.seen.at(-1)) window.seen.push(t); requestAnimationFrame(look); }; look(); }"""
+MINUTES = "const m = t => { const [h, x] = t.split(' h'); return ((+h + 17) % 24) * 60 + (+x || 0); };"
+
+
+def test_time_glides_and_stops_on_a_measured_state(page):
+    """ADR-037 : l'heure avance entre deux quarts d'heure, sans reculer, et l'arrêt montre un état mesuré."""
+    page.evaluate(WATCH_CLOCK)
+    page.keyboard.press(" ")
+    page.wait_for_timeout(2500)
+    page.keyboard.press(" ")
+    page.get_by_role("button", name="Lecture", exact=True).wait_for()
+    _at_rest(page)
+    seen = page.evaluate("window.seen")
+    assert any(not QUARTERS.match(t) for t in seen)
+    assert page.evaluate(f"() => {{ {MINUTES} return window.seen.every((t, i, a) => !i || m(t) >= m(a[i - 1])); }}")
+    assert QUARTERS.match(page.locator(".clock").inner_text())
+
+
+def test_less_motion_shows_only_measured_states(browser, site):
+    """Réglage système « moins d'animations » : l'écran passe d'un état mesuré au suivant."""
+    context = browser.new_context(reduced_motion="reduce")
+    tab = context.new_page()
+    tab.goto(site)
+    tab.locator(".story").wait_for()
+    tab.evaluate(WATCH_CLOCK)
+    tab.keyboard.press(" ")
+    tab.wait_for_timeout(1500)
+    seen = tab.evaluate("window.seen")
+    context.close()
+    assert len(seen) > 2 and all(QUARTERS.match(t) for t in seen)
+
+
+POINTED = """() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() =>
+  done(document.querySelector('.map-tip strong')?.innerText ?? null))))"""
+
+
+@pytest.mark.parametrize("width, height", [(1280, 720), (900, 1100)])
+def test_every_house_is_visible_in_the_3d_overview(page, width, height):
+    """La première version coupait M23 au bord. La souris balaie l'image : chaque bâtiment doit s'y trouver."""
+    page.set_viewport_size({"width": width, "height": height})
+    _open_3d(page)
+    box = page.locator(".scene canvas").bounding_box()
+    found = set()
+    for x in range(4, 98, 4):
+        for y in range(14, 96, 4):
+            page.mouse.move(box["x"] + box["width"] * x / 100, box["y"] + box["height"] * y / 100)
+            found.add(page.evaluate(POINTED))
+    assert len(found - {None}) == 28, sorted(found - {None})

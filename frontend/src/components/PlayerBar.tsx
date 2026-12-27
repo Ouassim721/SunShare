@@ -1,3 +1,4 @@
+import { Live } from "../api/glide";
 import type { Simulation } from "../api/useSimulation";
 import { DayArc } from "./DayArc";
 
@@ -21,7 +22,9 @@ export function PlayerBar({ sim, speed, locked, onSpeed }: Props) {
   const off = sim.finished || locked;
   return (
     <div className="clockbar">
-      <DayArc description={sim.init} state={sim.state} onGoto={(hour) => sim.send({ cmd: "goto", hour })} />
+      <Live glide={sim.glide} state={sim.state}>
+        {(state) => <DayArc description={sim.init!} state={state} fine={speed < 1} onGoto={(hour) => sim.send({ cmd: "goto", hour })} />}
+      </Live>
       <div className="player" role="group" aria-label="Lecture">
         <button className="play" onClick={() => sim.send({ cmd: sim.playing ? "pause" : "play" })} disabled={off} aria-label={sim.playing ? "Pause" : "Lecture"}>{sim.playing ? "❚❚" : "▶"}</button>
         <button onClick={() => sim.send({ cmd: "step" })} disabled={off} title="Avancer de 15 minutes (touche S)">+15 min</button>

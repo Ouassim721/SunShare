@@ -61,6 +61,15 @@ export function fr(value: number, digits = 1): string {
   return formatter.format(Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value);
 }
 
+/** Heure entre deux pas : « 13 h 05 » pendant le glissement, « 13 h » à l'arrêt. `grain` : minutes entre deux affichages. */
+export function clockLabel(labels: string[], at: number, stepMinutes: number, grain: number): string {
+  const label = labels[Math.floor(at)] ?? labels[0];
+  if (Number.isInteger(at)) return hourLabel(label);
+  const [h, m] = label.split(":").map(Number);
+  const minutes = Math.floor((m + (at % 1) * stepMinutes) / grain) * grain;
+  return `${(h + Math.floor(minutes / 60)) % 24} h ${String(minutes % 60).padStart(2, "0")}`;
+}
+
 /** "13:00" -> "13 h", "13:15" -> "13 h 15". */
 export function hourLabel(label: string): string {
   const [h, m] = label.split(":");

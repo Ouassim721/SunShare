@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Live } from "./api/glide";
 import { useRest, useSimulation } from "./api/useSimulation";
 import { BilanDialog } from "./components/BilanDialog";
 import { PlayerBar } from "./components/PlayerBar";
@@ -227,7 +228,7 @@ export function App() {
           )}
           {onMap && (
             <Neighborhood sim={sim} act={shown} view={shown?.moments[moment]?.vue} selected={selected} panel={panel} onSelect={select} onPanel={setPanel}
-              aside={telling ? undefined : side === "settings" || !state || init.other ? settings : <Dashboard description={init} state={state} focus={null} />} />
+              aside={telling ? undefined : side === "settings" || !state || init.other ? settings : <Live glide={sim.glide} state={state}>{(live) => <Dashboard description={init} state={live} focus={null} />}</Live>} />
           )}
           {route.space === "preuves" && <Proofs live={sim.status === "direct"} onShow={show} />}
           {route.space === "concepts" && <Concepts topic={route.topic} problems={act?.problems ?? []} />}

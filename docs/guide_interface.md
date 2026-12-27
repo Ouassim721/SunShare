@@ -24,7 +24,7 @@
 | Transformateur | l'appareil qui relie le quartier au réseau national ; au-delà de sa capacité, il chauffe et s'use |
 | Configuration | une manière d'organiser le quartier, de C0 à C6 (tableau ci-dessous) |
 
-Une journée simulée va de 7 h du matin à 7 h le lendemain, par pas d'un quart d'heure. Le quartier de la démonstration compte 28 bâtiments : 23 maisons (M1 à M23), deux commerces, une école, un centre de santé et une pompe à eau.
+Une journée simulée va de 7 h du matin à 7 h le lendemain, par pas d'un quart d'heure. **Entre deux pas, l'écran glisse** : l'heure, le soleil et les flux avancent en continu. Les décisions, elles, se prennent tous les quarts d'heure, et une pause montre toujours un état calculé. Le quartier de la démonstration compte 28 bâtiments : 23 maisons (M1 à M23), deux commerces, une école, un centre de santé et une pompe à eau.
 
 | Code | Nom affiché | Ce qui change |
 |---|---|---|
@@ -254,14 +254,16 @@ Le bouton **2D | 3D**, en haut à droite du quartier, change de vue sans relance
 |---|---|
 | Le sol d'une maison est jaune, ou gris | elle produit plus qu'elle ne consomme, ou elle achète |
 | Le tour du sol est violet | foyer modeste |
-| Les panneaux brillent | ils produisent ; ils sont tournés dans leur vraie direction |
+| La taille d'une maison | le revenu du foyer : un étage de plus pour un foyer aisé |
+| Les panneaux deviennent jaunes | ils produisent ; la maison est tournée comme eux, dans leur vraie direction, et un panneau dessiné vaut 1 kWc |
 | Les panneaux sont barrés | une partie du soleil est perdue |
 | Les fenêtres s'éclairent la nuit | la maison consomme ; plus c'est vif, plus elle consomme |
-| Une colonne bleue contre le mur | le niveau de la batterie |
+| Les lampadaires s'allument la nuit | le réseau national fonctionne ; pendant un blackout, ils restent éteints |
+| Une colonne bleue près de la maison | le niveau de la batterie |
 | Une boule bleue près de la voiture | la voiture se recharge |
-| La jauge sur le transformateur | sa charge ; le trait du haut est sa capacité |
+| La jauge à côté du transformateur | sa charge ; le trait du haut est sa capacité |
 
-Quatre vues sont prêtes : Ensemble, Rue, Transformateur, Santé. Dans l'histoire, certains moments choisissent la bonne vue tout seuls. On peut aussi tourner en glissant la souris et s'approcher avec la molette. Un clic sur une maison ouvre la même fiche qu'en 2D.
+Quatre vues sont prêtes : Ensemble, Rue, Transformateur, Santé. Dans l'histoire, certains moments choisissent la bonne vue tout seuls. On peut aussi tourner en glissant la souris et s'approcher avec la molette. Survoler une maison donne sa production et sa consommation ; un clic ouvre la même fiche qu'en 2D.
 
 Le soleil est à sa vraie place dans le ciel de Safi, à l'heure de la simulation. **Les ombres, elles, sont seulement visuelles** : le calcul de la production ne compte pas l'ombre d'un bâtiment sur un autre.
 

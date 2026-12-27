@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GameBriefing, GameResult, GameTurn, InitMessage, ServerMessage, SimEvent, StepMessage } from "../types";
+import { Glide } from "./glide";
 import { type Command, type Connection, connectLive, connectReplay, fetchRest, recording } from "./connection";
 
 export interface Simulation {
   status: "connexion" | "direct" | "hors-ligne" | "coupee";
   init: InitMessage | null;
-  state: StepMessage | null;
+  state: StepMessage | null; // dernier état mesuré atteint par l'écran
+  glide: Glide; // position de l'écran entre deux états
   events: SimEvent[];
   playing: boolean;
   finished: boolean;
@@ -17,12 +19,13 @@ export interface Simulation {
   clearError: () => void;
 }
 
-/** Relie l'interface au serveur : l'état affiché est toujours le dernier message reçu. */
+/** Relie l'interface au serveur. Chaque état reçu passe par `glide`, qui l'affiche en douceur. */
 export function useSimulation(): Simulation {
   const connection = useRef<Connection | null>(null);
   const [status, setStatus] = useState<Simulation["status"]>("connexion");
   const [init, setInit] = useState<InitMessage | null>(null);
   const [state, setState] = useState<StepMessage | null>(null);
+  const [glide] = useState(() => new Glide(setState));
   const [events, setEvents] = useState<SimEvent[]>([]);
   const [playing, setPlaying] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -34,6 +37,7 @@ export function useSimulation(): Simulation {
   const receive = useCallback((message: ServerMessage) => {
     switch (message.type) {
       case "init":
+        glide.clear();
         setInit(message);
         setState(null);
         setEvents([]);
@@ -43,13 +47,14 @@ export function useSimulation(): Simulation {
         setFinished(false);
         break;
       case "step":
-        setState(message);
+        glide.push(message);
         setEvents((old) => [
           ...old.filter((e) => e.step < message.step),
           ...message.events,
         ]);
         break;
       case "paused":
+        glide.settle();
         setPlaying(false);
         setFinished(message.finished);
         break;
@@ -66,7 +71,7 @@ export function useSimulation(): Simulation {
         setError(message.text);
         setPlaying(false);
     }
-  }, []);
+  }, [glide]);
 
   useEffect(() => {
     let active = true;
@@ -85,18 +90,22 @@ export function useSimulation(): Simulation {
     }
     return () => {
       active = false;
+      glide.clear();
       connection.current?.close();
     };
-  }, [receive]);
+  }, [glide, receive]);
 
   const send = useCallback((command: Command) => {
     setError(null);
+    if (command.cmd === "speed") glide.pace(command.value as number);
     if (command.cmd === "play" || command.cmd === "game_action") setPlaying(true);
     connection.current?.send(command);
-  }, []);
+  }, [glide]);
+  const step = state?.step ?? -1;
+  const reached = useMemo(() => events.filter((e) => e.step <= step), [events, step]); // jamais en avance sur l'horloge
 
   return {
-    status, init, state, events, playing, finished, error, game, gameTurn, gameResult, send,
+    status, init, state, glide, events: reached, playing, finished, error, game, gameTurn, gameResult, send,
     clearError: () => setError(null),
   };
 }

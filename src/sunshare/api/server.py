@@ -29,6 +29,7 @@ from sunshare.core.config import ROOT
 
 DIST = ROOT / "frontend" / "dist"
 MAX_STEPS_PER_SECOND = 8.0
+SPEED_CHECK_S = 0.1  # délai maximal avant qu'un changement de vitesse agisse
 
 
 def ignore_lost_connection(loop: asyncio.AbstractEventLoop, context: dict) -> None:
@@ -129,14 +130,22 @@ class Player:
     async def _loop(self, steps: int | None) -> None:
         played = 0
         while not self.session.finished and (steps is None or played < steps):
+            start = asyncio.get_running_loop().time()
             await self.send(self.session.step())
             played += 1
-            await asyncio.sleep(1 / self.speed)
+            await self._hold(start)
         if self.game and played:
             await self.send(self.game.turn())
             if self.session.finished:
                 await self.send(self.game.result())
         await self.send({"type": "paused", "finished": self.session.finished})
+
+    async def _hold(self, start: float) -> None:
+        """Attend la fin du pas commencé à `start` : rythme régulier, et une nouvelle vitesse agit aussitôt."""
+        clock = asyncio.get_running_loop().time
+        await asyncio.sleep(0)  # laisse toujours passer une commande, même si le calcul a pris tout le temps
+        while (left := start + 1 / self.speed - clock()) > 0:
+            await asyncio.sleep(min(left, SPEED_CHECK_S))
 
     # --- Commandes ---------------------------------------------------------------------------------------
 

@@ -100,6 +100,7 @@ export interface SimEvent {
 export interface State {
   facts?: Record<string, number>; // absents des journées enregistrées avant la version 2
   step: number;
+  at?: number; // position entre deux pas, pendant le glissement (api/glide.ts)
   label: string;
   period: string;
   grid: boolean;

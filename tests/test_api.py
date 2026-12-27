@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import time
 
 import pytest
 from fastapi.testclient import TestClient
@@ -83,6 +84,22 @@ def test_playing_streams_steps():
         send(ws, "play")
         first, second = receive(ws, "step"), receive(ws, "step")
         assert second["step"] == first["step"] + 1
+        send(ws, "pause")
+        receive(ws, "paused")
+
+
+def test_a_new_speed_acts_during_the_current_step():
+    """À 1 minute par seconde, un pas dure 15 s : accélérer ne doit pas attendre sa fin."""
+    with client.websocket_connect("/ws") as ws:
+        send(ws, "start", configuration="C1")
+        receive(ws, "paused")
+        send(ws, "speed", value=1 / 15)
+        send(ws, "play")
+        receive(ws, "step")
+        start = time.perf_counter()
+        send(ws, "speed", value=8)
+        receive(ws, "step")
+        assert time.perf_counter() - start < 3
         send(ws, "pause")
         receive(ws, "paused")
 

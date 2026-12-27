@@ -57,7 +57,7 @@ export function Transformer({ layout, capacity, state, bubble }: { layout: Layou
         <text x={12} y={20} className="node-name">Transformateur</text>
         <text x={12} y={42} className="node-value">{fr(Math.abs(kw), 0)}<tspan className="node-unit"> / {fr(capacity, 0)} kW</tspan></text>
         <rect x={12} y={52} width={width} height={9} rx={4.5} fill={COLOR.buySoft} />
-        <rect x={12} y={52} width={width * Math.min(1, ratio / scale)} height={9} rx={4.5} fill={status.color} style={{ transition: "width 250ms, fill 250ms" }} />
+        <rect x={12} y={52} width={width * Math.min(1, ratio / scale)} height={9} rx={4.5} fill={status.color} style={{ transition: "fill 250ms" }} />
         <line x1={12 + width / scale} x2={12 + width / scale} y1={48} y2={65} stroke={COLOR.ink} strokeWidth={1.5} />
         <circle cx={16} cy={78} r={4} fill={state?.grid === false ? COLOR.off : status.color} />
         <text x={25} y={82} className="node-note">{state?.grid === false ? "hors tension" : kw < -0.5 ? `${status.text}, exporte` : status.text}</text>
@@ -79,7 +79,7 @@ export function CommunityBattery({ layout, description, state }: { layout: Layou
       <text x={12} y={20} className="node-name">Batterie commune</text>
       <text x={12} y={42} className="node-value">{fr(soc * 100, 0)}<tspan className="node-unit"> %</tspan></text>
       <rect x={12} y={52} width={BOX.w - 24} height={9} rx={4.5} fill={COLOR.batterySoft} />
-      <rect x={12} y={52} width={(BOX.w - 24) * soc} height={9} rx={4.5} fill={COLOR.battery} style={{ transition: "width 250ms" }} />
+      <rect x={12} y={52} width={(BOX.w - 24) * soc} height={9} rx={4.5} fill={COLOR.battery} />
       <text x={12} y={82} className="node-note">{note}</text>
     </Box>
   );
