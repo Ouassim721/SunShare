@@ -1,14 +1,20 @@
 {
  "etapes_s": {
-  "campaigns": 1957,
+  "campaigns": 1999,
   "objectives": 2,
   "comparisons": 3,
-  "sensitivity": 916,
-  "runner_ray": 478,
-  "sizing_tune": 107,
-  "verifications": 1068,
-  "spade_demo": 16,
-  "plots": 7
+  "ablation": 195,
+  "privacy_attack": 83,
+  "decentralised_learning": 85,
+  "graph_study": 453,
+  "complexity": 245,
+  "sensitivity": 929,
+  "runner_ray": 471,
+  "sizing_tune": 113,
+  "verifications": 1483,
+  "evidence": 1269,
+  "spade_demo": 20,
+  "plots": 9
  },
- "total_min": 76
+ "total_min": 123
 }
