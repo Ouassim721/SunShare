@@ -1,0 +1,2 @@
+scenario: {name: journee_de_mars, title: "Journée de mars", problems: [P2], summary: "Une journée ordinaire de fin d'hiver : le point de comparaison du Ramadan."}
+weather: {season: fin_hiver, sky: mixte}

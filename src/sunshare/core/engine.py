@@ -28,7 +28,7 @@ from sunshare.agents.critical_load import CriticalLoadAgent
 from sunshare.agents.grid_agent import GridAgent
 from sunshare.agents.house import HouseAgent
 from sunshare.agents.human_household import HumanHouseholdAgent
-from sunshare.agents.human_player import HumanPlayerAgent
+from sunshare.agents.human_player import EVERY_HOME, HumanPlayerAgent, RivalAgent
 from sunshare.agents.market_agent import MarketAgent
 from sunshare.agents.service import ServiceAgent
 from sunshare.agents.smart_meter import SmartMeterAgent
@@ -129,6 +129,7 @@ class NeighborhoodEngine(mesa.Model):
         """Crée les agents du quartier et les inscrit à l'annuaire du bus."""
         cfg = self.settings
         self.trust = ReputationRegistry(cfg.trust)
+        self._incident_rng = rng_for(cfg.simulation.seed, "incidents")
         self.cheaters = self._choose_cheaters()
         self.buildings: list[HouseAgent] = [self._make_building(i, s) for i, s in enumerate(self.specs)]
         self.community_battery = CommunityBatteryAgent(self) if cfg.community_battery.enabled else None
@@ -176,13 +177,19 @@ class NeighborhoodEngine(mesa.Model):
         """Désigne les maisons malveillantes (P6) parmi celles qui ont des panneaux."""
         cfg = self.settings.cheaters
         candidates = [s.id for s in self.specs if s.is_household and s.pv_kwp > 0 and not s.priority]
-        order = rng_for(self.settings.neighborhood.layout_seed, "tricheurs").permutation(len(candidates))
+        draw = [cfg.draw] if cfg.draw else []
+        order = rng_for(self.settings.neighborhood.layout_seed, "tricheurs", *draw).permutation(
+            len(candidates)
+        )
         return {candidates[i]: cfg.kinds[n % len(cfg.kinds)] for n, i in enumerate(order[: cfg.count])}
 
     def _make_building(self, index: int, spec: BuildingSpec) -> HouseAgent:
         """Choisit la bonne classe d'agent pour un bâtiment."""
-        if spec.id == self.settings.humans.player:
-            return HumanPlayerAgent(self, spec, index)
+        humans = self.settings.humans
+        if spec.id == humans.player or (humans.player == EVERY_HOME and spec.is_household):
+            if humans.mind == "joueur":
+                return HumanPlayerAgent(self, spec, index)
+            return RivalAgent(self, spec, index, humans.mind)
         if spec.id in self.cheaters:
             return CheaterAgent(self, spec, index, self.cheaters[spec.id])
         if spec.kind in ("sante", "pompe"):
@@ -326,16 +333,25 @@ class NeighborhoodEngine(mesa.Model):
         for trade in self.trades:
             promised[trade.seller] += trade.kwh
         bought, sold = dict.fromkeys(promised, 0.0), dict.fromkeys(promised, 0.0)
+        ratios = {
+            name: self.energy_agents[name].delivery_ratio(kwh) * self._incident(kwh)
+            for name, kwh in promised.items()
+        }
         for trade in self.trades:
-            trade.delivered_kwh = trade.kwh * self.energy_agents[trade.seller].delivery_ratio(
-                promised[trade.seller]
-            )
+            trade.delivered_kwh = trade.kwh * ratios[trade.seller]
             sold[trade.seller] += trade.delivered_kwh
             bought[trade.buyer] += trade.delivered_kwh
         for agent in self.trading_agents:
             allowance = self.grid.export_allowance(agent.id, agent.pv_kwh)
             flows = agent.settle(ctx, bought[agent.id], sold[agent.id], allowance)
             self.grid.record(agent.id, flows.pv, flows.grid_export)
+
+    def _incident(self, promised_kwh: float) -> float:
+        """Un vendeur honnête peut livrer moins que promis (nuage, four allumé) : un défaut n'est pas une preuve (A19)."""
+        chance = self.settings.trust.incident_probability
+        if chance == 0 or promised_kwh <= 0 or self._incident_rng.random() >= chance:
+            return 1.0
+        return float(self._incident_rng.uniform(0.3, 1.0))
 
     def _measure(self, ctx: StepContext) -> None:
         net_kwh = sum(a.flows.grid_import - a.flows.grid_export for a in self.trading_agents)

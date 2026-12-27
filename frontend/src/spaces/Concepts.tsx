@@ -1,5 +1,6 @@
 import { Rich } from "../components/Term";
 import { ChainPanel } from "../panels/ChainPanel";
+import { CheatingPanel } from "../panels/CheatingPanel";
 import { ComplexityPanel } from "../panels/ComplexityPanel";
 import { FederatedPanel } from "../panels/FederatedPanel";
 import { GraphPanel } from "../panels/GraphPanel";
@@ -7,6 +8,8 @@ import { GossipSection } from "../panels/GossipSection";
 import { HouseholdsPanel } from "../panels/HouseholdsPanel";
 import { PolicyPanel } from "../panels/PolicyPanel";
 import { PrivacyPanel } from "../panels/PrivacyPanel";
+import { RamadanPanel } from "../panels/RamadanPanel";
+import { UncertaintySection } from "../panels/UncertaintySection";
 import { useExpert } from "../settings";
 import { Lexicon } from "../tutorial/TutorialDialog";
 
@@ -50,7 +53,7 @@ const TOPICS: Topic[] = [
     formula: "w ← Σ (nₖ / n) · wₖ : la moyenne des modèles, pondérée par la quantité de données de chaque maison.",
     cost: "À chaque tour, chaque maison envoie et reçoit un modèle : 2 × K messages pour K maisons.",
     code: "src/sunshare/learning/federated/", course: "Cours Architectures : Parameter Server, apprentissage fédéré (FedAvg).",
-    body: () => <><FederatedPanel /><GossipSection /></>,
+    body: () => <><FederatedPanel /><UncertaintySection /><GossipSection /></>,
   },
   {
     id: "vie-privee", label: "Vie privée", question: "Que peut-on deviner sur vous ?",
@@ -61,12 +64,26 @@ const TOPICS: Topic[] = [
     body: () => <PrivacyPanel />,
   },
   {
+    id: "triche", label: "Tricheurs malins", question: "Peut-on tricher sans être vu ?",
+    answer: "Deux tricheurs par jour, six façons de tricher. La réputation agit tout de suite ; un détecteur relit la journée entière.",
+    formula: "Réputation : r ← r + λ · (livré / promis − r), exclusion sous 0,60. Détecteur : plus une journée s'isole en peu de coupes au hasard, plus elle est suspecte.",
+    cost: "Réputation : une opération par vente. Détecteur (Isolation Forest) : O(t · log n) par vendeur, pour t arbres appris sur n journées.",
+    code: "src/sunshare/trust/", course: "Cours agents : engagement et confiance. Science des données : anomalies, précision, rappel, courbe ROC.",
+    body: () => <CheatingPanel />,
+  },
+  {
     id: "foyers", label: "De vrais foyers", question: "Vivons-nous tous pareil ?",
     answer: "Nos foyers simulés se ressemblent trop. Voici des milliers de vrais foyers, et ce que cela change.",
     formula: "Silhouette d'un foyer = (b − a) / max(a, b) : a, distance à son groupe ; b, distance au groupe voisin. Près de 1 : groupes nets ; près de 0 : mélange.",
     cost: "k-means : O(n · k · d) par passage, pour n foyers, k groupes et d mesures par journée.",
     code: "src/sunshare/experiments/household_data.py", course: "Science des données : nettoyage, k-means, silhouette, ACP. Cours Architectures : données non identiques en fédéré.",
     body: () => <HouseholdsPanel />,
+  },
+  {
+    id: "ramadan", label: "Ramadan", question: "Et si les habitudes changent d'un coup ?",
+    answer: "Repas du soir et de l'aube, heure GMT : le quartier vit autrement pendant un mois, avec les mêmes agents.",
+    code: "configs/scenarios/ramadan.yaml", course: "Science des données : décalage de distribution. Cours agents : adaptation à l'environnement.",
+    body: () => <RamadanPanel />,
   },
   {
     id: "batterie", label: "Batterie qui apprend", question: "Quand charger, quand vendre ?",

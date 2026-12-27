@@ -76,6 +76,10 @@ class Forecaster:
         first = self.offset + start - self.steps
         return self.model.history_kw[index, first : first + count]
 
+    def margin_kwh(self, index: int, start: int, hours: int) -> float:
+        """Énergie à prévoir en plus pour suffire 9 fois sur 10 ; une prévision sans fourchette n'en sait rien (A18)."""
+        return 0.0
+
     def house(self, index: int, start: int, count: int) -> tuple[np.ndarray, np.ndarray]:
         """Prévisions (charge, soleil) d'une maison, en kW."""
         return self.load(index, start, count), self.pv_forecast_kw[index, start : start + count]
@@ -103,6 +107,7 @@ class FederatedForecaster(Forecaster):
         from sunshare.learning.forecasting.network import NumpyForecastNet
 
         self.nets = self._load_nets(NumpyForecastNet)
+        self.margins: np.ndarray | None = None  # lues seulement si une maison demande une fourchette
         self._cache: dict[int, tuple[int, np.ndarray]] = {}
 
     def _load_nets(self, net_class) -> list:
@@ -128,6 +133,15 @@ class FederatedForecaster(Forecaster):
         shift = start - cached[0] * 4
         values = np.concatenate([cached[1][shift:], cached[1][:shift]])
         return values[:count]
+
+    def margin_kwh(self, index: int, start: int, hours: int) -> float:
+        from sunshare.learning.forecasting.conformal import load_margins
+
+        if self.margins is None:
+            self.margins = load_margins([spec.id for spec in self.model.specs], self.name)
+        now = self.offset + start
+        usual_kw = float(self.model.history_kw[index, now - 7 * self.steps : now].mean())
+        return float(self.margins[index, max(1, min(hours, 24)) - 1]) * usual_kw
 
 
 class LocalForecaster(FederatedForecaster):

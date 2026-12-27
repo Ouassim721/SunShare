@@ -23,7 +23,8 @@ import pvlib
 from sunshare.core.config import DATA_DIR, Settings
 from sunshare.core.seeds import rng_for
 
-SEASON_MONTHS = {"ete": (6, 7, 8), "automne": (9, 10, 11), "hiver": (12, 1, 2), "printemps": (3, 4, 5)}
+SEASON_MONTHS = {"ete": (6, 7, 8), "automne": (9, 10, 11), "hiver": (12, 1, 2), "printemps": (3, 4, 5),
+                 "fin_hiver": (2, 3)}  # le Ramadan de 2026 et de 2027 (A20)  # fmt: skip
 REFERENCE_YEAR = 2023  # année non bissextile, utilisée seulement pour la position du soleil
 
 

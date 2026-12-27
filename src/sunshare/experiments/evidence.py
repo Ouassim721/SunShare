@@ -349,7 +349,7 @@ def build(campaign: Campaign, plan: dict[str, Any]) -> dict[str, Any]:
 
 
 def known_limits() -> list[str]:
-    """Deux limites mesurées ailleurs, à dire à côté des victoires : la fuite des ordres (A13), les longs blackouts (A22)."""
+    """Limites mesurées ailleurs, à dire à côté des victoires : fuite des ordres (A13), longs blackouts (A22), complices (A19)."""
     lines = []
     leak, crisis = RESULTS_DIR / "privacy" / "vie_privee.json", RESULTS_DIR / "verifications" / "duree.json"
     if leak.exists():
@@ -361,6 +361,16 @@ def known_limits() -> list[str]:
             if line["reserve_pct"] == kept and line["vital_premier_manque_h"] < measured["duree_h"]:
                 lines.append(f"Pendant un long blackout en {line['saison']}, les besoins vitaux commencent à manquer après "
                              f"{fr(line['vital_premier_manque_h'])} h en moyenne, {fr(line['premier_manque_pire_h'])} h au pire.")  # fmt: skip
+    cheats = RESULTS_DIR / "cheating" / "triche.json"
+    if cheats.exists():
+        measured = json.loads(cheats.read_text(encoding="utf-8"))
+        name = "À deux, chacun son tour"
+        cost = next(x for x in measured["couts"] if x["nom"] == name and x["protege"])
+        seen = next(
+            x for x in measured["detection"]["lignes"] if x["nom"] == name and x["defense"] == "reputation"
+        )
+        lines.append(f"Deux tricheurs qui se relaient échappent à la réputation ({seen['rappel_pct']} % trouvés). Ils n'y gagnent rien, "
+                     f"mais le quartier paie {fr(cost['surcout']['moyenne'], 1)} DH de plus par jour.")  # fmt: skip
     return lines
 
 

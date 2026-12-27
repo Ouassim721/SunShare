@@ -81,6 +81,9 @@ def main() -> int:
         "privacy": results.privacy(),
         "gossip": results.gossip(),
         "households": results.households(),
+        "uncertainty": results.uncertainty(),
+        "cheating": results.cheating(),
+        "ramadan": results.ramadan(),
     }
     html = inline((DIST / "index.html").read_text(encoding="utf-8"), {"days": days, "rest": rest})
     OUTPUT.write_text(html, encoding="utf-8")

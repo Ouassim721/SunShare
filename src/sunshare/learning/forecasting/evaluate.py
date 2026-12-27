@@ -21,6 +21,7 @@ import pandas as pd
 from sunshare.core.config import MODELS_DIR, RESULTS_DIR, load_settings
 from sunshare.learning.federated.parameter_server import run_federated
 from sunshare.learning.forecasting.baselines import weekly_mean, yesterday
+from sunshare.learning.forecasting.conformal import save_margins
 from sunshare.learning.forecasting.dataset import HouseData, build_federated_dataset, pool
 from sunshare.learning.forecasting.network import NumpyForecastNet, weights_bytes
 from sunshare.learning.forecasting.service import CENTRAL_FILE, LOCAL_FILE
@@ -114,6 +115,7 @@ def main(rounds: int = 20) -> pd.DataFrame:
         add(label, "fédéré", 0, lambda h, r, net=net: net.predict(h.inputs["test"]), runs[mode].seconds)
         if mode == "sync":
             net.save(MODELS_DIR / "federated_forecaster.npz")
+            save_margins(houses, {"federe": [net] * len(houses), "local": local})
 
     start = time.perf_counter()
     gbm = CentralGBM().fit(x, y)

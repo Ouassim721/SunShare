@@ -184,6 +184,21 @@ def households() -> dict:
     return _published("households", "foyers.json")
 
 
+def uncertainty() -> dict:
+    """Fourchettes de prévision et réserve des batteries (experiments/uncertainty.py, A18)."""
+    return _published("uncertainty", "incertitude.json")
+
+
+def cheating() -> dict:
+    """Tricheurs malins : coût complet et détection (experiments/cheating.py, A19)."""
+    return _published("cheating", "triche.json")
+
+
+def ramadan() -> dict:
+    """D'autres habitudes, sans réapprendre (experiments/ramadan.py, A20)."""
+    return _published("ramadan", "ramadan.json")
+
+
 def _published(*parts: str) -> dict:
     path = RESULTS_DIR.joinpath(*parts)
     if not path.exists():

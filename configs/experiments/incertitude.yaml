@@ -1,0 +1,7 @@
+# Prévision avec fourchette et réserve de batterie (A18, experiments/uncertainty.py)
+workers: 4
+seeds: 30
+levels: [0.5, 0.8, 0.9, 0.95]     # promesses testées ; les agents utilisent 0,90
+scenarios: {Été: journee_ete_ensoleillee, Hiver nuageux: journee_hiver_nuageuse, Mars: journee_de_mars}
+reserves: {Sans réserve: aucune, Réserve selon la prévision: prevision, Réserve selon la fourchette: fourchette}
+example: {house: maison_02, day: 2}   # journée montrée à l'écran

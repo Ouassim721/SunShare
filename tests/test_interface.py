@@ -26,7 +26,9 @@ SPACES = (
     "concepts/complexite",
     "concepts/federe",
     "concepts/vie-privee",
+    "concepts/triche",
     "concepts/foyers",
+    "concepts/ramadan",
     "concepts/batterie",
     "concepts/lexique",
 )

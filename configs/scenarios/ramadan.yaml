@@ -1,0 +1,21 @@
+# Ramadan (A20) : même saison que « journee_de_mars », autres habitudes, autre heure légale.
+# Ramadan 2026 : le Maroc, alors à GMT+1, est repassé à GMT pendant ce mois ; depuis septembre 2026, il y reste (docs/sources.md). TOUTES les habitudes ci-dessous sont [HYP] :
+# aucune mesure publique de la consommation marocaine pendant le Ramadan n'a été trouvée.
+scenario: {name: ramadan, title: "Ramadan", problems: [P2, P3], summary: "Repas du soir et de l'aube, heure GMT : habitudes supposées."}
+site: {utc_offset_h: 0, timezone: Etc/GMT}
+weather: {season: fin_hiver, sky: mixte}
+loads:
+  shop_hours: [[10.0, 17.0], [20.5, 24.0]]     # [HYP] fermés au moment de la rupture du jeûne
+  school_hours: [[9.0, 15.0]]                  # [HYP] journée continue
+  fasting:
+    active: true
+    moves:                                     # [HYP] coucher du soleil vers 18 h 30 GMT à Safi, aube vers 5 h 30
+      - {start: 7.0, end: 9.0, to: 3.5, share: 0.8}     # petit déjeuner -> repas de l'aube
+      - {start: 12.0, end: 15.0, to: 16.5, share: 0.8}  # déjeuner -> préparation et repas du soir
+      - {start: 19.5, end: 22.5, to: 22.5, share: 0.4}  # soirée plus longue
+appliances:                                    # [HYP]
+  chauffe_eau_soir: {deadline: 18.0, habit_start: 16.0}
+  chauffe_eau_matin: {deadline: 3.5, habit_start: 2.0}
+  lave_linge: {habit_start: 21.0}
+  voiture: {earliest: 17.0, habit_start: 17.0}
+  voiture_jour: {habit_start: 17.0}

@@ -337,6 +337,10 @@ input[type="range"] { accent-color: var(--ink); width: 100%; }
 .bilan .total th { font-weight: 650; }
 .slider { display: grid; grid-template-columns: 1fr auto; font-size: 13px; padding: 5px 0; }
 .slider input { grid-column: span 2; }
+.slider.thin { padding: 0 0 8px 14px; color: var(--muted); }
+.game .bilan td { white-space: nowrap; }
+.game-choice { display: grid; gap: 4px; margin-bottom: 10px; font-size: 13px; }
+.game-choice .segmented { justify-self: start; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .actions button { display: grid; gap: 1px; padding: 10px; text-align: left; }
 

@@ -31,14 +31,16 @@ RESULTS_DIR = ROOT / "experiments" / ("rapide" if QUICK else "results")
 
 # Valeurs permises. Une faute de frappe (« coordonnee ») arrête la simulation au chargement, au lieu de
 # changer son comportement en silence et de fausser les résultats.
-Season = Literal["ete", "automne", "hiver", "printemps"]
+Season = Literal["ete", "automne", "hiver", "printemps", "fin_hiver"]
 Sky = Literal["clair", "nuageux", "mixte"]
 MarketMechanism = Literal["aucun", "centralise", "enchere", "bilateral", "consensus"]  # M0 à M4
 FlexibilityStrategy = Literal["habitude", "tarif", "isole", "coordonne", "centralise"]
 StoragePolicyName = Literal["aucune", "B0", "B1", "B2", "B3", "B3-PD", "centralise"]
+ReserveRule = Literal["aucune", "prevision", "fourchette"]
 SolidarityMechanism = Literal["aucun", "prix_social", "don", "batterie", "complet"]
-CheatKind = Literal["non_livraison", "faux_surplus"]
+CheatKind = Literal["non_livraison", "faux_surplus", "discrete", "intermittente", "a_deux"]
 ForecastMethod = Literal["naif", "local", "federe", "centralise", "parfait"]
+Mind = Literal["joueur", "regles", "isolee"]
 Income = Literal["modeste", "moyen", "aise"]
 ServiceKind = Literal["commerce", "ecole", "sante", "pompe"]
 BuildingKind = Literal["maison", "commerce", "ecole", "sante", "pompe"]
@@ -82,6 +84,21 @@ class SolarCfg(Section):
     orientations: dict[str, float]
 
 
+class MoveCfg(Section):
+    """Usages de la plage [start, end[ dont une part passe à l'heure `to`, sur la même durée."""
+
+    start: float
+    end: float
+    to: float
+    share: float
+
+
+class FastingCfg(Section):
+    active: bool
+    known: bool
+    moves: list[MoveCfg]
+
+
 class LoadsCfg(Section):
     activity_shift_minutes: int
     ac_threshold_c: float
@@ -89,6 +106,9 @@ class LoadsCfg(Section):
     essential_share: float
     essential_cap_kw: float
     medical_fridge_kw: float
+    shop_hours: list[list[float]]
+    school_hours: list[list[float]]
+    fasting: FastingCfg
 
 
 class ApplianceCfg(Section):
@@ -163,6 +183,7 @@ class FlexibilityCfg(Section):
 class StorageCfg(Section):
     policy: StoragePolicyName
     grid_charge: bool
+    reserve: ReserveRule
 
 
 class SolidarityCfg(Section):
@@ -181,11 +202,16 @@ class TrustCfg(Section):
     tolerance: float
     exclusion_steps: int
     penalty_factor: float
+    meter_error: float
+    incident_probability: float
 
 
 class CheatersCfg(Section):
     count: int
     kinds: list[CheatKind]
+    draw: int
+    withheld_share: float
+    cheat_probability: float
     phantom_kw: float
     start_hour: float
 
@@ -226,6 +252,7 @@ class HumansCfg(Section):
     reaction_delay_steps: int
     forget_probability: float
     player: str | None
+    mind: Mind
 
 
 class ForecastingCfg(Section):

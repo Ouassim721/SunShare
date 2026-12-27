@@ -8,8 +8,9 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
+from sunshare.agents.base import Action
 from sunshare.api import results
-from sunshare.api.game import Game
+from sunshare.api.game import OPPONENTS, Game
 from sunshare.api.server import app, ignore_lost_connection, lifespan
 from sunshare.api.session import Session
 
@@ -234,6 +235,61 @@ def test_the_winning_recipe_of_the_guide_works():
     starts = {t["id"]: min(t["latest"], max(t["earliest"], at_three_pm)) for t in game.briefing()["tasks"]}
     recipe = ["attendre", "charger", "charger", "attendre", "vendre", "decharger", "vendre", "attendre"]
     assert play_game(starts, recipe)["winner"] == "vous"
+
+
+def play_against(opponent: str, role: str, spreads: int = 0) -> tuple[Game, list[dict], dict]:
+    """Une partie raisonnable : charger la journée, vendre à la pointe, puis finir la nuit."""
+    game = Game(Session(), opponent, role)
+    tasks = game.briefing()["tasks"]
+    starts = {t["id"]: min(t["latest"], max(t["earliest"], 20)) for t in tasks}  # midi
+    game.plan(starts, {t["id"]: spreads for t in tasks})
+    turns = []
+    for action in ["charger"] * 3 + ["decharger", "vendre", "decharger", "decharger", "attendre"]:
+        for _ in range(game.decide(action)):
+            game.session.advance()
+        turns.append(game.turn())
+    return game, turns, game.result()
+
+
+def test_the_three_opponents_get_better_and_better():
+    """A17 : dans la même maison, règles simples et IA isolée paient plus cher que SunShare."""
+    costs = {o: Game(Session(), o).agent_costs[-1] for o in OPPONENTS}
+    assert costs["sunshare"] < min(costs["regles"], costs["isolee"])
+
+
+def test_the_isolated_opponent_talks_to_nobody():
+    game = Game(Session(), "isolee")
+    trades = game.agent_model.recorder.trades
+    assert trades and not [t for t in trades if game.house_id in (t.seller, t.buyer)]
+
+
+def test_after_each_turn_the_player_knows_what_the_agent_would_have_done():
+    game, turns, result = play_against("sunshare", "maison")
+    assert [t["round"] for t in turns] == list(range(1, 9))
+    assert all(
+        t["advice"] in {a.value for a in Action} and t["reason"] and 0 < t["advice_pct"] <= 100 for t in turns
+    )
+    assert turns[-1]["you"] == result["you"]["cost"] and turns[-1]["agent"] == result["agent"]["cost"]
+    nights = [d for p in game.owners for d in p.advice[72:80]]  # 1 h à 3 h : rien à stocker
+    assert not any(d.action is Action.CHARGE for d in nights)
+
+
+def test_the_chief_beats_simple_rules_but_pays_for_an_overload():
+    _, _, wise = play_against("regles", "chef", spreads=20)
+    assert wise["winner"] == "vous" and wise["you"]["penalty"] == 0
+    game = Game(Session(), "sunshare", "chef")
+    game.plan({t["id"]: 64 for t in game.briefing()["tasks"]})  # tout à 23 h, en même temps
+    for _ in range(8):
+        for _ in range(game.decide("attendre")):
+            game.session.advance()
+    hasty = game.result()
+    assert hasty["you"]["penalty"] > 0 and hasty["winner"] == "agent"
+    assert hasty["you"]["comfort_failures"] == 0
+
+
+def test_an_unknown_opponent_is_refused():
+    with pytest.raises(ValueError, match="inconnu"):
+        Game(Session(), "robot")
 
 
 def test_only_a_connection_closed_by_the_browser_is_silent(caplog):

@@ -26,11 +26,10 @@ interface Props {
   aside?: React.ReactNode; // remplace les graphiques (réglages du Laboratoire)
   onSelect: (house: string | null) => void;
   onPanel: (panel: PanelName | null) => void;
-  onRestart: () => void;
 }
 
 /** L'écran du quartier, commun à l'Histoire et au Laboratoire : le plan, trois graphiques, deux panneaux. */
-export function Neighborhood({ sim, act, view, selected, panel, aside, onSelect, onPanel, onRestart }: Props) {
+export function Neighborhood({ sim, act, view, selected, panel, aside, onSelect, onPanel }: Props) {
   const expert = useExpert();
   const { init, state } = sim;
   if (!init) return null;
@@ -39,7 +38,7 @@ export function Neighborhood({ sim, act, view, selected, panel, aside, onSelect,
     return act?.game && sim.game ? (
       <main className="main">
         <div className="stage"><div /><Quarter description={init} state={null} selected={sim.game.house.id} playing={false} onSelect={() => undefined} /></div>
-        <GamePanel sim={sim} onRestart={onRestart} />
+        <GamePanel key={`${sim.game.role}/${sim.game.opponent}`} sim={sim} />
       </main>
     ) : <main className="main waiting" aria-busy="true"><p className="empty">Le quartier se réveille…</p></main>;
   }
@@ -64,7 +63,7 @@ export function Neighborhood({ sim, act, view, selected, panel, aside, onSelect,
           )}
         </div>
         {act?.game ? (
-          <GamePanel key={init.seed} sim={sim} onRestart={onRestart} />
+          <GamePanel key={init.seed} sim={sim} />
         ) : selected && state.card && !split ? (
           <HouseCard card={state.card} description={init} live={live} step={state.step} onClose={() => onSelect(null)} />
         ) : aside ? aside : !split && <Dashboard description={init} state={state} focus={act?.focus ?? null} />}

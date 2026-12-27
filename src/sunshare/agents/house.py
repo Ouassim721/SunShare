@@ -23,6 +23,7 @@ from sunshare.agents.base import Beliefs, EnergyAgent, StepContext, StorageDecis
 from sunshare.communication.acl import ACLMessage, Performative
 from sunshare.coordination.demand_response import announce_plan, plan_tasks
 from sunshare.coordination.election import TRANSFORMER
+from sunshare.coordination.reserve import hold_back
 from sunshare.core.neighborhood import BuildingSpec
 from sunshare.energy.appliances import FlexibleTask, daily_tasks
 from sunshare.energy.battery import Battery
@@ -81,7 +82,7 @@ class HouseAgent(EnergyAgent):
         if self.battery is None:
             self.decision = StorageDecision()
         else:
-            self.decision = self.model.storage_policy.decide(self, ctx)
+            self.decision = hold_back(self, ctx, self.model.storage_policy.decide(self, ctx))
 
     def finish_step(self, ctx: StepContext) -> None:
         """Après exécution : avance les appareils, contrôle le confort, explique la décision."""

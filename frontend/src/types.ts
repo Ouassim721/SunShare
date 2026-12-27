@@ -180,12 +180,18 @@ export interface StepMessage extends State {
   acl?: AclMessage[];
 }
 
+export type GameRole = "maison" | "chef"; // une maison, ou toutes à la fois (A17)
+
 export interface GameBriefing {
   type: "game";
-  house: { id: string; label: string; pv_kwp: number; battery_kwh: number; soc: number };
+  role: GameRole;
+  opponent: string;
+  opponents: { id: string; label: string }[];
+  house: { id: string | null; label: string; count: number; pv_kwp: number; battery_kwh: number; soc: number };
   tasks: {
     id: string;
     label: string;
+    count: number;
     kw: number;
     steps: number;
     earliest: number;
@@ -205,10 +211,30 @@ export interface GameScore {
   sold_kwh: number;
   grid_kwh: number;
   co2_kg: number;
+  penalty?: number; // surcharge du transformateur, seulement pour le chef
+  peak_kw?: number;
+}
+
+/** Bilan d'un tour : ce que l'adversaire aurait fait à votre place, et les deux coûts à cette heure. */
+export interface GameTurn {
+  type: "game_turn";
+  round: number;
+  choice: string;
+  advice: string;
+  advice_pct: number;
+  agreement_pct: number;
+  reason: string;
+  you: number;
+  agent: number;
+  soc: number;
+  price: number;
 }
 
 export interface GameResult {
   type: "game_result";
+  role: GameRole;
+  opponent: string;
+  opponent_label: string;
   you: GameScore;
   agent: GameScore;
   winner: "vous" | "agent";
@@ -219,6 +245,7 @@ export type ServerMessage =
   | InitMessage
   | StepMessage
   | GameBriefing
+  | GameTurn
   | GameResult
   | { type: "paused"; finished: boolean }
   | { type: "error"; text: string };

@@ -1,0 +1,405 @@
+{
+ "tirages": 30,
+ "couverture": {
+  "foyers": 23,
+  "lignes": [
+   {
+    "nom": "Réglage fixe",
+    "promis_pct": 50.0,
+    "reel_pct": 51.6,
+    "intervalle": [
+     47.3,
+     55.8
+    ],
+    "pire_foyer_pct": 31.9,
+    "demi_largeur_pct": 30.3
+   },
+   {
+    "nom": "Réglage fixe",
+    "promis_pct": 80.0,
+    "reel_pct": 77.2,
+    "intervalle": [
+     72.8,
+     81.5
+    ],
+    "pire_foyer_pct": 53.4,
+    "demi_largeur_pct": 66.6
+   },
+   {
+    "nom": "Réglage fixe",
+    "promis_pct": 90.0,
+    "reel_pct": 85.9,
+    "intervalle": [
+     82.0,
+     89.5
+    ],
+    "pire_foyer_pct": 64.1,
+    "demi_largeur_pct": 108.5
+   },
+   {
+    "nom": "Réglage fixe",
+    "promis_pct": 95.0,
+    "reel_pct": 91.6,
+    "intervalle": [
+     88.4,
+     94.5
+    ],
+    "pire_foyer_pct": 74.2,
+    "demi_largeur_pct": 150.2
+   },
+   {
+    "nom": "Réglage refait chaque jour",
+    "promis_pct": 90.0,
+    "reel_pct": 87.3,
+    "intervalle": [
+     85.0,
+     89.7
+    ],
+    "pire_foyer_pct": 77.2,
+    "demi_largeur_pct": 100.7
+   },
+   {
+    "nom": "Énergie des prochaines heures (haut seulement)",
+    "promis_pct": 90.0,
+    "reel_pct": 83.5,
+    "intervalle": [
+     77.9,
+     89.0
+    ],
+    "pire_foyer_pct": 57.1,
+    "demi_largeur_pct": null
+   }
+  ],
+  "exemple": {
+   "foyer": "maison_02",
+   "prevu_kw": [
+    0.356,
+    0.265,
+    0.174,
+    0.129,
+    0.132,
+    0.139,
+    0.144,
+    0.121,
+    0.116,
+    0.093,
+    0.226,
+    0.364,
+    0.354,
+    0.261,
+    0.298,
+    0.168,
+    0.124,
+    0.095,
+    0.091,
+    0.103,
+    0.093,
+    0.106,
+    0.119,
+    0.204
+   ],
+   "bas_kw": [
+    0.205,
+    0.172,
+    0.109,
+    0.052,
+    0.053,
+    0.091,
+    0.082,
+    0.051,
+    0.057,
+    0.019,
+    0.116,
+    0.25,
+    0.217,
+    0.118,
+    0.187,
+    0.036,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.004,
+    0.114
+   ],
+   "haut_kw": [
+    0.507,
+    0.358,
+    0.239,
+    0.206,
+    0.21,
+    0.188,
+    0.205,
+    0.19,
+    0.176,
+    0.168,
+    0.336,
+    0.477,
+    0.491,
+    0.404,
+    0.408,
+    0.301,
+    0.287,
+    0.227,
+    0.204,
+    0.21,
+    0.199,
+    0.218,
+    0.235,
+    0.295
+   ],
+   "reel_kw": [
+    0.414,
+    0.318,
+    0.323,
+    0.265,
+    0.401,
+    0.206,
+    0.165,
+    0.124,
+    0.13,
+    0.098,
+    0.279,
+    0.388,
+    0.336,
+    0.272,
+    0.158,
+    0.053,
+    0.052,
+    0.052,
+    0.046,
+    0.055,
+    0.049,
+    0.044,
+    0.083,
+    0.251
+   ],
+   "dedans": 19
+  }
+ },
+ "reserve": [
+  {
+   "saison": "Été",
+   "nom": "Sans réserve",
+   "cout_total_dh_j": 132.8,
+   "pointe_soir_kw": 2.83,
+   "pointe_jour_kw": 17.97,
+   "effort_modeste_pct": 1.54
+  },
+  {
+   "saison": "Été",
+   "nom": "Réserve selon la prévision",
+   "cout_total_dh_j": 132.77,
+   "cout_total_dh_j_ecart": {
+    "moyenne": -0.03,
+    "bas": -0.1,
+    "haut": 0.03,
+    "verdict": "égalité"
+   },
+   "pointe_soir_kw": 2.64,
+   "pointe_soir_kw_ecart": {
+    "moyenne": -0.19,
+    "bas": -0.4,
+    "haut": -0.0,
+    "verdict": "égalité"
+   },
+   "pointe_jour_kw": 17.94,
+   "pointe_jour_kw_ecart": {
+    "moyenne": -0.02,
+    "bas": -0.05,
+    "haut": -0.0,
+    "verdict": "égalité"
+   },
+   "effort_modeste_pct": 1.53,
+   "effort_modeste_pct_ecart": {
+    "moyenne": -0.0,
+    "bas": -0.01,
+    "haut": -0.0,
+    "verdict": "égalité"
+   }
+  },
+  {
+   "saison": "Été",
+   "nom": "Réserve selon la fourchette",
+   "cout_total_dh_j": 132.83,
+   "cout_total_dh_j_ecart": {
+    "moyenne": 0.03,
+    "bas": -0.14,
+    "haut": 0.22,
+    "verdict": "égalité"
+   },
+   "pointe_soir_kw": 1.65,
+   "pointe_soir_kw_ecart": {
+    "moyenne": -1.18,
+    "bas": -2.08,
+    "haut": -0.44,
+    "verdict": "égalité"
+   },
+   "pointe_jour_kw": 17.96,
+   "pointe_jour_kw_ecart": {
+    "moyenne": -0.0,
+    "bas": -0.01,
+    "haut": 0.0,
+    "verdict": "égalité"
+   },
+   "effort_modeste_pct": 1.54,
+   "effort_modeste_pct_ecart": {
+    "moyenne": -0.0,
+    "bas": -0.01,
+    "haut": 0.0,
+    "verdict": "égalité"
+   }
+  },
+  {
+   "saison": "Hiver nuageux",
+   "nom": "Sans réserve",
+   "cout_total_dh_j": 251.52,
+   "pointe_soir_kw": 16.49,
+   "pointe_jour_kw": 23.77,
+   "effort_modeste_pct": 3.15
+  },
+  {
+   "saison": "Hiver nuageux",
+   "nom": "Réserve selon la prévision",
+   "cout_total_dh_j": 251.28,
+   "cout_total_dh_j_ecart": {
+    "moyenne": -0.24,
+    "bas": -0.38,
+    "haut": -0.11,
+    "verdict": "gagne"
+   },
+   "pointe_soir_kw": 14.66,
+   "pointe_soir_kw_ecart": {
+    "moyenne": -1.83,
+    "bas": -2.35,
+    "haut": -1.3,
+    "verdict": "gagne"
+   },
+   "pointe_jour_kw": 23.52,
+   "pointe_jour_kw_ecart": {
+    "moyenne": -0.25,
+    "bas": -0.51,
+    "haut": -0.06,
+    "verdict": "égalité"
+   },
+   "effort_modeste_pct": 3.19,
+   "effort_modeste_pct_ecart": {
+    "moyenne": 0.04,
+    "bas": 0.03,
+    "haut": 0.05,
+    "verdict": "perd"
+   }
+  },
+  {
+   "saison": "Hiver nuageux",
+   "nom": "Réserve selon la fourchette",
+   "cout_total_dh_j": 251.32,
+   "cout_total_dh_j_ecart": {
+    "moyenne": -0.2,
+    "bas": -0.32,
+    "haut": -0.09,
+    "verdict": "gagne"
+   },
+   "pointe_soir_kw": 14.03,
+   "pointe_soir_kw_ecart": {
+    "moyenne": -2.46,
+    "bas": -3.05,
+    "haut": -1.86,
+    "verdict": "gagne"
+   },
+   "pointe_jour_kw": 23.42,
+   "pointe_jour_kw_ecart": {
+    "moyenne": -0.35,
+    "bas": -0.66,
+    "haut": -0.09,
+    "verdict": "égalité"
+   },
+   "effort_modeste_pct": 3.2,
+   "effort_modeste_pct_ecart": {
+    "moyenne": 0.05,
+    "bas": 0.04,
+    "haut": 0.07,
+    "verdict": "perd"
+   }
+  },
+  {
+   "saison": "Mars",
+   "nom": "Sans réserve",
+   "cout_total_dh_j": 172.61,
+   "pointe_soir_kw": 5.09,
+   "pointe_jour_kw": 19.49,
+   "effort_modeste_pct": 1.98
+  },
+  {
+   "saison": "Mars",
+   "nom": "Réserve selon la prévision",
+   "cout_total_dh_j": 172.6,
+   "cout_total_dh_j_ecart": {
+    "moyenne": -0.01,
+    "bas": -0.05,
+    "haut": 0.02,
+    "verdict": "égalité"
+   },
+   "pointe_soir_kw": 4.84,
+   "pointe_soir_kw_ecart": {
+    "moyenne": -0.25,
+    "bas": -0.62,
+    "haut": 0.09,
+    "verdict": "égalité"
+   },
+   "pointe_jour_kw": 19.33,
+   "pointe_jour_kw_ecart": {
+    "moyenne": -0.16,
+    "bas": -0.31,
+    "haut": -0.04,
+    "verdict": "égalité"
+   },
+   "effort_modeste_pct": 1.99,
+   "effort_modeste_pct_ecart": {
+    "moyenne": 0.02,
+    "bas": 0.01,
+    "haut": 0.02,
+    "verdict": "perd"
+   }
+  },
+  {
+   "saison": "Mars",
+   "nom": "Réserve selon la fourchette",
+   "cout_total_dh_j": 172.58,
+   "cout_total_dh_j_ecart": {
+    "moyenne": -0.03,
+    "bas": -0.11,
+    "haut": 0.05,
+    "verdict": "égalité"
+   },
+   "pointe_soir_kw": 4.06,
+   "pointe_soir_kw_ecart": {
+    "moyenne": -1.03,
+    "bas": -1.66,
+    "haut": -0.48,
+    "verdict": "gagne"
+   },
+   "pointe_jour_kw": 19.3,
+   "pointe_jour_kw_ecart": {
+    "moyenne": -0.19,
+    "bas": -0.37,
+    "haut": -0.05,
+    "verdict": "égalité"
+   },
+   "effort_modeste_pct": 2.0,
+   "effort_modeste_pct_ecart": {
+    "moyenne": 0.02,
+    "bas": 0.01,
+    "haut": 0.03,
+    "verdict": "perd"
+   }
+  }
+ ],
+ "phrases": {
+  "promesse": "La fourchette promet de contenir la vraie valeur 90 fois sur 100. En vrai, c'est 86 fois : les habitudes changent d'une semaine à l'autre. En refaisant le réglage chaque jour, on obtient 87.",
+  "pire": "Dans le foyer le moins régulier, elle ne tient que 64 fois sur 100.",
+  "usage": "Chaque maison garde de quoi passer ses heures chères, même si la soirée consomme plus que prévu. La pointe du soir baisse (hiver nuageux : 16,5 → 14,0 kW ; mars : 5,1 → 4,1 kW). Pas de différence établie : été. Le coût de la journée n'augmente dans aucune saison. Contrepartie : moins d'énergie à vendre le soir, et l'effort des foyers modestes monte un peu (hiver nuageux, mars)."
+ }
+}

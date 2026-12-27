@@ -500,6 +500,8 @@ GUIDE = {
     "guide/messages": drawer(lambda p: (act(p, 3, "L'appel"), panel(p, "Messages"))),
     "guide/vie_privee": reading("concepts/vie-privee", "article"),
     "guide/foyers": reading("concepts/foyers", "article"),
+    "guide/triche": reading("concepts/triche", "article"),
+    "guide/ramadan": reading("concepts/ramadan", "article"),
     "guide/federe": reading("concepts/federe", "article"),
     "guide/politique": reading("concepts/batterie", "article"),
     "guide/chaine": reading("concepts/chaine", "article"),

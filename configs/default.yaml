@@ -39,6 +39,12 @@ loads:
   essential_share: 0.35           # [HYP] part « essentielle » de la charge (réfrigérateur, éclairage)
   essential_cap_kw: 0.30          # [HYP] plafond de cette part pour un foyer
   medical_fridge_kw: 0.10         # [HYP] réfrigérateur de médicaments déclaré
+  shop_hours: [[9.0, 13.0], [15.0, 22.0]]    # [HYP]
+  school_hours: [[8.0, 12.0], [14.0, 18.0]]  # [HYP]
+  fasting:                        # habitudes décalées pendant le Ramadan (A20) ; aucune mesure publique trouvée
+    active: false
+    known: true                   # false : premier jour, les prévisions n'ont vu que des journées ordinaires
+    moves: []                     # {start, end, to, share} : part des usages d'une plage déplacée vers une autre heure
 
 appliances:
   # power_kw x steps x 0,25 h = énergie. Fenêtres en heures ; une heure < 7 signifie « le lendemain ».
@@ -94,6 +100,7 @@ flexibility:
 storage:
   policy: aucune                  # aucune | B0 | B1 | B2 | B3 | B3-PD | centralise (C3, C3R)
   grid_charge: false              # B1 : recharger sur le réseau quand le tarif est bas
+  reserve: aucune                 # énergie gardée pour ses propres heures chères (A18) : aucune | prevision | fourchette (haut de la fourchette à 90 %)
 
 solidarity:
   mechanism: aucun                # aucun | prix_social | don | batterie | complet
@@ -110,10 +117,15 @@ trust:
   tolerance: 0.02                 # écart de livraison toléré (mesure)
   exclusion_steps: 48             # 12 h d'exclusion, doublée à chaque récidive
   penalty_factor: 0.5             # pénalité : 50 % du tarif par kWh non livré
+  meter_error: 0.0                # erreur relative (écart-type) de chaque lecture de compteur ; étudiée en A19
+  incident_probability: 0.0       # chance qu'un vendeur HONNÊTE livre moins que promis (nuage, four allumé) ; étudiée en A19
 
 cheaters:
   count: 0
-  kinds: [non_livraison, faux_surplus]   # les deux seules triches possibles
+  kinds: [non_livraison, faux_surplus]   # autres triches (A19) : discrete | intermittente | a_deux
+  draw: 0                         # 0 : toujours les mêmes maisons ; autre nombre : autre tirage des tricheurs
+  withheld_share: 0.018           # « discrete » : part non livrée, juste sous la tolérance du compteur
+  cheat_probability: 0.25         # [HYP] « intermittente » : part des quarts d'heure où elle triche
   phantom_kw: 3.0                 # [HYP] puissance fantôme annoncée
   start_hour: 9.0
 
@@ -148,7 +160,8 @@ humans:
   adhesion: 0.0                   # part des recommandations réellement suivies
   reaction_delay_steps: 4         # [HYP] 1 h de retard de réaction
   forget_probability: 0.15        # [HYP] oubli d'un appareil relancé plus tard
-  player: null                    # maison pilotée par une personne réelle (Défiez l'IA)
+  player: null                    # maison pilotée par une personne réelle (Défiez l'IA) ; « tous » : toutes les maisons
+  mind: joueur                    # qui la pilote : joueur | regles | isolee (les adversaires du jeu, A17)
 
 forecasting:
   method: naif                    # naif (C3R) | local (C2I) | federe (C6) | centralise (LightGBM) | parfait (C3)

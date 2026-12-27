@@ -12,7 +12,7 @@ briques:
     eteinte: {flexibility: {strategy: habitude, smoothing_dh_per_kwh: null}}
   batterie:
     nom: Batterie qui apprend
-    eteinte: {storage: {policy: B0}}
+    eteinte: {storage: {policy: B0, reserve: aucune}}
   commune:
     nom: Batterie commune et solidarité
     eteinte: {community_battery: {enabled: false}, solidarity: {mechanism: aucun}}

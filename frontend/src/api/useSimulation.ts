@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { GameBriefing, GameResult, InitMessage, ServerMessage, SimEvent, StepMessage } from "../types";
+import type { GameBriefing, GameResult, GameTurn, InitMessage, ServerMessage, SimEvent, StepMessage } from "../types";
 import { type Command, type Connection, connectLive, connectReplay, fetchRest, recording } from "./connection";
 
 export interface Simulation {
@@ -11,6 +11,7 @@ export interface Simulation {
   finished: boolean;
   error: string | null;
   game: GameBriefing | null;
+  gameTurn: GameTurn | null;
   gameResult: GameResult | null;
   send: (command: Command) => void;
   clearError: () => void;
@@ -27,6 +28,7 @@ export function useSimulation(): Simulation {
   const [finished, setFinished] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [game, setGame] = useState<GameBriefing | null>(null);
+  const [gameTurn, setGameTurn] = useState<GameTurn | null>(null);
   const [gameResult, setGameResult] = useState<GameResult | null>(null);
 
   const receive = useCallback((message: ServerMessage) => {
@@ -36,6 +38,7 @@ export function useSimulation(): Simulation {
         setState(null);
         setEvents([]);
         setGame(null);
+        setGameTurn(null);
         setGameResult(null);
         setFinished(false);
         break;
@@ -52,6 +55,9 @@ export function useSimulation(): Simulation {
         break;
       case "game":
         setGame(message);
+        break;
+      case "game_turn":
+        setGameTurn(message);
         break;
       case "game_result":
         setGameResult(message);
@@ -90,7 +96,7 @@ export function useSimulation(): Simulation {
   }, []);
 
   return {
-    status, init, state, events, playing, finished, error, game, gameResult, send,
+    status, init, state, events, playing, finished, error, game, gameTurn, gameResult, send,
     clearError: () => setError(null),
   };
 }
