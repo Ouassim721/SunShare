@@ -1,20 +1,24 @@
 {
  "etapes_s": {
-  "campaigns": 1999,
+  "campaigns": 1930,
   "objectives": 2,
   "comparisons": 3,
-  "ablation": 195,
-  "privacy_attack": 83,
-  "decentralised_learning": 85,
-  "graph_study": 453,
-  "complexity": 245,
-  "sensitivity": 929,
-  "runner_ray": 471,
-  "sizing_tune": 113,
-  "verifications": 1483,
-  "evidence": 1269,
-  "spade_demo": 20,
-  "plots": 9
+  "ablation": 233,
+  "privacy_attack": 94,
+  "decentralised_learning": 86,
+  "household_data": 54,
+  "uncertainty": 58,
+  "ramadan": 567,
+  "graph_study": 488,
+  "complexity": 272,
+  "sensitivity": 940,
+  "runner_ray": 548,
+  "sizing_tune": 138,
+  "verifications": 1585,
+  "cheating": 142,
+  "evidence": 1248,
+  "spade_demo": 18,
+  "plots": 8
  },
- "total_min": 123
+ "total_min": 140
 }

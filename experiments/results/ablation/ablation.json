@@ -8,22 +8,22 @@
    "unite": "DH/j",
    "digits": 1,
    "sans": 325.7078,
-   "avec": 132.8011,
+   "avec": 132.8333,
    "retrait": {
-    "echanges": 93.5076,
-    "coordination": 104.7514,
-    "batterie": 19.2476,
-    "commune": 9.0732,
-    "prevision": -0.1893
+    "echanges": 93.4754,
+    "coordination": 104.4269,
+    "batterie": 19.2154,
+    "commune": 8.8158,
+    "prevision": -0.2506
    },
    "parts": [
     {
      "brique": "echanges",
      "nom": "Échanges entre voisins",
-     "part": -73.6869,
+     "part": -73.5412,
      "intervalle": [
-      -75.2302,
-      -72.1179
+      -75.068,
+      -71.9883
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -31,10 +31,10 @@
     {
      "brique": "coordination",
      "nom": "Appareils coordonnés avec le transformateur",
-     "part": -85.5847,
+     "part": -85.3186,
      "intervalle": [
-      -87.768,
-      -83.3536
+      -87.5092,
+      -83.0593
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -42,10 +42,10 @@
     {
      "brique": "batterie",
      "nom": "Batterie qui apprend",
-     "part": -7.9318,
+     "part": -8.3734,
      "intervalle": [
-      -8.2241,
-      -7.6581
+      -8.686,
+      -8.0768
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -53,10 +53,10 @@
     {
      "brique": "commune",
      "nom": "Batterie commune et solidarité",
-     "part": -25.7505,
+     "part": -25.7287,
      "intervalle": [
-      -26.9524,
-      -24.5897
+      -26.8873,
+      -24.6047
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -64,12 +64,12 @@
     {
      "brique": "prevision",
      "nom": "Prévision fédérée",
-     "part": 0.0472,
+     "part": 0.0875,
      "intervalle": [
-      -0.2008,
-      0.2947
+      -0.1809,
+      0.3544
      ],
-     "p_holm": 1.0,
+     "p_holm": 0.919845,
      "verdict": "sans effet établi"
     }
    ]
@@ -81,22 +81,22 @@
    "unite": "% du revenu",
    "digits": 2,
    "sans": 4.7127,
-   "avec": 1.5382,
+   "avec": 1.5361,
    "retrait": {
-    "echanges": 1.522,
-    "coordination": 0.9851,
-    "batterie": 0.0667,
-    "commune": 1.4732,
-    "prevision": -0.015
+    "echanges": 1.5241,
+    "coordination": 1.0061,
+    "batterie": 0.0687,
+    "commune": 1.4768,
+    "prevision": -0.0152
    },
    "parts": [
     {
      "brique": "echanges",
      "nom": "Échanges entre voisins",
-     "part": -1.1534,
+     "part": -1.1474,
      "intervalle": [
-      -1.2061,
-      -1.1018
+      -1.1994,
+      -1.0962
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -104,10 +104,10 @@
     {
      "brique": "coordination",
      "nom": "Appareils coordonnés avec le transformateur",
-     "part": -0.748,
+     "part": -0.758,
      "intervalle": [
-      -0.7893,
-      -0.7059
+      -0.8005,
+      -0.7148
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -115,21 +115,21 @@
     {
      "brique": "batterie",
      "nom": "Batterie qui apprend",
-     "part": -0.0295,
+     "part": -0.0235,
      "intervalle": [
-      -0.0372,
-      -0.0218
+      -0.0307,
+      -0.0165
      ],
-     "p_holm": 2e-06,
+     "p_holm": 1e-05,
      "verdict": "utile"
     },
     {
      "brique": "commune",
      "nom": "Batterie commune et solidarité",
-     "part": -1.2476,
+     "part": -1.2518,
      "intervalle": [
-      -1.3205,
-      -1.1765
+      -1.3246,
+      -1.1802
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -137,12 +137,12 @@
     {
      "brique": "prevision",
      "nom": "Prévision fédérée",
-     "part": 0.004,
+     "part": 0.0041,
      "intervalle": [
-      -0.0011,
-      0.0093
+      -0.0013,
+      0.01
      ],
-     "p_holm": 0.701415,
+     "p_holm": 0.919845,
      "verdict": "sans effet établi"
     }
    ]
@@ -154,33 +154,33 @@
    "unite": "kW",
    "digits": 1,
    "sans": 43.6711,
-   "avec": 17.9674,
+   "avec": 17.9631,
    "retrait": {
-    "echanges": 0.8725,
-    "coordination": 21.6513,
-    "batterie": -0.8024,
-    "commune": 1.7558,
-    "prevision": 0.0667
+    "echanges": 0.8768,
+    "coordination": 18.0752,
+    "batterie": -0.7981,
+    "commune": 1.3367,
+    "prevision": 0.1012
    },
    "parts": [
     {
      "brique": "echanges",
      "nom": "Échanges entre voisins",
-     "part": -0.6504,
+     "part": -1.2539,
      "intervalle": [
-      -0.9427,
-      -0.3476
+      -1.5214,
+      -1.0044
      ],
-     "p_holm": 0.00148,
+     "p_holm": 0.0,
      "verdict": "utile"
     },
     {
      "brique": "coordination",
      "nom": "Appareils coordonnés avec le transformateur",
-     "part": -24.9369,
+     "part": -23.6322,
      "intervalle": [
-      -26.6387,
-      -23.3
+      -25.5937,
+      -21.7663
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -188,21 +188,21 @@
     {
      "brique": "batterie",
      "nom": "Batterie qui apprend",
-     "part": 1.3018,
+     "part": 0.4989,
      "intervalle": [
-      0.5398,
-      2.07
+      -0.2119,
+      1.182
      ],
-     "p_holm": 0.043382,
-     "verdict": "nuisible"
+     "p_holm": 0.919845,
+     "verdict": "sans effet établi"
     },
     {
      "brique": "commune",
      "nom": "Batterie commune et solidarité",
-     "part": -1.2769,
+     "part": -1.0947,
      "intervalle": [
-      -1.5275,
-      -1.0513
+      -1.3114,
+      -0.8965
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -210,12 +210,12 @@
     {
      "brique": "prevision",
      "nom": "Prévision fédérée",
-     "part": -0.1413,
+     "part": -0.2262,
      "intervalle": [
-      -0.3287,
-      0.0381
+      -0.4543,
+      -0.0128
      ],
-     "p_holm": 1.0,
+     "p_holm": 0.919845,
      "verdict": "sans effet établi"
     }
    ]
@@ -227,22 +227,22 @@
    "unite": "kWh/j",
    "digits": 1,
    "sans": 106.9673,
-   "avec": 0.5335,
+   "avec": 0.5298,
    "retrait": {
-    "echanges": 55.8269,
-    "coordination": 28.5801,
-    "batterie": 0.2132,
-    "commune": 15.5958,
-    "prevision": -0.1715
+    "echanges": 55.8305,
+    "coordination": 28.8184,
+    "batterie": 0.2168,
+    "commune": 15.6475,
+    "prevision": -0.1778
    },
    "parts": [
     {
      "brique": "echanges",
      "nom": "Échanges entre voisins",
-     "part": -50.1359,
+     "part": -50.092,
      "intervalle": [
-      -51.6425,
-      -48.6646
+      -51.6023,
+      -48.6247
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -250,10 +250,10 @@
     {
      "brique": "coordination",
      "nom": "Appareils coordonnés avec le transformateur",
-     "part": -28.665,
+     "part": -28.7584,
      "intervalle": [
-      -30.5375,
-      -26.862
+      -30.6007,
+      -26.9811
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -261,10 +261,10 @@
     {
      "brique": "batterie",
      "nom": "Batterie qui apprend",
-     "part": -0.7835,
+     "part": -0.7397,
      "intervalle": [
-      -0.9278,
-      -0.6405
+      -0.887,
+      -0.5954
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -272,10 +272,10 @@
     {
      "brique": "commune",
      "nom": "Batterie commune et solidarité",
-     "part": -26.9516,
+     "part": -26.9947,
      "intervalle": [
-      -28.3667,
-      -25.5961
+      -28.3773,
+      -25.64
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -283,13 +283,13 @@
     {
      "brique": "prevision",
      "nom": "Prévision fédérée",
-     "part": 0.1021,
+     "part": 0.1474,
      "intervalle": [
-      0.0383,
-      0.1747
+      0.0776,
+      0.2211
      ],
-     "p_holm": 0.073287,
-     "verdict": "sans effet établi"
+     "p_holm": 0.002815,
+     "verdict": "nuisible"
     }
    ]
   },
@@ -300,22 +300,22 @@
    "unite": "DH/j",
    "digits": 1,
    "sans": 365.5546,
-   "avec": 251.5219,
+   "avec": 251.3249,
    "retrait": {
-    "echanges": 38.4471,
-    "coordination": 77.321,
-    "batterie": 14.787,
-    "commune": 5.2224,
-    "prevision": -0.0618
+    "echanges": 38.4818,
+    "coordination": 75.2578,
+    "batterie": 14.984,
+    "commune": 5.1059,
+    "prevision": -0.1036
    },
    "parts": [
     {
      "brique": "echanges",
      "nom": "Échanges entre voisins",
-     "part": -29.6673,
+     "part": -29.4388,
      "intervalle": [
-      -34.2386,
-      -24.8645
+      -34.0157,
+      -24.6264
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -323,10 +323,10 @@
     {
      "brique": "coordination",
      "nom": "Appareils coordonnés avec le transformateur",
-     "part": -70.2651,
+     "part": -69.0455,
      "intervalle": [
-      -72.8033,
-      -67.7797
+      -71.5083,
+      -66.6449
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -334,10 +334,10 @@
     {
      "brique": "batterie",
      "nom": "Batterie qui apprend",
-     "part": -4.3411,
+     "part": -5.9774,
      "intervalle": [
-      -5.422,
-      -3.3207
+      -6.9284,
+      -5.0643
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -345,10 +345,10 @@
     {
      "brique": "commune",
      "nom": "Batterie commune et solidarité",
-     "part": -9.7987,
+     "part": -9.7947,
      "intervalle": [
-      -11.7061,
-      -7.8079
+      -11.6948,
+      -7.813
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -356,12 +356,12 @@
     {
      "brique": "prevision",
      "nom": "Prévision fédérée",
-     "part": 0.0396,
+     "part": 0.0268,
      "intervalle": [
-      -0.0786,
-      0.2003
+      -0.0921,
+      0.1867
      ],
-     "p_holm": 1.0,
+     "p_holm": 0.919845,
      "verdict": "sans effet établi"
     }
    ]
@@ -373,22 +373,22 @@
    "unite": "% du revenu",
    "digits": 2,
    "sans": 4.9435,
-   "avec": 3.1503,
+   "avec": 3.2048,
    "retrait": {
-    "echanges": 0.7697,
-    "coordination": 0.186,
-    "batterie": 0.5317,
-    "commune": 0.753,
-    "prevision": -0.0076
+    "echanges": 0.7151,
+    "coordination": 0.1519,
+    "batterie": 0.4772,
+    "commune": 0.7501,
+    "prevision": -0.0169
    },
    "parts": [
     {
      "brique": "echanges",
      "nom": "Échanges entre voisins",
-     "part": -0.6022,
+     "part": -0.5776,
      "intervalle": [
-      -0.6847,
-      -0.5119
+      -0.6585,
+      -0.4898
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -396,10 +396,10 @@
     {
      "brique": "coordination",
      "nom": "Appareils coordonnés avec le transformateur",
-     "part": -0.3412,
+     "part": -0.3345,
      "intervalle": [
-      -0.3816,
-      -0.3016
+      -0.3753,
+      -0.2948
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -407,10 +407,10 @@
     {
      "brique": "batterie",
      "nom": "Batterie qui apprend",
-     "part": -0.1723,
+     "part": -0.1477,
      "intervalle": [
-      -0.1956,
-      -0.1488
+      -0.1719,
+      -0.1243
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -418,10 +418,10 @@
     {
      "brique": "commune",
      "nom": "Batterie commune et solidarité",
-     "part": -0.6801,
+     "part": -0.6838,
      "intervalle": [
-      -0.7895,
-      -0.5639
+      -0.7949,
+      -0.5665
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -429,12 +429,12 @@
     {
      "brique": "prevision",
      "nom": "Prévision fédérée",
-     "part": 0.0026,
+     "part": 0.005,
      "intervalle": [
-      -0.0016,
-      0.0082
+      -0.0,
+      0.0109
      ],
-     "p_holm": 1.0,
+     "p_holm": 0.346128,
      "verdict": "sans effet établi"
     }
    ]
@@ -446,33 +446,33 @@
    "unite": "kW",
    "digits": 1,
    "sans": 48.886,
-   "avec": 23.7725,
+   "avec": 23.422,
    "retrait": {
-    "echanges": 4.2176,
-    "coordination": 29.048,
-    "batterie": 0.4048,
-    "commune": 0.2891,
-    "prevision": -0.8928
+    "echanges": 4.568,
+    "coordination": 24.1171,
+    "batterie": 0.7552,
+    "commune": 0.3808,
+    "prevision": -0.9501
    },
    "parts": [
     {
      "brique": "echanges",
      "nom": "Échanges entre voisins",
-     "part": -1.7275,
+     "part": -2.2219,
      "intervalle": [
-      -2.4083,
-      -1.0501
+      -2.9146,
+      -1.545
      ],
-     "p_holm": 0.002075,
+     "p_holm": 1.9e-05,
      "verdict": "utile"
     },
     {
      "brique": "coordination",
      "nom": "Appareils coordonnés avec le transformateur",
-     "part": -23.7596,
+     "part": -21.6306,
      "intervalle": [
-      -25.9038,
-      -21.5513
+      -23.5218,
+      -19.6256
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -480,34 +480,34 @@
     {
      "brique": "batterie",
      "nom": "Batterie qui apprend",
-     "part": 0.4776,
+     "part": -1.4909,
      "intervalle": [
-      0.1004,
-      0.8652
+      -1.9445,
+      -1.0502
      ],
-     "p_holm": 0.283428,
-     "verdict": "sans effet établi"
+     "p_holm": 2.8e-05,
+     "verdict": "utile"
     },
     {
      "brique": "commune",
      "nom": "Batterie commune et solidarité",
-     "part": -0.5296,
+     "part": -0.562,
      "intervalle": [
-      -0.6584,
-      -0.3969
+      -0.6924,
+      -0.4345
      ],
-     "p_holm": 2e-06,
+     "p_holm": 0.0,
      "verdict": "utile"
     },
     {
      "brique": "prevision",
      "nom": "Prévision fédérée",
-     "part": 0.4255,
+     "part": 0.4414,
      "intervalle": [
-      -0.1051,
-      1.2795
+      -0.0927,
+      1.2995
      ],
-     "p_holm": 0.350845,
+     "p_holm": 0.205281,
      "verdict": "sans effet établi"
     }
    ]
@@ -522,7 +522,7 @@
    "avec": 0.0,
    "retrait": {
     "echanges": 10.5834,
-    "coordination": 0.4591,
+    "coordination": 0.451,
     "batterie": -0.0,
     "commune": 1.1363,
     "prevision": 0.0
@@ -531,10 +531,10 @@
     {
      "brique": "echanges",
      "nom": "Échanges entre voisins",
-     "part": -14.6708,
+     "part": -14.6711,
      "intervalle": [
-      -17.3617,
-      -11.8742
+      -17.3631,
+      -11.874
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -542,10 +542,10 @@
     {
      "brique": "coordination",
      "nom": "Appareils coordonnés avec le transformateur",
-     "part": -4.8297,
+     "part": -4.8276,
      "intervalle": [
-      -6.1147,
-      -3.6193
+      -6.1136,
+      -3.6186
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -553,10 +553,10 @@
     {
      "brique": "batterie",
      "nom": "Batterie qui apprend",
-     "part": 0.5437,
+     "part": 0.5435,
      "intervalle": [
-      0.3706,
-      0.726
+      0.3702,
+      0.7256
      ],
      "p_holm": 4e-06,
      "verdict": "nuisible"
@@ -564,10 +564,10 @@
     {
      "brique": "commune",
      "nom": "Batterie commune et solidarité",
-     "part": -6.5393,
+     "part": -6.54,
      "intervalle": [
-      -8.1071,
-      -5.0242
+      -8.1085,
+      -5.0235
      ],
      "p_holm": 0.0,
      "verdict": "utile"
@@ -575,12 +575,12 @@
     {
      "brique": "prevision",
      "nom": "Prévision fédérée",
-     "part": -0.01,
+     "part": -0.0109,
      "intervalle": [
-      -0.0181,
-      -0.0033
+      -0.019,
+      -0.004
      ],
-     "p_holm": 0.151653,
+     "p_holm": 0.080873,
      "verdict": "sans effet établi"
     }
    ]

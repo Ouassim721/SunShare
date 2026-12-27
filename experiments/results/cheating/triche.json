@@ -1339,8 +1339,8 @@
  },
  "gros_participant": {
   "mensonge_pct": 40,
-  "gain_commune_dh_j": 3.03,
-  "gain_maisons_dh_j": -0.39,
+  "gain_commune_dh_j": 3.04,
+  "gain_maisons_dh_j": -0.38,
   "ventes": {
    "commune_pct": 0,
    "premiere_maison_pct": 19,

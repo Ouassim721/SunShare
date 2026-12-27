@@ -9,7 +9,7 @@
   "code": "D2",
   "goal": "Batteries et usages décalés aplatissent la pointe du soir",
   "verdict": "atteint",
-  "proof": "Pointe du soir en été : 54,4 → 2,8 kW ; en hiver : 56,3 → 16,5 kW. Pointe sur 24 h : 54,4 → 18,0 kW en été, 56,3 → 23,8 kW en hiver."
+  "proof": "Pointe du soir en été : 54,4 → 1,7 kW ; en hiver : 56,3 → 14,0 kW. Pointe sur 24 h : 54,4 → 18,0 kW en été, 56,3 → 23,4 kW en hiver."
  },
  {
   "code": "D3",
@@ -21,7 +21,7 @@
   "code": "D4",
   "goal": "La solidarité réduit les inégalités sans ruiner les producteurs",
   "verdict": "partiellement atteint",
-  "proof": "Quartier inégal : Gini de l'effort 0,29 → 0,17 (baisse dans 30 tirages sur 30) ; effort des foyers modestes 3,0 → 1,4 % du revenu. Quartier de la démo : Gini 0,211 → 0,198 (baisse dans 18 tirages sur 30), effort des modestes 2,8 → 1,7 %."
+  "proof": "Quartier inégal : Gini de l'effort 0,29 → 0,17 (baisse dans 30 tirages sur 30) ; effort des foyers modestes 3,0 → 1,4 % du revenu. Quartier de la démo : Gini 0,212 → 0,199 (baisse dans 17 tirages sur 30), effort des modestes 2,8 → 1,7 %."
  },
  {
   "code": "D5",
@@ -39,7 +39,7 @@
   "code": "D7",
   "goal": "La politique de batterie apprise bat les règles simples",
   "verdict": "partiellement atteint",
-  "proof": "Été : 126,5 DH par jour contre 129,9 pour la meilleure règle (B1), gagnant dans 30 tirages sur 30. Hiver : 199,1 contre 198,1, gagnant dans 6 tirages sur 30."
+  "proof": "Été : 126,5 DH par jour contre 129,9 pour la meilleure règle (B1), gagnant dans 30 tirages sur 30. Hiver : 198,9 contre 198,0, gagnant dans 7 tirages sur 30."
  },
  {
   "code": "D8",

@@ -21,74 +21,74 @@
   },
   {
    "nom": "SunShare",
-   "score": 76.2,
-   "foyers_aides": 19,
-   "score_aides": 85.8,
-   "score_autres": 55.8,
+   "score": 75.2,
+   "foyers_aides": 18,
+   "score_aides": 86.7,
+   "score_autres": 54.6,
    "intervalle": [
-    67.8,
-    84.0
+    66.3,
+    83.5
    ],
-   "activite_auc": 91.5,
+   "activite_auc": 91.6,
    "activite_auc_horloge": 76.3,
-   "erreur_kw": 0.124,
+   "erreur_kw": 0.128,
    "erreur_horloge_kw": 0.452,
-   "cout_dh_j": 132.4,
-   "messages": 8661,
+   "cout_dh_j": 132.6,
+   "messages": 8625,
    "octets_bruts_ko": 0.0
   },
   {
    "nom": "SunShare, ordres arrondis à 0,1 kWh",
-   "score": 72.0,
+   "score": 72.3,
    "foyers_aides": 18,
-   "score_aides": 85.9,
-   "score_autres": 47.0,
+   "score_aides": 85.8,
+   "score_autres": 48.1,
    "intervalle": [
-    61.7,
-    81.4
+    62.7,
+    81.2
    ],
-   "activite_auc": 90.4,
+   "activite_auc": 90.3,
    "activite_auc_horloge": 76.3,
-   "erreur_kw": 0.139,
+   "erreur_kw": 0.14,
    "erreur_horloge_kw": 0.452,
-   "cout_dh_j": 150.2,
-   "messages": 8516,
+   "cout_dh_j": 149.9,
+   "messages": 8480,
    "octets_bruts_ko": 0.0
   },
   {
    "nom": "SunShare, ordres arrondis à 0,25 kWh",
-   "score": 66.2,
+   "score": 66.7,
    "foyers_aides": 18,
    "score_aides": 85.8,
-   "score_autres": 30.9,
+   "score_autres": 32.3,
    "intervalle": [
-    54.0,
-    77.6
+    54.9,
+    77.8
    ],
-   "activite_auc": 90.7,
+   "activite_auc": 90.6,
    "activite_auc_horloge": 76.3,
-   "erreur_kw": 0.179,
+   "erreur_kw": 0.178,
    "erreur_horloge_kw": 0.452,
-   "cout_dh_j": 169.3,
-   "messages": 8258,
+   "cout_dh_j": 169.2,
+   "messages": 8235,
    "octets_bruts_ko": 0.0
   },
   {
    "nom": "SunShare, ordres regroupés par rue",
-   "score": 63.6,
+   "score": 63.1,
    "foyers_aides": 19,
-   "score_aides": 83.3,
-   "score_autres": 22.2,
+   "score_aides": 83.0,
+   "score_autres": 21.0,
    "intervalle": [
-    49.4,
+    47.8,
     76.6
    ],
-   "activite_auc": 89.7,
+   "activite_auc": 89.5,
    "activite_auc_horloge": 76.3,
-   "erreur_kw": 0.179,
+   "erreur_kw": 0.178,
    "erreur_horloge_kw": 0.452,
-   "cout_dh_j": 132.0,
-   "messages": 10972,
+   "cout_dh_j": 131.9,
+   "messages": 10941,
    "octets_bruts_ko": 0.0
   }
  ],
@@ -148,8 +148,8 @@
  "delta": 0.001,
  "borne": 1.0,
  "phrases": {
-  "fuite": "SunShare n'envoie aucune courbe, mais ses ordres parlent : un curieux retrouve 76 % de ce qu'il ignorait sur la consommation d'une maison. Avec un serveur central, il retrouve 98 %.",
-  "defense": "Regrouper les ordres par rue ramène le score de 56 à 22 % pour les bâtiments qui ne demandent pas d'aide, et la journée coûte 132 DH au lieu de 132. Arrondir les ordres coûte plus cher (jusqu'à 169 DH).",
+  "fuite": "SunShare n'envoie aucune courbe, mais ses ordres parlent : un curieux retrouve 75 % de ce qu'il ignorait sur la consommation d'une maison. Avec un serveur central, il retrouve 98 %.",
+  "defense": "Regrouper les ordres par rue ramène le score de 55 à 21 % pour les bâtiments qui ne demandent pas d'aide, et la journée coûte 132 DH au lieu de 133. Arrondir les ordres coûte plus cher (jusqu'à 169 DH).",
   "reste": "Les 19 bâtiments qui demandent souvent de l'aide restent transparents (83 %) : leur demande dit exactement ce qui leur manque. Les heures de recharge annoncées au transformateur parlent aussi.",
   "parametres": "Un curieux qui possède déjà toutes les courbes reconnaît l'auteur de 88 % des envois. Avec un bruit de 0,03, il n'en reconnaît plus que 12 %, pour une erreur de 42,8 % au lieu de 42,3. Mais ce bruit ne donne aucune garantie mathématique utile : il en faudrait tellement que la prévision ne vaudrait plus rien (erreur de 429 %)."
  }
