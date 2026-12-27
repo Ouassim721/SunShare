@@ -34,3 +34,7 @@
 | [ADR-030](ADR-030-mesurer-la-fuite-de-vie-privee.md) | Mesurer la fuite de vie privée |
 | [ADR-031](ADR-031-apprendre-sans-serveur.md) | Apprendre sans serveur : le commérage |
 | [ADR-032](ADR-032-de-vrais-foyers-pour-eprouver-le-federe.md) | De vrais foyers pour éprouver l'apprentissage fédéré |
+| [ADR-033](ADR-033-une-fourchette-plutot-qu-un-chiffre.md) | Une fourchette plutôt qu'un seul chiffre |
+| [ADR-034](ADR-034-des-tricheurs-plus-malins.md) | Des tricheurs plus malins |
+| [ADR-035](ADR-035-ramadan-et-heure-legale.md) | Ramadan, et la question de l'heure légale |
+| [ADR-036](ADR-036-defiez-l-ia-version-2.md) | « Défiez l'IA », version 2 |

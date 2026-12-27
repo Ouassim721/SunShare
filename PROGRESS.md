@@ -15,7 +15,7 @@
 | 5 | guider : A4 ✅ | ✅ | `v2-lot-5` |
 | 6 | le quartier en 3D : A3 ✅ | ✅ | `v2-lot-6` |
 | 7 | science des données : A13 ✅, A21 ✅, A15 ✅, A22 ✅, A16 ✅ | ✅ | `v2-lot-7` |
-| 8 | bonus : A17 à A20 | à faire | |
+| 8 | bonus : A17 ✅, A18 ✅, A19 ✅, A20 ✅ | ✅ | `v2-lot-8` |
 | 9 | clôture | à faire | |
 
 Point de départ : `experiments/reference/v1/` (résultats) et `docs/images/avant_v2/` (23 captures), figés (ADR-017).

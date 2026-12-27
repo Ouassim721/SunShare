@@ -48,6 +48,18 @@ Règle du projet : un chiffre réel a une source ; sinon il est marqué **[HYP]*
 
 Toutes ces valeurs se changent dans `configs/` sans toucher au code.
 
+## Heure légale et compteurs
+
+| Fait utilisé | Source |
+|---|---|
+| Ramadan 2026 : le Maroc, alors à GMT+1, est passé à GMT du 15 février au 22 mars | [Médias24](https://medias24.com/2026/02/10/le-maroc-passe-a-lheure-gmt-ce-dimanche-15-fevrier-1625665/), [Le Matin](https://lematin.ma/nation/le-maroc-repasse-a-gmt-1-le-dimanche-22-mars/334680) |
+| Depuis le 20 septembre 2026, le Maroc est à GMT toute l'année (décret n° 2.26.530, Bulletin officiel n° 7521 du 29 juin 2026) | [Hespress](https://fr.hespress.com/480202-maroc-le-retour-a-lheure-gmt-officiellement-acte-a-partir-du-20-septembre.html), [Bladi](https://www.bladi.net/123861) |
+| Un compteur de classe B a une précision d'environ 1 % (norme EN 50470-3) ; utilisé comme écart-type d'une lecture dans l'étude des tricheurs, ce qui est prudent | [Schneider Electric](https://www.se.com/ie/en/faqs/FA274619/) |
+
+**Le projet simule GMT+1**, l'heure en vigueur quand il a été conçu. L'effet du passage à GMT est mesuré et publié (ADR-035 ; espace Concepts, page Ramadan).
+
+Les habitudes du Ramadan sont des hypothèses **[HYP]** : aucune mesure publique marocaine n'a été trouvée.
+
 ## Emploi
 
 | Fait utilisé | Source |

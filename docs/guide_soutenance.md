@@ -63,7 +63,8 @@ Durée conseillée : 15 minutes de démo, 5 à 10 minutes de questions. Le fil c
 **Faire** : proposer à l'enseignant de jouer.
 **Dire** : « Huit décisions pour une journée. L'agent joue la même maison, avec la même météo. »
 **Astuce** : garder les heures habituelles fait perdre. Pour battre l'agent (recette vérifiée par un test, l'écart est faible) : placer les appareils vers 15 h quand c'est permis, puis choisir dans l'ordre *attendre, charger, charger, attendre, vendre, décharger, vendre, attendre*.
-**Expliquer** : l'agent décide sans connaître les prix à venir ; un joueur qui a déjà vu la journée a un avantage.
+**Expliquer** : l'agent décide sans connaître les prix à venir ; un joueur qui a déjà vu la journée a un avantage. Après chaque tour, l'écran dit ce que l'agent aurait fait, et pourquoi.
+**Pour aller plus loin** : choisir « Chef du quartier ». Un seul ordre pour toutes les maisons : on comprend vite pourquoi décider seul est difficile.
 
 ### Bilan (1 min)
 **Faire** : bouton « Bilan », puis l'espace « Preuves », puis « Concepts », page « Chaîne des problèmes ».
@@ -103,6 +104,18 @@ Plus maintenant. Si son hôte tombe, les maisons négocient entre voisines, puis
 
 **Qu'est-ce qui fait vraiment gagner SunShare ?**
 Nous avons simulé les 32 combinaisons de cinq briques et calculé la part de chacune (valeur de Shapley). La première est la coordination des appareils avec le transformateur, la deuxième les échanges entre voisins. La batterie qui apprend compte peu, et la prévision fédérée ne change pas le coût : elle sert à la vie privée. Tout est dans l'espace Preuves.
+
+**Peut-on tricher sans se faire prendre ?**
+Pas avec profit : on paie seulement ce qui est livré, et chaque manque coûte une pénalité. Mais deux complices qui se relaient échappent à notre réputation. Un détecteur d'anomalies, qui relit la journée entière, les retrouve ; il accuse aussi quelques honnêtes, donc il alerte et n'exclut pas. Tout est dans Concepts, page « Tricheurs malins ».
+
+**Vos prévisions sont-elles fiables ?**
+Pour un seul foyer, non, et nous le disons : chaque prévision a une fourchette. Elle promet de contenir la vraie valeur 9 fois sur 10 et y arrive presque. La maison s'en sert : plus la soirée est incertaine, plus elle garde d'énergie.
+
+**Et pendant le Ramadan ?**
+Nous avons supposé d'autres habitudes, faute de mesures publiques. Les agents s'adaptent sans réapprendre, car ils lisent les derniers jours.
+
+**Le Maroc est à GMT depuis septembre 2026. Et votre simulateur ?**
+Il est resté à GMT+1, l'heure en vigueur quand nous l'avons conçu. Nous avons mesuré l'effet : le coût change peu, et aucun verdict ne change. C'est dans Concepts, page « Ramadan ».
 
 **Que se passe-t-il si des messages se perdent ?**
 Presque rien. Chaque message demande un accusé de réception ; sans réponse, il est renvoyé, trois fois au plus. Si tout échoue, chaque phase a un délai maximal et un repli sûr : acheter au réseau.

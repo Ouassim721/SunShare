@@ -66,7 +66,7 @@ Avec 5 % de messages perdus, le quartier paie {{ fr(100 * (m_brut(P, ETE, "5 % p
 
 Avec la réputation, les pertes directes des voisins tombent à {{ m("triche", "tricheurs", "Avec réputation", "pertes_triche_dh_j", 1) }} DH par jour. Mais le quartier paie encore {{ m("triche", "tricheurs", "Avec réputation", "cout_total_dh_j") }} DH par jour, contre {{ m("triche", "tricheurs", "Sans tricheur", "cout_total_dh_j") }} sans tricheur. Publier ce coût, et ajouter la collusion de deux vendeurs.
 
-Surveiller aussi les gros vendeurs. Une maison qui ment de 10 % sur son prix y perd en moyenne, mais la batterie commune gagnerait {{ verif("mensonge", "gain_commune_dh_j", 1, mensonge_pct=40) }} DH de plus par jour en demandant 40 % de plus.
+Surveiller aussi les gros participants. Une maison qui ment de 10 % sur son prix y perd en moyenne, mais la batterie commune gagnerait {{ verif("mensonge", "gain_commune_dh_j", 1, mensonge_pct=40) }} DH de plus par jour en offrant 40 % de moins quand elle achète le soleil de midi.
 
 ### G. Blackouts plus difficiles
 

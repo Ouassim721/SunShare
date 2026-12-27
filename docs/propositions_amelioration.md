@@ -62,7 +62,7 @@ Avec 5 % de messages perdus, le quartier paie 11 % de plus ; avec 20 %, 41 % de 
 
 Avec la réputation, les pertes directes des voisins tombent à 0,0 DH par jour. Mais le quartier paie encore 124 DH par jour, contre 115 sans tricheur. Publier ce coût, et ajouter la collusion de deux vendeurs.
 
-Surveiller aussi les gros vendeurs. Une maison qui ment de 10 % sur son prix y perd en moyenne, mais la batterie commune gagnerait 3,0 DH de plus par jour en demandant 40 % de plus.
+Surveiller aussi les gros participants. Une maison qui ment de 10 % sur son prix y perd en moyenne, mais la batterie commune gagnerait 3,0 DH de plus par jour en offrant 40 % de moins quand elle achète le soleil de midi.
 
 ### G. Blackouts plus difficiles
 

@@ -77,6 +77,9 @@ Les agents planifient avec une prévision de la consommation de chaque maison (P
 | Synchrone ou asynchrone | `parameter_server.py`, `push_all` et `push_one` | asynchrone : une mise à jour périmée compte moins ; deux maisons sont ralenties exprès |
 | Ray, acteurs | `parameter_server.py`, `run_federated` | une maison par acteur, et le serveur lui-même est un acteur |
 | Local, centralisé ou fédéré | `learning/forecasting/evaluate.py`, `main` | même réseau, trois façons d'apprendre, résultats dans `experiments/results/forecasting/` |
+| Prévision conforme, quantiles | `learning/forecasting/conformal.py` | promesse de 90 %, couverture réelle mesurée (ADR-033) |
+| Détection d'anomalies, précision, rappel, ROC | `trust/anomaly.py`, `experiments/cheating.py` | tricheurs que la réputation ne voit pas (ADR-034) |
+| Décalage de distribution | `experiments/ramadan.py` | d'autres habitudes, sans réapprendre (ADR-035) |
 | Mesure de la vie privée | `metrics/privacy.py` ; `learning/forecasting/dataset.py`, `HouseData.raw_bytes` | octets de données brutes sortis des maisons : 0 en fédéré |
 | Utilisation par les agents | `learning/forecasting/service.py`, `FederatedForecaster` | en C6, chaque maison applique le modèle global à ses propres données |
 

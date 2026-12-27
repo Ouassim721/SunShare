@@ -330,7 +330,9 @@ Pour planifier, chaque maison prévoit sa consommation des prochaines heures. **
 
 La courbe montre l'erreur du modèle partagé, tour d'apprentissage après tour, face à un modèle centralisé (pointillés) qui aurait reçu toutes les données. À droite, l'erreur de chaque méthode : plus la barre est courte, meilleure est la prévision. Les barres noires sont les méthodes fédérées ; la dernière colonne dit si des courbes sont envoyées.
 
-Plus bas, **« Et sans serveur du tout ? »** compare le serveur au commérage : chaque maison fait la moyenne avec ses voisines.
+Plus bas, **« Peut-on se fier à la prévision ? »** montre une fourchette autour de la prévision d'un foyer : la bande grise promet de contenir la vraie valeur 9 fois sur 10. Le texte dit combien de fois elle y arrive vraiment, et à quoi elle sert : garder plus d'énergie quand la soirée est incertaine.
+
+Enfin, **« Et sans serveur du tout ? »** compare le serveur au commérage : chaque maison fait la moyenne avec ses voisines.
 
 ## Vie privée
 
@@ -340,11 +342,25 @@ Un curieux lit tous les messages et tente de retrouver la consommation de chaque
 
 Le tableau du bas concerne l'apprentissage fédéré : peut-on reconnaître le foyer derrière un modèle envoyé ? Plus on ajoute de bruit, moins on le reconnaît, et moins la prévision est bonne.
 
+## Tricheurs malins
+
+![La page Tricheurs malins](docs/images/guide/triche.png "100%")
+
+Six façons de tricher. Pour chacune, deux barres : ce qu'elle ajoute à la facture du quartier sans défense (gris), puis avec SunShare (noir). Le tableau dit qui les trouve : la **réputation**, qui agit tout de suite, ou un **détecteur**, qui relit la journée entière. Les deux ne se trompent pas de la même façon : le détecteur trouve plus de tricheurs, mais il accuse aussi quelques honnêtes.
+
 ## De vrais foyers
 
 ![La page De vrais foyers](docs/images/guide/foyers.png "100%")
 
 Nos foyers simulés se ressemblent. Cette page montre des milliers de vrais foyers de Londres : la journée moyenne de chaque groupe (trait plein : semaine ; pointillés : week-end), puis ce que l'apprentissage partagé y gagne. Le niveau Expert ajoute les saisons et un nuage, un point par foyer : plus deux points sont proches, plus les foyers vivent aux mêmes heures.
+
+## Ramadan
+
+![La page Ramadan](docs/images/guide/ramadan.png "100%")
+
+D'autres habitudes d'un coup : repas du soir et de l'aube, horaires réduits. Le trait plein est le Ramadan, les pointillés une journée ordinaire de mars. **Ces habitudes sont supposées**, faute de mesure publique. Le tableau compare les coûts, y compris le premier jour, quand les agents sont surpris.
+
+En bas, **« Et si on change seulement l'heure ? »** : le Maroc est à GMT toute l'année depuis septembre 2026, alors que nos autres résultats sont à GMT+1. Cette partie mesure la différence.
 
 ## Batterie qui apprend
 
@@ -514,15 +530,19 @@ Cliquez sur **13 h**, regardez le compteur « Courbes privées envoyées », qui
 
 ## Acte 8. À vous (P10)
 
-L'acte 8 est un jeu, **« Défiez l'IA »** : vous gérez la maison 1 pendant une journée, l'agent gère la même maison avec la même météo, et on compare les coûts. Il faut le serveur : l'acte 8 n'existe pas dans la page hors ligne.
+L'acte 8 est un jeu, **« Défiez l'IA »** : vous gérez une maison pendant une journée, l'agent gère la même avec la même météo, et on compare les coûts.
+
+**Avant de commencer**, deux choix. *Vous pilotez* : une maison, ou, en **chef du quartier**, toutes les maisons à la fois avec un seul ordre. *Contre* : des règles simples, une IA isolée qui ne parle à personne, ou SunShare. Votre meilleur score dans chaque duel est gardé dans ce navigateur.
+
+Il faut le serveur : l'acte 8 n'existe pas dans la page hors ligne.
 
 ![Étape 1 : placer ses appareils](docs/images/guide/jeu_plan.png "48%")
 
-**Étape 1, placer ses appareils.** (1) La prévision du jour : consommation de base et soleil attendu. (2) Le tarif du réseau. (3) Un curseur par appareil : lave-linge, recharge de la voiture, chauffe-eau du soir et du matin ; au départ, chaque curseur est à l'heure habituelle du foyer. (4) « Commencer la journée ».
+**Étape 1, placer ses appareils.** Le chef du quartier a un curseur par famille d'appareils, et un second pour étaler les départs : si toutes les voitures partent ensemble, le transformateur surcharge, et cela coûte cher. (1) La prévision du jour : consommation de base et soleil attendu. (2) Le tarif du réseau. (3) Un curseur par appareil : lave-linge, recharge de la voiture, chauffe-eau du soir et du matin ; au départ, chaque curseur est à l'heure habituelle du foyer. (4) « Commencer la journée ».
 
 ![Étape 2 : piloter la batterie, trois heures par trois heures](docs/images/guide/jeu_tour.png "88%")
 
-**Étape 2, piloter la batterie.** La journée est coupée en huit tours de trois heures (2). À chaque tour, choisissez une action (3) : **Charger** (stocker le soleil), **Décharger** (alimenter la maison), **Vendre** (vider la batterie vers les voisins) ou **Attendre** (garder la réserve). La journée avance alors de trois heures. Suivez le niveau de la batterie et la facture (4), et la phrase qui explique ce que fait la maison (5). Le marché entre voisins reste automatique.
+**Étape 2, piloter la batterie.** La journée est coupée en huit tours de trois heures (2). À chaque tour, choisissez une action (3) : **Charger** (stocker le soleil), **Décharger** (alimenter la maison), **Vendre** (vider la batterie vers les voisins) ou **Attendre** (garder la réserve). La journée avance alors de trois heures. Suivez le niveau de la batterie et la facture (4). Après chaque tour, la phrase (5) dit ce que l'adversaire aurait fait à votre place, avec votre batterie, et pourquoi ; puis où en sont les deux coûts. Le marché entre voisins reste automatique.
 
 ![Le résultat](docs/images/acte8.png "100%")
 
