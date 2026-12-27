@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
-from sunshare.core.config import RESULTS_DIR, ROOT
+from sunshare.core.config import QUICK, RESULTS_DIR, ROOT
 from sunshare.experiments.objectives import fr as number
 
 matplotlib.use("Agg")
@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt  # noqa: E402  (après le choix du moteur sans �
 
 SOLAR, P2P, BATTERY, GRID, SOLIDARITY = "#eda100", "#008300", "#2a78d6", "#7a7a78", "#4a3aa7"
 ALERT, INK, MUTED, LINE, SOFT = "#dc3c3d", "#191919", "#666666", "#e7e7e7", "#b9b9b5"
-OUTPUT = ROOT / "docs" / "images" / "figures"
+OUTPUT = RESULTS_DIR / "figures" if QUICK else ROOT / "docs" / "images" / "figures"
 CAMPAIGN = RESULTS_DIR / "campaign"
 SUMMER, WINTER = "journee_ete_ensoleillee", "journee_hiver_nuageuse"
 
@@ -42,6 +42,7 @@ plt.rcParams.update(
 FRENCH = FuncFormatter(lambda value, _: f"{value:g}".replace("-", "−").replace(".", ","))
 CODES = {
     "C0": "C0 sans solaire", "C1": "C1 statu quo", "C2": "C2 batteries seules", "C3": "C3 agrégateur central",
+    "C2I": "C2I IA isolée", "C3R": "C3R IA centralisée",
     "C4": "C4 partage naïf", "C5": "C5 agents coordonnés", "C6": "C6 SunShare complet",
     "C5 sans CFP": "C5 sans coordination",
 }  # fmt: skip
@@ -153,10 +154,7 @@ def d4_fairness(r: Results):
         axes[0].errorbar(x + (k - 1) * 0.27, mean, yerr=std, fmt="none", ecolor=INK, elinewidth=0.9)
     axes[0].set_xticks(
         x,
-        [
-            n.replace(" (C1)", "\n(C1)").replace("Sans ", "Sans\n").replace("Batterie ", "Batterie\n")
-            for n in names
-        ],
+        [n.replace(" (", "\n(").replace("Sans ", "Sans\n").replace("Batterie ", "Batterie\n") for n in names],
     )
     axes[0].grid(axis="x", visible=False)
     axes[0].set_ylabel("% du revenu")
@@ -343,11 +341,64 @@ def sizing(_: Results):
     return fig
 
 
+def sensitivity(_: Results):
+    """Les hypothèses qui déplacent le plus l'écart de coût entre SunShare et l'IA centralisée."""
+    facts = json.loads((RESULTS_DIR / "sensitivity" / "sensibilite.json").read_text(encoding="utf-8"))
+    seasons = {SUMMER: "Été ensoleillé", WINTER: "Hiver nuageux"}
+    present = [
+        s for s in seasons if any(d["scenario"] == s for d in facts["duels"])
+    ]  # un seul en passage rapide
+    fig, axes = plt.subplots(1, len(present), figsize=(6.5 * len(present), 4.2), squeeze=False)
+    for ax, scenario in zip(axes[0], present, strict=True):
+        duel = next(d for d in facts["duels"] if d["scenario"] == scenario and d["contre"] == "C3R"
+                    and d["indicateur"] == "cout_total_dh_j")  # fmt: skip
+        middle, lines = duel["tornade"]["ecart_au_milieu"], duel["tornade"]["lignes"][:8]
+        y = np.arange(len(lines))[::-1]
+        for end, color, label in (
+            ("ecart_bas", GRID, "bas de la plage"),
+            ("ecart_haut", INK, "haut de la plage"),
+        ):
+            ax.barh(y, [x[end] - middle for x in lines], left=middle, height=0.56, color=color, label=label)
+        ax.axvline(0, color=MUTED, lw=1.5, ls=(0, (6, 4)))
+        ax.set_yticks(y, [x["nom"] for x in lines])
+        ax.tick_params(axis="y", length=0, labelcolor=INK)
+        ax.set_xlabel("SunShare moins IA centralisée (DH/j) ; à gauche de 0, SunShare gagne")
+        ax.set_title(f"{seasons[scenario]} : moins cher dans {number(duel['gagnes_pct'], 0)} % des mondes")
+        ax.xaxis.set_major_formatter(FRENCH)
+        ax.grid(axis="y", visible=False)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=2)
+    return fig
+
+
+def takeover(r: Results):
+    """Même panne à midi, en centralisé et en distribué, côte à côte (A10)."""
+    groups = [
+        ("IA centralisée", [("Sans panne", "C3R"), ("Serveur en panne", "C3R, serveur en panne")]),
+        ("SunShare", [("Sans panne", "C6"), ("Carnet en panne, sans relève", "C6, carnet en panne sans relève"),
+                      ("Carnet en panne, avec relève", "C6, carnet en panne")]),
+    ]  # fmt: skip
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
+    for ax, scenario, title in zip(
+        axes, ("journee_ete_ensoleillee", "journee_hiver_nuageuse"), ("Été", "Hiver"), strict=True
+    ):
+        names, mean, std = r.get("concurrents", scenario, "cout_total_dh_j")
+        at = {n: i for i, n in enumerate(names)}
+        rows = [(f"{who} : {label.lower()}", at[v], v) for who, lines in groups for label, v in lines]
+        order = [i for _, i, _ in rows]
+        colors = [INK if v in ("C6", "C6, carnet en panne") else SOFT for _, _, v in rows]
+        labels = [n for n, _, _ in rows]
+        bars(ax, labels, np.asarray(mean)[order], np.asarray(std)[order], colors, "DH/j")
+        ax.set_title(f"{title} : coût du quartier, panne à midi")
+    axes[1].set_yticks([])
+    return fig
+
+
 FIGURES: dict[str, Callable] = {
     "d1_autoconsommation": d1_sharing, "d2_canard": d2_duck, "d3_rebond": d3_rebound, "d4_equite": d4_fairness,
     "d5_federe": d5_federated, "d6_triche": d6_cheating, "d7_batteries": d7_batteries, "d7_politiques": d7_policy,
     "d8_blackout": d8_blackout, "d9_humains": d9_humans, "p9_marches": p9_markets, "ray_benchmark": ray_benchmark,
-    "dimensionnement": sizing,
+    "dimensionnement": sizing, "sensibilite": sensitivity, "releve": takeover,
 }  # fmt: skip
 
 

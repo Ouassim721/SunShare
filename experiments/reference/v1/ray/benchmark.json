@@ -1,0 +1,74 @@
+{
+  "simulations": 50,
+  "repetitions": 10,
+  "processeurs_logiques": 8,
+  "sequentiel_s": 9.710631050000302,
+  "ray": [
+    {
+      "processus": 2,
+      "demarrage_s": 13.051357199998165,
+      "dont_ray_init_s": 9.148297100000491,
+      "calcul_s": 6.491613049998705,
+      "acceleration": 1.4913600011688999,
+      "acceleration_q1": 1.384863669192648,
+      "acceleration_q3": 1.5435897402025813,
+      "mesures": [
+        1.42,
+        1.49,
+        1.56,
+        1.5,
+        1.55,
+        1.37,
+        1.33,
+        1.51,
+        1.57,
+        1.28
+      ],
+      "resultats_identiques": true
+    },
+    {
+      "processus": 4,
+      "demarrage_s": 12.834141999999702,
+      "dont_ray_init_s": 7.06985050000003,
+      "calcul_s": 5.4483545499988395,
+      "acceleration": 1.7985416626674076,
+      "acceleration_q1": 1.7625386987321907,
+      "acceleration_q3": 2.084074266136218,
+      "mesures": [
+        2.1,
+        1.76,
+        2.03,
+        1.69,
+        1.81,
+        2.1,
+        1.79,
+        1.77,
+        2.2,
+        1.56
+      ],
+      "resultats_identiques": true
+    },
+    {
+      "processus": 8,
+      "demarrage_s": 17.625588400002016,
+      "dont_ray_init_s": 8.857706900002086,
+      "calcul_s": 4.756706400001349,
+      "acceleration": 2.0871463212494747,
+      "acceleration_q1": 2.055369072143698,
+      "acceleration_q3": 2.6583366701149354,
+      "mesures": [
+        2.11,
+        2.07,
+        3.24,
+        1.86,
+        2.06,
+        2.81,
+        2.21,
+        4.2,
+        1.68,
+        2.05
+      ],
+      "resultats_identiques": true
+    }
+  ]
+}

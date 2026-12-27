@@ -1,5 +1,5 @@
 {
- "table_du_depot_reproduite": 1.0,
+ "table_du_depot_reproduite": 0.9731481481481481,
  "heures_par_table": {
   "commune": 27648,
   "de saison": 6912,
@@ -9,210 +9,288 @@
   {
    "saison": "ete",
    "table": "B1 tarif",
-   "tirages": 5,
-   "cout_total_dh_j": 140.0657,
-   "cout_reseau_dh_j": 112.5565,
-   "usure_dh_j": 27.9016,
-   "cycles_par_jour": 0.576,
-   "cout_total_dh_j_std": 3.4825,
-   "cout_reseau_dh_j_std": 2.7838,
-   "usure_dh_j_std": 1.4132,
-   "cycles_par_jour_std": 0.0429
+   "tirages": 10,
+   "cout_total_dh_j": 133.7297,
+   "cout_reseau_dh_j": 107.3753,
+   "usure_dh_j": 26.9216,
+   "cycles_par_jour": 0.5024,
+   "cout_total_dh_j_std": 3.9511,
+   "cout_reseau_dh_j_std": 4.0709,
+   "usure_dh_j_std": 2.2404,
+   "cycles_par_jour_std": 0.0515
   },
   {
    "saison": "ete",
    "table": "commune, avec prime",
-   "tirages": 5,
-   "cout_total_dh_j": 135.3382,
-   "cout_reseau_dh_j": 101.4222,
-   "usure_dh_j": 34.0854,
-   "cycles_par_jour": 0.7381,
-   "cout_total_dh_j_std": 3.8087,
-   "cout_reseau_dh_j_std": 3.6351,
-   "usure_dh_j_std": 0.6994,
-   "cycles_par_jour_std": 0.0161
+   "tirages": 10,
+   "cout_total_dh_j": 130.124,
+   "cout_reseau_dh_j": 96.7563,
+   "usure_dh_j": 33.6231,
+   "cycles_par_jour": 0.7428,
+   "cout_total_dh_j_std": 4.1515,
+   "cout_reseau_dh_j_std": 4.4323,
+   "usure_dh_j_std": 1.6714,
+   "cycles_par_jour_std": 0.0409
   },
   {
    "saison": "ete",
    "table": "commune, sans prime",
-   "tirages": 5,
-   "cout_total_dh_j": 135.1895,
-   "cout_reseau_dh_j": 99.5164,
-   "usure_dh_j": 35.8689,
-   "cycles_par_jour": 0.8177,
-   "cout_total_dh_j_std": 3.8514,
-   "cout_reseau_dh_j_std": 3.837,
-   "usure_dh_j_std": 0.8849,
-   "cycles_par_jour_std": 0.0219
+   "tirages": 10,
+   "cout_total_dh_j": 130.4664,
+   "cout_reseau_dh_j": 97.2545,
+   "usure_dh_j": 33.4517,
+   "cycles_par_jour": 0.7381,
+   "cout_total_dh_j_std": 4.2788,
+   "cout_reseau_dh_j_std": 4.5875,
+   "usure_dh_j_std": 1.6856,
+   "cycles_par_jour_std": 0.0408
+  },
+  {
+   "saison": "ete",
+   "table": "commune, gamma 0,9",
+   "tirages": 10,
+   "cout_total_dh_j": 132.794,
+   "cout_reseau_dh_j": 100.1769,
+   "usure_dh_j": 32.4568,
+   "cycles_par_jour": 0.6852,
+   "cout_total_dh_j_std": 4.6875,
+   "cout_reseau_dh_j_std": 5.1455,
+   "usure_dh_j_std": 1.2621,
+   "cycles_par_jour_std": 0.0246
+  },
+  {
+   "saison": "ete",
+   "table": "commune, vente au prix local",
+   "tirages": 10,
+   "cout_total_dh_j": 131.3974,
+   "cout_reseau_dh_j": 101.38,
+   "usure_dh_j": 30.2003,
+   "cycles_par_jour": 0.6102,
+   "cout_total_dh_j_std": 4.0011,
+   "cout_reseau_dh_j_std": 4.0307,
+   "usure_dh_j_std": 1.1929,
+   "cycles_par_jour_std": 0.0188
+  },
+  {
+   "saison": "ete",
+   "table": "commune, avec soleil annoncé",
+   "tirages": 10,
+   "cout_total_dh_j": 131.9985,
+   "cout_reseau_dh_j": 95.5642,
+   "usure_dh_j": 36.3529,
+   "cycles_par_jour": 0.8413,
+   "cout_total_dh_j_std": 4.4535,
+   "cout_reseau_dh_j_std": 5.2634,
+   "usure_dh_j_std": 1.5637,
+   "cycles_par_jour_std": 0.0427
   },
   {
    "saison": "ete",
    "table": "de saison, avec prime",
-   "tirages": 5,
-   "cout_total_dh_j": 138.4587,
-   "cout_reseau_dh_j": 100.3924,
-   "usure_dh_j": 38.101,
-   "cycles_par_jour": 0.7813,
-   "cout_total_dh_j_std": 4.2304,
-   "cout_reseau_dh_j_std": 4.2395,
-   "usure_dh_j_std": 0.881,
-   "cycles_par_jour_std": 0.0131
+   "tirages": 10,
+   "cout_total_dh_j": 132.0107,
+   "cout_reseau_dh_j": 100.2202,
+   "usure_dh_j": 32.1623,
+   "cycles_par_jour": 0.696,
+   "cout_total_dh_j_std": 4.1446,
+   "cout_reseau_dh_j_std": 4.2644,
+   "usure_dh_j_std": 1.703,
+   "cycles_par_jour_std": 0.0451
   },
   {
    "saison": "ete",
    "table": "de saison, sans prime",
-   "tirages": 5,
-   "cout_total_dh_j": 135.6092,
-   "cout_reseau_dh_j": 97.7422,
-   "usure_dh_j": 37.9613,
-   "cycles_par_jour": 0.8234,
-   "cout_total_dh_j_std": 4.0651,
-   "cout_reseau_dh_j_std": 4.0778,
-   "usure_dh_j_std": 0.9141,
-   "cycles_par_jour_std": 0.0167
+   "tirages": 10,
+   "cout_total_dh_j": 132.4619,
+   "cout_reseau_dh_j": 100.5093,
+   "usure_dh_j": 32.3161,
+   "cycles_par_jour": 0.6966,
+   "cout_total_dh_j_std": 3.9256,
+   "cout_reseau_dh_j_std": 3.9087,
+   "usure_dh_j_std": 1.7667,
+   "cycles_par_jour_std": 0.0443
   },
   {
    "saison": "ete",
    "table": "de saison, plus de jours, avec prime",
-   "tirages": 5,
-   "cout_total_dh_j": 135.4625,
-   "cout_reseau_dh_j": 99.1843,
-   "usure_dh_j": 36.4448,
-   "cycles_par_jour": 0.7859,
-   "cout_total_dh_j_std": 3.9555,
-   "cout_reseau_dh_j_std": 3.8231,
-   "usure_dh_j_std": 0.9606,
-   "cycles_par_jour_std": 0.0195
+   "tirages": 10,
+   "cout_total_dh_j": 130.3931,
+   "cout_reseau_dh_j": 96.8807,
+   "usure_dh_j": 33.729,
+   "cycles_par_jour": 0.7497,
+   "cout_total_dh_j_std": 4.3838,
+   "cout_reseau_dh_j_std": 4.6701,
+   "usure_dh_j_std": 1.6308,
+   "cycles_par_jour_std": 0.0411
   },
   {
    "saison": "ete",
    "table": "de saison, plus de jours, sans prime",
-   "tirages": 5,
-   "cout_total_dh_j": 135.7797,
-   "cout_reseau_dh_j": 101.8119,
-   "usure_dh_j": 34.1252,
-   "cycles_par_jour": 0.7385,
-   "cout_total_dh_j_std": 3.8241,
-   "cout_reseau_dh_j_std": 3.7134,
-   "usure_dh_j_std": 0.7628,
-   "cycles_par_jour_std": 0.0186
+   "tirages": 10,
+   "cout_total_dh_j": 130.9543,
+   "cout_reseau_dh_j": 97.6866,
+   "usure_dh_j": 33.433,
+   "cycles_par_jour": 0.7332,
+   "cout_total_dh_j_std": 4.405,
+   "cout_reseau_dh_j_std": 4.584,
+   "usure_dh_j_std": 1.6609,
+   "cycles_par_jour_std": 0.0392
   },
   {
    "saison": "ete",
    "table": "fédérée, avec prime",
-   "tirages": 5,
-   "cout_total_dh_j": 136.7747,
-   "cout_reseau_dh_j": 107.4177,
-   "usure_dh_j": 29.4503,
-   "cycles_par_jour": 0.5161,
-   "cout_total_dh_j_std": 4.0207,
-   "cout_reseau_dh_j_std": 3.9496,
-   "usure_dh_j_std": 0.6554,
-   "cycles_par_jour_std": 0.0162
+   "tirages": 10,
+   "cout_total_dh_j": 134.3646,
+   "cout_reseau_dh_j": 103.3778,
+   "usure_dh_j": 30.7716,
+   "cycles_par_jour": 0.6053,
+   "cout_total_dh_j_std": 4.6649,
+   "cout_reseau_dh_j_std": 4.8066,
+   "usure_dh_j_std": 1.0684,
+   "cycles_par_jour_std": 0.0175
   },
   {
    "saison": "hiver",
    "table": "B1 tarif",
-   "tirages": 5,
-   "cout_total_dh_j": 203.5788,
-   "cout_reseau_dh_j": 173.3035,
-   "usure_dh_j": 30.3267,
-   "cycles_par_jour": 0.7179,
-   "cout_total_dh_j_std": 10.3552,
-   "cout_reseau_dh_j_std": 11.4963,
-   "usure_dh_j_std": 1.2917,
-   "cycles_par_jour_std": 0.0238
+   "tirages": 10,
+   "cout_total_dh_j": 205.2043,
+   "cout_reseau_dh_j": 178.7597,
+   "usure_dh_j": 26.3511,
+   "cycles_par_jour": 0.6451,
+   "cout_total_dh_j_std": 19.842,
+   "cout_reseau_dh_j_std": 23.0794,
+   "usure_dh_j_std": 3.3835,
+   "cycles_par_jour_std": 0.0667
   },
   {
    "saison": "hiver",
    "table": "commune, avec prime",
-   "tirages": 5,
-   "cout_total_dh_j": 205.2308,
-   "cout_reseau_dh_j": 178.5368,
-   "usure_dh_j": 26.7195,
-   "cycles_par_jour": 0.4922,
-   "cout_total_dh_j_std": 10.5875,
-   "cout_reseau_dh_j_std": 12.1064,
-   "usure_dh_j_std": 1.7642,
-   "cycles_par_jour_std": 0.0356
+   "tirages": 10,
+   "cout_total_dh_j": 205.8878,
+   "cout_reseau_dh_j": 180.1439,
+   "usure_dh_j": 25.5976,
+   "cycles_par_jour": 0.6407,
+   "cout_total_dh_j_std": 20.3496,
+   "cout_reseau_dh_j_std": 24.3923,
+   "usure_dh_j_std": 4.1186,
+   "cycles_par_jour_std": 0.0954
   },
   {
    "saison": "hiver",
    "table": "commune, sans prime",
-   "tirages": 5,
-   "cout_total_dh_j": 204.2808,
-   "cout_reseau_dh_j": 176.3651,
-   "usure_dh_j": 27.9205,
-   "cycles_par_jour": 0.6015,
-   "cout_total_dh_j_std": 10.8919,
-   "cout_reseau_dh_j_std": 12.9814,
-   "usure_dh_j_std": 2.3033,
-   "cycles_par_jour_std": 0.0557
+   "tirages": 10,
+   "cout_total_dh_j": 205.8987,
+   "cout_reseau_dh_j": 180.5469,
+   "usure_dh_j": 25.2031,
+   "cycles_par_jour": 0.6337,
+   "cout_total_dh_j_std": 20.2373,
+   "cout_reseau_dh_j_std": 24.3732,
+   "usure_dh_j_std": 4.215,
+   "cycles_par_jour_std": 0.0991
+  },
+  {
+   "saison": "hiver",
+   "table": "commune, gamma 0,9",
+   "tirages": 10,
+   "cout_total_dh_j": 211.2173,
+   "cout_reseau_dh_j": 187.9452,
+   "usure_dh_j": 23.0537,
+   "cycles_par_jour": 0.4724,
+   "cout_total_dh_j_std": 19.1959,
+   "cout_reseau_dh_j_std": 22.8088,
+   "usure_dh_j_std": 3.7433,
+   "cycles_par_jour_std": 0.0689
+  },
+  {
+   "saison": "hiver",
+   "table": "commune, vente au prix local",
+   "tirages": 10,
+   "cout_total_dh_j": 207.8845,
+   "cout_reseau_dh_j": 184.1825,
+   "usure_dh_j": 23.5198,
+   "cycles_par_jour": 0.4882,
+   "cout_total_dh_j_std": 19.493,
+   "cout_reseau_dh_j_std": 23.0482,
+   "usure_dh_j_std": 3.686,
+   "cycles_par_jour_std": 0.0659
+  },
+  {
+   "saison": "hiver",
+   "table": "commune, avec soleil annoncé",
+   "tirages": 10,
+   "cout_total_dh_j": 207.5626,
+   "cout_reseau_dh_j": 181.8888,
+   "usure_dh_j": 25.4691,
+   "cycles_par_jour": 0.6091,
+   "cout_total_dh_j_std": 20.7246,
+   "cout_reseau_dh_j_std": 24.9974,
+   "usure_dh_j_std": 4.3684,
+   "cycles_par_jour_std": 0.1058
   },
   {
    "saison": "hiver",
    "table": "de saison, avec prime",
-   "tirages": 5,
-   "cout_total_dh_j": 211.6861,
-   "cout_reseau_dh_j": 187.1705,
-   "usure_dh_j": 24.5267,
-   "cycles_par_jour": 0.3673,
-   "cout_total_dh_j_std": 10.0532,
-   "cout_reseau_dh_j_std": 11.3937,
-   "usure_dh_j_std": 1.5502,
-   "cycles_par_jour_std": 0.026
+   "tirages": 10,
+   "cout_total_dh_j": 205.943,
+   "cout_reseau_dh_j": 180.3797,
+   "usure_dh_j": 25.4635,
+   "cycles_par_jour": 0.6394,
+   "cout_total_dh_j_std": 19.7574,
+   "cout_reseau_dh_j_std": 23.496,
+   "usure_dh_j_std": 3.852,
+   "cycles_par_jour_std": 0.0833
   },
   {
    "saison": "hiver",
    "table": "de saison, sans prime",
-   "tirages": 5,
-   "cout_total_dh_j": 210.4712,
-   "cout_reseau_dh_j": 181.9241,
-   "usure_dh_j": 28.5353,
-   "cycles_par_jour": 0.5423,
-   "cout_total_dh_j_std": 10.4506,
-   "cout_reseau_dh_j_std": 12.4398,
-   "usure_dh_j_std": 2.1655,
-   "cycles_par_jour_std": 0.0515
+   "tirages": 10,
+   "cout_total_dh_j": 206.3155,
+   "cout_reseau_dh_j": 180.6756,
+   "usure_dh_j": 25.5477,
+   "cycles_par_jour": 0.6382,
+   "cout_total_dh_j_std": 19.654,
+   "cout_reseau_dh_j_std": 23.3961,
+   "usure_dh_j_std": 3.8594,
+   "cycles_par_jour_std": 0.0832
   },
   {
    "saison": "hiver",
    "table": "de saison, plus de jours, avec prime",
-   "tirages": 5,
-   "cout_total_dh_j": 207.4928,
-   "cout_reseau_dh_j": 178.8939,
-   "usure_dh_j": 28.5725,
-   "cycles_par_jour": 0.6329,
-   "cout_total_dh_j_std": 10.8405,
-   "cout_reseau_dh_j_std": 12.908,
-   "usure_dh_j_std": 2.2118,
-   "cycles_par_jour_std": 0.0451
+   "tirages": 10,
+   "cout_total_dh_j": 206.8394,
+   "cout_reseau_dh_j": 181.414,
+   "usure_dh_j": 25.3341,
+   "cycles_par_jour": 0.6294,
+   "cout_total_dh_j_std": 19.7542,
+   "cout_reseau_dh_j_std": 23.4926,
+   "usure_dh_j_std": 3.8501,
+   "cycles_par_jour_std": 0.0827
   },
   {
    "saison": "hiver",
    "table": "de saison, plus de jours, sans prime",
-   "tirages": 5,
-   "cout_total_dh_j": 204.1281,
-   "cout_reseau_dh_j": 175.2129,
-   "usure_dh_j": 28.9112,
-   "cycles_par_jour": 0.6627,
-   "cout_total_dh_j_std": 10.7325,
-   "cout_reseau_dh_j_std": 12.4381,
-   "usure_dh_j_std": 1.8573,
-   "cycles_par_jour_std": 0.0388
+   "tirages": 10,
+   "cout_total_dh_j": 206.5427,
+   "cout_reseau_dh_j": 181.4253,
+   "usure_dh_j": 25.0178,
+   "cycles_par_jour": 0.6215,
+   "cout_total_dh_j_std": 19.7987,
+   "cout_reseau_dh_j_std": 23.537,
+   "usure_dh_j_std": 3.8607,
+   "cycles_par_jour_std": 0.0855
   },
   {
    "saison": "hiver",
    "table": "fédérée, avec prime",
-   "tirages": 5,
-   "cout_total_dh_j": 210.9215,
-   "cout_reseau_dh_j": 187.6126,
-   "usure_dh_j": 23.3233,
-   "cycles_par_jour": 0.3225,
-   "cout_total_dh_j_std": 9.2876,
-   "cout_reseau_dh_j_std": 10.2781,
-   "usure_dh_j_std": 1.3579,
-   "cycles_par_jour_std": 0.025
+   "tirages": 10,
+   "cout_total_dh_j": 215.1062,
+   "cout_reseau_dh_j": 193.4656,
+   "usure_dh_j": 21.4221,
+   "cycles_par_jour": 0.3828,
+   "cout_total_dh_j_std": 17.6215,
+   "cout_reseau_dh_j_std": 20.5934,
+   "usure_dh_j_std": 3.1427,
+   "cycles_par_jour_std": 0.0472
   }
  ],
  "duels": [
@@ -220,209 +298,483 @@
    "saison": "ete",
    "politique": "commune, avec prime",
    "contre": "B1 tarif",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -4.7275
+   "gagnes": 10,
+   "tirages": 10,
+   "ecart_moyen": -3.6057
   },
   {
    "saison": "hiver",
    "politique": "commune, avec prime",
    "contre": "B1 tarif",
-   "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 1.652
-  },
-  {
-   "saison": "ete",
-   "politique": "commune, sans prime",
-   "contre": "B1 tarif",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -4.8763
-  },
-  {
-   "saison": "hiver",
-   "politique": "commune, sans prime",
-   "contre": "B1 tarif",
-   "gagnes": 1,
-   "tirages": 5,
-   "ecart_moyen": 0.702
-  },
-  {
-   "saison": "ete",
-   "politique": "commune, sans prime",
-   "contre": "commune, avec prime",
    "gagnes": 3,
-   "tirages": 5,
-   "ecart_moyen": -0.1487
+   "tirages": 10,
+   "ecart_moyen": 0.6835
+  },
+  {
+   "saison": "ete",
+   "politique": "commune, sans prime",
+   "contre": "B1 tarif",
+   "gagnes": 10,
+   "tirages": 10,
+   "ecart_moyen": -3.2634
   },
   {
    "saison": "hiver",
    "politique": "commune, sans prime",
-   "contre": "commune, avec prime",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -0.95
+   "contre": "B1 tarif",
+   "gagnes": 4,
+   "tirages": 10,
+   "ecart_moyen": 0.6945
   },
   {
    "saison": "ete",
-   "politique": "de saison, avec prime",
-   "contre": "B1 tarif",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -1.607
-  },
-  {
-   "saison": "hiver",
-   "politique": "de saison, avec prime",
-   "contre": "B1 tarif",
-   "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 8.1073
-  },
-  {
-   "saison": "ete",
-   "politique": "de saison, avec prime",
-   "contre": "commune, avec prime",
-   "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 3.1205
-  },
-  {
-   "saison": "hiver",
-   "politique": "de saison, avec prime",
-   "contre": "commune, avec prime",
-   "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 6.4552
-  },
-  {
-   "saison": "ete",
-   "politique": "de saison, sans prime",
-   "contre": "B1 tarif",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -4.4565
-  },
-  {
-   "saison": "hiver",
-   "politique": "de saison, sans prime",
-   "contre": "B1 tarif",
-   "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 6.8924
-  },
-  {
-   "saison": "ete",
-   "politique": "de saison, sans prime",
+   "politique": "commune, sans prime",
    "contre": "commune, avec prime",
    "gagnes": 2,
-   "tirages": 5,
-   "ecart_moyen": 0.271
+   "tirages": 10,
+   "ecart_moyen": 0.3423
+  },
+  {
+   "saison": "hiver",
+   "politique": "commune, sans prime",
+   "contre": "commune, avec prime",
+   "gagnes": 6,
+   "tirages": 10,
+   "ecart_moyen": 0.011
+  },
+  {
+   "saison": "ete",
+   "politique": "commune, gamma 0,9",
+   "contre": "B1 tarif",
+   "gagnes": 6,
+   "tirages": 10,
+   "ecart_moyen": -0.9357
+  },
+  {
+   "saison": "hiver",
+   "politique": "commune, gamma 0,9",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 6.0131
+  },
+  {
+   "saison": "ete",
+   "politique": "commune, gamma 0,9",
+   "contre": "commune, avec prime",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 2.67
+  },
+  {
+   "saison": "hiver",
+   "politique": "commune, gamma 0,9",
+   "contre": "commune, avec prime",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 5.3296
+  },
+  {
+   "saison": "ete",
+   "politique": "commune, vente au prix local",
+   "contre": "B1 tarif",
+   "gagnes": 10,
+   "tirages": 10,
+   "ecart_moyen": -2.3323
+  },
+  {
+   "saison": "hiver",
+   "politique": "commune, vente au prix local",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 2.6802
+  },
+  {
+   "saison": "ete",
+   "politique": "commune, vente au prix local",
+   "contre": "commune, avec prime",
+   "gagnes": 1,
+   "tirages": 10,
+   "ecart_moyen": 1.2734
+  },
+  {
+   "saison": "hiver",
+   "politique": "commune, vente au prix local",
+   "contre": "commune, avec prime",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 1.9967
+  },
+  {
+   "saison": "ete",
+   "politique": "commune, avec soleil annoncé",
+   "contre": "B1 tarif",
+   "gagnes": 9,
+   "tirages": 10,
+   "ecart_moyen": -1.7312
+  },
+  {
+   "saison": "hiver",
+   "politique": "commune, avec soleil annoncé",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 2.3583
+  },
+  {
+   "saison": "ete",
+   "politique": "commune, avec soleil annoncé",
+   "contre": "commune, avec prime",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 1.8745
+  },
+  {
+   "saison": "hiver",
+   "politique": "commune, avec soleil annoncé",
+   "contre": "commune, avec prime",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 1.6748
+  },
+  {
+   "saison": "ete",
+   "politique": "de saison, avec prime",
+   "contre": "B1 tarif",
+   "gagnes": 9,
+   "tirages": 10,
+   "ecart_moyen": -1.719
+  },
+  {
+   "saison": "hiver",
+   "politique": "de saison, avec prime",
+   "contre": "B1 tarif",
+   "gagnes": 1,
+   "tirages": 10,
+   "ecart_moyen": 0.7387
+  },
+  {
+   "saison": "ete",
+   "politique": "de saison, avec prime",
+   "contre": "commune, avec prime",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 1.8867
+  },
+  {
+   "saison": "hiver",
+   "politique": "de saison, avec prime",
+   "contre": "commune, avec prime",
+   "gagnes": 6,
+   "tirages": 10,
+   "ecart_moyen": 0.0552
+  },
+  {
+   "saison": "ete",
+   "politique": "de saison, sans prime",
+   "contre": "B1 tarif",
+   "gagnes": 9,
+   "tirages": 10,
+   "ecart_moyen": -1.2679
+  },
+  {
+   "saison": "hiver",
+   "politique": "de saison, sans prime",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 1.1113
+  },
+  {
+   "saison": "ete",
+   "politique": "de saison, sans prime",
+   "contre": "commune, avec prime",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 2.3378
   },
   {
    "saison": "hiver",
    "politique": "de saison, sans prime",
    "contre": "commune, avec prime",
-   "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 5.2404
+   "gagnes": 4,
+   "tirages": 10,
+   "ecart_moyen": 0.4278
   },
   {
    "saison": "ete",
    "politique": "de saison, plus de jours, avec prime",
    "contre": "B1 tarif",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -4.6032
+   "gagnes": 10,
+   "tirages": 10,
+   "ecart_moyen": -3.3366
   },
   {
    "saison": "hiver",
    "politique": "de saison, plus de jours, avec prime",
    "contre": "B1 tarif",
    "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 3.914
+   "tirages": 10,
+   "ecart_moyen": 1.6351
   },
   {
    "saison": "ete",
    "politique": "de saison, plus de jours, avec prime",
    "contre": "commune, avec prime",
-   "gagnes": 3,
-   "tirages": 5,
-   "ecart_moyen": 0.1243
+   "gagnes": 4,
+   "tirages": 10,
+   "ecart_moyen": 0.2691
   },
   {
    "saison": "hiver",
    "politique": "de saison, plus de jours, avec prime",
    "contre": "commune, avec prime",
-   "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 2.2619
+   "gagnes": 2,
+   "tirages": 10,
+   "ecart_moyen": 0.9516
   },
   {
    "saison": "ete",
    "politique": "de saison, plus de jours, sans prime",
    "contre": "B1 tarif",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -4.286
+   "gagnes": 10,
+   "tirages": 10,
+   "ecart_moyen": -2.7754
   },
   {
    "saison": "hiver",
    "politique": "de saison, plus de jours, sans prime",
    "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 10,
+   "ecart_moyen": 1.3384
+  },
+  {
+   "saison": "ete",
+   "politique": "de saison, plus de jours, sans prime",
+   "contre": "commune, avec prime",
    "gagnes": 1,
-   "tirages": 5,
-   "ecart_moyen": 0.5493
-  },
-  {
-   "saison": "ete",
-   "politique": "de saison, plus de jours, sans prime",
-   "contre": "commune, avec prime",
-   "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 0.4416
+   "tirages": 10,
+   "ecart_moyen": 0.8303
   },
   {
    "saison": "hiver",
    "politique": "de saison, plus de jours, sans prime",
    "contre": "commune, avec prime",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -1.1028
+   "gagnes": 2,
+   "tirages": 10,
+   "ecart_moyen": 0.6549
   },
   {
    "saison": "ete",
    "politique": "fédérée, avec prime",
    "contre": "B1 tarif",
-   "gagnes": 5,
-   "tirages": 5,
-   "ecart_moyen": -3.2911
+   "gagnes": 2,
+   "tirages": 10,
+   "ecart_moyen": 0.6349
   },
   {
    "saison": "hiver",
    "politique": "fédérée, avec prime",
    "contre": "B1 tarif",
    "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 7.3427
+   "tirages": 10,
+   "ecart_moyen": 9.9019
   },
   {
    "saison": "ete",
    "politique": "fédérée, avec prime",
    "contre": "commune, avec prime",
    "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 1.4365
+   "tirages": 10,
+   "ecart_moyen": 4.2406
   },
   {
    "saison": "hiver",
    "politique": "fédérée, avec prime",
    "contre": "commune, avec prime",
    "gagnes": 0,
-   "tirages": 5,
-   "ecart_moyen": 5.6906
+   "tirages": 10,
+   "ecart_moyen": 9.2184
+  }
+ ],
+ "contexte": [
+  {
+   "saison": "ete",
+   "contexte": "Version 2",
+   "politique": "B1 tarif",
+   "tirages": 10,
+   "cout_total_dh_j": 133.7297,
+   "cycles_par_jour": 0.5024,
+   "cout_total_dh_j_std": 3.9511,
+   "cycles_par_jour_std": 0.0515
+  },
+  {
+   "saison": "ete",
+   "contexte": "Version 2",
+   "politique": "B3 Q-Learning",
+   "tirages": 10,
+   "cout_total_dh_j": 130.4664,
+   "cycles_par_jour": 0.7345,
+   "cout_total_dh_j_std": 4.0917,
+   "cycles_par_jour_std": 0.0392
+  },
+  {
+   "saison": "ete",
+   "contexte": "Sans lissage",
+   "politique": "B1 tarif",
+   "tirages": 10,
+   "cout_total_dh_j": 139.973,
+   "cycles_par_jour": 0.4978,
+   "cout_total_dh_j_std": 4.0866,
+   "cycles_par_jour_std": 0.0518
+  },
+  {
+   "saison": "ete",
+   "contexte": "Sans lissage",
+   "politique": "B3 Q-Learning",
+   "tirages": 10,
+   "cout_total_dh_j": 133.7962,
+   "cycles_par_jour": 0.7609,
+   "cout_total_dh_j_std": 4.1408,
+   "cycles_par_jour_std": 0.046
+  },
+  {
+   "saison": "ete",
+   "contexte": "Aide de la version 1",
+   "politique": "B1 tarif",
+   "tirages": 10,
+   "cout_total_dh_j": 134.5752,
+   "cycles_par_jour": 0.5655,
+   "cout_total_dh_j_std": 3.7663,
+   "cycles_par_jour_std": 0.0552
+  },
+  {
+   "saison": "ete",
+   "contexte": "Aide de la version 1",
+   "politique": "B3 Q-Learning",
+   "tirages": 10,
+   "cout_total_dh_j": 130.0676,
+   "cycles_par_jour": 0.7603,
+   "cout_total_dh_j_std": 4.1054,
+   "cycles_par_jour_std": 0.0407
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Version 2",
+   "politique": "B1 tarif",
+   "tirages": 10,
+   "cout_total_dh_j": 205.2043,
+   "cycles_par_jour": 0.6451,
+   "cout_total_dh_j_std": 19.842,
+   "cycles_par_jour_std": 0.0667
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Version 2",
+   "politique": "B3 Q-Learning",
+   "tirages": 10,
+   "cout_total_dh_j": 205.7006,
+   "cycles_par_jour": 0.6363,
+   "cout_total_dh_j_std": 20.1197,
+   "cycles_par_jour_std": 0.098
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Sans lissage",
+   "politique": "B1 tarif",
+   "tirages": 10,
+   "cout_total_dh_j": 209.2512,
+   "cycles_par_jour": 0.6453,
+   "cout_total_dh_j_std": 18.8325,
+   "cycles_par_jour_std": 0.0644
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Sans lissage",
+   "politique": "B3 Q-Learning",
+   "tirages": 10,
+   "cout_total_dh_j": 207.4145,
+   "cycles_par_jour": 0.6774,
+   "cout_total_dh_j_std": 19.9431,
+   "cycles_par_jour_std": 0.1
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Aide de la version 1",
+   "politique": "B1 tarif",
+   "tirages": 10,
+   "cout_total_dh_j": 206.8611,
+   "cycles_par_jour": 0.6805,
+   "cout_total_dh_j_std": 19.2147,
+   "cycles_par_jour_std": 0.0701
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Aide de la version 1",
+   "politique": "B3 Q-Learning",
+   "tirages": 10,
+   "cout_total_dh_j": 206.1963,
+   "cycles_par_jour": 0.6383,
+   "cout_total_dh_j_std": 19.7306,
+   "cycles_par_jour_std": 0.0973
+  }
+ ],
+ "duels_contexte": [
+  {
+   "saison": "ete",
+   "contexte": "Version 2",
+   "politique": "B3 Q-Learning",
+   "contre": "B1 tarif",
+   "gagnes": 10,
+   "tirages": 10,
+   "ecart_moyen": -3.2634
+  },
+  {
+   "saison": "ete",
+   "contexte": "Sans lissage",
+   "politique": "B3 Q-Learning",
+   "contre": "B1 tarif",
+   "gagnes": 10,
+   "tirages": 10,
+   "ecart_moyen": -6.1768
+  },
+  {
+   "saison": "ete",
+   "contexte": "Aide de la version 1",
+   "politique": "B3 Q-Learning",
+   "contre": "B1 tarif",
+   "gagnes": 10,
+   "tirages": 10,
+   "ecart_moyen": -4.5076
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Version 2",
+   "politique": "B3 Q-Learning",
+   "contre": "B1 tarif",
+   "gagnes": 4,
+   "tirages": 10,
+   "ecart_moyen": 0.4963
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Sans lissage",
+   "politique": "B3 Q-Learning",
+   "contre": "B1 tarif",
+   "gagnes": 9,
+   "tirages": 10,
+   "ecart_moyen": -1.8367
+  },
+  {
+   "saison": "hiver",
+   "contexte": "Aide de la version 1",
+   "politique": "B3 Q-Learning",
+   "contre": "B1 tarif",
+   "gagnes": 8,
+   "tirages": 10,
+   "ecart_moyen": -0.6648
   }
  ]
 }

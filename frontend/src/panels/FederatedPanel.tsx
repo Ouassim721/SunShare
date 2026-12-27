@@ -22,7 +22,7 @@ export function FederatedPanel() {
       <div>
         <div className="hero">
           <strong>0 octet</strong>
-          <span>de courbe de consommation envoyée, contre {fr(facts.octets_bruts_centralise / 1024, 0)} Ko pour un modèle centralisé. Seuls les paramètres du réseau circulent. Non comptés : les ordres du marché, qui révèlent la consommation des foyers sans équipement.</span>
+          <span>de courbe de consommation envoyée, contre {fr(facts.octets_bruts_centralise / 1024, 0)} Ko pour un modèle centralisé. Seuls les paramètres du réseau circulent. Cela ne veut pas dire « rien à deviner » : voir la page Vie privée.</span>
         </div>
         <h4>Erreur du modèle fédéré, tour après tour</h4>
         <div className="panel-chart short">
@@ -41,7 +41,7 @@ export function FederatedPanel() {
         {scores.map((s) => (
           <div key={s.methode} className="bar-row">
             <span>{s.methode}</span>
-            <div><i style={{ width: `${(100 * s.mae_24h_pct) / max}%`, background: s.methode.includes("synchrone") || s.methode.includes("fédéré") ? COLOR.ink : "#b9b9b5" }} /></div>
+            <div><i style={{ width: `${(100 * s.mae_24h_pct) / max}%`, background: s.methode.includes("synchrone") || s.methode.includes("fédéré") ? COLOR.ink : COLOR.off }} /></div>
             <b>{fr(s.mae_24h_pct)} %</b>
             <small>{s.octets_bruts > 0 ? "courbes envoyées" : "aucune courbe"}</small>
           </div>

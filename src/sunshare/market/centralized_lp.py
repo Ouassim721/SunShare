@@ -43,15 +43,17 @@ def solve_day(
     buyback: np.ndarray,
     batteries: dict[str, Battery],
     tasks: list[FlexibleTask],
+    refine: bool = True,
     **limits,
 ) -> CentralPlan:
     """Planifie la journée en deux temps, car un appareil est allumé ou éteint, jamais « à moitié ».
 
     1. le LP choisit les créneaux des appareils (puissances fractionnaires), que l'on arrondit ;
-    2. créneaux fixés, un second LP recalcule les consignes EXACTES des batteries.
+    2. créneaux fixés, un second LP recalcule les consignes EXACTES des batteries (inutile avec
+       `refine=False`, quand l'appelant les recalcule lui-même après avoir mesuré).
     """
     draft = _solve(start, load_kwh, pv_kwh, retail, buyback, batteries, tasks, **limits)
-    if not draft.success or not tasks:
+    if not draft.success or not tasks or not refine:
         return draft
     fixed_load = load_kwh.copy()
     for task in tasks:
@@ -75,8 +77,14 @@ def _solve(
     overload_penalty: float,
     dt_h: float,
     floors: dict[str, float],
+    final_kwh: dict[str, float] | None = None,
+    export_limit_kwh: float | None = None,
 ) -> CentralPlan:
-    """Un programme linéaire sur la journée qui commence au pas `start` (séries = cette journée)."""
+    """Un programme linéaire du pas `start` à la fin de la journée (séries = ces pas-là).
+
+    En cours de journée, `final_kwh` donne l'énergie à rendre dans chaque batterie et `export_limit_kwh`
+    ce que la loi permet encore d'injecter ; par défaut, on part du début de la journée.
+    """
     horizon = len(load_kwh)
     names = list(batteries)
     grid, export, waste, over = (np.arange(horizon) + k * horizon for k in range(4))
@@ -128,9 +136,10 @@ def _solve(
         upper[c] = upper[d] = battery.power_kw * dt_h
         lower[s] = min(floors[name] * battery.capacity_kwh, battery.energy_kwh)
         upper[s] = battery.capacity_kwh
-        lower[s[-1]] = min(
-            battery.energy_kwh, battery.capacity_kwh
-        )  # on rend la batterie comme on l'a trouvée
+        # On rend la batterie comme on l'a trouvée le matin, si le temps qui reste permet de la recharger.
+        target = final_kwh[name] if final_kwh else battery.energy_kwh
+        reachable = battery.energy_kwh + eta * battery.power_kw * dt_h * horizon * 0.999
+        lower[s[-1]] = min(target, reachable, battery.capacity_kwh)
         cost[d] = battery.wear_cost
     for task, variables in zip(tasks, task_vars, strict=True):
         upper[variables] = task.power_kw * dt_h
@@ -142,7 +151,8 @@ def _solve(
     cap_cols = np.concatenate([grid, over, export])
     cap_vals = np.concatenate([np.ones(horizon), -np.ones(horizon), np.ones(horizon)])
     limits = coo_matrix((cap_vals, (cap_rows, cap_cols)), shape=(horizon + 1, size)).tocsr()
-    limit_rhs = np.concatenate([np.full(horizon, capacity_kwh), [export_share * pv_kwh.sum()]])
+    allowed = export_share * pv_kwh.sum() if export_limit_kwh is None else export_limit_kwh
+    limit_rhs = np.concatenate([np.full(horizon, capacity_kwh), [allowed]])
 
     solution = linprog(
         cost, A_ub=limits, b_ub=limit_rhs, A_eq=equalities, b_eq=np.array(rhs),

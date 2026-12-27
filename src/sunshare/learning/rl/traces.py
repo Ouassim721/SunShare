@@ -22,9 +22,11 @@ class Traces:
     hour: np.ndarray
     net: np.ndarray  # (production - consommation) / capacité de batterie
     sun: np.ndarray  # production / puissance installée
+    outlook: np.ndarray  # soleil annoncé pour les 24 h à venir (kWh par kWc)
     price: np.ndarray  # prix d'équilibre local (DH/kWh)
     buy_price: np.ndarray  # coût moyen d'un kWh manquant (voisins + réseau)
     surplus_value: np.ndarray  # valeur moyenne d'un kWh en trop (vendu, injecté ou perdu)
+    sale_value: np.ndarray  # valeur d'un kWh de batterie vendu : l'achat au réseau qu'il évite au quartier
     sold_share: np.ndarray  # part de l'énergie offerte qui trouve preneur
     essential: np.ndarray  # besoin essentiel / capacité
     has_next: np.ndarray  # faux pour la dernière heure d'une maison
@@ -59,6 +61,7 @@ def record_traces(
     price = hourly(np.where(np.isnan(rec.price), model.retail_by_step, rec.price))
     retail, buyback = hourly(model.retail_by_step), hourly(model.buyback_by_step)
     sold, bought = np.clip(hourly(rec.sold_share), 0, 1), np.clip(hourly(rec.bought_share), 0, 1)
+    outlook = model.forecaster.outlook_kwh_per_kwp[::4]
     alive = np.ones(len(hours), dtype=bool)
     alive[-1] = False
     parts = []
@@ -72,9 +75,11 @@ def record_traces(
                 hour=hours,
                 net=(pv - load) / size,
                 sun=pv / max(house.spec.pv_kwp, 1e-9),
+                outlook=outlook,
                 price=price,
                 buy_price=bought * price + (1 - bought) * retail,
                 surplus_value=sold * price + (1 - sold) * cap * buyback,
+                sale_value=retail,
                 sold_share=sold,
                 essential=share * load / size,
                 has_next=alive,

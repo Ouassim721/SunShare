@@ -49,15 +49,15 @@ Plan B sans serveur : double-cliquez sur `demo_hors_ligne.html` (actes 1 à 7 ; 
 
 | | Objectif | Verdict | Preuve |
 |---|---|---|---|
-| D1 | Le partage augmente l'usage local du soleil | **atteint** | Soleil utilisé sur place en été : 38 % (C1) → 95 % (C6) ; en hiver : 45 → 100 %. Mieux que C1 dans 10 tirages sur 10. |
-| D2 | Batteries et usages décalés aplatissent la pointe du soir | **atteint** | Pointe du soir en été : 53,8 → 2,2 kW ; en hiver : 56,5 → 15,9 kW. |
+| D1 | Le partage augmente l'usage local du soleil | **atteint** | Soleil utilisé sur place en été : 37 % (C1) → 94 % (C6) ; en hiver : 43 → 100 %. Mieux que C1 dans 30 tirages sur 30. |
+| D2 | Batteries et usages décalés aplatissent la pointe du soir | **atteint** | Pointe du soir en été : 54,4 → 1,7 kW ; en hiver : 56,3 → 14,0 kW. Pointe sur 24 h : 54,4 → 18,0 kW en été, 56,3 → 23,4 kW en hiver. |
 | D3 | La coordination supprime les surcharges du transformateur | **atteint** | Soirée d'été avec beaucoup de voitures électriques, surcharge : 1,13 h par jour avec un partage naïf (C4), 0,00 h avec la coordination (C6). |
-| D4 | La solidarité réduit les inégalités sans ruiner les producteurs | **partiellement atteint** | Quartier inégal : Gini de l'effort 0,29 → 0,21 (baisse dans 9 tirages sur 10) ; effort des foyers modestes 3,1 → 1,2 % du revenu. Mais dans le quartier de la démo, le Gini monte : 0,20 → 0,25. |
+| D4 | La solidarité réduit les inégalités sans ruiner les producteurs | **partiellement atteint** | Quartier inégal : Gini de l'effort 0,29 → 0,17 (baisse dans 30 tirages sur 30) ; effort des foyers modestes 3,0 → 1,4 % du revenu. Quartier de la démo : Gini 0,212 → 0,199 (baisse dans 17 tirages sur 30), effort des modestes 2,8 → 1,7 %. |
 | D5 | Le fédéré prédit presque aussi bien que le centralisé | **atteint** | Erreur à 24 h : 42,2 % en fédéré, 41,9 % en centralisé, 43,7 % chacun pour soi. Aucun octet de courbe ne sort des maisons. |
-| D6 | La réputation neutralise les tricheurs | **atteint** | Pertes des voisins honnêtes : 40,3 → 0,0 DH par jour. |
-| D7 | La politique de batterie apprise bat les règles simples | **partiellement atteint** | Été : 135,3 DH par jour contre 140,1 pour la meilleure règle (B1), gagnant dans 5 tirages sur 5. Hiver : 205,2 contre 203,6, gagnant dans 0 tirages sur 5. |
+| D6 | La réputation neutralise les tricheurs | **atteint** | Pertes des voisins honnêtes : 32,4 → 0,0 DH par jour. |
+| D7 | La politique de batterie apprise bat les règles simples | **partiellement atteint** | Été : 126,5 DH par jour contre 129,9 pour la meilleure règle (B1), gagnant dans 30 tirages sur 30. Hiver : 198,9 contre 198,0, gagnant dans 7 tirages sur 30. |
 | D8 | Pendant un blackout, le pair à pair garde les charges vitales | **atteint** | Serveur central en panne : 100 % des besoins vitaux servis en pair à pair (pire tirage), 5,6 % en centralisé. |
-| D9 | Les agents font mieux que des foyers gérés à la main | **atteint** | Facture moyenne : 9,79 DH par jour sans conseil, 6,59 si 60 % des conseils sont suivis, 4,84 avec les agents (humains suivant tout : 4,81). |
+| D9 | Les agents font mieux que des foyers gérés à la main | **atteint** | Facture moyenne : 9,93 DH par jour sans conseil, 6,82 si 60 % des conseils sont suivis, 5,04 avec les agents (humains suivant tout : 4,94). |
 
 Les figures sont dans `docs/images/figures/`.
 
@@ -65,19 +65,19 @@ Les figures sont dans `docs/images/figures/`.
 
 | | Problème | Indicateur | Sans | Avec | État |
 |---|---|---|---|---|---|
-| P1 | Surplus solaire perdu à midi | Énergie perdue (kWh/j) | 166 | 0,02 | résolu |
-| P2 | Pointe du soir | Pointe du soir (kW) | 54 | 2,17 | résolu |
+| P1 | Surplus solaire perdu à midi | Énergie perdue (kWh/j) | 167 | 0,53 | résolu |
+| P2 | Pointe du soir | Pointe du soir (kW) | 54 | 1,65 | résolu |
 | P3 | Effet rebond à 22 h | Surcharge (h/j) | 1,13 | 0 | résolu |
-| P4 | Inégalité énergétique | Gini de l'effort | 0,29 | 0,21 | résolu en partie |
+| P4 | Inégalité énergétique | Gini de l'effort | 0,29 | 0,17 | résolu en partie |
 | P5 | Vie privée | Données brutes sorties (Ko/j) | 64 | 0 | résolu |
-| P6 | Triche | Pertes des voisins (DH/j) | 40 | 0 | résolu |
-| P7 | Usure des batteries | Usure (DH/j) | 43 | 34 | résolu en partie |
-| P8 | Panne du réseau | Besoins vitaux servis (%) | 5,61 | 100 | résolu |
-| P9 | Coût de la communication | Messages par quart d'heure | 511 | 57 | mesuré et réduit |
-| P10 | Comportement humain | Facture moyenne (DH/j) | 9,79 | 4,84 | mesuré et réduit |
+| P6 | Triche | Pertes des voisins (DH/j) | 32 | 0 | résolu |
+| P7 | Usure des batteries | Usure (DH/j) | 37 | 34 | résolu en partie |
+| P8 | Panne du réseau | Besoins vitaux servis (%) | 5,60 | 100 | résolu |
+| P9 | Coût de la communication | Messages par quart d'heure | 510 | 57 | mesuré et réduit |
+| P10 | Comportement humain | Facture moyenne (DH/j) | 9,93 | 5,04 | mesuré et réduit |
 
-- **P4** : l'effort des foyers modestes baisse dans les deux quartiers étudiés, mais l'indice de Gini monte dans celui de la démo, car les foyers moyens deviennent les plus chargés. Dans le quartier inégal, la solidarité corrige une partie de l'écart créé par le marché, sans revenir au niveau d'aujourd'hui (0,12).
-- **P7** : la politique apprise gagne à tous les tirages en été ; en hiver, une règle simple fait un peu mieux.
+- **P4** : l'effort des foyers modestes baisse nettement dans les deux quartiers étudiés. L'inégalité (Gini de l'effort) baisse dans le quartier inégal, sans revenir au niveau d'aujourd'hui (0,12). Dans celui de la démo, elle baisse à peine et l'écart n'est pas établi.
+- **P7** : la politique apprise bat la meilleure règle simple dans 30 tirages sur 30 en été, mais dans 7 tirages sur 30 seulement en hiver.
 
 ## 4. Où trouver quoi
 
@@ -109,7 +109,7 @@ Les figures sont dans `docs/images/figures/`.
 - Les équipements d'îlotage sont supposés installés, et leur coût n'est pas compté.
 - Les rapports de sprint ont été rédigés à la clôture, et non au fil des sprints.
 
-**Améliorations possibles** : des données réelles d'un quartier marocain, une politique de batterie par saison, la confidentialité différentielle, plusieurs quartiers reliés.
+**Améliorations possibles** : des données réelles d'un quartier marocain, une batterie qui réapprend dans le quartier où elle vit, la confidentialité différentielle, plusieurs quartiers reliés.
 
 ## 7. Conseils
 

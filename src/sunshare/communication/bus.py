@@ -9,6 +9,11 @@ Seul le facteur change.
 [Cours SMA — synchronisation] Une négociation se déroule par phases : on envoie, puis on attend que
 le réseau soit calme (`drain`) avec un délai borné. Un message perdu ne bloque donc jamais le
 quartier : l'agent sans réponse applique son comportement de repli.
+
+[Cours Architectures — tolérance aux pannes] Avant ce repli, le transport essaie de réparer (P9, A21) :
+le destinataire accuse réception ; sans accusé, l'émetteur renvoie, un nombre borné de fois. L'accusé
+peut se perdre lui aussi : le même message arrive alors deux fois, et le second est ignoré. L'agent, lui,
+ne voit rien : la relance est l'affaire du transport, pas de la négociation.
 """
 
 from __future__ import annotations
@@ -34,6 +39,7 @@ class MessageBus(ABC):
         self.stats = MessageStats()
         self.history: deque[ACLMessage] = deque(maxlen=history)  # pour l'inspecteur de messages
         self.step = 0
+        self._received: set[tuple[str, str]] = set()  # messages déjà traités, pour ignorer les doublons
 
     def register(self, agent_id: str, handler: Handler) -> None:
         """Inscrit un agent à l'annuaire."""
@@ -60,10 +66,18 @@ class MessageBus(ABC):
         message.step = self.step
         self.stats.count(message)
         self.history.append(message)
-        if not self.network.delivers():
-            self.stats.lost += 1
-            return
-        self._transport(message)
+        arrived = False
+        for attempt in range(1 + self.network.retries):
+            self.stats.resent += attempt > 0
+            if self.network.delivers():
+                arrived = True
+                self._transport(message)
+                if not self.network.retries:
+                    break
+                self.stats.acknowledged += 1
+                if self.network.delivers():  # l'accusé est arrivé : inutile de renvoyer
+                    break
+        self.stats.lost += not arrived
 
     def dispatch(self, message: ACLMessage) -> None:
         """Remet le message à son destinataire, si la signature est bien celle de l'émetteur annoncé."""
@@ -73,6 +87,11 @@ class MessageBus(ABC):
         if self.keys and not self.keys.verify(message):
             self.stats.rejected += 1  # usurpation détectée : le message est ignoré
             return
+        key = (message.sender, message.reply_with)
+        if key in self._received:
+            self.stats.duplicates += 1  # l'accusé s'était perdu : ce message a déjà été traité
+            return
+        self._received.add(key)
         handler(message)
 
     @abstractmethod

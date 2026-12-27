@@ -39,6 +39,12 @@ loads:
   essential_share: 0.35           # [HYP] part « essentielle » de la charge (réfrigérateur, éclairage)
   essential_cap_kw: 0.30          # [HYP] plafond de cette part pour un foyer
   medical_fridge_kw: 0.10         # [HYP] réfrigérateur de médicaments déclaré
+  shop_hours: [[9.0, 13.0], [15.0, 22.0]]    # [HYP]
+  school_hours: [[8.0, 12.0], [14.0, 18.0]]  # [HYP]
+  fasting:                        # habitudes décalées pendant le Ramadan (A20) ; aucune mesure publique trouvée
+    active: false
+    known: true                   # false : premier jour, les prévisions n'ont vu que des journées ordinaires
+    moves: []                     # {start, end, to, share} : part des usages d'une plage déplacée vers une autre heure
 
 appliances:
   # power_kw x steps x 0,25 h = énergie. Fenêtres en heures ; une heure < 7 signifie « le lendemain ».
@@ -65,7 +71,7 @@ community_battery:
   enabled: false
   capacity_kwh: 60                # [HYP]
   power_kw: 24                    # [HYP]
-  island_reserve_soc: 0.30        # [HYP] réserve gardée pour un éventuel blackout
+  island_reserve_soc: 0.50        # réserve gardée pour un éventuel blackout ; choisie par mesure (A22, ADR-029)
 
 transformer:
   capacity_kw: 63                 # [HYP] puissance normalisée (63 kVA, cos phi = 1) pour une trentaine de bâtiments
@@ -73,6 +79,7 @@ transformer:
   lookahead_h: 3.0                # il regarde 3 h devant lui
   cfp_cooldown_steps: 1
   congestion_coefficient: 1.5     # [HYP] DH/kWh par unité de dépassement du seuil
+  fail_hour: null                 # panne de l'agent transformateur (le programme, pas la boîte électrique)
 
 market:
   mechanism: aucun                # aucun (M0) | centralise (M1) | enchere (M2) | bilateral (M3) | consensus (M4)
@@ -82,21 +89,26 @@ market:
   bilateral_rounds: 2
   consensus_rounds: 12
   consensus_step: 0.06
+  fail_hour: null                 # panne du carnet d'ordres (nœud le plus chargé du pair à pair)
 
 flexibility:
-  strategy: habitude              # habitude | tarif (signal de prix naïf) | coordonne | centralise (C3)
+  strategy: habitude              # habitude | tarif (signal de prix naïf) | isole (C2I) | coordonne | centralise (C3, C3R)
   inconvenience_dh_per_kwh: 0.05  # [HYP] dédommagement demandé pour décaler un appareil
   delay_cost_dh_per_kwh_h: 0.01   # [HYP] + ce montant par heure que dure la plage surchargée
+  smoothing_dh_per_kwh: null      # lissage (C6) : écart de prix qu'un foyer juge négligeable ; null : pas de lissage
 
 storage:
-  policy: aucune                  # aucune | B0 | B1 | B2 | B3 | B3-PD | centralise (C3)
+  policy: aucune                  # aucune | B0 | B1 | B2 | B3 | B3-PD | centralise (C3, C3R)
   grid_charge: false              # B1 : recharger sur le réseau quand le tarif est bas
+  reserve: aucune                 # énergie gardée pour ses propres heures chères (A18) : aucune | prevision | fourchette (haut de la fourchette à 90 %)
 
 solidarity:
   mechanism: aucun                # aucun | prix_social | don | batterie | complet
   social_price_dh_per_kwh: 0.30   # [HYP]
-  social_quota: 0.15              # [HYP] part du surplus vendue au prix social
-  donation_share: 0.10            # [HYP] part du surplus donnée par une maison volontaire
+  social_quota: 0.30              # [HYP] part du surplus vendue au prix social
+  donation_share: 0.50            # [HYP] part du surplus donnée par une maison volontaire
+  effort_threshold_pct: 1.5       # [HYP] un foyer dont l'électricité dépasse cette part du revenu est aidé, les autres contribuent ; null : liste fixe (version 1)
+  battery_share_others: 0.50      # [HYP] part du besoin que la batterie commune couvre pour un foyer aidé non modeste
 
 trust:
   enabled: false
@@ -105,10 +117,15 @@ trust:
   tolerance: 0.02                 # écart de livraison toléré (mesure)
   exclusion_steps: 48             # 12 h d'exclusion, doublée à chaque récidive
   penalty_factor: 0.5             # pénalité : 50 % du tarif par kWh non livré
+  meter_error: 0.0                # erreur relative (écart-type) de chaque lecture de compteur ; étudiée en A19
+  incident_probability: 0.0       # chance qu'un vendeur HONNÊTE livre moins que promis (nuage, four allumé) ; étudiée en A19
 
 cheaters:
   count: 0
-  kinds: [non_livraison, faux_surplus]   # les deux seules triches possibles
+  kinds: [non_livraison, faux_surplus]   # autres triches (A19) : discrete | intermittente | a_deux
+  draw: 0                         # 0 : toujours les mêmes maisons ; autre nombre : autre tirage des tricheurs
+  withheld_share: 0.018           # « discrete » : part non livrée, juste sous la tolérance du compteur
+  cheat_probability: 0.25         # [HYP] « intermittente » : part des quarts d'heure où elle triche
   phantom_kw: 3.0                 # [HYP] puissance fantôme annoncée
   start_hour: 9.0
 
@@ -123,29 +140,49 @@ blackout:
 aggregator:
   fail_hour: null                 # panne du serveur central (hors blackout)
   overload_penalty: 20.0          # DH/kWh dans la programmation linéaire
+  replan_every_h: null            # null : un seul plan par jour (C3) ; 0.25 : nouveau plan chaque quart d'heure (C3R)
+
+privacy:                          # défenses facultatives (A13, ADR-030) : leur prix est mesuré, elles restent coupées par défaut
+  order_step_kwh: 0.0             # ordres arrondis vers le bas à ce pas ; 0 : exacts
+  street_orders: false            # le carnet ne voit que la somme masquée de chaque rue
+
+takeover:                         # relève d'un service commun en panne (A10, ADR-023)
+  enabled: false                  # C6 seulement
+  patience_steps: 2               # [HYP] quarts d'heure sans nouvelle avant d'élire un remplaçant
+  desk_patience_steps: 4          # [HYP] le guichet peut n'avoir rien à donner : première question après une heure, puis deux, quatre...
+  ping_tries: 3                   # « es-tu là ? » : un message perdu n'est pas une panne
+  election_rounds: 4              # scrutins au plus par pas ; ensuite, on réessaie au pas suivant
+  vote_tries: 3                   # le candidat redemande leur voix à ceux qui n'ont pas répondu
+  announce_tries: 3               # l'élu répète son annonce à ceux qui n'ont pas répondu
 
 humans:
   enabled: false
   adhesion: 0.0                   # part des recommandations réellement suivies
   reaction_delay_steps: 4         # [HYP] 1 h de retard de réaction
   forget_probability: 0.15        # [HYP] oubli d'un appareil relancé plus tard
-  player: null                    # maison pilotée par une personne réelle (Défiez l'IA)
+  player: null                    # maison pilotée par une personne réelle (Défiez l'IA) ; « tous » : toutes les maisons
+  mind: joueur                    # qui la pilote : joueur | regles | isolee (les adversaires du jeu, A17)
 
 forecasting:
-  method: naif                    # naif | federe | parfait
+  method: naif                    # naif (C3R) | local (C2I) | federe (C6) | centralise (LightGBM) | parfait (C3)
   pv_error: 0.12                  # [HYP] erreur relative de la prévision météo
+  pv_error_hours: null            # null : même erreur toute la journée ; 3.0 : elle change en 3 h environ [HYP]
 
 network:
   loss_probability: 0.0
   latency_ms: 0.0
+  retries: 3                      # [HYP] relances d'un message sans accusé de réception (A21)
 
 rl:
-  alpha: 0.1                      # comme le TP
-  gamma: 0.9                      # comme le TP (par pas de décision d'UNE HEURE)
+  alpha: 0.1                      # comme le TP, au début
+  alpha_min: 0.001                # le pas d'apprentissage diminue à chaque visite d'une case...
+  alpha_half_visits: 300          # ... et vaut la moitié du départ après 300 visites
+  gamma: 0.99                     # par décision d'UNE HEURE ; 0,9 (TP) rend l'agent myope (ADR-020)
   epsilon_start: 1.0
   epsilon_min: 0.05
-  training_episodes: 40000        # épisodes de 48 h
+  training_episodes: 240000       # épisodes de 24 h
   soc_levels: 10
+  outlook_edges: []               # soleil annoncé pour 24 h (kWh/kWc) ajouté à l'état ; essayé, sans gain (ADR-020)
   outage_probability: 0.001       # [HYP] risque de coupure par heure (~9 par an)
   outage_penalty: 20.0            # [HYP] DH par kWh essentiel non couvert
 

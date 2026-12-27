@@ -141,7 +141,7 @@ Ce sont des \textbf{points de comparaison}. \textbf{LightGBM} combine beaucoup d
 \textbf{4. « Fédéré » ne veut pas dire « vie privée parfaite ».} Voici pourquoi.
 
 \begin{piege}[deux fuites possibles]
-\textbf{Par les paramètres.} Des poids peuvent laisser deviner un peu des données qui les ont formés. La parade s'appelle \textbf{confidentialité différentielle} : on ajoute un petit bruit avant l'envoi. Elle n'est \textbf{pas réalisée} dans SunShare.
+\textbf{Par les paramètres.} Des poids peuvent laisser deviner un peu des données qui les ont formés. La parade s'appelle \textbf{confidentialité différentielle} : on ajoute un petit bruit avant l'envoi. SunShare ne l'utilise pas ; on l'a essayée, et le résultat est au chapitre~\ref{chap:version2}.
 
 \textbf{Par le marché.} Une maison sans panneaux ni batterie dépose à chaque quart d'heure une demande égale à... ce qu'elle consomme. L'indicateur « 0 octet de donnée brute » ne compte que les courbes envoyées, pas ces ordres.
 \end{piege}
@@ -152,7 +152,7 @@ Ce sont des \textbf{points de comparaison}. \textbf{LightGBM} combine beaucoup d
 La ligne noire est sa vraie consommation. Les points rouges sont les quantités qu'elle demande au carnet d'ordres ou au guichet solidaire. Ils tombent \emph{exactement} sur la courbe. On l'a vérifié pour les \res{quartier.sans_rien} foyers dans ce cas. Celui qui tient le carnet pourrait donc reconstituer leur journée.
 \end{lecture}
 
-C'est une vraie limite. Une maison équipée est mieux protégée, car sa batterie brouille les pistes ; les autres ne le sont pas. Si le prof demande « votre système est-il privé ? », la bonne réponse est : « les courbes ne sont jamais \emph{envoyées}, mais les ordres du marché en révèlent une partie. Il faudrait les regrouper par rue, ou les chiffrer. »
+C'est une vraie limite. Une maison équipée est mieux protégée, car sa batterie brouille les pistes ; les autres ne le sont pas. Si le prof demande « votre système est-il privé ? », la bonne réponse est : « les courbes ne sont jamais \emph{envoyées}, mais les ordres du marché en révèlent une partie. On a mesuré combien, et essayé de les regrouper par rue. » Les chiffres sont au chapitre~\ref{chap:version2}.
 
 \begin{piege}[ce sont toutes la même famille]
 Le jeu de données vient d'\textbf{un seul} foyer français, suivi pendant près de quatre ans. Chaque « maison » a reçu des journées \emph{différentes} de ce foyer, mises à son échelle, avec une climatisation. Nos \res{fed.maisons.0} maisons se ressemblent donc plus que de vraies familles. Sur un vrai quartier, les écarts entre local, fédéré et centralisé pourraient changer.

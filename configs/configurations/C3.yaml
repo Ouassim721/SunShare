@@ -1,4 +1,4 @@
-configuration: {code: C3, title: "Agrégateur centralisé", shows: "Référence d'efficacité, sans vie privée, fragile"}
+configuration: {code: C3, title: "Centralisé idéal (connaît l'avenir)", shows: "Limite théorique : aucun système réel ne peut faire mieux"}
 equipment: {pv: true, battery: true}
 storage: {policy: centralise}
 flexibility: {strategy: centralise}

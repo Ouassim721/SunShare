@@ -1,0 +1,16 @@
+# Tricheurs malins contre deux défenses (A19, experiments/cheating.py)
+workers: 4
+seeds: 30
+scenario: tricheurs
+cheaters: 2                       # par journée ; les maisons changent à chaque tirage
+noise: {meter_error: 0.01, incident_probability: 0.02}   # compteur de classe 1 (docs/sources.md) ; [HYP] un incident honnête sur 50 ventes
+rough: {meter_error: 0.03, incident_probability: 0.10}   # [HYP] bien pire : le détecteur tient-il ?
+ordinary_seeds: {learn: [1001, 1040], calibrate: [1041, 1080]}   # journées SANS tricheur : apprendre le normal, puis régler l'alarme
+false_alarm: 0.02                 # part des vendeurs honnêtes que le détecteur a le droit d'accuser par jour
+kinds:
+  Ne livre rien: {kinds: [non_livraison]}
+  Faux surplus: {kinds: [faux_surplus]}
+  Garde 1,8 %: {kinds: [discrete], withheld_share: 0.018}      # sous la tolérance du compteur (2 %)
+  Garde 35 %: {kinds: [discrete], withheld_share: 0.35}        # réputation juste au-dessus du seuil d'exclusion (0,60)
+  Une fois sur quatre: {kinds: [intermittente]}
+  À deux, chacun son tour: {kinds: [a_deux]}

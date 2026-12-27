@@ -1,0 +1,5 @@
+configuration: {code: C2I, title: "IA isolée", shows: "La même IA dans chaque maison, sans aucun échange"}
+equipment: {pv: true, battery: true}
+storage: {policy: B3, reserve: fourchette}
+flexibility: {strategy: isole}
+forecasting: {method: local}

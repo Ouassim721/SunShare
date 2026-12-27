@@ -36,11 +36,11 @@ Avec tout le système (C6), la pointe du soir tombe de \res{ete.C1.pointe_soir_k
 \fig{0.86}{d2_canard}{Le canard s'aplatit : puissance achetée au réseau, journée d'été moyenne (\res{ete.tirages} tirages).}{canard}
 
 \begin{lecture}[figure~\ref{fig:canard}]
-Les pointillés gris sont la situation actuelle : creux à midi, long cou le soir. Le trait bleu ajoute des batteries, chacun pour soi : c'est un peu mieux. Le trait noir est SunShare : le cou a disparu. Mais regarde après 22 h : il reste une bosse. Elle n'est pas gênante ici, mais elle annonce la suite.
+Les pointillés gris sont la situation actuelle : creux à midi, long cou le soir. Le trait bleu ajoute des batteries, chacun pour soi : c'est un peu mieux. Le trait noir est SunShare : le cou a disparu. Après 22 h, les recharges sont étalées dans la nuit : on verra comment à la fin du chapitre.
 \end{lecture}
 
 \begin{piege}[« pointe du soir » ne veut pas dire « pointe de la journée »]
-L'indicateur mesure seulement de 18 h à 22 h. SunShare ne supprime pas toute la consommation : il la \emph{déplace}, en partie après 22 h. D'où la question suivante : qu'arrive-t-il si \emph{tout le monde} la déplace au même endroit ?
+L'indicateur mesure seulement de 18 h à 22 h. SunShare ne supprime pas toute la consommation : il la \emph{déplace}, en partie après 22 h. Si on ne publiait que le soir, on flatterait nos résultats. On donne donc aussi la pointe sur 24 h : de \res{ete.C1.pointe_jour_kw.1} à \res{ete.C6.pointe_jour_kw.1}\,kW en été, de \res{hiver.C1.pointe_jour_kw.1} à \res{hiver.C6.pointe_jour_kw.1} en hiver. Reste une question : qu'arrive-t-il si \emph{tout le monde} déplace sa consommation au même endroit ?
 \end{piege}
 
 \section{Le piège : tout le monde a eu la même bonne idée}
@@ -135,6 +135,16 @@ Il y a un dernier levier, plus discret : quand le transformateur approche de sa 
 Non. Il \emph{demande}, et chaque maison peut répondre REFUSE. S'il ne répond plus, les maisons gardent leur plan. Un chef, lui, commande : c'est le cas de l'agrégateur de C3, qui impose les horaires. Autre malentendu : le \textbf{transformateur} (la boîte électrique, un objet, \code{energy/transformer.py}) et l'\textbf{agent transformateur} (le programme qui prévoit et négocie, \code{agents/transformer_agent.py}) sont deux choses différentes.
 \end{piege}
 
+\subsection{Et quand personne n'est en danger ? Lisser quand même}
+
+Longtemps, notre propre chiffre nous a gênés : sans surcharge, l'agent transformateur ne disait rien, et la pointe s'était simplement déplacée juste après 22 h. Pourquoi ? De 22 h à 7 h, toutes les heures coûtent le même prix. À prix égal, chacun prenait la première.
+
+Dans C6, une maison qui hésite entre plusieurs heures de même prix les propose toutes au transformateur (REQUEST). Il répond par les moins chargées (AGREE) : c'est encore le remplissage des creux. La maison ne paie pas plus cher, donc personne n'est dédommagé (ADR-022). Résultat, sur la pointe de 24 h : \res{lissageete.C6sanslissage.pointe_jour_kw.1}\,kW sans lissage, \res{lissageete.C6.pointe_jour_kw.1} avec, un jour d'été ; \res{lissagehiver.C6sanslissage.pointe_jour_kw.1} et \res{lissagehiver.C6.pointe_jour_kw.1} en hiver.
+
+\begin{piege}[un point faible]
+Le lissage dépend de l'agent transformateur. S'il tombe en panne avant 7 h et que personne ne prend sa place, la bosse de 22 h revient. Le chapitre~\ref{chap:blackout} montre comment les maisons le remplacent.
+\end{piege}
+
 \section{Est-ce que ça marche, et grâce à quoi ?}
 
 \tab{rebond}{Le scénario le plus dur, avec beaucoup de voitures électriques (28 bâtiments, été, moyenne de \res{rebond.tirages} tirages).}
@@ -182,5 +192,5 @@ Mets-toi à la place du transformateur (63\,kW, alerte à 85\,\%).
 \end{description}
 
 \begin{enbref}
-Contre la pointe du soir, on déplace l'énergie (batteries) et les usages (fenêtres de confort). Mais un même signal pour tous crée un pic à 22 h : c'est l'\textbf{effet rebond}. La parade a deux étages : partager une prévision du quartier, puis négocier créneau par créneau ce qui dépasse encore. La surcharge tombe à zéro ; avec notre transformateur, c'est surtout grâce au premier étage.
+Contre la pointe du soir, on déplace l'énergie (batteries) et les usages (fenêtres de confort). Mais un même signal pour tous crée un pic à 22 h : c'est l'\textbf{effet rebond}. La parade a deux étages : partager une prévision du quartier, puis négocier créneau par créneau ce qui dépasse encore. Dans C6, le transformateur lisse aussi la nuit entre les heures de même prix. La surcharge tombe à zéro ; avec notre transformateur, c'est surtout grâce au premier étage.
 \end{enbref}

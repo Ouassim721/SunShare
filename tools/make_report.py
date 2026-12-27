@@ -77,14 +77,28 @@ def context() -> dict:
         (line,) = [x for x in lines if all(x[k] == v for k, v in where.items())]
         return fr(line[key], digits)
 
+    reference = pd.read_csv(ROOT / "experiments" / "reference" / "v1" / "campaign" / "summary.csv")
+
+    reference = reference.set_index(["experience", "scenario", "variante"])
+
+    def before(experience, scenario, variant, key) -> float:
+        """Moyenne de la version 1, figée avant la version 2 (ADR-017)."""
+        return float(reference.loc[(experience, scenario, variant), key])
+
+    def winter_context(season: str, name: str) -> str:
+        """Table apprise contre règle B1, quand on retire une nouveauté de la version 2 (verifications, hiver)."""
+        duels = read("verifications", "hiver.json")["duels_contexte"]
+        (duel,) = [d for d in duels if d["saison"] == season and d["contexte"] == name]
+        return f"{duel['gagnes']} tirages sur {duel['tirages']}"
+
     scores = pd.read_csv(RESULTS_DIR / "forecasting" / "scores.csv").set_index("methode")
     offline = pd.read_csv(RESULTS_DIR / "rl" / "offline_scores.csv").set_index("politique")
     return {
-        "m": mean, "m_brut": campaign.mean, "v": spread, "duel": campaign.duel, "table": table, "fr": fr, "code": code, "ETE": SUMMER,
+        "m": mean, "avant": lambda *where: fr(before(*where[:4]), where[4]), "avant_brut": before, "etude": read, "m_brut": campaign.mean, "v": spread, "duel": campaign.duel, "table": table, "fr": fr, "code": code, "ETE": SUMMER,
         "HIVER": WINTER, "objectifs": read("campaign", "objectifs.json"), "chaine": read("campaign", "chaine.json"),
         "previsions": scores, "politiques": offline, "confidentialite": read("forecasting", "privacy.json"),
         "rl": read("rl", "facts.json"), "ray": read("ray", "benchmark.json"), "spade": read("spade", "comparaison.json"),
-        "taille": read("sizing", "sizing.json"), "verif": checked,
+        "taille": read("sizing", "sizing.json"), "verif": checked, "contexte": winter_context, "tutoriel": yaml.safe_load((ROOT / "configs" / "tutorial.yaml").read_text(encoding="utf-8")), "durees": read("durees.json"), "endurance": read("verifications", "duree.json"),
     }  # fmt: skip
 
 

@@ -15,6 +15,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from sunshare.core.clock import in_window
 from sunshare.core.config import DATA_DIR, Settings
 from sunshare.core.neighborhood import BuildingSpec
 from sunshare.core.seeds import rng_for
@@ -80,13 +81,36 @@ def build_base_load(
     starts = np.arange(training_days_count(), len(library.kw) - total_days)
     ok = np.isin(library.month[starts + history_days], months) & (library.weekday[starts] == first_weekday)
     start = int(rng.choice(starts[ok]))
-    block = library.kw[start : start + total_days]
+    block = _fasting_days(settings, library.kw[start : start + total_days], history_days)
     around = library.kw[max(0, start - 30) : start + 60]
     scale = spec.base_kwh_day / max(around.mean() * 24, 0.1)
     shift_steps = settings.loads.activity_shift_minutes // settings.simulation.step_minutes
     shift = int(rng.integers(-shift_steps, shift_steps + 1))  # tout le monde ne dîne pas à la même heure
     base = np.roll(block.ravel(), shift) * scale
     return base + _air_conditioning(settings, spec, temp_c, history_days, rng)
+
+
+def _fasting_days(settings: Settings, days_kw: np.ndarray, history_days: int) -> np.ndarray:
+    """Ramadan [HYP] : une part des repas du jour passe au soir et à l'aube, sans changer l'énergie de la journée (A20).
+
+    Ce qui tourne en permanence (réfrigérateur, veilles) ne bouge pas : seul ce qui dépasse le minimum est déplacé.
+    """
+    cfg = settings.loads.fasting
+    if not cfg.active:
+        return days_kw
+    result, start_hour = days_kw.copy(), settings.simulation.day_start_hour
+    first = 0 if cfg.known else history_days
+    moving = days_kw[first:] - np.percentile(days_kw[first:], 10, axis=1, keepdims=True)
+
+    def slot(hour: float) -> int:
+        return round(((hour - start_hour) % 24) / settings.dt_h)
+
+    for move in cfg.moves:
+        source, width = slot(move.start), round((move.end - move.start) / settings.dt_h)
+        part = move.share * np.clip(moving[:, source : source + width], 0, None)
+        result[first:, source : source + width] -= part
+        result[first:, slot(move.to) : slot(move.to) + width] += part
+    return result
 
 
 def _air_conditioning(
@@ -102,6 +126,11 @@ def _air_conditioning(
     return spec.ac_kw * need * presence * rng.uniform(0.7, 1.2)
 
 
+def _open(hours: np.ndarray, windows: list[list[float]]) -> np.ndarray:
+    """Vrai aux heures d'ouverture."""
+    return np.array([any(in_window(h, w) for w in windows) for h in hours])
+
+
 def _service_load(
     settings: Settings, spec: BuildingSpec, history_days: int, rng: np.random.Generator
 ) -> np.ndarray:
@@ -110,9 +139,9 @@ def _service_load(
     days = history_days + settings.simulation.days
     hours = (settings.simulation.day_start_hour + np.arange(steps) * settings.dt_h) % 24
     if spec.kind == "commerce":
-        shape = np.where((hours >= 9) & (hours < 13) | (hours >= 15) & (hours < 22), 1.0, 0.15)
+        shape = np.where(_open(hours, settings.loads.shop_hours), 1.0, 0.15)
     elif spec.kind == "ecole":
-        shape = np.where((hours >= 8) & (hours < 12) | (hours >= 14) & (hours < 18), 1.0, 0.12)
+        shape = np.where(_open(hours, settings.loads.school_hours), 1.0, 0.12)
     elif spec.kind == "sante":
         shape = np.where((hours >= 8) & (hours < 19), 1.0, 0.6)
     else:  # pompe : maintien de la pression, jour et nuit

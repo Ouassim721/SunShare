@@ -1,6 +1,6 @@
 """CommunityBatteryAgent : la batterie partagée du quartier (F6, F9, F11).
 
-Participe à P2 (elle restitue midi le soir), P4 (elle sert d'abord les foyers prioritaires) et P8
+Participe à P2 (elle restitue midi le soir), P4 (elle sert d'abord les foyers modestes) et P8
 (elle garde une réserve pour un blackout). [Cours SMA — agent cognitif]
 """
 
@@ -12,7 +12,7 @@ from sunshare.market.orders import EPSILON, Order
 
 
 class CommunityBatteryAgent(EnergyAgent):
-    """Achète le surplus bon marché à midi, le revend à la pointe, les foyers prioritaires d'abord."""
+    """Achète le surplus bon marché à midi, le revend à la pointe, les foyers modestes d'abord."""
 
     def __init__(self, model) -> None:
         cfg = model.settings.community_battery
@@ -20,7 +20,7 @@ class CommunityBatteryAgent(EnergyAgent):
         battery = Battery.create(model.settings.battery, cfg.capacity_kwh, cfg.power_kw, soc)
         super().__init__(model, "batterie_commune", "Batterie communautaire", battery)
         self.reserve_soc = cfg.island_reserve_soc
-        self.priority_need_kwh = 0.0  # besoin moyen des foyers prioritaires par pas (appris en continu)
+        self.priority_need_kwh = 0.0  # besoin moyen des foyers aidés par pas (appris en continu)
 
     @property
     def soc_floor(self) -> float:
@@ -38,12 +38,12 @@ class CommunityBatteryAgent(EnergyAgent):
         elif net > 0:
             self.decision = StorageDecision(Action.CHARGE, reason="le quartier a du soleil en trop")
         elif self.model.solidarity_uses_battery:
-            self.decision = StorageDecision(Action.SELL, reason="soutien aux foyers prioritaires")
+            self.decision = StorageDecision(Action.SELL, reason="soutien aux foyers aidés")
         else:
             self.decision = StorageDecision(Action.WAIT, reason="j'attends la pointe")
 
     def market_offer(self, ctx: StepContext) -> float:
-        """Énergie offerte au marché, après avoir réservé les besoins des foyers prioritaires."""
+        """Énergie offerte au marché, après avoir réservé les besoins des foyers aidés."""
         offer = self.position.battery_offer
         if not self.model.solidarity_uses_battery:
             return offer

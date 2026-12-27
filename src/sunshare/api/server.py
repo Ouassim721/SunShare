@@ -59,16 +59,22 @@ app.get("/api/story")(results.story)
 app.get("/api/catalogue")(results.catalogue)
 app.get("/api/federated")(results.federated)
 app.get("/api/policy")(results.policy_map)
+app.get("/api/lexicon")(results.lexicon)
+app.get("/api/tutorial")(results.tutorial)
+app.get("/api/evidence")(results.evidence)
+app.get("/api/graph")(results.graph)
+app.get("/api/complexity")(results.complexity)
+app.get("/api/privacy")(results.privacy)
+app.get("/api/gossip")(results.gossip)
+app.get("/api/households")(results.households)
+app.get("/api/uncertainty")(results.uncertainty)
+app.get("/api/cheating")(results.cheating)
+app.get("/api/ramadan")(results.ramadan)
 
 
 @app.get("/api/chain")
 def get_chain() -> list[dict]:
     return results.problem_chain()
-
-
-@app.get("/api/bilan")
-def get_bilan() -> dict:
-    return results.bilan()
 
 
 @app.get("/api/health")
@@ -126,8 +132,10 @@ class Player:
             await self.send(self.session.step())
             played += 1
             await asyncio.sleep(1 / self.speed)
-        if self.game and self.session.finished:
-            await self.send(self.game.result())
+        if self.game and played:
+            await self.send(self.game.turn())
+            if self.session.finished:
+                await self.send(self.game.result())
         await self.send({"type": "paused", "finished": self.session.finished})
 
     # --- Commandes ---------------------------------------------------------------------------------------
@@ -210,14 +218,15 @@ class Player:
         if self.session.model and self.session.model.t > 0:
             await self.send(self.session.view())
 
-    async def do_game(self) -> None:
+    async def do_game(self, opponent: str = "sunshare", role: str = "maison") -> None:
         await self.stop()
-        self.game = await asyncio.to_thread(Game, self.session)
+        self.game = await asyncio.to_thread(Game, self.session, opponent, role)
         await self.send(self.game.init)
         await self.send(self.game.briefing())
 
-    async def do_game_plan(self, starts: dict[str, int]) -> None:
-        self.game.plan({name: int(step) for name, step in starts.items()})
+    async def do_game_plan(self, starts: dict[str, int], spreads: dict[str, int] | None = None) -> None:
+        chosen, wide = ({k: int(v) for k, v in d.items()} for d in (starts, spreads or {}))
+        self.game.plan(chosen, wide)
 
     async def do_game_action(self, action: str) -> None:
         await self.play(self.game.decide(action))

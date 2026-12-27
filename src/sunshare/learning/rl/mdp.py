@@ -6,11 +6,13 @@ S (états)      : niveau de batterie (10) x heure (24) x soleil (3) x prix local
 A (actions)    : charger, décharger (pour soi), vendre (aux voisins), attendre.
 P (transitions): le niveau suit la physique (rendement) ; l'heure avance de 1 ; le soleil et le prix
                  de l'heure suivante suivent les fréquences observées en simulation.
-R (récompense) : ventes - achats - USURE par kWh sorti - pénalité si l'essentiel ne serait pas
-                 couvert en cas de coupure (probabilité de panne x pénalité x manque).
-gamma = 0,9    : par décision d'UNE HEURE. Dans 8 h, 1 DH compte encore 0,9^8 = 0,43 DH : assez pour
-                 relier midi au soir. Avec une décision tous les quarts d'heure, il ne resterait que
-                 0,9^32 = 0,03 : l'agent serait myope et ne garderait rien pour le soir.
+R (récompense) : achats évités + ventes - surplus stocké au lieu d'être vendu - USURE par kWh sorti
+                 - pénalité si l'essentiel ne serait pas couvert en cas de coupure (probabilité x manque).
+                 Un kWh vendu à un voisin compte au tarif du réseau qu'il évite : la politique est jugée
+                 sur le coût du QUARTIER, elle doit apprendre sur le même critère (ADR-020).
+gamma = 0,99   : par décision d'UNE HEURE. Avec 0,9 (valeur du TP), 1 DH gagné dans 8 h ne comptait plus que
+                 0,43 DH : la batterie se vidait le matin au lieu d'attendre la pointe du soir. Avec 0,99, il
+                 compte 0,92 DH.
 
 Propriété de Markov : « le futur ne dépend que de l'état présent ». Sans l'HEURE dans l'état, elle
 serait fausse : « batterie à moitié, pas de soleil » n'annonce pas la même suite à 6 h et à 20 h.
@@ -21,6 +23,7 @@ CAPACITÉ de la batterie : un 5 kWh et un 12 kWh à moitié pleins sont dans le 
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -44,6 +47,17 @@ def soc_level(soc, levels: int):
     return np.clip((np.asarray(soc) * levels).astype(int), 0, levels - 1)
 
 
+def between_levels(soc, levels: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Les deux niveaux qui encadrent une charge, et la part du plus haut.
+
+    Un niveau représente le milieu de sa case. Sans ce partage, l'arrondi ferait apparaître ou disparaître de
+    l'énergie : une petite décharge qui reste dans la même case semblerait gratuite.
+    """
+    position = np.clip(np.asarray(soc) * levels - 0.5, 0, levels - 1)
+    low = np.floor(position).astype(int)
+    return low, np.minimum(low + 1, levels - 1), position - low
+
+
 def sun_level(ratio):
     """Soleil faible, moyen ou fort, rapporté à la puissance installée."""
     return np.searchsorted(SUN_EDGES, ratio)
@@ -52,6 +66,17 @@ def sun_level(ratio):
 def price_level(price):
     """Prix local bas, moyen ou haut."""
     return np.searchsorted(PRICE_EDGES, price)
+
+
+def table_shape(levels: int, outlook_edges: Sequence[float] = ()) -> tuple[int, ...]:
+    """Dimensions d'une table : batterie, heure, soleil, prix et, en option, soleil annoncé."""
+    return (levels, N_HOURS, N_SUN, N_PRICE, *([len(outlook_edges) + 1] if outlook_edges else []))
+
+
+def observed_state(tr: Traces, outlook_edges: Sequence[float] = ()) -> tuple[np.ndarray, ...]:
+    """Tout l'état sauf la batterie, pour chaque heure des traces."""
+    state = (tr.hour, sun_level(tr.sun), price_level(tr.price))
+    return (*state, np.searchsorted(outlook_edges, tr.outlook)) if outlook_edges else state
 
 
 @dataclass(frozen=True)
@@ -79,11 +104,13 @@ class Economics:
 def hour_outcome(action: int, soc, tr: Traces, rows, eco: Economics):
     """Une heure de vie de la batterie : (récompense en DH par kWh de capacité, nouveau niveau).
 
+    La récompense est ce que la batterie rapporte par rapport à ne rien faire. Le reste de la facture ne dépend
+    pas de l'action : l'y laisser ne changerait pas la meilleure politique, mais noierait le signal à apprendre.
     `rows` sélectionne des heures observées dans les traces ; tout est vectorisé.
     """
     net = tr.net[rows]  # (production - consommation) / capacité
     surplus, deficit = np.maximum(net, 0.0), np.maximum(-net, 0.0)
-    charge = discharge = battery_sale = np.zeros_like(net)
+    charge = discharge = own_use = battery_sale = np.zeros_like(net)
     if ACTIONS[action] is Action.CHARGE:
         room = np.maximum(0.0, 1.0 - soc) / eco.one_way_efficiency
         charge = np.minimum(np.minimum(surplus, eco.power_share), room)
@@ -94,13 +121,12 @@ def hour_outcome(action: int, soc, tr: Traces, rows, eco: Economics):
         if ACTIONS[action] is Action.SELL:  # les voisins n'achètent qu'une part de ce qui est offert
             battery_sale = (power - own_use) * tr.sold_share[rows]
         discharge = own_use + battery_sale
-        deficit = deficit - own_use
     new_soc = np.clip(soc + charge * eco.one_way_efficiency - discharge / eco.one_way_efficiency, 0.0, 1.0)
     uncovered = np.maximum(0.0, tr.essential[rows] - np.maximum(0.0, new_soc - eco.min_soc))
     reward = (
-        (surplus - charge) * tr.surplus_value[rows]
-        + battery_sale * tr.price[rows]
-        - deficit * tr.buy_price[rows]
+        own_use * tr.buy_price[rows]  # achat évité
+        - charge * tr.surplus_value[rows]  # surplus qui n'est pas vendu tout de suite
+        + battery_sale * tr.sale_value[rows]
         - discharge * eco.wear_cost  # P7 : chaque kWh sorti use la batterie
         - uncovered * eco.outage_cost  # P8 : garder l'essentiel en réserve a de la valeur
         - TIE_BREAK * (ACTIONS[action] is not Action.WAIT)
@@ -111,40 +137,39 @@ def hour_outcome(action: int, soc, tr: Traces, rows, eco: Economics):
 class BatteryMDP:
     """Modèle CONNU du problème : P et R estimés sur les traces, pour la programmation dynamique."""
 
-    def __init__(self, traces: Traces, eco: Economics, levels: int = 10) -> None:
-        self.shape = (levels, N_HOURS, N_SUN, N_PRICE)
+    def __init__(
+        self, traces: Traces, eco: Economics, levels: int = 10, outlook_edges: Sequence[float] = ()
+    ) -> None:
+        self.outlook_edges = outlook_edges
+        self.shape = table_shape(levels, outlook_edges)
         self.n_states = int(np.prod(self.shape))
         self.observed = np.zeros(self.n_states, dtype=bool)
         self.P, self.R = self._estimate(traces, eco, levels)
 
-    def index(self, soc, hour, sun, price):
-        """Numéro d'un état à partir de ses quatre composantes."""
-        return np.ravel_multi_index((soc, hour, sun, price), self.shape)
+    def index(self, *state):
+        """Numéro d'un état à partir de ses composantes."""
+        return np.ravel_multi_index(state, self.shape)
 
     def _estimate(self, tr: Traces, eco: Economics, levels: int) -> tuple[list[csr_matrix], np.ndarray]:
         """P[a][s, s'] et R[s, a] : moyennes sur toutes les heures observées de chaque état.
 
-        Le niveau d'arrivée tombe entre deux cases : la probabilité est partagée entre elles (sinon
-        l'arrondi ferait apparaître ou disparaître de l'énergie).
+        Le niveau d'arrivée tombe entre deux cases : la probabilité est partagée entre elles.
         """
         rows = np.flatnonzero(tr.has_next)
-        sun, price = sun_level(tr.sun[rows]), price_level(tr.price[rows])
-        next_sun, next_price = sun_level(tr.sun[rows + 1]), price_level(tr.price[rows + 1])
-        hour, next_hour = tr.hour[rows], (tr.hour[rows] + 1) % N_HOURS
+        state = observed_state(tr, self.outlook_edges)
+        now, after = [part[rows] for part in state], [part[rows + 1] for part in state]
         transitions, rewards = [], np.zeros((self.n_states, len(ACTIONS)))
         for a in range(len(ACTIONS)):
             origin, target, weight, gains = [], [], [], []
             for level in range(levels):
                 soc = np.full(len(rows), (level + 0.5) / levels)
                 reward, new_soc = hour_outcome(a, soc, tr, rows, eco)
-                position = np.clip(new_soc * levels - 0.5, 0, levels - 1)
-                low = np.floor(position).astype(int)
-                high, share = np.minimum(low + 1, levels - 1), position - low
-                origin.append(self.index(np.full(len(rows), level), hour, sun, price))
-                target.append(self.index(low, next_hour, next_sun, next_price))
+                low, high, share = between_levels(new_soc, levels)
+                origin.append(self.index(np.full(len(rows), level), *now))
+                target.append(self.index(low, *after))
                 weight.append(1 - share)
                 origin.append(origin[-1])
-                target.append(self.index(high, next_hour, next_sun, next_price))
+                target.append(self.index(high, *after))
                 weight.append(share)
                 gains.append(reward)
             size = (self.n_states, self.n_states)

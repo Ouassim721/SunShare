@@ -10,6 +10,7 @@ export interface Series {
   area?: boolean;
   from?: number; // premier pas de la série (prévision)
   digits?: number;
+  band?: { low: number[]; high: number[] }; // fourchette autour de la courbe (A18)
 }
 
 interface Props {
@@ -27,7 +28,7 @@ interface Props {
 const PAD = { left: 34, right: 10, top: 12, bottom: 18 };
 
 /** Graduations rondes : 0, 20, 40... */
-function niceTicks(lo: number, hi: number, count: number): number[] {
+export function niceTicks(lo: number, hi: number, count: number): number[] {
   const raw = (hi - lo) / count;
   const base = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * base).find((s) => s >= raw) ?? raw;
@@ -40,7 +41,7 @@ function niceTicks(lo: number, hi: number, count: number): number[] {
 export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 4, label }: Props) {
   const { ref, width, height } = useSize<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
-  const all = series.flatMap((s) => s.values);
+  const all = series.flatMap((s) => [...s.values, ...(s.band ? [...s.band.low, ...s.band.high] : [])]);
   const hi = Math.max(max ?? -Infinity, limit ? limit.value * 1.08 : -Infinity, ...all, 1);
   const lo = Math.min(min ?? 0, ...all);
   const pad = (hi - lo) * 0.04;
@@ -64,7 +65,7 @@ export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 
           onMouseMove={(e) => move(e.clientX, e.currentTarget.getBoundingClientRect())} onMouseLeave={() => setHover(null)}>
           {niceTicks(lo, hi, ticks).map((t) => (
             <g key={t}>
-              <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke={t === 0 ? "#bdbdb9" : COLOR.line} />
+              <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke={t === 0 ? COLOR.axis : COLOR.line} />
               <text x={PAD.left - 6} y={y(t) + 3.5} textAnchor="end" className="tick">{fr(t, Number.isInteger(t) ? 0 : 1)}</text>
             </g>
           ))}
@@ -79,6 +80,9 @@ export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 
           )}
           {series.map((s) => (
             <g key={s.name}>
+              {s.band && (
+                <path d={`${line({ ...s, values: s.band.high })}L${s.band.low.map((v, i) => `${x(i + (s.from ?? 0)).toFixed(1)} ${y(v).toFixed(1)}`).reverse().join("L")}Z`} fill={s.color} fillOpacity={0.22} />
+              )}
               {s.area && s.values.length > 1 && (
                 <path d={`${line(s)}L${x(s.values.length - 1 + (s.from ?? 0))} ${y(0)}L${x(s.from ?? 0)} ${y(0)}Z`} fill={s.color} fillOpacity={0.1} />
               )}
@@ -91,7 +95,7 @@ export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 
           )}
           {hover !== null && rows.length > 0 && (
             <g pointerEvents="none">
-              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + plot.h} stroke="#bdbdb9" />
+              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + plot.h} stroke={COLOR.axis} />
               {rows.map(({ s, v }) => <circle key={s.name} cx={x(hover)} cy={y(v)} r={4} fill={s.color} stroke={COLOR.surface} strokeWidth={2} />)}
             </g>
           )}
@@ -101,7 +105,7 @@ export function LineChart({ labels, series, unit, now, limit, min, max, ticks = 
         <div className="tip" style={x(hover) > width / 2 ? { right: width - x(hover) + 10 } : { left: x(hover) + 10 }}>
           <strong>{hourLabel(labels[hover])}</strong>
           {rows.map(({ s, v }) => (
-            <span key={s.name}><i className={s.dashed ? "dash" : ""} style={{ background: s.color }} />{s.name} <b>{fr(v, s.digits ?? 1)} {unit}</b></span>
+            <span key={s.name}><i className={s.dashed ? "dash" : ""} style={{ background: s.color }} />{s.name} <b>{fr(v, s.digits ?? 1)} {unit}</b>{s.band && ` (de ${fr(s.band.low[hover], s.digits ?? 1)} à ${fr(s.band.high[hover], s.digits ?? 1)})`}</span>
           ))}
         </div>
       )}

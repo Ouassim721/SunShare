@@ -1,6 +1,6 @@
 ---
 title: "Sprint 9 : évaluation et impact"
-subtitle: "630 simulations pour vérifier neuf objectifs"
+subtitle: "Des simulations par centaines pour vérifier neuf objectifs"
 date: 2026-12-20
 ---
 > **Résumé.** Chaque solution est comparée à la situation sans elle, sur les mêmes journées. {{ objectifs | selectattr("verdict", "equalto", "atteint") | list | length }} objectifs sur 9 sont atteints dans tous les cas testés ; les autres le sont en partie, et nous disons pourquoi.
@@ -16,8 +16,8 @@ date: 2026-12-20
 
 # Ce qui a été construit
 
-- **Un plan d'expériences en YAML** (`configs/experiments/campagne.yaml`) : 9 expériences, 10 tirages chacune (5 pour les batteries, sur 30 jours).
-- **Des comparaisons deux à deux** : chaque variante vit les mêmes journées. « 10 tirages sur 10 » veut dire que la solution gagne à chaque fois.
+- **Un plan d'expériences en YAML** (`configs/experiments/campagne.yaml`) : 9 expériences au départ, {{ chaine[0].seeds }} tirages chacune (de 10 jours pour les batteries).
+- **Des comparaisons deux à deux** : chaque variante vit les mêmes journées. Un avantage est annoncé seulement s'il est établi : intervalle de confiance à 95 % et test de Wilcoxon corrigé.
 - **Des rapports sans chiffre recopié** : les textes contiennent des champs, remplis depuis les fichiers de résultats.
 
 # Décisions
@@ -59,7 +59,7 @@ ADR-015 (rapports générés), ADR-008 (référence centralisée juste).
 
 # Questions probables
 
-**Dix tirages suffisent-ils ?** Pour les grands effets, oui : la solution gagne à chaque fois. Pour les petits écarts, comme entre deux politiques de batterie, nous donnons le nombre de victoires au lieu d'annoncer un gagnant.
+**Combien de tirages faut-il ?** Dix suffisaient pour les grands effets. Pour les petits écarts, nous sommes passés à {{ chaine[0].seeds }} tirages, avec un intervalle de confiance et un test statistique pour chaque comparaison (ADR-019).
 
 **Vos résultats valent-ils pour un vrai quartier ?** Les ordres de grandeur, sans doute. Les valeurs exactes dépendent d'hypothèses, toutes listées dans `docs/sources.md` et modifiables.
 

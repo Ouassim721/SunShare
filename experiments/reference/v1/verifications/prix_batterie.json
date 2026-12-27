@@ -1,0 +1,422 @@
+{
+ "jours": 10,
+ "usure_dh_par_kwh": {
+  "0.5": 0.219,
+  "1.0": 0.439,
+  "1.5": 0.658
+ },
+ "lignes": [
+  {
+   "prix": 0.5,
+   "saison": "ete",
+   "politique": "B1 tarif",
+   "tirages": 5,
+   "cout_total_dh_j": 125.6422,
+   "usure_dh_j": 13.6874,
+   "cycles_par_jour": 0.5612,
+   "cout_total_dh_j_std": 4.0891,
+   "usure_dh_j_std": 0.6635,
+   "cycles_par_jour_std": 0.0438
+  },
+  {
+   "prix": 0.5,
+   "saison": "ete",
+   "politique": "table du dépôt",
+   "tirages": 5,
+   "cout_total_dh_j": 118.292,
+   "usure_dh_j": 17.3098,
+   "cycles_par_jour": 0.7436,
+   "cout_total_dh_j_std": 4.7137,
+   "usure_dh_j_std": 0.6706,
+   "cycles_par_jour_std": 0.0396
+  },
+  {
+   "prix": 0.5,
+   "saison": "ete",
+   "politique": "table réapprise",
+   "tirages": 5,
+   "cout_total_dh_j": 123.7803,
+   "usure_dh_j": 17.5432,
+   "cycles_par_jour": 0.7393,
+   "cout_total_dh_j_std": 4.818,
+   "usure_dh_j_std": 0.6541,
+   "cycles_par_jour_std": 0.0402
+  },
+  {
+   "prix": 0.5,
+   "saison": "hiver",
+   "politique": "B1 tarif",
+   "tirages": 5,
+   "cout_total_dh_j": 195.9286,
+   "usure_dh_j": 14.7966,
+   "cycles_par_jour": 0.7007,
+   "cout_total_dh_j_std": 21.1213,
+   "usure_dh_j_std": 1.5308,
+   "cycles_par_jour_std": 0.0468
+  },
+  {
+   "prix": 0.5,
+   "saison": "hiver",
+   "politique": "table du dépôt",
+   "tirages": 5,
+   "cout_total_dh_j": 200.5936,
+   "usure_dh_j": 13.0921,
+   "cycles_par_jour": 0.4728,
+   "cout_total_dh_j_std": 21.0826,
+   "usure_dh_j_std": 1.5115,
+   "cycles_par_jour_std": 0.0519
+  },
+  {
+   "prix": 0.5,
+   "saison": "hiver",
+   "politique": "table réapprise",
+   "tirages": 5,
+   "cout_total_dh_j": 202.6022,
+   "usure_dh_j": 13.7832,
+   "cycles_par_jour": 0.5186,
+   "cout_total_dh_j_std": 19.9427,
+   "usure_dh_j_std": 1.5238,
+   "cycles_par_jour_std": 0.0472
+  },
+  {
+   "prix": 1.0,
+   "saison": "ete",
+   "politique": "B1 tarif",
+   "tirages": 5,
+   "cout_total_dh_j": 140.0057,
+   "usure_dh_j": 27.3749,
+   "cycles_par_jour": 0.5612,
+   "cout_total_dh_j_std": 3.8847,
+   "usure_dh_j_std": 1.327,
+   "cycles_par_jour_std": 0.0438
+  },
+  {
+   "prix": 1.0,
+   "saison": "ete",
+   "politique": "table du dépôt",
+   "tirages": 5,
+   "cout_total_dh_j": 134.8132,
+   "usure_dh_j": 33.9074,
+   "cycles_par_jour": 0.729,
+   "cout_total_dh_j_std": 4.1905,
+   "usure_dh_j_std": 1.1853,
+   "cycles_par_jour_std": 0.0376
+  },
+  {
+   "prix": 1.0,
+   "saison": "ete",
+   "politique": "table réapprise",
+   "tirages": 5,
+   "cout_total_dh_j": 134.8132,
+   "usure_dh_j": 33.9074,
+   "cycles_par_jour": 0.729,
+   "cout_total_dh_j_std": 4.1905,
+   "usure_dh_j_std": 1.1853,
+   "cycles_par_jour_std": 0.0376
+  },
+  {
+   "prix": 1.0,
+   "saison": "hiver",
+   "politique": "B1 tarif",
+   "tirages": 5,
+   "cout_total_dh_j": 210.7713,
+   "usure_dh_j": 29.5932,
+   "cycles_par_jour": 0.7007,
+   "cout_total_dh_j_std": 19.5408,
+   "usure_dh_j_std": 3.0617,
+   "cycles_par_jour_std": 0.0468
+  },
+  {
+   "prix": 1.0,
+   "saison": "hiver",
+   "politique": "table du dépôt",
+   "tirages": 5,
+   "cout_total_dh_j": 213.4134,
+   "usure_dh_j": 26.0169,
+   "cycles_par_jour": 0.4695,
+   "cout_total_dh_j_std": 19.7169,
+   "usure_dh_j_std": 2.976,
+   "cycles_par_jour_std": 0.0507
+  },
+  {
+   "prix": 1.0,
+   "saison": "hiver",
+   "politique": "table réapprise",
+   "tirages": 5,
+   "cout_total_dh_j": 213.4134,
+   "usure_dh_j": 26.0169,
+   "cycles_par_jour": 0.4695,
+   "cout_total_dh_j_std": 19.7169,
+   "usure_dh_j_std": 2.976,
+   "cycles_par_jour_std": 0.0507
+  },
+  {
+   "prix": 1.5,
+   "saison": "ete",
+   "politique": "B1 tarif",
+   "tirages": 5,
+   "cout_total_dh_j": 154.3693,
+   "usure_dh_j": 41.0623,
+   "cycles_par_jour": 0.5612,
+   "cout_total_dh_j_std": 3.8658,
+   "usure_dh_j_std": 1.9904,
+   "cycles_par_jour_std": 0.0438
+  },
+  {
+   "prix": 1.5,
+   "saison": "ete",
+   "politique": "table du dépôt",
+   "tirages": 5,
+   "cout_total_dh_j": 152.5284,
+   "usure_dh_j": 50.2571,
+   "cycles_par_jour": 0.7159,
+   "cout_total_dh_j_std": 4.3407,
+   "usure_dh_j_std": 1.5242,
+   "cycles_par_jour_std": 0.0282
+  },
+  {
+   "prix": 1.5,
+   "saison": "ete",
+   "politique": "table réapprise",
+   "tirages": 5,
+   "cout_total_dh_j": 152.1778,
+   "usure_dh_j": 46.9102,
+   "cycles_par_jour": 0.6435,
+   "cout_total_dh_j_std": 3.8663,
+   "usure_dh_j_std": 1.6853,
+   "cycles_par_jour_std": 0.031
+  },
+  {
+   "prix": 1.5,
+   "saison": "hiver",
+   "politique": "B1 tarif",
+   "tirages": 5,
+   "cout_total_dh_j": 225.6141,
+   "usure_dh_j": 44.3899,
+   "cycles_par_jour": 0.7007,
+   "cout_total_dh_j_std": 17.9644,
+   "usure_dh_j_std": 4.5925,
+   "cycles_par_jour_std": 0.0468
+  },
+  {
+   "prix": 1.5,
+   "saison": "hiver",
+   "politique": "table du dépôt",
+   "tirages": 5,
+   "cout_total_dh_j": 226.5938,
+   "usure_dh_j": 39.2824,
+   "cycles_par_jour": 0.4754,
+   "cout_total_dh_j_std": 18.2525,
+   "usure_dh_j_std": 4.4585,
+   "cycles_par_jour_std": 0.0506
+  },
+  {
+   "prix": 1.5,
+   "saison": "hiver",
+   "politique": "table réapprise",
+   "tirages": 5,
+   "cout_total_dh_j": 229.1746,
+   "usure_dh_j": 38.2415,
+   "cycles_par_jour": 0.4206,
+   "cout_total_dh_j_std": 17.3471,
+   "usure_dh_j_std": 4.2494,
+   "cycles_par_jour_std": 0.0268
+  }
+ ],
+ "duels": [
+  {
+   "prix": 0.5,
+   "saison": "ete",
+   "politique": "table du dépôt",
+   "contre": "B1 tarif",
+   "gagnes": 5,
+   "tirages": 5,
+   "ecart_moyen": -7.3502
+  },
+  {
+   "prix": 0.5,
+   "saison": "hiver",
+   "politique": "table du dépôt",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 5,
+   "ecart_moyen": 4.6651
+  },
+  {
+   "prix": 1.0,
+   "saison": "ete",
+   "politique": "table du dépôt",
+   "contre": "B1 tarif",
+   "gagnes": 5,
+   "tirages": 5,
+   "ecart_moyen": -5.1925
+  },
+  {
+   "prix": 1.0,
+   "saison": "hiver",
+   "politique": "table du dépôt",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 5,
+   "ecart_moyen": 2.642
+  },
+  {
+   "prix": 1.5,
+   "saison": "ete",
+   "politique": "table du dépôt",
+   "contre": "B1 tarif",
+   "gagnes": 5,
+   "tirages": 5,
+   "ecart_moyen": -1.8409
+  },
+  {
+   "prix": 1.5,
+   "saison": "hiver",
+   "politique": "table du dépôt",
+   "contre": "B1 tarif",
+   "gagnes": 1,
+   "tirages": 5,
+   "ecart_moyen": 0.9797
+  },
+  {
+   "prix": 0.5,
+   "saison": "ete",
+   "politique": "table réapprise",
+   "contre": "B1 tarif",
+   "gagnes": 5,
+   "tirages": 5,
+   "ecart_moyen": -1.8619
+  },
+  {
+   "prix": 0.5,
+   "saison": "hiver",
+   "politique": "table réapprise",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 5,
+   "ecart_moyen": 6.6736
+  },
+  {
+   "prix": 1.0,
+   "saison": "ete",
+   "politique": "table réapprise",
+   "contre": "B1 tarif",
+   "gagnes": 5,
+   "tirages": 5,
+   "ecart_moyen": -5.1925
+  },
+  {
+   "prix": 1.0,
+   "saison": "hiver",
+   "politique": "table réapprise",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 5,
+   "ecart_moyen": 2.642
+  },
+  {
+   "prix": 1.5,
+   "saison": "ete",
+   "politique": "table réapprise",
+   "contre": "B1 tarif",
+   "gagnes": 5,
+   "tirages": 5,
+   "ecart_moyen": -2.1915
+  },
+  {
+   "prix": 1.5,
+   "saison": "hiver",
+   "politique": "table réapprise",
+   "contre": "B1 tarif",
+   "gagnes": 0,
+   "tirages": 5,
+   "ecart_moyen": 3.5605
+  }
+ ],
+ "tailles": [
+  {
+   "prix": 0.5,
+   "kwh": 0,
+   "tirages": 10,
+   "cout_dh_j": 266.6983,
+   "cout_dh_j_std": 70.2683
+  },
+  {
+   "prix": 0.5,
+   "kwh": 30,
+   "tirages": 10,
+   "cout_dh_j": 258.9149,
+   "cout_dh_j_std": 77.3647
+  },
+  {
+   "prix": 0.5,
+   "kwh": 60,
+   "tirages": 10,
+   "cout_dh_j": 262.0504,
+   "cout_dh_j_std": 80.0819
+  },
+  {
+   "prix": 0.5,
+   "kwh": 90,
+   "tirages": 10,
+   "cout_dh_j": 270.9747,
+   "cout_dh_j_std": 78.5232
+  },
+  {
+   "prix": 1.0,
+   "kwh": 0,
+   "tirages": 10,
+   "cout_dh_j": 276.5523,
+   "cout_dh_j_std": 66.5399
+  },
+  {
+   "prix": 1.0,
+   "kwh": 30,
+   "tirages": 10,
+   "cout_dh_j": 275.0877,
+   "cout_dh_j_std": 73.3422
+  },
+  {
+   "prix": 1.0,
+   "kwh": 60,
+   "tirages": 10,
+   "cout_dh_j": 285.1055,
+   "cout_dh_j_std": 76.2588
+  },
+  {
+   "prix": 1.0,
+   "kwh": 90,
+   "tirages": 10,
+   "cout_dh_j": 301.2156,
+   "cout_dh_j_std": 74.7085
+  },
+  {
+   "prix": 1.5,
+   "kwh": 0,
+   "tirages": 10,
+   "cout_dh_j": 288.01,
+   "cout_dh_j_std": 62.0633
+  },
+  {
+   "prix": 1.5,
+   "kwh": 30,
+   "tirages": 10,
+   "cout_dh_j": 292.7792,
+   "cout_dh_j_std": 69.0958
+  },
+  {
+   "prix": 1.5,
+   "kwh": 60,
+   "tirages": 10,
+   "cout_dh_j": 309.8345,
+   "cout_dh_j_std": 72.0962
+  },
+  {
+   "prix": 1.5,
+   "kwh": 90,
+   "tirages": 10,
+   "cout_dh_j": 333.0319,
+   "cout_dh_j_std": 70.6898
+  }
+ ]
+}

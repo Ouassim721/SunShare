@@ -1,0 +1,12 @@
+# Ramadan et heure légale (A20, experiments/ramadan.py) : habitudes [HYP], voir configs/scenarios/ramadan.yaml
+workers: 4
+seeds: 30
+days:                                  # une chose change à la fois : l'horloge, puis les habitudes
+  Mars ordinaire: {scenario: journee_de_mars}
+  Mars à l'heure GMT: {scenario: journee_de_mars, site: {utc_offset_h: 0, timezone: Etc/GMT}}
+  Ramadan, premier jour: {scenario: ramadan, loads: {fasting: {known: false}}}
+  Ramadan: {scenario: ramadan}
+configurations: [C1, C2I, C3R, C6]
+clock:                                 # depuis le 20 septembre 2026, le Maroc est à GMT toute l'année (docs/sources.md)
+  scenarios: {Été: journee_ete_ensoleillee, Hiver nuageux: journee_hiver_nuageuse}
+  configurations: [C1, C3R, C6]

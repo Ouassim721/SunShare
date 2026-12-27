@@ -36,22 +36,23 @@ Il faut Python 3.11 et Node 24. Sous Windows, ces commandes marchent telles quel
 
 ## Les résultats
 
-Un jour d'été, moyenne de 10 tirages :
+Un jour d'été, moyenne de 30 tirages :
 
 | | Aujourd'hui (C1) | Partage naïf (C4) | SunShare (C6) |
 |---|---|---|---|
-| Soleil utilisé sur place (%) | 38 | 63 | **95** |
-| Pointe du soir (kW) | 53,8 | 6,2 | **2,2** |
-| Surcharge du transformateur (h) | 0,00 | 1,00 | **0,00** |
-| Facture moyenne (DH) | 13,88 | 7,65 | **3,95** |
+| Soleil utilisé sur place (%) | 37 | 62 | **94** |
+| Pointe du soir (kW) | 54,4 | 8,6 | **1,7** |
+| Pointe sur 24 h (kW) | 54,4 | 105,3 | **18,0** |
+| Surcharge du transformateur (h) | 0,01 | 1,00 | **0,00** |
+| Facture moyenne (DH) | 14,00 | 7,77 | **3,57** |
 | Revenu des modestes dépensé en électricité (%) | 4,7 | 3,5 | **1,5** |
-| CO₂ du quartier (kg) | 142 | 111 | **62** |
+| CO₂ du quartier (kg) | 143 | 112 | **58** |
 
 ![La courbe du canard s'aplatit](docs/images/figures/d2_canard.png)
 
 Pendant un blackout de six heures avec le serveur central en panne, 100 % des besoins vitaux sont servis en pair à pair, et 6 % avec un système centralisé.
 
-**Ce qui marche moins bien** : l'indice d'équité monte dans un des deux quartiers étudiés, et la politique de batterie apprise perd contre une règle simple en hiver. Le rapport « Problèmes et solutions » l'explique.
+**Ce qui marche moins bien** : une IA centralisée reste moins chère en hiver ; la politique de batterie apprise perd contre une règle simple en hiver ; et dans un des deux quartiers étudiés, la baisse de l'indice d'inégalité n'est pas établie. Le rapport « Problèmes et solutions » l'explique.
 
 ## Les commandes
 
@@ -59,7 +60,7 @@ Pendant un blackout de six heures avec le serveur central en panne, 100 % des be
 |---|---|
 | `make demo` | lance la démo |
 | `make test` | vérifie le style et lance les tests |
-| `make experiments` | refait tous les résultats et toutes les figures (environ 20 minutes) |
+| `make experiments` | refait tous les résultats et toutes les figures (environ 140 minutes ; avec `--rapide`, vérifie la chaîne en moins de 10 minutes, dans un dossier à part) |
 | `make report` | refait les rapports PDF, ce README et le bilan |
 | `make train` | réentraîne les prévisions et les politiques de batterie |
 | `make spade` | compare SPADE (XMPP) et le bus local |

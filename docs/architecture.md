@@ -45,10 +45,21 @@ La campagne `pannes_reseau_messages` mesure l'effet de 5 % puis 20 % de messages
 | Architecture | Où | Force | Faiblesse |
 |---|---|---|---|
 | Client-serveur | `agents/aggregator.py`, configuration C3 | proche de l'optimum | aucune vie privée, point unique de défaillance |
-| Tableau noir | `agents/market_agent.py`, C5 et C6 | peu de messages, un seul prix | le tableau doit rester accessible |
+| Tableau noir | `agents/market_agent.py`, C5 et C6 | peu de messages, un seul prix | si son hôte tombe, les maisons en élisent un autre (ADR-023) |
 | P2P, Contract Net | `protocols/bilateral_cnp.py` | aucune infrastructure commune | beaucoup de messages |
 | Gossip | `market/consensus.py` | totalement décentralisé | le plus bavard |
 | Parameter Server | `learning/federated/` | apprend sans voir les données | envoi répété des paramètres |
+
+## Ce que la version 2 ajoute
+
+| Besoin | Où | Décision |
+|---|---|---|
+| Relever un service en panne | `coordination/election.py`, `agents/service.py` | ADR-023 |
+| Renvoyer un message perdu | `communication/bus.py` | ADR-029 |
+| Attaquer, puis protéger la vie privée | `privacy/` | ADR-030 |
+| Apprendre sans serveur | `learning/federated/gossip.py` | ADR-031 |
+| Dire l'incertitude, et garder une réserve | `learning/forecasting/conformal.py`, `coordination/reserve.py` | ADR-033 |
+| Repérer un tricheur prudent, un participant trop gros | `trust/anomaly.py`, `market/watch.py` | ADR-034 |
 
 ## L'interface
 

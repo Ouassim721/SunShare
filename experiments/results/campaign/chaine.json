@@ -7,13 +7,13 @@
   "key": "energie_perdue_kwh",
   "indicator": "Énergie perdue",
   "unit": "kWh/j",
-  "before": 166.122,
-  "before_std": 12.315,
-  "after": 0.022,
-  "after_std": 0.07,
+  "before": 167.094,
+  "before_std": 10.998,
+  "after": 0.53,
+  "after_std": 1.358,
   "before_name": "C1",
   "after_name": "C6",
-  "seeds": 10
+  "seeds": 30
  },
  {
   "code": "P2",
@@ -23,13 +23,13 @@
   "key": "pointe_soir_kw",
   "indicator": "Pointe du soir",
   "unit": "kW",
-  "before": 53.829,
-  "before_std": 3.125,
-  "after": 2.167,
-  "after_std": 4.603,
+  "before": 54.376,
+  "before_std": 3.91,
+  "after": 1.65,
+  "after_std": 2.891,
   "before_name": "C1",
   "after_name": "C6",
-  "seeds": 10
+  "seeds": 30
  },
  {
   "code": "P3",
@@ -40,12 +40,12 @@
   "indicator": "Surcharge",
   "unit": "h/j",
   "before": 1.125,
-  "before_std": 0.132,
+  "before_std": 0.127,
   "after": 0.0,
   "after_std": 0.0,
   "before_name": "C4",
   "after_name": "C6",
-  "seeds": 10
+  "seeds": 30
  },
  {
   "code": "P4",
@@ -56,12 +56,12 @@
   "indicator": "Gini de l'effort",
   "unit": "",
   "before": 0.286,
-  "before_std": 0.025,
-  "after": 0.212,
-  "after_std": 0.035,
+  "before_std": 0.024,
+  "after": 0.168,
+  "after_std": 0.025,
   "before_name": "Sans solidarité",
   "after_name": "Les trois (C6)",
-  "seeds": 10
+  "seeds": 30
  },
  {
   "code": "P5",
@@ -71,13 +71,13 @@
   "key": "donnees_brutes_ko",
   "indicator": "Données brutes sorties",
   "unit": "Ko/j",
-  "before": 63.579,
-  "before_std": 0.022,
+  "before": 63.59,
+  "before_std": 0.024,
   "after": 0.0,
   "after_std": 0.0,
   "before_name": "Centralisé (C3)",
   "after_name": "Fédérée",
-  "seeds": 10
+  "seeds": 30
  },
  {
   "code": "P6",
@@ -87,13 +87,13 @@
   "key": "pertes_triche_dh_j",
   "indicator": "Pertes des voisins",
   "unit": "DH/j",
-  "before": 40.283,
-  "before_std": 1.519,
+  "before": 32.438,
+  "before_std": 2.065,
   "after": 0.0,
   "after_std": 0.0,
   "before_name": "Sans réputation",
   "after_name": "Avec réputation",
-  "seeds": 10
+  "seeds": 30
  },
  {
   "code": "P7",
@@ -103,13 +103,13 @@
   "key": "usure_dh_j",
   "indicator": "Usure",
   "unit": "DH/j",
-  "before": 42.986,
-  "before_std": 1.137,
-  "after": 34.085,
-  "after_std": 0.699,
+  "before": 37.198,
+  "before_std": 1.294,
+  "after": 33.815,
+  "after_std": 1.253,
   "before_name": "B0 immédiate",
   "after_name": "B3 Q-Learning",
-  "seeds": 5
+  "seeds": 30
  },
  {
   "code": "P8",
@@ -119,13 +119,13 @@
   "key": "vital_servi_pct",
   "indicator": "Besoins vitaux servis",
   "unit": "%",
-  "before": 5.61,
-  "before_std": 0.028,
+  "before": 5.6,
+  "before_std": 0.041,
   "after": 100.0,
   "after_std": 0.0,
   "before_name": "C3, serveur en panne",
   "after_name": "C6, serveur en panne",
-  "seeds": 10
+  "seeds": 30
  },
  {
   "code": "P9",
@@ -135,13 +135,13 @@
   "key": "messages_par_pas",
   "indicator": "Messages par quart d'heure",
   "unit": "",
-  "before": 510.517,
-  "before_std": 10.408,
-  "after": 57.022,
-  "after_std": 0.424,
+  "before": 510.459,
+  "before_std": 13.191,
+  "after": 56.889,
+  "after_std": 0.55,
   "before_name": "Contract Net bilatéral",
   "after_name": "Enchère double",
-  "seeds": 10
+  "seeds": 30
  },
  {
   "code": "P10",
@@ -151,12 +151,12 @@
   "key": "facture_moyenne_dh_j",
   "indicator": "Facture moyenne",
   "unit": "DH/j",
-  "before": 9.787,
-  "before_std": 0.725,
-  "after": 4.837,
-  "after_std": 0.659,
+  "before": 9.927,
+  "before_std": 0.972,
+  "after": 5.037,
+  "after_std": 0.877,
   "before_name": "Humains 0 %",
   "after_name": "Agents",
-  "seeds": 10
+  "seeds": 30
  }
 ]

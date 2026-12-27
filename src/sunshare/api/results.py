@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from functools import lru_cache
 from typing import Any, NamedTuple
 
 import numpy as np
 import yaml
 
-from sunshare.core.config import CONFIG_DIR, MODELS_DIR, RESULTS_DIR, available
+from sunshare.core.config import CONFIG_DIR, MODELS_DIR, RESULTS_DIR, ROOT, available
 from sunshare.core.engine import simulate
 from sunshare.learning.rl.policy import FILES
 from sunshare.metrics.summary import summarize
@@ -23,6 +24,11 @@ def _read_yaml(*parts: str) -> dict:
 def story() -> dict:
     """Actes du mode Histoire (configs/story.yaml)."""
     return _read_yaml("story.yaml")
+
+
+def tutorial() -> dict:
+    """Visite guidée, commandes, expériences et missions (configs/tutorial.yaml, A4)."""
+    return _read_yaml("tutorial.yaml")
 
 
 def catalogue() -> dict:
@@ -130,17 +136,74 @@ CHAIN = [
     Problem("P10", "Comportement humain", "Confort garanti, l'habitant décide", "",
             "facture_moyenne_dh_j", "Facture moyenne", "DH/j", "adhesion_humaine", ("H", {}), ("C6", {})),
 ]
-
-BILAN = [
-    ("energie_perdue_kwh", "Énergie solaire perdue", "kWh/j", 1),
-    ("autoconsommation_pct", "Soleil utilisé dans le quartier", "%", 0),
-    ("pointe_soir_kw", "Pointe du soir au transformateur", "kW", 1),
-    ("surcharge_h", "Surcharge du transformateur", "h/j", 2),
-    ("facture_moyenne_dh_j", "Facture moyenne d'un foyer", "DH/j", 2),
-    ("effort_modeste_pct", "Part du revenu des foyers modestes", "%", 2),
-    ("co2_kg_j", "CO₂ du quartier", "kg/j", 0),
-]
 # fmt: on
+
+
+def lexicon() -> list[dict]:
+    """Lexique des infobulles : lu dans docs/glossaire.md, seule source des définitions (A8)."""
+    text = (ROOT / "docs" / "glossaire.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| \*\*(.+?)\*\* \| (.+) \|$", text, flags=re.M)
+    return [
+        {"names": [n.strip() for n in re.split(r" / | \(|\)", names) if n.strip()],
+         "definition": re.sub(r"[*`]", "", definition)}
+        for names, definition in rows
+    ]  # fmt: skip
+
+
+def evidence() -> dict:
+    """Page « Preuves » : tout est calculé par experiments/evidence.py ; ici, on lit (A1)."""
+    path = RESULTS_DIR / "evidence" / "evidence.json"
+    if not path.exists():
+        return {"available": False}
+    goals = json.loads((RESULTS_DIR / "campaign" / "objectifs.json").read_text(encoding="utf-8"))
+    return {"available": True, **json.loads(path.read_text(encoding="utf-8")), "objectifs": goals}
+
+
+def graph() -> dict:
+    """Le quartier vu comme un graphe (experiments/graph_study.py, A7)."""
+    return _published("graph", "graphe.json")
+
+
+def complexity() -> dict:
+    """Temps et messages selon la taille du quartier (experiments/complexity.py, A11)."""
+    return _published("complexity", "complexite.json")
+
+
+def privacy() -> dict:
+    """Ce qu'un curieux devine, et le prix de chaque défense (experiments/privacy_attack.py, A13)."""
+    return _published("privacy", "vie_privee.json")
+
+
+def gossip() -> dict:
+    """Apprendre avec ou sans serveur (experiments/decentralised_learning.py, A15)."""
+    return _published("learning", "commerage.json")
+
+
+def households() -> dict:
+    """Vrais foyers de Londres et apprentissage fédéré (experiments/household_data.py, A16)."""
+    return _published("households", "foyers.json")
+
+
+def uncertainty() -> dict:
+    """Fourchettes de prévision et réserve des batteries (experiments/uncertainty.py, A18)."""
+    return _published("uncertainty", "incertitude.json")
+
+
+def cheating() -> dict:
+    """Tricheurs malins : coût complet et détection (experiments/cheating.py, A19)."""
+    return _published("cheating", "triche.json")
+
+
+def ramadan() -> dict:
+    """D'autres habitudes, sans réapprendre (experiments/ramadan.py, A20)."""
+    return _published("ramadan", "ramadan.json")
+
+
+def _published(*parts: str) -> dict:
+    path = RESULTS_DIR.joinpath(*parts)
+    if not path.exists():
+        return {"available": False}
+    return {"available": True, **json.loads(path.read_text(encoding="utf-8"))}
 
 
 @lru_cache(maxsize=1)
@@ -161,29 +224,6 @@ def problem_chain() -> list[dict]:
         row = {k: getattr(p, k) for k in ("code", "problem", "solution", "creates", "indicator", "unit")}
         rows.append(row | {"before": round(values[0], 3), "after": round(values[1], 3), "seeds": 1})
     return rows
-
-
-@lru_cache(maxsize=4)
-def bilan(scenario: str = "histoire_soutenance", seed: int = 1) -> dict:
-    """Tableau final de la démo : C1 (aujourd'hui), C4 (partage naïf) et C6 (SunShare complet)."""
-    columns = ("C1", "C4", "C6")
-    data = {c: summarize(simulate(c, scenario, simulation={"seed": seed})) for c in columns}
-    rows = [
-        {
-            "label": label,
-            "unit": unit,
-            "digits": digits,
-            **{c: round(float(data[c][key]), 3) for c in columns},
-        }
-        for key, label, unit, digits in BILAN
-    ]
-    # Dernière ligne : la même question un soir de blackout (scénario dédié).
-    vital = {c: summarize(simulate(c, "blackout_soir"))["vital_servi_pct"] for c in columns}
-    label = "Besoins vitaux servis pendant un blackout de 6 h"
-    rows.append(
-        {"label": label, "unit": "%", "digits": 0, **{c: round(float(v), 1) for c, v in vital.items()}}
-    )
-    return {"scenario": scenario, "seed": seed, "rows": rows}
 
 
 def _read_csv(path) -> list[dict]:

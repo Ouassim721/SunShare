@@ -7,6 +7,7 @@ occupé, cette limite est parfois atteinte : on essaie alors une seconde fois.
 
 from __future__ import annotations
 
+OBJECT_STORE_BYTES = 200 * 1024**2  # nos échanges sont petits ; par défaut, Ray réserve 30 % de la mémoire
 ATTEMPTS = 2
 
 
@@ -22,6 +23,7 @@ def start_ray(workers: int) -> None:
             ray.init(
                 address="local",
                 num_cpus=workers,
+                object_store_memory=OBJECT_STORE_BYTES,
                 include_dashboard=False,
                 log_to_driver=False,
                 logging_level="ERROR",

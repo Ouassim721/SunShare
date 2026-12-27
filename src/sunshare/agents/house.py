@@ -21,7 +21,9 @@ from typing import TYPE_CHECKING
 
 from sunshare.agents.base import Beliefs, EnergyAgent, StepContext, StorageDecision
 from sunshare.communication.acl import ACLMessage, Performative
-from sunshare.coordination.demand_response import plan_tasks
+from sunshare.coordination.demand_response import announce_plan, plan_tasks
+from sunshare.coordination.election import TRANSFORMER
+from sunshare.coordination.reserve import hold_back
 from sunshare.core.neighborhood import BuildingSpec
 from sunshare.energy.appliances import FlexibleTask, daily_tasks
 from sunshare.energy.battery import Battery
@@ -40,10 +42,12 @@ class HouseAgent(EnergyAgent):
         super().__init__(model, spec.id, spec.label, battery)
         self.spec = spec
         self.index = index  # colonne de cette maison dans les séries du moteur
+        self.rank = index
         self.beliefs = Beliefs()
         self.tasks: list[FlexibleTask] = []
         self.completed: list[FlexibleTask] = []
         self.comfort_failures = 0
+        self._habit_dh: float | None = None  # coût d'une journée ordinaire au tarif du réseau
         self.base_kwh = 0.0
         self.flex_kwh = 0.0
         self.moved_tasks: dict[str, float] = {}  # tâche -> prix de flexibilité accepté (DH/kWh)
@@ -78,7 +82,7 @@ class HouseAgent(EnergyAgent):
         if self.battery is None:
             self.decision = StorageDecision()
         else:
-            self.decision = self.model.storage_policy.decide(self, ctx)
+            self.decision = hold_back(self, ctx, self.model.storage_policy.decide(self, ctx))
 
     def finish_step(self, ctx: StepContext) -> None:
         """Après exécution : avance les appareils, contrôle le confort, explique la décision."""
@@ -91,6 +95,19 @@ class HouseAgent(EnergyAgent):
                 self.comfort_failures += 1  # eau froide, voiture non chargée...
                 task.done_steps = task.steps_needed  # abandon : l'usage n'a plus de sens
         self.tasks = [t for t in self.tasks if not t.finished]
+
+    def effort_pct(self) -> float:
+        """Part de MA tranche de revenu dépensée en électricité : habitude d'hier, corrigée par la journée (P4).
+
+        Calculée chez moi : le guichet reçoit ce pourcentage arrondi, jamais mon revenu ni ma facture.
+        """
+        model = self.model
+        if self._habit_dh is None:
+            steps = model.clock.steps_per_day
+            yesterday = model.history_kw[self.index, -(steps + model.total_steps) :][:steps]
+            self._habit_dh = float(yesterday @ model.retail_by_step[:steps]) * model.clock.dt_h
+        days = 1 + model.t / model.clock.steps_per_day
+        return 100 * max(0.0, self._habit_dh + self.ledger.bill) / days / (self.spec.income_dh / 30)
 
     # ------------------------------------------------------------------ 2. Marché (P1)
 
@@ -127,6 +144,13 @@ class HouseAgent(EnergyAgent):
         """Le transformateur publie le bilan prévu du quartier (donnée agrégée, non intime)."""
         if "net_kw" in message.content:
             self.beliefs.street_net_kw = message.content["net_kw"]
+
+    def on_flexibilite_request(self, message: ACLMessage) -> None:
+        """L'IA centralisée impose des créneaux à mes appareils (C3R)."""
+        for task in self.tasks:
+            if task.id in message.content.get("plans", {}):
+                task.plan = list(message.content["plans"][task.id])
+                task.reason = "décidé par l'agrégateur"
 
     def accepts_control(self, task: FlexibleTask) -> bool:
         """Préférence de l'habitant : l'agent a-t-il le droit de déplacer cet appareil ?"""
@@ -175,7 +199,10 @@ class HouseAgent(EnergyAgent):
     def on_flexibilite_agree(self, message: ACLMessage) -> None:
         """Créneau accordé : j'adopte le nouveau plan et je suis dédommagé."""
         for task in self.tasks:
-            if task.id == message.content["task"]:
+            if task.id == message.content["task"] and message.content.get("smoothing"):
+                task.plan = list(message.content["plan"])  # même prix pour moi : aucun dédommagement
+                task.reason = "heure la moins chargée, au même prix"
+            elif task.id == message.content["task"]:
                 moved = len(set(task.plan) - set(message.content["plan"]))
                 task.plan = list(message.content["plan"])
                 task.reason = "créneau négocié avec le transformateur"
@@ -184,6 +211,15 @@ class HouseAgent(EnergyAgent):
                 self.ledger.flexibility_income += payment
                 self.model.flexibility_paid_dh += payment
                 self.model.flexibility_kwh += energy
+
+    def learn(self, role: str, host: str, term: int) -> None:
+        """Un nouvel agent transformateur ignore tout des plans : je lui redis les miens."""
+        changed = host != self.host_of(role)
+        super().learn(role, host, term)
+        if changed and role == TRANSFORMER and self.host_of(role) == host:
+            for task in self.tasks:
+                if task.plan and not task.finished:
+                    announce_plan(self, task)
 
     # ------------------------------------------------------------------ 4. Explicabilité
 

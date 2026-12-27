@@ -9,7 +9,7 @@ from sunshare.core.config import load_settings
 from sunshare.energy.battery import Battery
 from sunshare.metrics.energy import conservation_error
 
-CONFIGURATIONS = ["C0", "C1", "C2", "C3", "C4", "C5", "C6", "H"]
+CONFIGURATIONS = ["C0", "C1", "C2", "C2I", "C3", "C3R", "C4", "C5", "C6", "H"]
 
 
 @pytest.mark.parametrize(

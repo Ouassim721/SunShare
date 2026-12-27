@@ -1,4 +1,4 @@
-"""Prix social : une part du surplus est réservée aux foyers prioritaires à prix réduit (P4).
+"""Prix social : une part du surplus est réservée aux foyers aidés à prix réduit (P4).
 
 Le producteur touche moins qu'au marché, mais plus que le rachat réglementé : l'incitation à
 installer des panneaux est préservée (compromis mesuré par l'indicateur « gain des producteurs »).

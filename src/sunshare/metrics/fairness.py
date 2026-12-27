@@ -57,7 +57,7 @@ def fairness_metrics(rec: Recorder) -> dict[str, float]:
     producer = np.array([h.spec.pv_kwp > 0 for h in houses])
     daily_income = np.array([h.spec.income_dh for h in houses]) / 30
     solidarity = [t for t in rec.trades if t.kind in ("don", "social", "batterie_solidaire")]
-    priority_ids = {h.id for h in houses if h.spec.priority}
+    household_ids = {h.id for h in houses}
     without_pv = {h.id for h in houses if h.spec.pv_kwp == 0}
     bought = [t for t in rec.trades if t.buyer in without_pv]
     effort = np.clip(bills, 0, None) / daily_income
@@ -80,7 +80,7 @@ def fairness_metrics(rec: Recorder) -> dict[str, float]:
         "effort_prioritaires_pct": float(100 * (bills / daily_income)[priority].mean())
         if priority.any()
         else 0.0,
-        "energie_solidaire_kwh": sum(t.kwh for t in solidarity if t.buyer in priority_ids) / days,
+        "energie_solidaire_kwh": sum(t.kwh for t in solidarity if t.buyer in household_ids) / days,
         "solaire_recu_sans_panneaux_pct": 100
         * sum(t.kwh for t in bought)
         / max(loads[~producer].sum() * days, 1e-9),

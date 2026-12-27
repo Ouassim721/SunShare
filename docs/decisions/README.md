@@ -18,3 +18,23 @@
 | [ADR-014](ADR-014-le-mode-histoire-rejoue-la-meme-journee.md) | Le mode Histoire rejoue la même journée |
 | [ADR-015](ADR-015-les-rapports-sont-generes-jamais-saisis.md) | Les rapports sont générés, jamais saisis |
 | [ADR-016](ADR-016-les-dons-sont-regroupes-par-seance.md) | Les dons sont regroupés par séance |
+| [ADR-017](ADR-017-une-copie-figee-des-resultats-avant.md) | Une copie figée des résultats avant la version 2 |
+| [ADR-018](ADR-018-des-concurrents-a-armes-egales.md) | Des concurrents à armes égales |
+| [ADR-019](ADR-019-quand-un-ecart-est-il-etabli.md) | Quand un écart est-il établi ? |
+| [ADR-020](ADR-020-la-batterie-apprend-pour-le-quartier.md) | La batterie apprend pour le quartier, et voit plus loin |
+| [ADR-021](ADR-021-aider-selon-l-effort-reel.md) | Aider selon l'effort réel |
+| [ADR-022](ADR-022-lisser-la-nuit-au-meme-prix.md) | Lisser la nuit, au même prix |
+| [ADR-023](ADR-023-elire-un-remplacant.md) | Élire un remplaçant quand un service commun tombe |
+| [ADR-024](ADR-024-une-interface-en-quatre-espaces.md) | Une interface en quatre espaces, deux niveaux et deux thèmes |
+| [ADR-025](ADR-025-prouver-et-expliquer-le-gain.md) | Prouver le gain, puis dire d'où il vient |
+| [ADR-026](ADR-026-mesurer-le-graphe-et-l-echelle.md) | Mesurer le graphe et le passage à l'échelle |
+| [ADR-027](ADR-027-un-tutoriel-valide-par-la-simulation.md) | Un tutoriel validé par la simulation |
+| [ADR-028](ADR-028-le-quartier-en-3d-a-la-demande.md) | Le quartier en 3D, à la demande |
+| [ADR-029](ADR-029-relancer-les-messages-et-garder-une-reserve.md) | Relancer les messages perdus, garder une plus grande réserve |
+| [ADR-030](ADR-030-mesurer-la-fuite-de-vie-privee.md) | Mesurer la fuite de vie privée |
+| [ADR-031](ADR-031-apprendre-sans-serveur.md) | Apprendre sans serveur : le commérage |
+| [ADR-032](ADR-032-de-vrais-foyers-pour-eprouver-le-federe.md) | De vrais foyers pour éprouver l'apprentissage fédéré |
+| [ADR-033](ADR-033-une-fourchette-plutot-qu-un-chiffre.md) | Une fourchette plutôt qu'un seul chiffre |
+| [ADR-034](ADR-034-des-tricheurs-plus-malins.md) | Des tricheurs plus malins |
+| [ADR-035](ADR-035-ramadan-et-heure-legale.md) | Ramadan, et la question de l'heure légale |
+| [ADR-036](ADR-036-defiez-l-ia-version-2.md) | « Défiez l'IA », version 2 |

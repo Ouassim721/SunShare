@@ -1,7 +1,7 @@
 """Chargement et validation de la configuration (YAML -> objets typés).
 
 Rôle : aucune constante magique dans le code ; tout vient de `configs/` (§13.8).
-Une simulation est décrite par une CONFIGURATION (C0..C6, H : ce que le quartier sait faire)
+Une simulation est décrite par une CONFIGURATION (C0..C6, C2I, C3R, H : ce que le quartier sait faire)
 et un SCÉNARIO (météo, tricheurs, blackout... : ce qui lui arrive).
 
 Ordre de fusion (le dernier l'emporte) :
@@ -11,6 +11,7 @@ Ordre de fusion (le dernier l'emporte) :
 from __future__ import annotations
 
 import copy
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
@@ -22,19 +23,24 @@ ROOT = Path(__file__).resolve().parents[3]
 CONFIG_DIR = ROOT / "configs"
 DATA_DIR = ROOT / "data"
 MODELS_DIR = ROOT / "models"
-RESULTS_DIR = ROOT / "experiments" / "results"
+# Passage rapide (`make experiments --rapide`) : peu de tirages, dans un dossier à part. Il vérifie que toute
+# la chaîne fonctionne, sans jamais toucher aux résultats publiés.
+QUICK = os.environ.get("SUNSHARE_RAPIDE") == "1"
+RESULTS_DIR = ROOT / "experiments" / ("rapide" if QUICK else "results")
 
 
 # Valeurs permises. Une faute de frappe (« coordonnee ») arrête la simulation au chargement, au lieu de
 # changer son comportement en silence et de fausser les résultats.
-Season = Literal["ete", "automne", "hiver", "printemps"]
+Season = Literal["ete", "automne", "hiver", "printemps", "fin_hiver"]
 Sky = Literal["clair", "nuageux", "mixte"]
 MarketMechanism = Literal["aucun", "centralise", "enchere", "bilateral", "consensus"]  # M0 à M4
-FlexibilityStrategy = Literal["habitude", "tarif", "coordonne", "centralise"]
+FlexibilityStrategy = Literal["habitude", "tarif", "isole", "coordonne", "centralise"]
 StoragePolicyName = Literal["aucune", "B0", "B1", "B2", "B3", "B3-PD", "centralise"]
+ReserveRule = Literal["aucune", "prevision", "fourchette"]
 SolidarityMechanism = Literal["aucun", "prix_social", "don", "batterie", "complet"]
-CheatKind = Literal["non_livraison", "faux_surplus"]
-ForecastMethod = Literal["naif", "federe", "parfait"]
+CheatKind = Literal["non_livraison", "faux_surplus", "discrete", "intermittente", "a_deux"]
+ForecastMethod = Literal["naif", "local", "federe", "centralise", "parfait"]
+Mind = Literal["joueur", "regles", "isolee"]
 Income = Literal["modeste", "moyen", "aise"]
 ServiceKind = Literal["commerce", "ecole", "sante", "pompe"]
 BuildingKind = Literal["maison", "commerce", "ecole", "sante", "pompe"]
@@ -78,6 +84,21 @@ class SolarCfg(Section):
     orientations: dict[str, float]
 
 
+class MoveCfg(Section):
+    """Usages de la plage [start, end[ dont une part passe à l'heure `to`, sur la même durée."""
+
+    start: float
+    end: float
+    to: float
+    share: float
+
+
+class FastingCfg(Section):
+    active: bool
+    known: bool
+    moves: list[MoveCfg]
+
+
 class LoadsCfg(Section):
     activity_shift_minutes: int
     ac_threshold_c: float
@@ -85,6 +106,9 @@ class LoadsCfg(Section):
     essential_share: float
     essential_cap_kw: float
     medical_fridge_kw: float
+    shop_hours: list[list[float]]
+    school_hours: list[list[float]]
+    fasting: FastingCfg
 
 
 class ApplianceCfg(Section):
@@ -135,6 +159,7 @@ class TransformerCfg(Section):
     lookahead_h: float
     cfp_cooldown_steps: int
     congestion_coefficient: float
+    fail_hour: float | None
 
 
 class MarketCfg(Section):
@@ -145,23 +170,28 @@ class MarketCfg(Section):
     bilateral_rounds: int
     consensus_rounds: int
     consensus_step: float
+    fail_hour: float | None
 
 
 class FlexibilityCfg(Section):
     strategy: FlexibilityStrategy
     inconvenience_dh_per_kwh: float
     delay_cost_dh_per_kwh_h: float
+    smoothing_dh_per_kwh: float | None  # None : pas de lissage
 
 
 class StorageCfg(Section):
     policy: StoragePolicyName
     grid_charge: bool
+    reserve: ReserveRule
 
 
 class SolidarityCfg(Section):
     mechanism: SolidarityMechanism
     social_price_dh_per_kwh: float
     social_quota: float
+    effort_threshold_pct: float | None  # None : foyers aidés selon une liste fixe
+    battery_share_others: float
     donation_share: float
 
 
@@ -172,11 +202,16 @@ class TrustCfg(Section):
     tolerance: float
     exclusion_steps: int
     penalty_factor: float
+    meter_error: float
+    incident_probability: float
 
 
 class CheatersCfg(Section):
     count: int
     kinds: list[CheatKind]
+    draw: int
+    withheld_share: float
+    cheat_probability: float
     phantom_kw: float
     start_hour: float
 
@@ -190,9 +225,25 @@ class BlackoutCfg(Section):
     comfort_min_soc: float
 
 
+class PrivacyCfg(Section):
+    order_step_kwh: float
+    street_orders: bool
+
+
+class TakeoverCfg(Section):
+    enabled: bool
+    patience_steps: int
+    desk_patience_steps: int
+    ping_tries: int
+    election_rounds: int
+    vote_tries: int
+    announce_tries: int
+
+
 class AggregatorCfg(Section):
     fail_hour: float | None
     overload_penalty: float
+    replan_every_h: float | None
 
 
 class HumansCfg(Section):
@@ -201,16 +252,19 @@ class HumansCfg(Section):
     reaction_delay_steps: int
     forget_probability: float
     player: str | None
+    mind: Mind
 
 
 class ForecastingCfg(Section):
     method: ForecastMethod
     pv_error: float
+    pv_error_hours: float | None
 
 
 class NetworkCfg(Section):
     loss_probability: float
     latency_ms: float
+    retries: int  # envois supplémentaires tant qu'aucun accusé n'est revenu (0 : pas d'accusé)
 
 
 class RLCfg(Section):
@@ -220,6 +274,9 @@ class RLCfg(Section):
     epsilon_min: float
     training_episodes: int
     soc_levels: int
+    alpha_min: float
+    alpha_half_visits: float
+    outlook_edges: list[float]
     outage_probability: float
     outage_penalty: float
 
@@ -305,7 +362,9 @@ class Settings(Section):
     trust: TrustCfg
     cheaters: CheatersCfg
     blackout: BlackoutCfg
+    privacy: PrivacyCfg
     aggregator: AggregatorCfg
+    takeover: TakeoverCfg
     humans: HumansCfg
     forecasting: ForecastingCfg
     network: NetworkCfg

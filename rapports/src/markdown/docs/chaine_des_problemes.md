@@ -8,7 +8,7 @@
 | **{{ p.code }}** | {{ p.problem }} | {{ p.solution }} | {{ p.indicator }}{% if p.unit %} ({{ p.unit }}){% endif %} | {{ fr(p.before, 2 if p.before < 10 else 0) }} | {{ fr(p.after, 2 if p.after < 10 and p.after > 0 else 0) }} | {{ p.creates or "—" }} |
 {% endfor %}
 
-Moyennes de {{ chaine[0].seeds }} tirages ({{ chaine[6].seeds }} pour P7, sur 30 jours). « Sans » et « avec » désignent le même quartier, sans puis avec la solution.
+Moyennes de {{ chaine[0].seeds }} tirages (pour P7, chaque tirage dure 10 jours). « Sans » et « avec » désignent le même quartier, sans puis avec la solution.
 
 ## Où voir chaque problème
 
@@ -28,7 +28,7 @@ Moyennes de {{ chaine[0].seeds }} tirages ({{ chaine[6].seeds }} pour P7, sur 30
 ## État honnête
 
 - **Résolus** : P1, P2, P3, P5, P6, P8. Deux précisions. P3 : à 63 kW, ce sont surtout les plans coordonnés qui suppriment la surcharge ; l'appel à flexibilité ajoute une marge. P5 : aucune courbe n'est envoyée, mais les ordres du marché d'un foyer sans équipement révèlent sa consommation.
-- **Résolus en partie** : P4 (l'effort des foyers modestes baisse partout, mais l'indice de Gini monte dans un des deux quartiers étudiés) et P7 (gain en été, pas en hiver).
+- **Résolus en partie** : P4 (l'effort des foyers modestes baisse partout, mais la baisse de l'indice de Gini n'est établie que dans un des deux quartiers étudiés) et P7 (gain en été, pas en hiver).
 - **Mesurés et réduits** : P9 (neuf fois moins de messages avec le carnet commun) et P10 (les agents font jeu égal avec un humain parfait, et mieux qu'un humain réel).
 
 Le détail est dans le rapport « Problèmes et solutions » (`rapports/`).

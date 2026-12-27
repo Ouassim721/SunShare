@@ -27,7 +27,8 @@ def transformer_metrics(rec: Recorder) -> dict[str, float]:
 def resilience_metrics(rec: Recorder) -> dict[str, float]:
     """Pendant le blackout : part des besoins vitaux servis, et énergie non servie par priorité.
 
-    Les énergies sont par jour. `blackout_h` et `vital_heures_tenues` sont les durées de la panne elle-même.
+    Les énergies sont par jour. `blackout_h` et `vital_heures_tenues` sont les durées de la panne elle-même ;
+    `vital_premier_manque_h` est le temps écoulé avant le premier manque (la panne entière s'il n'y en a pas).
     """
     island = rec.island
     if not island.any():
@@ -39,6 +40,9 @@ def resilience_metrics(rec: Recorder) -> dict[str, float]:
         "blackout_h": float(island.sum() * rec.model.clock.dt_h),
         "vital_servi_pct": float(100 * served.sum() / max(need.sum(), 1e-9)),
         "vital_heures_tenues": float(supplied.sum() * rec.model.clock.dt_h),
+        "vital_premier_manque_h": float(
+            (supplied.argmin() if not supplied.all() else len(supplied)) * rec.model.clock.dt_h
+        ),
         "vital_non_servi_kwh": float(rec.vital_missing.sum() / rec.days),
         "essentiel_non_servi_kwh": float(rec.essential_missing.sum() / rec.days),
         "confort_non_servi_kwh": float(rec.comfort_missing.sum() / rec.days),
@@ -47,10 +51,18 @@ def resilience_metrics(rec: Recorder) -> dict[str, float]:
 
 def communication_metrics(rec: Recorder) -> dict[str, float]:
     """Coût de la communication (P9), par jour."""
-    stats = rec.model.bus.stats
+    stats, model = rec.model.bus.stats, rec.model
+    dt = model.clock.dt_h
     return {
         "messages": stats.total / rec.days,
         "messages_par_pas": stats.total / max(rec.model.t, 1),
         "messages_perdus": stats.lost / rec.days,
+        "messages_relances": stats.resent / rec.days,
+        "accuses_reception": stats.acknowledged / rec.days,
         "messages_rejetes": stats.rejected / rec.days,
+        "releves": len(model.takeovers),  # sur toute la simulation, comme les durées qui suivent
+        "messages_releve": stats.by_ontology.get("releve", 0),
+        "interruption_carnet_h": model.outage_steps["marche"] * dt,
+        "interruption_transformateur_h": model.outage_steps["transformateur"] * dt,
+        "interruption_guichet_h": model.outage_steps["solidarite"] * dt,
     }

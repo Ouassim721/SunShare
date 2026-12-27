@@ -6,7 +6,7 @@ Résout un besoin de rigueur : chaque « on ne l'a pas testé » du rapport devi
     python -m sunshare.experiments.verifications [partie ...]     (sans argument : toutes)
 
 Sorties : experiments/results/verifications/<partie>.json ; réglages : configs/experiments/verifications.yaml.
-Le moteur n'est pas modifié : les pannes et les politiques d'essai sont posées de l'extérieur.
+Le moteur n'est pas modifié : les politiques d'essai sont posées de l'extérieur.
 """
 
 from __future__ import annotations
@@ -24,7 +24,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from sunshare.core.config import CONFIG_DIR, RESULTS_DIR, load_settings
+from sunshare.coordination.election import MARKET
+from sunshare.core.config import CONFIG_DIR, QUICK, RESULTS_DIR, load_settings
 from sunshare.core.engine import NeighborhoodEngine, simulate
 from sunshare.learning.rl.mdp import BatteryMDP, Economics
 from sunshare.learning.rl.policy import LearnedPolicy
@@ -50,16 +51,14 @@ class Trial:
 
 
 def read_plan() -> dict[str, Any]:
-    return yaml.safe_load((CONFIG_DIR / "experiments" / "verifications.yaml").read_text(encoding="utf-8"))
-
-
-def silence(model: NeighborhoodEngine, agent_id: str) -> None:
-    """Panne d'un agent : il ne reçoit plus rien et n'envoie plus rien. Les autres ne sont pas prévenus."""
-    services = {a.id: a for a in (model.market, model.desk, model.transformer_agent)}
-    services[agent_id].send = lambda message: None
-    del model.bus.handlers[agent_id]
-    if agent_id == "transformateur":  # c'est lui qui publie le supplément de prix : il disparaît aussi
-        model.settings.transformer.congestion_coefficient = 0.0
+    plan = yaml.safe_load((CONFIG_DIR / "experiments" / "verifications.yaml").read_text(encoding="utf-8"))
+    if QUICK:  # moins de tirages, mêmes parties
+        plan["seeds"] = 2
+        plan["hiver"] |= {"seeds": 2, "seasons": ["hiver"], "extra_seeds": [107, 108]}
+        plan["prix_batterie"] |= {"seeds": 2, "multipliers": [1.0], "community_battery_kwh": [60]}
+        plan["election"] |= {"seeds": 4, "losses": [0.0, 0.2]}
+        plan["echelle"] |= {"repeats": 1, "neighborhoods": ["petit"]}
+    return plan
 
 
 def play(trial: Trial) -> NeighborhoodEngine:
@@ -72,7 +71,7 @@ def play(trial: Trial) -> NeighborhoodEngine:
     if trial.dead:
         while model.t < model.clock.slot_of_hour(trial.dead["hour"]):
             model.step()
-        silence(model, trial.dead["agent"])
+        model.fail_service(trial.dead["agent"])
     return model.run()
 
 
@@ -111,10 +110,11 @@ def wins(frame: pd.DataFrame, by: list[str], variant: str, a: str, b: str, key: 
 def failures(plan: dict[str, Any]) -> dict[str, Any]:
     """Que se passe-t-il si le carnet, le guichet solidaire ou l'agent transformateur tombe ?"""
     trials = [
-        Trial({"scenario": scenario, "panne": name, "graine": seed}, "C6", scenario,
-              {"simulation": {"seed": seed}}, dead)
+        Trial({"scenario": scenario, "panne": name + ("" if relief or not dead else ", sans relève"), "graine": seed},
+              "C6", scenario, {"simulation": {"seed": seed}, "takeover": {"enabled": relief}}, dead)
         for scenario in plan["pannes"]["scenarios"]
         for name, dead in plan["pannes"]["variants"].items()
+        for relief in ((True, False) if dead else (True,))
         for seed in range(1, plan["seeds"] + 1)
     ]  # fmt: skip
     trials += [  # la situation actuelle, pour situer la perte
@@ -124,8 +124,43 @@ def failures(plan: dict[str, Any]) -> dict[str, Any]:
     ]  # fmt: skip
     keys = ["cout_total_dh_j", "echange_local_kwh", "autoconsommation_pct", "energie_perdue_kwh", "pointe_soir_kw",
             "charge_max_pct", "surcharge_h", "effort_modeste_pct", "gini_effort", "confort_respecte_pct",
-            "vital_servi_pct", "essentiel_non_servi_kwh", "messages_par_pas"]  # fmt: skip
+            "vital_servi_pct", "essentiel_non_servi_kwh", "messages_par_pas", "pointe_jour_kw", "messages_releve",
+            "interruption_carnet_h", "interruption_transformateur_h", "interruption_guichet_h"]  # fmt: skip
     return {"lignes": means(run_all(trials, plan["workers"]), ["scenario", "panne"], keys)}
+
+
+def _elect(job: tuple[str, int, float, int]) -> dict[str, Any]:
+    """Coupe le carnet, puis surveille chaque scrutin et le nombre de carnets en service."""
+    scenario, hour, loss, seed = job
+    overrides = {"simulation": {"seed": seed}, "network": {"loss_probability": loss, "retries": 0}}
+    model = NeighborhoodEngine(load_settings("C6", scenario, overrides=overrides))
+    while model.t < model.clock.slot_of_hour(hour):
+        model.step()
+    model.fail_service(MARKET)
+    failure, together = model.t, 0
+    while model.t < model.total_steps:
+        model.step()
+        together = max(together, sum(m.alive for m in model.markets))
+    elections = [t for t in model.takeovers if t["service"] == MARKET]
+    first = elections[0] if elections else {"step": model.total_steps, "messages": 0}
+    return {"perte_pct": 100 * loss, "graine": seed, "carnets_ensemble_max": together,
+            "elections": len(elections), "delai_h": (first["step"] - failure) * model.clock.dt_h,
+            "messages_election": first["messages"]}  # fmt: skip
+
+
+def election(plan: dict[str, Any]) -> dict[str, Any]:
+    """Combien de temps sans carnet, combien de messages, et jamais deux carnets à la fois ? (A10)"""
+    cfg = plan["election"]
+    jobs = [(cfg["scenario"], cfg["hour"], x, s) for x in cfg["losses"] for s in range(1, cfg["seeds"] + 1)]
+    with ProcessPoolExecutor(plan["workers"]) as pool:
+        frame = pd.DataFrame(pool.map(_elect, jobs, chunksize=4))
+    worst = frame.groupby("perte_pct", sort=False).agg(
+        {"delai_h": "max", "elections": "max", "carnets_ensemble_max": "max"}
+    )
+    lines = means(frame, ["perte_pct"], ["delai_h", "messages_election", "elections"])
+    for line in lines:
+        line |= {f"{k}_pire": float(v) for k, v in worst.loc[line["perte_pct"]].items()}
+    return {"lignes": lines}
 
 
 # --- 2. Pourquoi l'apprentissage perd-il en hiver ? (P7, D7) ---------------------------------------------------
@@ -156,17 +191,17 @@ def mixed(by_season: dict[str, Traces]) -> Traces:
     ])  # fmt: skip
 
 
-def learn(job: tuple[Traces, float, float, bool]) -> Table:
-    """Même recette que learning/rl/train.py ; paramètres : usure, prime de réserve, fédéré ou non."""
+def learn(job: tuple[Traces, float, float, bool, dict[str, Any]]) -> Table:
+    """Même recette que learning/rl/train.py ; paramètres : usure, prime de réserve, fédéré ou non, réglages."""
     from sunshare.learning.rl.dynamic_programming import value_iteration
     from sunshare.learning.rl.q_learning import federated_q_learning, train_q_learning
     from sunshare.learning.rl.train import only_house
 
-    traces, wear, outage, federated = job
+    traces, wear, outage, federated, changes = job
     settings = load_settings("C6", "usure_batteries")
-    cfg = settings.rl
+    cfg = settings.rl.model_copy(update=changes)
     eco = replace(Economics.from_settings(settings), wear_cost=wear, outage_cost=outage)
-    mdp = BatteryMDP(traces, eco, cfg.soc_levels)
+    mdp = BatteryMDP(traces, eco, cfg.soc_levels, cfg.outlook_edges)
     planned = value_iteration(mdp, cfg.gamma).policy.reshape(mdp.shape)
     if federated:
         private = [only_house(traces, h) for h in np.unique(traces.house)]
@@ -178,7 +213,10 @@ def learn(job: tuple[Traces, float, float, bool]) -> Table:
 
 
 def winter(plan: dict[str, Any]) -> dict[str, Any]:
-    """Deux pistes, séparées : la prime de réserve, et la table unique pour les quatre saisons.
+    """Une cause à la fois : on retire ou on ajoute un seul choix à la table du dépôt (ADR-020).
+
+    Pistes : la prime de réserve, une table par saison, le soleil annoncé dans l'état, gamma, et la valeur
+    d'un kWh vendu (tarif du réseau évité au quartier, ou prix local encaissé par la maison).
 
     Une table « de saison » voit quatre fois moins de journées que la table commune. Pour ne pas confondre
     la saison et la quantité de données, une seconde version reçoit autant de journées que la commune.
@@ -188,17 +226,24 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
     with ProcessPoolExecutor(plan["workers"]) as pool:
         by_season = traces_by_season(pool)
         everything = mixed(by_season)
-        jobs = {("commune", "avec prime"): (everything, eco.wear_cost, eco.outage_cost, False),
-                ("commune", "sans prime"): (everything, eco.wear_cost, 0.0, False),
-                ("fédérée", "avec prime"): (everything, eco.wear_cost, eco.outage_cost, True)}  # fmt: skip
+        jobs = {("commune", "avec prime"): (everything, eco.wear_cost, eco.outage_cost, False, {}),
+                ("commune", "sans prime"): (everything, eco.wear_cost, 0.0, False, {}),
+                ("fédérée", "avec prime"): (everything, eco.wear_cost, eco.outage_cost, True, {})}  # fmt: skip
+        selfish = replace(everything, sale_value=everything.price)
+        for name, traces, changes in (
+            ("gamma 0,9", everything, {"gamma": cfg["short_gamma"]}),
+            ("vente au prix local", selfish, {}),
+            ("avec soleil annoncé", everything, {"outlook_edges": cfg["outlook_edges"]}),
+        ):
+            jobs["commune", name] = (traces, eco.wear_cost, eco.outage_cost, False, changes)
         first, last = cfg["extra_seeds"]
         for season in cfg["seasons"]:
             more = pool.map(_trace, [(seed, season, {}) for seed in range(first, last + 1)])
             long = concatenate([by_season[season], *more])
-            jobs[season, "longue, avec prime"] = (long, eco.wear_cost, eco.outage_cost, False)
-            jobs[season, "longue, sans prime"] = (long, eco.wear_cost, 0.0, False)
-            jobs[season, "avec prime"] = (by_season[season], eco.wear_cost, eco.outage_cost, False)
-            jobs[season, "sans prime"] = (by_season[season], eco.wear_cost, 0.0, False)
+            jobs[season, "longue, avec prime"] = (long, eco.wear_cost, eco.outage_cost, False, {})
+            jobs[season, "longue, sans prime"] = (long, eco.wear_cost, 0.0, False, {})
+            jobs[season, "avec prime"] = (by_season[season], eco.wear_cost, eco.outage_cost, False, {})
+            jobs[season, "sans prime"] = (by_season[season], eco.wear_cost, 0.0, False, {})
         tables = dict(zip(jobs, pool.map(learn, jobs.values()), strict=True))
     same = float((tables["commune", "avec prime"][0] == LearnedPolicy("B3").policy).mean())
     trials = []
@@ -207,6 +252,9 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
             "B1 tarif": None,
             "commune, avec prime": tables["commune", "avec prime"],
             "commune, sans prime": tables["commune", "sans prime"],
+            "commune, gamma 0,9": tables["commune", "gamma 0,9"],
+            "commune, vente au prix local": tables["commune", "vente au prix local"],
+            "commune, avec soleil annoncé": tables["commune", "avec soleil annoncé"],
             "de saison, avec prime": tables[season, "avec prime"],
             "de saison, sans prime": tables[season, "sans prime"],
             "de saison, plus de jours, avec prime": tables[season, "longue, avec prime"],
@@ -215,7 +263,9 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
         }
         for name, table in choices.items():
             for seed in range(1, cfg["seeds"] + 1):
-                overrides = {"simulation": {"seed": seed}, "weather": {"season": season}}
+                overrides = {"simulation": {"seed": seed, "days": cfg["days"]}, "weather": {"season": season}}
+                if name == "commune, avec soleil annoncé":
+                    overrides["rl"] = {"outlook_edges": cfg["outlook_edges"]}
                 if table is None:
                     overrides["storage"] = {"policy": "B1"}
                 labels = {"saison": season, "table": name, "graine": seed}
@@ -228,6 +278,7 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
             duels += wins(frame, ["saison"], "table", name, "B1 tarif", "cout_total_dh_j")
         if name not in ("B1 tarif", "commune, avec prime"):
             duels += wins(frame, ["saison"], "table", name, "commune, avec prime", "cout_total_dh_j")
+    context, versus = winter_context(plan)
     return {
         "table_du_depot_reproduite": same,
         "heures_par_table": {
@@ -237,7 +288,29 @@ def winter(plan: dict[str, Any]) -> dict[str, Any]:
         },
         "lignes": means(frame, ["saison", "table"], keys),
         "duels": duels,
+        "contexte": context,
+        "duels_contexte": versus,
     }
+
+
+def winter_context(plan: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Même table, mêmes jours : le duel contre B1 dépend-il du reste de la version 2 ?
+
+    On retire le lissage de la nuit (ADR-022), puis l'aide selon l'effort (ADR-021), un seul à la fois.
+    """
+    cfg = plan["hiver"]
+    trials = [
+        Trial({"saison": season, "contexte": context, "politique": name, "graine": seed}, "C6", "usure_batteries",
+              changes | {"simulation": {"seed": seed, "days": cfg["days"]}, "weather": {"season": season},
+                         "storage": {"policy": policy}})
+        for season in cfg["seasons"]
+        for context, changes in cfg["contexts"].items()
+        for name, policy in (("B1 tarif", "B1"), ("B3 Q-Learning", "B3"))
+        for seed in range(1, cfg["seeds"] + 1)
+    ]  # fmt: skip
+    frame = run_all(trials, plan["workers"])
+    duels = wins(frame, ["saison", "contexte"], "politique", "B3 Q-Learning", "B1 tarif", "cout_total_dh_j")
+    return means(frame, ["saison", "contexte", "politique"], ["cout_total_dh_j", "cycles_par_jour"]), duels
 
 
 # --- 3. Sensibilité au prix des batteries (P7, F16) ------------------------------------------------------------
@@ -268,7 +341,7 @@ def battery_price(plan: dict[str, Any]) -> dict[str, Any]:
     pack, outage = base.battery.pack_cost_usd_per_kwh, Economics.from_settings(base).outage_cost
     price_of = {m: {"battery": {"pack_cost_usd_per_kwh": pack * m}} for m in cfg["multipliers"]}
     with ProcessPoolExecutor(plan["workers"]) as pool:
-        jobs = [(mixed(traces_by_season(pool, price_of[m])), base.battery.wear_cost * m, outage, False)
+        jobs = [(mixed(traces_by_season(pool, price_of[m])), base.battery.wear_cost * m, outage, False, {})
                 for m in cfg["multipliers"]]  # fmt: skip
         tables = dict(zip(cfg["multipliers"], pool.map(learn, jobs), strict=True))
         sizes = [(m, k, s, seed) for m in cfg["multipliers"] for k in cfg["community_battery_kwh"]
@@ -326,6 +399,38 @@ def reserve(plan: dict[str, Any]) -> dict[str, Any]:
     for line in lines:
         line["vital_servi_pire_pct"] = round(float(worst[line["condition"], line["kwh"]]), 4)
     return {"lignes": lines}
+
+
+def endurance(plan: dict[str, Any]) -> dict[str, Any]:
+    """Temps écoulé avant le premier manque de vital selon la réserve gardée, et prix de cette réserve les jours normaux."""
+    cfg, trials = plan["duree"], []
+    days = 1 + int(np.ceil(cfg["duration_h"] / 24))
+    for name, c in cfg["seasons"].items():
+        for soc in cfg["reserve_soc"]:
+            for seed in range(cfg["first_seed"], cfg["first_seed"] + plan["seeds"]):
+                kept = {"community_battery": {"island_reserve_soc": soc}}
+                labels = {"saison": name, "reserve_pct": round(100 * soc), "graine": seed}
+                crisis = kept | {
+                    "simulation": {"seed": seed, "days": days}, "blackout": {"duration_h": cfg["duration_h"]},
+                    "weather": {"season": c["season"], "sky": c["sky"]},
+                }  # fmt: skip
+                trials.append(Trial(labels | {"cas": "panne"}, "C6", "blackout_soir", crisis))
+                trials.append(
+                    Trial(
+                        labels | {"cas": "normal"}, "C6", c["scenario"], kept | {"simulation": {"seed": seed}}
+                    )
+                )
+    frame = run_all(trials, plan["workers"])
+    by = ["saison", "reserve_pct"]
+    crisis, normal = frame[frame.cas == "panne"], frame[frame.cas == "normal"]
+    lines = means(crisis, by, ["vital_premier_manque_h", "vital_servi_pct"])
+    worst = crisis.groupby(by)["vital_premier_manque_h"].min()
+    cost = normal.groupby(by)["cout_total_dh_j"].mean()
+    for line in lines:
+        key = (line["saison"], line["reserve_pct"])
+        line["premier_manque_pire_h"] = round(float(worst[key]), 2)
+        line["cout_normal_dh_j"] = round(float(cost[key]), 2)
+    return {"duree_h": cfg["duration_h"], "lignes": lines}
 
 
 # --- 5. Mentir sur son prix rapporte-t-il ? (P1) -----------------------------------------------------------------
@@ -454,8 +559,8 @@ def scaling(plan: dict[str, Any]) -> dict[str, Any]:
 
 
 PARTS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
-    "echelle": scaling, "pannes": failures, "hiver": winter, "prix_batterie": battery_price, "reserve": reserve,
-    "mensonge": lying, "prevision": forecasts,
+    "echelle": scaling, "pannes": failures, "election": election, "hiver": winter, "prix_batterie": battery_price, "reserve": reserve,
+    "duree": endurance, "mensonge": lying, "prevision": forecasts,
 }  # fmt: skip
 
 

@@ -9,9 +9,9 @@ On a vu chaque solution séparément. Il faut maintenant regarder l'ensemble, av
 Une journée possible : une météo et des habitudes tirées au sort à partir d'un nombre de départ, la \textbf{graine}. Même graine, même journée, au quart d'heure près.
 \end{definition}
 
-Chaque configuration vit les \textbf{mêmes} \res{ete.tirages} journées (\res{batete.tirages} mois simulés pour les batteries). En tout, \res{calcul.simulations} simulations. On peut donc comparer journée par journée. « Gagne dans 10 tirages sur 10 » est bien plus solide que « gagne en moyenne » : une moyenne peut cacher un seul jour exceptionnel.
+Chaque configuration vit les \textbf{mêmes} \res{ete.tirages} journées (\res{batete.tirages} périodes de 10 jours pour les batteries). En tout, \res{calcul.simulations} simulations. On peut donc comparer journée par journée. « Gagne dans 30 tirages sur 30 » est bien plus solide que « gagne en moyenne » : une moyenne peut cacher un seul jour exceptionnel.
 
-\begin{piege}[dix tirages, ce n'est pas dix quartiers]
+\begin{piege}[trente tirages, ce n'est pas trente quartiers]
 D'un tirage à l'autre, la météo et les habitudes changent, mais le \textbf{quartier reste le même} : mêmes maisons, mêmes panneaux, mêmes batteries. Nos résultats sont solides pour \emph{ce} quartier. Pour un autre, il faut refaire les calculs, et le chapitre~\ref{chap:solidarite} a montré que la conclusion peut changer.
 \end{piege}
 
@@ -31,12 +31,12 @@ Ce n'est pas un mauvais score : C0 n'a pas de panneaux. Compare toujours à C1, 
 
 \section{Les neuf objectifs}
 
-Le cahier des charges fixait neuf objectifs, D1 à D9. Le verdict n'est pas choisi à la main : c'est une règle écrite dans \code{experiments/objectives.py}. Pour la plupart, un objectif n'est « atteint » que si la solution gagne à \emph{tous} les tirages.
+Le cahier des charges fixait neuf objectifs, D1 à D9. Le verdict n'est pas choisi à la main : c'est une règle écrite dans \code{experiments/objectives.py}. Pour la plupart, un objectif n'est « atteint » que si l'avantage est \emph{établi} dans tous les cas prévus : l'intervalle de confiance à 95\,\% de l'écart exclut zéro, et un test statistique (Wilcoxon, corrigé par Holm) le confirme.
 
 \tab{objectifs}{Les neuf objectifs, avec le verdict et la preuve calculés automatiquement.}
 
 \begin{important}{Le score : sept sur neuf, et deux à moitié}
-\textbf{D4 (équité)} : l'effort des foyers modestes baisse partout, mais l'indice de Gini monte dans un des deux quartiers. \textbf{D7 (batterie apprise)} : elle gagne tous les tirages en été, elle les perd tous en hiver contre la règle B1.
+\textbf{D4 (équité)} : l'effort des foyers modestes baisse partout, mais la baisse de l'indice de Gini n'est établie que dans un des deux quartiers. \textbf{D7 (batterie apprise)} : elle gagne \res{duel.ete.QL.B1} tirages en été, mais seulement \res{duel.hiver.QL.B1} en hiver contre la règle B1.
 \end{important}
 
 Trois précisions pour ne pas te faire piéger sur ce tableau :
@@ -56,15 +56,15 @@ Trois précisions pour ne pas te faire piéger sur ce tableau :
 \toprule
  & « Sans » & « Avec » & Conditions\\
 \midrule
-P1, P2 & C1 & C6 & été, 10 tirages\\
-P3 & C4 & C6 & été, beaucoup de voitures, 10 tirages\\
-P4 & C6 sans solidarité & C6 & quartier inégal, été, 10 tirages\\
-P5 & C3 & C6 & été, 10 tirages\\
-P6 & C6 sans réputation & C6 & été, trois tricheurs, 10 tirages\\
-P7 & C6 avec la règle B0 & C6 & été, 30 jours, 5 tirages\\
-P8 & C3, serveur en panne & C6 & blackout à 19 h, 10 tirages\\
-P9 & C5 en marché bilatéral & C5 & été, 10 tirages\\
-P10 & humains sans conseil suivi & agents (C5) & été, 10 tirages\\
+P1, P2 & C1 & C6 & été, 30 tirages\\
+P3 & C4 & C6 & été, beaucoup de voitures, 30 tirages\\
+P4 & C6 sans solidarité & C6 & quartier inégal, été, 30 tirages\\
+P5 & C3 & C6 & été, 30 tirages\\
+P6 & C6 sans réputation & C6 & été, trois tricheurs, 30 tirages\\
+P7 & C6 avec la règle B0 & C6 & été, 10 jours, 30 tirages\\
+P8 & C3, serveur en panne & C6 & blackout à 19 h, 30 tirages\\
+P9 & C5 en marché bilatéral & C5 & été, 30 tirages\\
+P10 & humains sans conseil suivi & agents (C5) & été, 30 tirages\\
 \bottomrule
 \end{tabularx}
 \caption{Ce que comparent « sans » et « avec » (d'après \code{experiments/campaigns.py}).}
@@ -119,7 +119,7 @@ Le rachat & 0,18 à 0,21\,DH aussi en basse tension & la zone d'accord change un
 Les consommations & un foyer français, remis à l'échelle & les pics ne sont pas aux bonnes heures\\
 Le quartier & 40\,\% modestes, 35\,\% moyens, 25\,\% aisés, et leurs équipements & l'équité peut changer de signe\\
 Le réseau électrique & des puissances, sans tension ni pertes en ligne & des problèmes locaux invisibles\\
-Les batteries & 6\,000 cycles, prix de 2024 & testé de $-50$ à $+50$\,\% : l'apprentissage gagne toujours en été, jamais en moyenne en hiver\\
+Les batteries & 6\,000 cycles, prix de 2024 & testé de $-50$ à $+50$\,\% : l'apprentissage ne gagne qu'en été, et seulement au prix actuel\\
 L'îlotage & le matériel est installé & il faut ajouter son coût\\
 \bottomrule
 \end{tabularx}
@@ -129,7 +129,7 @@ L'îlotage & le matériel est installé & il faut ajouter son coût\\
 
 Ce qui est \textbf{réel et sourcé} : le soleil et la température de Safi (PVGIS), le plafond de 20\,\% de la loi 82-21, le tarif domestique de l'ONEE, le prix de rachat de l'ANRE en moyenne tension, le prix et le rendement des batteries (NREL).
 
-Ce qu'on n'a \textbf{pas} fait : le ramadan et les jours fériés, la confidentialité différentielle, des tricheurs qui s'entendent, un remplaçant pour le carnet d'ordres.
+Ce qu'on n'a \textbf{pas} fait : le ramadan et les jours fériés, la confidentialité différentielle, des tricheurs qui s'entendent.
 
 \begin{choix}[pourquoi publier ce qui rate ?]
 Parce qu'un résultat trop beau rend tout le reste suspect. Et parce que les échecs apprennent plus : sans la règle B1, on aurait cru que l'apprentissage gagne partout. Sans le quartier de la démo, on aurait cru que la solidarité règle l'inégalité. Sans C3, on aurait cru que le pair à pair est le plus efficace.
@@ -140,8 +140,8 @@ Parce qu'un résultat trop beau rend tout le reste suspect. Et parce que les éc
 Ces trois phrases sont presque justes. Trouve ce qui manque.
 \begin{description}
   \item[« SunShare sert \res{blackout.C6.vital_servi_pct.0}\,\% des besoins vitaux, contre \res{blackout.C3serveurenpanne.vital_servi_pct.1}\,\% pour un système centralisé. »] Il manque : « dont le serveur est en panne ». Avec un serveur qui marche, le centralisé atteint aussi \res{blackout.C3.vital_servi_pct.0}\,\%.
-  \item[« Notre Q-Learning bat les règles simples. »] Il manque : « en été ». En hiver, B1 gagne à chaque tirage.
-  \item[« La solidarité réduit les inégalités. »] Il manque : « dans le quartier inégal ». Dans celui de la démo, le Gini monte, même si l'effort des modestes baisse.
+  \item[« Notre Q-Learning bat les règles simples. »] Il manque : « en été ». En hiver, B1 gagne presque toujours. Et il faudrait ajouter : « au prix actuel des batteries ».
+  \item[« La solidarité réduit les inégalités. »] Il manque : « dans le quartier inégal ». Dans celui de la démo, la baisse du Gini n'est pas établie, même si l'effort des modestes baisse.
 \end{description}
 
 \begin{enbref}

@@ -30,6 +30,7 @@ Règle du projet : un chiffre réel a une source ; sinon il est marqué **[HYP]*
 |---|---|---|
 | Météo et rayonnement de Safi (32,30° N, 9,24° O) | PVGIS 5.3, année type (SARAH-3 et ERA5), Centre commun de recherche de la Commission européenne | heure UTC convertie en heure légale, production calculée avec pvlib (PVWatts) |
 | Consommation des foyers | UCI, *Individual Household Electric Power Consumption* (jeu n° 235), un foyer français, 2006-2010 | journées réelles au pas de 15 min, mises à l'échelle et décalées par foyer ; climatisation ajoutée selon la température de Safi |
+| Vrais foyers pour l'étude du fédéré (A16) | *Low Carbon London smart meter data (refactored)*, S. Tindemans, 4TU.ResearchData, 2023, doi:10.4121/fbbe775b-48d8-469f-a39b-b64488bfd6fd, d'après *SmartMeter Energy Consumption Data in London Households*, UK Power Networks, London Datastore. Licence CC BY 4.0 | 4 443 foyers à tarif fixe, 2013, pas de 30 min. Foyers écartés : plus de 1 % de mesures manquantes, plus de 20 % de zéros, ou consommation invraisemblable. Versionnés sans identifiant : journées moyennes, et 31 jours de 115 foyers. N'alimente pas le simulateur |
 
 **Limite importante** : aucune courbe de charge marocaine publique n'a été trouvée. La forme des journées vient d'un foyer français ; seul le niveau de consommation est adapté.
 
@@ -46,6 +47,18 @@ Règle du projet : un chiffre réel a une source ; sinon il est marqué **[HYP]*
 - **Dimensionnement** : 10 000 DH par kWc installé sur 25 ans, batterie sur 15 ans.
 
 Toutes ces valeurs se changent dans `configs/` sans toucher au code.
+
+## Heure légale et compteurs
+
+| Fait utilisé | Source |
+|---|---|
+| Ramadan 2026 : le Maroc, alors à GMT+1, est passé à GMT du 15 février au 22 mars | [Médias24](https://medias24.com/2026/02/10/le-maroc-passe-a-lheure-gmt-ce-dimanche-15-fevrier-1625665/), [Le Matin](https://lematin.ma/nation/le-maroc-repasse-a-gmt-1-le-dimanche-22-mars/334680) |
+| Depuis le 20 septembre 2026, le Maroc est à GMT toute l'année (décret n° 2.26.530, Bulletin officiel n° 7521 du 29 juin 2026) | [Hespress](https://fr.hespress.com/480202-maroc-le-retour-a-lheure-gmt-officiellement-acte-a-partir-du-20-septembre.html), [Bladi](https://www.bladi.net/123861) |
+| Un compteur de classe B a une précision d'environ 1 % (norme EN 50470-3) ; utilisé comme écart-type d'une lecture dans l'étude des tricheurs, ce qui est prudent | [Schneider Electric](https://www.se.com/ie/en/faqs/FA274619/) |
+
+**Le projet simule GMT+1**, l'heure en vigueur quand il a été conçu. L'effet du passage à GMT est mesuré et publié (ADR-035 ; espace Concepts, page Ramadan).
+
+Les habitudes du Ramadan sont des hypothèses **[HYP]** : aucune mesure publique marocaine n'a été trouvée.
 
 ## Emploi
 

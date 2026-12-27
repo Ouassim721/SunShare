@@ -4,10 +4,11 @@ Deux sources publiques (docs/sources.md) :
 1. PVGIS 5.3 (Commission européenne) : année météo type de Safi, heure par heure ;
 2. UCI « Individual Household Electric Power Consumption » : un foyer mesuré chaque minute pendant
    près de 4 ans. On en tire des journées réelles au pas de 15 min.
+Une troisième, facultative (--londres, 137 Mo) : 4 443 foyers de Londres mesurés toutes les 30 min en 2013 (A16).
 
-Les fichiers produits (moins de 1 Mo) sont versionnés : la démo fonctionne donc sans Internet.
+Les fichiers produits (moins de 1 Mo chacun) sont versionnés : la démo fonctionne donc sans Internet.
 
-Usage : python tools/prepare_data.py [--force]     (--force : retélécharge et refait tout)
+Usage : python tools/prepare_data.py [--force] [--londres]     (--force : retélécharge et refait tout)
 """
 
 from __future__ import annotations
@@ -35,6 +36,17 @@ UCI_URLS = [
     "https://raw.githubusercontent.com/jbrownlee/Datasets/master/household_power_consumption.zip",
     "https://archive.ics.uci.edu/static/public/235/individual+household+electric+power+consumption.zip",
 ]
+LONDON_URL = (
+    "https://data.4tu.nl/file/fbbe775b-48d8-469f-a39b-b64488bfd6fd/c0471ebc-e008-4ec4-9cff-4f12c69bafe6"
+)
+LONDON_FILE = "LCL_2013.csv"
+LONDON_MAX_MISSING, LONDON_MAX_ZEROS = 0.01, 0.20  # au-delà : compteur en panne, ou logement vide
+LONDON_RANGE_KWH = (1.0, 40.0)  # consommation par jour plausible pour un foyer
+LONDON_HOMES, LONDON_DAYS = (
+    115,
+    31,
+)  # extrait : 5 quartiers de 23 foyers, autant de jours que les foyers simulés
+LONDON_FIRST = "2013-09-02"  # un lundi, sans changement d'heure ni grand froid
 UCI_FILE = "household_power_consumption.txt"
 HOURS_PER_YEAR = 8760
 TIMEOUT_S = 60  # sans réponse pendant ce temps, on passe à l'adresse suivante
@@ -167,14 +179,87 @@ def prepare_loads(force: bool = False) -> Path:
     return target
 
 
+def check_london(path: Path) -> None:
+    with zipfile.ZipFile(path) as archive:
+        archive.getinfo(LONDON_FILE)
+
+
+def read_london(path: Path) -> pd.DataFrame:
+    """Une ligne par demi-heure, une colonne par foyer, en kWh ; lu par morceaux pour tenir en mémoire."""
+    parts, times = [], []
+    with zipfile.ZipFile(path) as archive, archive.open(LONDON_FILE) as stream:
+        for chunk in pd.read_csv(stream, chunksize=1500):
+            times += chunk.iloc[:, 0].tolist()
+            parts.append(chunk.iloc[:, 1:].to_numpy(np.float32))
+    # L'heure écrite est celle de la FIN de la demi-heure, en temps universel : on prend le début, à l'heure des habitants.
+    starts = pd.to_datetime(pd.Series(times), utc=True) - pd.Timedelta(minutes=30)
+    return pd.DataFrame(np.vstack(parts), index=pd.DatetimeIndex(starts).tz_convert("Europe/London"))
+
+
+def prepare_london(force: bool = False) -> list[Path]:
+    """Deux petits fichiers anonymes : le jour moyen de chaque foyer fiable, et 31 journées complètes de 115 foyers."""
+    source = RAW / "londres" / "LCL_2013_kWh.csv.zip"
+    download([LONDON_URL], source, check_london, force)
+    frame = read_london(source)
+    values = frame.to_numpy()
+    seen = ~np.isnan(values).all(axis=0)
+    missing, zeros = np.isnan(values).mean(axis=0), (values == 0).mean(axis=0)
+    daily = np.full(values.shape[1], np.nan)
+    daily[seen] = 48 * np.nanmean(values[:, seen], axis=0)
+    reasons = {
+        "trop de mesures manquantes": missing > LONDON_MAX_MISSING,
+        "trop de zéros": zeros > LONDON_MAX_ZEROS,
+        "consommation invraisemblable": ~((daily >= LONDON_RANGE_KWH[0]) & (daily <= LONDON_RANGE_KWH[1])),
+    }
+    kept, quality = np.ones(values.shape[1], dtype=bool), {"foyers": int(values.shape[1])}
+    for reason, bad in reasons.items():  # chaque foyer écarté l'est pour une seule raison, la première
+        quality[reason] = int((kept & bad).sum())
+        kept &= ~bad
+    quality["gardés"] = int(kept.sum())
+    values = values[:, kept]
+
+    slot = frame.index.hour * 2 + frame.index.minute // 30
+    weekend, month = frame.index.dayofweek >= 5, frame.index.month
+    profiles = np.stack(
+        [
+            [np.nanmean(values[(slot == s) & (weekend == w)], axis=0) * 2 for s in range(48)]
+            for w in (False, True)
+        ]
+    )  # (semaine ou week-end, demi-heure, foyer), en kW
+    monthly = np.stack([np.nanmean(values[month == m], axis=0) * 48 for m in range(1, 13)])
+    everyone = PROCESSED / "londres_profils.npz"
+    np.savez_compressed(everyone, kw=profiles.transpose(2, 0, 1).astype(np.float16), kwh_par_mois=monthly.T.astype(np.float16),
+                        manquants=missing[kept].astype(np.float16), qualite=np.array(json.dumps(quality, ensure_ascii=False)))  # fmt: skip
+
+    first = pd.Timestamp(LONDON_FIRST, tz="Europe/London") + pd.Timedelta(hours=DAY_START_HOUR)
+    begin = frame.index.get_loc(first)
+    block = values[begin : begin + 48 * LONDON_DAYS]
+    complete = np.flatnonzero(~np.isnan(block).any(axis=0) & (block.mean(axis=0) * 48 >= LONDON_RANGE_KWH[0]))
+    chosen = np.random.default_rng(0).choice(complete, LONDON_HOMES, replace=False)
+    extract = PROCESSED / "londres_foyers.npz"
+    np.savez_compressed(extract, kw=(2 * block[:, chosen].T).astype(np.float16), rang=chosen.astype(np.int16),
+                        premier_jour=np.int8(first.dayofweek))  # fmt: skip
+    print(f"Londres : {quality}")
+    return [everyone, extract]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--force", action="store_true", help="retélécharge et refait les fichiers déjà produits"
     )
-    force = parser.parse_args().force
+    parser.add_argument("--londres", action="store_true", help="prépare aussi les foyers de Londres (137 Mo)")
+    options = parser.parse_args()
+    force = options.force
     PROCESSED.mkdir(parents=True, exist_ok=True)
     failures = 0
+    if options.londres:
+        try:
+            for target in prepare_london(force):
+                print(f"{target.name} : {target.stat().st_size / 1024:.0f} Ko")
+        except DownloadError as error:
+            failures += 1
+            print(f"Foyers de Londres : téléchargement impossible.\n{error}", file=sys.stderr)
     for name, prepare in (("tmy_safi.csv", prepare_weather), ("uci_base_15min.npz", prepare_loads)):
         target = PROCESSED / name
         if target.exists() and not force:

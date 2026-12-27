@@ -1,21 +1,37 @@
 import type { FlowKind, Income } from "./types";
 
 // Code couleur unique de l'énergie (§10.1) : une couleur = un sens, partout dans l'interface.
-// Teintes vérifiées : distinctes deux à deux, y compris pour les daltoniens (écart CVD >= 13).
+// Les valeurs sont dans styles.css, une série par thème ; ici, seulement leurs noms.
 export const COLOR = {
-  solar: "#eda100",
-  p2p: "#008300",
-  battery: "#2a78d6",
-  grid: "#7a7a78",
-  solidarity: "#4a3aa7",
-  alert: "#dc3c3d",
-  ink: "#191919",
-  muted: "#666666",
-  line: "#e7e7e7",
-  surface: "#ffffff",
+  solar: "var(--solar)",
+  solarEdge: "var(--solar-edge)",
+  p2p: "var(--p2p)",
+  battery: "var(--battery)",
+  batteryCell: "var(--battery-cell)",
+  batteryHalf: "var(--battery-half)",
+  batterySoft: "var(--battery-soft)",
+  grid: "var(--grid)",
+  solidarity: "var(--solidarity)",
+  alert: "var(--alert)",
+  alertCell: "var(--alert-text)",
+  alertSoft: "var(--alert-soft)",
+  ink: "var(--ink)",
+  muted: "var(--muted)",
+  line: "var(--line)",
+  border: "var(--border)",
+  axis: "var(--axis)",
+  off: "var(--off)",
+  surface: "var(--surface)",
+  street: "var(--street)",
+  sunSoft: "var(--sun-soft)",
+  buySoft: "var(--buy-soft)",
+  offTile: "var(--off-tile)",
+  arc: "var(--arc)",
+  onColor: "var(--on-color)",
+  onInk: "var(--on-ink)",
   // Jauge du transformateur seulement, exception voulue par le §10 : « verte -> orange -> rouge ».
-  good: "#0aac23",
-  warning: "#e8690b", // orange franc : un jaune se confondrait avec le solaire
+  good: "var(--good)",
+  warning: "var(--warning)", // orange franc : un jaune se confondrait avec le solaire
 } as const;
 
 export const FLOW: Record<FlowKind, { color: string; label: string; lane: number }> = {

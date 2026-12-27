@@ -39,7 +39,7 @@ Faisons-le à la main avec trois foyers inventés dont les efforts sont 1, 2 et 
 \end{lecture}
 
 \begin{piege}[deux façons de mal lire le Gini]
-D'abord, un Gini bas ne veut pas dire « tout va bien » : si tout le monde fait un effort énorme, le Gini vaut 0. Ensuite, le Gini ne dit pas \emph{qui} souffre. Si les modestes passent de « les plus chargés » à « les moins chargés », il peut \textbf{remonter}, alors qu'on les a aidés. Ce n'est pas théorique : c'est ce qui nous est arrivé.
+D'abord, un Gini bas ne veut pas dire « tout va bien » : si tout le monde fait un effort énorme, le Gini vaut 0. Ensuite, le Gini ne dit pas \emph{qui} souffre. Si les modestes passent de « les plus chargés » à « les moins chargés », il peut \textbf{remonter}, alors qu'on les a aidés. Ce n'est pas théorique : c'est ce qui est arrivé à notre première version.
 \end{piege}
 
 \section{Le constat gênant}
@@ -52,14 +52,16 @@ Les foyers modestes paient bien moins qu'avant : leur effort passe de \res{inega
 
 \section{Trois gestes, avant l'ouverture du marché}
 
-\begin{definition}{foyer prioritaire}
-Un foyer que la solidarité sert en premier : revenus modestes, ou personne malade ou âgée. C'est un réglage du quartier (\code{configs/}), pas une décision de l'algorithme.
+\begin{definition}{foyer aidé}
+Un foyer qui dépense plus de 1,5\,\% de son revenu en électricité (réglage du quartier, dans \code{configs/}). Plus il dépasse ce seuil et plus son revenu est petit, plus sa part est grande. Il doit d'abord utiliser sa propre batterie.
 \end{definition}
 
+La première version utilisait une \textbf{liste fixe} de foyers prioritaires. Elle se trompait : un foyer modeste avec des panneaux était aidé sans en avoir besoin, et des foyers moyens très chargés payaient pour lui (ADR-021). Et la vie privée ? Le foyer calcule son effort chez lui. Il n'envoie qu'un pourcentage arrondi et sa tranche de revenu, jamais un montant.
+
 \begin{description}
-  \item[Le don] Les maisons \emph{volontaires} offrent 10\,\% de leur surplus. Gratuit.
-  \item[Le prix social] Chaque producteur réserve 15\,\% de son surplus, vendu à 0,30\,DH. C'est plus que le rachat du réseau (0,18) : le producteur n'y perd donc pas par rapport à aujourd'hui.
-  \item[La batterie commune] Une batterie de 60\,kWh pour tout le quartier. Elle se remplit à midi, y compris avec les dons que personne ne prend, et sert le soir les foyers prioritaires d'abord, au prix social.
+  \item[Le don] Les maisons \emph{volontaires} offrent la moitié de leur surplus. Gratuit.
+  \item[Le prix social] Chaque producteur à faible effort réserve 30\,\% de son surplus, vendu à 0,30\,DH. C'est plus que le rachat du réseau (0,18) : le producteur n'y perd donc pas par rapport à aujourd'hui.
+  \item[La batterie commune] Une batterie de 60\,kWh pour tout le quartier. Elle se remplit à midi, y compris avec les dons que personne ne prend, et sert le soir les foyers modestes d'abord, au prix social.
 \end{description}
 (Ces pourcentages, ce prix et cette taille sont des hypothèses.)
 
@@ -68,7 +70,7 @@ Un foyer que la solidarité sert en premier : revenus modestes, ou personne mala
 \begin{tikzpicture}[x=1cm,y=1cm]
   \node[bloc,draw=solaire] (p) at (0,0) {Producteurs\\(surplus)};
   \node[bloc,draw=solidaire,minimum width=3.2cm] (g) at (5.2,0) {Guichet\\solidaire};
-  \node[bloc,draw=solidaire,minimum width=3.2cm] (f) at (10.8,0) {Foyers\\prioritaires};
+  \node[bloc,draw=solidaire,minimum width=3.2cm] (f) at (10.8,0) {Foyers\\aidés};
   \node[bloc,draw=batterie,minimum width=3.2cm] (b) at (5.2,-2.5) {Batterie\\commune};
   \node[bloc,draw=voisins,minimum width=3.2cm] (m) at (0,-2.5) {Marché\\(ensuite)};
   \draw[fleche,draw=solidaire,line width=1.3pt] (p)--node[msg]{don, prix social}(g);
@@ -82,7 +84,7 @@ Un foyer que la solidarité sert en premier : revenus modestes, ou personne mala
 \end{figure}
 
 \begin{lecture}[figure~\ref{fig:solid}]
-Le chemin violet passe \emph{avant} le vert. Si le marché ouvrait d'abord, les plus offrants auraient tout pris. Le guichet partage au prorata des besoins, avec une règle publique, la même pour tous.
+Le chemin violet passe \emph{avant} le vert. Si le marché ouvrait d'abord, les plus offrants auraient tout pris. Le guichet partage selon le besoin et l'effort, avec une règle publique, la même pour tous.
 \end{lecture}
 
 \begin{figure}[H]
@@ -94,7 +96,7 @@ Le chemin violet passe \emph{avant} le vert. Si le marché ouvrait d'abord, les 
 \end{figure}
 
 \begin{lecture}[figure~\ref{fig:acte4}]
-Les maisons au contour violet sont prioritaires. En bas, dans le dernier graphique, chaque barre est l'effort d'une catégorie, et le petit trait vertical ce qu'il serait \emph{sans} solidarité (configuration C5).
+Les maisons au contour violet sont les foyers modestes. En bas, dans le dernier graphique, chaque barre est l'effort d'une catégorie, et le petit trait vertical ce qu'il serait \emph{sans} solidarité (configuration C5).
 \end{lecture}
 
 \begin{rappel}[la négociation coopérative]
@@ -108,7 +110,7 @@ Dans \emph{Présentation SMA}, la négociation est \textbf{coopérative} quand l
 \fig{0.98}{d4_equite}{Le quartier inégal : effort par catégorie, et Gini (mêmes données).}{d4}
 
 \begin{lecture}[figure~\ref{fig:d4}]
-À gauche, suis la barre foncée, celle des foyers modestes : elle s'effondre dès qu'on active la batterie commune. À droite, le Gini : plus la barre est courte, plus c'est égal. Remarque que « Batterie commune » seule fait un peu mieux que « Les trois » : les modestes finissent \emph{sous} les moyens, et l'écart se rouvre dans l'autre sens.
+À gauche, suis la barre foncée, celle des foyers modestes : elle s'effondre dès qu'on active la batterie commune. À droite, le Gini : plus la barre est courte, plus c'est égal. Compare « Liste fixe », notre ancienne règle, et « Les trois » : l'effort des modestes est le même, mais celui des foyers moyens baisse nettement. C'est ce qui réduit le Gini.
 \end{lecture}
 
 Dans ce quartier, l'effort des modestes tombe à \res{inegal.LestroisC6.effort_modeste_pct.1}\,\%, et le Gini redescend de \res{inegal.Sanssolidarite.gini_effort.2} à \res{inegal.LestroisC6.gini_effort.2} (mieux dans \res{duel.gini.inegal} tirages). Les producteurs ne sont pas ruinés : leur facture passe de \res{inegal.Sanssolidarite.facture_producteurs_dh_j.2} à \res{inegal.LestroisC6.facture_producteurs_dh_j.2}\,DH par jour, contre \res{inegal.StatuquoC1.facture_producteurs_dh_j.2} aujourd'hui. (Une facture négative veut dire que la maison gagne de l'argent.)
@@ -118,13 +120,13 @@ Maintenant, le même test dans le quartier de la démo (scénario \code{histoire
 \tab{demo}{Le quartier de la démo, un jour d'été (moyenne de \res{demo.tirages} tirages).}
 
 \begin{important}{D4 n'est que partiellement atteint}
-Ici, la solidarité fait \textbf{monter} le Gini, de \res{demo.Sanssolidarite.gini_effort.2} à \res{demo.LestroisC6.gini_effort.2}. Pourtant, l'effort des modestes baisse bien, de \res{demo.Sanssolidarite.effort_modeste_pct.1} à \res{demo.LestroisC6.effort_modeste_pct.1}\,\%. Ce sont maintenant les foyers \textbf{moyens} qui font le plus gros effort, à cause de leurs voitures et de leur climatisation. Et dans les deux quartiers, le Gini reste au-dessus de celui d'aujourd'hui (\res{inegal.StatuquoC1.gini_effort.2} et \res{demo.StatuquoC1.gini_effort.2}).
+Ici, le Gini passe seulement de \res{demo.Sanssolidarite.gini_effort.2} à \res{demo.LestroisC6.gini_effort.2}. Il baisse dans \res{duel.gini.demo} tirages : \textbf{la baisse n'est pas établie}. C'est mieux que l'ancienne liste fixe, qui le faisait monter à \res{demo.Listefixeversion1.gini_effort.2}. Pourtant, l'effort des modestes baisse bien, de \res{demo.Sanssolidarite.effort_modeste_pct.1} à \res{demo.LestroisC6.effort_modeste_pct.1}\,\%. Les foyers \textbf{moyens} gardent le plus gros effort, à cause de leurs voitures et de leur climatisation. Et il y a un arbitrage : avec l'ancienne liste, l'effort des modestes était un peu plus bas (\res{demo.Listefixeversion1.effort_modeste_pct.1}\,\%). Dans les deux quartiers, le Gini reste au-dessus de celui d'aujourd'hui (\res{inegal.StatuquoC1.gini_effort.2} et \res{demo.StatuquoC1.gini_effort.2}).
 \end{important}
 
 Que faut-il en conclure ? Que la solidarité fait ce qu'on lui demande (aider les modestes), mais qu'\textbf{un seul indice ne suffit pas} à dire si un quartier est juste. C'est pour cela que l'acte 4 de la démo utilise un autre quartier que les autres actes. On le dit, au lieu de l'espérer inaperçu (ADR-014).
 
 \begin{choix}[pourquoi ne pas tout donner aux modestes ?]
-Parce que si installer des panneaux ne rapporte plus rien, personne n'en installera, et il n'y aura plus de soleil à partager. Les quotas (10 et 15\,\%) laissent l'essentiel au marché. C'est un compromis, et il se règle dans un fichier que les habitants pourraient discuter.
+Parce que si installer des panneaux ne rapporte plus rien, personne n'en installera, et il n'y aura plus de soleil à partager. Les quotas ne prennent donc jamais tout, et ils ne concernent que les foyers dont l'effort est faible. C'est un compromis, et il se règle dans un fichier que les habitants pourraient discuter.
 \end{choix}
 
 Et si on enlève la solidarité ? Techniquement, tout continue de marcher. C'est bien pour ça qu'il faut la mesurer : rien ne casse, et l'injustice ne fait pas de bruit.
@@ -140,9 +142,9 @@ Une calculatrice suffit.
   \item[Un foyer gagne 6\,000\,DH par mois et paie 9\,DH d'électricité par jour. Quel est son effort ?] Il gagne $6\,000/30 = 200$\,DH par jour, donc $9/200 = 4{,}5$\,\%.
   \item[Tous les efforts sont divisés par deux. Que devient le Gini ?] Il ne bouge pas. Il mesure l'écart relatif, pas le niveau. Voilà pourquoi il faut aussi regarder l'effort lui-même.
   \item[Pourquoi la solidarité passe-t-elle avant le marché ?] Après le marché, il ne resterait que ce dont personne n'a voulu, et surtout pas aux bonnes heures.
-  \item[Un producteur a 10\,kWh en trop. Combien partent en solidarité, au plus ?] S'il est volontaire : 1\,kWh donné et 1,5\,kWh réservés au prix social. Le reste va au marché.
+  \item[Un producteur a 10\,kWh en trop. Combien partent en solidarité, au plus ?] S'il est volontaire et que son effort est faible : 5\,kWh donnés et 3\,kWh réservés au prix social. Le reste va au marché. S'il n'est pas volontaire : 3\,kWh.
 \end{description}
 
 \begin{enbref}
-On mesure l'équité par le \textbf{taux d'effort}, pas par la facture, et on la résume par l'indice de \textbf{Gini}. Le marché seul creuse l'écart. Dons, prix social et batterie commune réduisent fortement l'effort des foyers modestes. Mais le Gini ne baisse que dans un des deux quartiers testés : D4 est partiellement atteint.
+On mesure l'équité par le \textbf{taux d'effort}, pas par la facture, et on la résume par l'indice de \textbf{Gini}. Le marché seul creuse l'écart. Dons, prix social et batterie commune réduisent fortement l'effort des foyers modestes. Mais la baisse du Gini n'est établie que dans un des deux quartiers testés : D4 est partiellement atteint.
 \end{enbref}

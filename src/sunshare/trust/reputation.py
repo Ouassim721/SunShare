@@ -23,6 +23,7 @@ class ReputationRegistry:
     excluded_until: dict[str, int] = field(default_factory=dict)
     offences: dict[str, int] = field(default_factory=dict)
     first_exclusion: dict[str, int] = field(default_factory=dict)
+    lowest: dict[str, float] = field(default_factory=dict)  # pire score atteint : le « soupçon » (A19)
 
     def score(self, agent: str) -> float:
         return self.scores.get(agent, 1.0)
@@ -36,6 +37,7 @@ class ReputationRegistry:
         old = self.score(agent)
         new = old + self.cfg.learning_rate * (delivery_ratio - old)
         self.scores[agent] = new
+        self.lowest[agent] = min(new, self.lowest.get(agent, 1.0))
         if new >= self.cfg.threshold or not self.is_trusted(agent, step):
             return False
         offence = self.offences[agent] = self.offences.get(agent, 0) + 1

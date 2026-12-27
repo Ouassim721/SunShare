@@ -1,0 +1,41 @@
+{
+ "foyers": 23,
+ "lignes": [
+  {
+   "saison": "ete",
+   "methode": "naif",
+   "tirages": 10,
+   "un_foyer_pct": 44.7797,
+   "quartier_pct": 23.6996,
+   "un_foyer_pct_std": 2.4756,
+   "quartier_pct_std": 3.2024
+  },
+  {
+   "saison": "ete",
+   "methode": "federe",
+   "tirages": 10,
+   "un_foyer_pct": 38.8076,
+   "quartier_pct": 20.8461,
+   "un_foyer_pct_std": 3.9693,
+   "quartier_pct_std": 4.8593
+  },
+  {
+   "saison": "hiver",
+   "methode": "naif",
+   "tirages": 10,
+   "un_foyer_pct": 53.0095,
+   "quartier_pct": 20.7782,
+   "un_foyer_pct_std": 2.8859,
+   "quartier_pct_std": 2.2352
+  },
+  {
+   "saison": "hiver",
+   "methode": "federe",
+   "tirages": 10,
+   "un_foyer_pct": 42.6025,
+   "quartier_pct": 18.5223,
+   "un_foyer_pct_std": 2.0744,
+   "quartier_pct_std": 1.0441
+  }
+ ]
+}

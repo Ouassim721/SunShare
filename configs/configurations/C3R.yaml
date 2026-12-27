@@ -1,0 +1,10 @@
+configuration: {code: C3R, title: "IA centralisée", shows: "Un chef qui voit tout mais doit prévoir : efficace, sans vie privée, fragile"}
+equipment: {pv: true, battery: true}
+storage: {policy: centralise}
+flexibility: {strategy: centralise}
+market: {mechanism: centralise}
+community_battery: {enabled: true}
+# Le meilleur des six réglages essayés sur des graines à part (expérience reglages_centralise, ADR-018).
+forecasting: {method: naif}
+aggregator: {replan_every_h: 0.25}
+blackout: {islanding: true}

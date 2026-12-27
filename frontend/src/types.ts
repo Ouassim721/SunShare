@@ -15,6 +15,8 @@ export interface BuildingInfo {
   pv_kwp: number;
   battery_kwh: number;
   car: boolean;
+  azimuth?: number; // orientation des panneaux, 180 = sud
+  tilt?: number;
 }
 
 export interface BuildingState {
@@ -61,6 +63,8 @@ export interface Description {
   sun: number[];
   cloud: number[];
   temp: number[];
+  sun_azimuth?: number[];
+  sun_elevation?: number[];
   sunrise: number;
   sunset: number;
   community_battery: boolean;
@@ -94,6 +98,7 @@ export interface SimEvent {
 }
 
 export interface State {
+  facts?: Record<string, number>; // absents des journées enregistrées avant la version 2
   step: number;
   label: string;
   period: string;
@@ -110,6 +115,7 @@ export interface State {
   effort: Effort;
   totals: Totals;
   bubbles: Record<string, string>;
+  hosts: Record<string, string>; // service commun -> maison élue pour l'héberger (A10)
   events: SimEvent[];
   messages_now: number;
   community?: { soc: number; charging: number };
@@ -174,12 +180,18 @@ export interface StepMessage extends State {
   acl?: AclMessage[];
 }
 
+export type GameRole = "maison" | "chef"; // une maison, ou toutes à la fois (A17)
+
 export interface GameBriefing {
   type: "game";
-  house: { id: string; label: string; pv_kwp: number; battery_kwh: number; soc: number };
+  role: GameRole;
+  opponent: string;
+  opponents: { id: string; label: string }[];
+  house: { id: string | null; label: string; count: number; pv_kwp: number; battery_kwh: number; soc: number };
   tasks: {
     id: string;
     label: string;
+    count: number;
     kw: number;
     steps: number;
     earliest: number;
@@ -199,10 +211,30 @@ export interface GameScore {
   sold_kwh: number;
   grid_kwh: number;
   co2_kg: number;
+  penalty?: number; // surcharge du transformateur, seulement pour le chef
+  peak_kw?: number;
+}
+
+/** Bilan d'un tour : ce que l'adversaire aurait fait à votre place, et les deux coûts à cette heure. */
+export interface GameTurn {
+  type: "game_turn";
+  round: number;
+  choice: string;
+  advice: string;
+  advice_pct: number;
+  agreement_pct: number;
+  reason: string;
+  you: number;
+  agent: number;
+  soc: number;
+  price: number;
 }
 
 export interface GameResult {
   type: "game_result";
+  role: GameRole;
+  opponent: string;
+  opponent_label: string;
   you: GameScore;
   agent: GameScore;
   winner: "vous" | "agent";
@@ -213,6 +245,7 @@ export type ServerMessage =
   | InitMessage
   | StepMessage
   | GameBriefing
+  | GameTurn
   | GameResult
   | { type: "paused"; finished: boolean }
   | { type: "error"; text: string };
@@ -231,6 +264,7 @@ export interface Moment {
   label: string;
   hour?: number;
   event?: string;
+  vue?: "ensemble" | "rue" | "transformateur" | "sante"; // cadrage 3D de ce moment
 }
 
 export interface Act {
@@ -246,7 +280,7 @@ export interface Act {
   problems: string[];
   focus: "duck" | "transformer" | "bills";
   kpi: string[];
-  panel?: PanelName;
+  panel?: PanelName | "federated" | "policy"; // les deux derniers renvoient aux Concepts
   game?: boolean;
   moments: Moment[];
   overrides?: Record<string, unknown>;
@@ -259,4 +293,4 @@ export interface Story {
   acts: Act[];
 }
 
-export type PanelName = "market" | "messages" | "federated" | "policy" | "chain" | "controls";
+export type PanelName = "market" | "messages";

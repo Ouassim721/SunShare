@@ -9,22 +9,26 @@ une fonction décorée `@ray.remote`, des appels `.remote()` qui rendent des pro
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from pathlib import Path
 from statistics import median, quantiles
 from typing import Any
 
 import yaml
 
 from sunshare.core.cluster import start_ray
-from sunshare.core.config import CONFIG_DIR, RESULTS_DIR, deep_merge
+from sunshare.core.config import CONFIG_DIR, DATA_DIR, MODELS_DIR, QUICK, RESULTS_DIR, ROOT, deep_merge
 from sunshare.core.engine import simulate
 from sunshare.metrics.summary import summarize
 
-WORKERS = 8  # on laisse des cœurs libres : la machine reste utilisable pendant la campagne
+WORKERS = 4  # au-delà, le portable du projet n'avance pas plus vite et manque de mémoire (mesuré)
+
+BATCH = 100  # simulations enregistrées ensemble : au pire, une coupure en fait perdre autant
 
 
 @dataclass
@@ -80,6 +84,62 @@ def run_parallel(jobs: list[Job], workers: int = WORKERS) -> list[dict]:
     task = ray.remote(num_cpus=1)(run_job)
     futures = [task.remote(job) for job in jobs]  # ne bloque pas : Ray rend des promesses
     return ray.get(futures)  # attend et rassemble, dans l'ordre
+
+
+def identity(job: Job) -> str:
+    """Ce qui détermine le résultat d'une simulation, sans le nom de l'expérience qui la demande."""
+    what = [job.configuration, job.scenario, job.neighborhood, job.seed, job.overrides]
+    return json.dumps(what, sort_keys=True)
+
+
+def fingerprint() -> str:
+    """Empreinte de tout ce qui influence une simulation : moteur, réglages, modèles et données."""
+    digest = hashlib.sha256()
+    package = ROOT / "src" / "sunshare"
+    files = [
+        p for p in package.rglob("*.py") if p.relative_to(package).parts[0] not in ("api", "experiments")
+    ]
+    files += [
+        Path(__file__),
+        *(p for d in (CONFIG_DIR, MODELS_DIR, DATA_DIR / "processed") for p in d.rglob("*.*")),
+    ]
+    for path in sorted(set(files)):
+        digest.update(str(path.relative_to(ROOT)).encode("utf-8") + path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def run_resumable(jobs: list[Job], runner: Callable[[list[Job]], list[dict]] | None = None) -> list[dict]:
+    """Comme `run_parallel`, mais chaque journée est simulée une seule fois et rangée dès qu'elle est finie.
+
+    Après une coupure, relancer la même commande reprend où l'on s'est arrêté. Le fichier de reprise porte
+    l'empreinte du moteur et des réglages : si l'un d'eux change, tout est recalculé.
+    """
+    journal = RESULTS_DIR / "raw" / "reprise" / f"{fingerprint()}.jsonl"
+    journal.parent.mkdir(parents=True, exist_ok=True)
+    done: dict[str, dict] = {}
+    if journal.exists():
+        for line in filter(None, journal.read_text(encoding="utf-8").splitlines()):
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError:  # dernière ligne coupée par l'arrêt : elle sera recalculée
+                continue
+            done[entry["cle"]] = entry["ligne"]
+        with journal.open("a", encoding="utf-8") as file:
+            file.write("\n")  # sépare la suite d'une éventuelle ligne coupée
+    wanted = {identity(job): job for job in jobs}
+    todo = [(key, job) for key, job in wanted.items() if key not in done]
+    if len(todo) < len(wanted):
+        print(f"Reprise : {len(wanted) - len(todo)} simulations déjà faites, reste {len(todo)}", flush=True)
+    for start in range(0, len(todo), BATCH):
+        batch = todo[start : start + BATCH]
+        rows = (runner or run_parallel)([job for _, job in batch])
+        with journal.open("a", encoding="utf-8") as file:
+            for (key, _), row in zip(batch, rows, strict=True):
+                line = json.dumps({"cle": key, "ligne": row}, default=lambda x: x.item())
+                file.write(line + "\n")
+                done[key] = json.loads(line)["ligne"]  # même valeur, que la campagne ait été coupée ou non
+        print(f"  {start + len(batch)} / {len(todo)}", flush=True)
+    return [done[identity(job)] for job in jobs]
 
 
 def benchmark(copies: int = 10, repeats: int | None = None, workers: tuple[int, ...] = (2, 4, 8)) -> dict:
@@ -161,7 +221,7 @@ def _warm() -> bool:
 
 
 def main() -> None:
-    facts = benchmark()
+    facts = benchmark(copies=1, repeats=2, workers=(2,)) if QUICK else benchmark()
     folder = RESULTS_DIR / "ray"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "benchmark.json").write_text(json.dumps(facts, indent=2), encoding="utf-8")

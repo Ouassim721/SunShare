@@ -1,11 +1,14 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { COLOR, FLOW, fr } from "../theme";
+import { useExpert } from "../settings";
 import type { Description, State } from "../types";
+import { said } from "../words";
 import { BuildingTile } from "./BuildingTile";
 import { CentralServer, CommunityBattery, NationalGrid, Transformer } from "./Equipment";
 import { computeLayout, lengthOf, pathOf, routesOf, segmentsOf, strokeFor } from "./layout";
 
 const MAX_MOVING = 16; // seuls les flux les plus forts portent un point mobile : l'écran reste calme
+const SERVICE: Record<string, string> = { marche: "carnet", transformateur: "transfo", solidarite: "guichet" };
 const DOT_SPEED = 70; // unités du plan par seconde
 
 interface Props {
@@ -18,6 +21,8 @@ interface Props {
 
 /** Le quartier vu de dessus. Survoler une maison isole ses échanges ; cliquer ouvre sa fiche. */
 export function NeighborhoodMap({ description, state, selected, playing, onSelect }: Props) {
+  const expert = useExpert();
+  const word = (bubble?: string) => (bubble && !expert ? said(bubble) : bubble);
   const [hovered, setHovered] = useState<string | null>(null);
   const [tipAt, setTipAt] = useState({ left: 0, top: 0 });
   const frame = useRef<HTMLDivElement>(null);
@@ -47,32 +52,32 @@ export function NeighborhoodMap({ description, state, selected, playing, onSelec
       <svg viewBox={`0 0 ${layout.width} ${layout.height}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label="Plan du quartier">
         {/* Les rues et le câble principal : le support discret des flux */}
         {layout.streets.map((y) => (
-          <rect key={y} x={layout.trunkX - 18} y={y - 20} width={right - layout.trunkX + 18} height={40} rx={20} fill="#f1f1ef" />
+          <rect key={y} x={layout.trunkX - 18} y={y - 20} width={right - layout.trunkX + 18} height={40} rx={20} fill={COLOR.street} />
         ))}
         <rect x={layout.trunkX - 18} y={Math.min(layout.streets[0], layout.transformer.y) - 20} width={36} rx={18}
-          height={Math.max(layout.streets[layout.streets.length - 1], description.community_battery ? layout.battery.y : 0) - Math.min(layout.streets[0], layout.transformer.y) + 40} fill="#f1f1ef" />
+          height={Math.max(layout.streets[layout.streets.length - 1], description.community_battery ? layout.battery.y : 0) - Math.min(layout.streets[0], layout.transformer.y) + 40} fill={COLOR.street} />
         {[layout.transformer.y, ...(description.community_battery ? [layout.battery.y] : [])].map((y) => (
-          <rect key={y} x={layout.transformer.x + 50} y={y - 12} width={layout.trunkX - layout.transformer.x - 50} height={24} fill="#f1f1ef" />
+          <rect key={y} x={layout.transformer.x + 50} y={y - 12} width={layout.trunkX - layout.transformer.x - 50} height={24} fill={COLOR.street} />
         ))}
         {segments.map((s) => (
           <line key={s.key} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke={FLOW[s.kind].color} strokeOpacity={0.5} strokeWidth={strokeFor(s.kw)} strokeLinecap="round" />
         ))}
         <g className={playing || focus ? "dots" : "dots still"}>
           {moving.map((r) => (
-            <circle key={r.key} r={3.4 + strokeFor(r.kw) / 4} fill={FLOW[r.kind].color} stroke="#ffffff" strokeWidth={1.2}>
+            <circle key={r.key} r={3.4 + strokeFor(r.kw) / 4} fill={FLOW[r.kind].color} stroke={COLOR.surface} strokeWidth={1.2}>
               <animateMotion dur={`${Math.max(2, lengthOf(r.points) / DOT_SPEED)}s`} repeatCount="indefinite" path={pathOf(r.points)} />
             </circle>
           ))}
         </g>
         <NationalGrid layout={layout} state={state} />
-        <Transformer layout={layout} capacity={description.capacity_kw} state={state} />
+        <Transformer layout={layout} capacity={description.capacity_kw} state={state} bubble={word(state?.bubbles.transformateur)} />
         <CommunityBattery layout={layout} description={description} state={state} />
         <CentralServer layout={layout} state={state} />
         {description.buildings.map((b) => (
           <BuildingTile
             key={b.id} info={b} state={byId.get(b.id)} center={layout.house.get(b.id)!.center}
             dimmed={focus !== null && focus !== b.id && !partners.has(b.id)}
-            selected={selected === b.id} blackout={state?.grid === false} bubble={state?.bubbles[b.id]}
+            selected={selected === b.id} blackout={state?.grid === false} bubble={word(state?.bubbles[b.id])} hosting={Object.entries(state?.hosts ?? {}).filter(([, id]) => id === b.id).map(([role]) => SERVICE[role]).join(", ")}
             onHover={hover} onSelect={onSelect}
           />
         ))}
@@ -80,7 +85,7 @@ export function NeighborhoodMap({ description, state, selected, playing, onSelec
       {hoveredInfo && hoveredState && (
         <div className="map-tip" role="status" style={tipAt}>
           <strong>{hoveredInfo.label}</strong>
-          <span><i style={{ background: COLOR.solar }} />produit {fr(hoveredState.pv)} kW</span>
+          <span><i className="solar-key" style={{ background: COLOR.solar }} />produit {fr(hoveredState.pv)} kW</span>
           <span><i style={{ background: COLOR.ink }} />consomme {fr(hoveredState.load)} kW</span>
           {hoveredState.soc !== undefined && hoveredInfo.battery_kwh > 0 && <span><i style={{ background: COLOR.battery }} />batterie {fr(hoveredState.soc * 100, 0)} %</span>}
           {hoveredState.lost > 0.05 && <span className="alert-text">perd {fr(hoveredState.lost)} kW</span>}
@@ -104,12 +109,12 @@ export function MapLegend() {
   return (
     <div className="legend" aria-label="Légende">
       {items.map(([color, label]) => (
-        <span key={label}><i style={{ background: color }} />{label}</span>
+        <span key={label}><i className={color === COLOR.solar ? "solar-key" : ""} style={{ background: color }} />{label}</span>
       ))}
       <span className="sep" />
-      <span><b style={{ background: "#fdf1c9" }} />produit plus qu'elle ne consomme</span>
-      <span><b style={{ background: "#ececea" }} />achète</span>
-      <span><b style={{ background: "#fff", borderColor: COLOR.solidarity }} />foyer prioritaire</span>
+      <span><b style={{ background: COLOR.sunSoft }} />produit plus qu'elle ne consomme</span>
+      <span><b style={{ background: COLOR.buySoft }} />achète</span>
+      <span><b style={{ background: COLOR.surface, borderColor: COLOR.solidarity }} />foyer modeste</span>
       <span><svg width="11" height="11" aria-hidden><path d="M5.5 1v9M1 5.5h9" stroke={COLOR.ink} strokeWidth="2.6" strokeLinecap="round" /></svg>besoin vital</span>
     </div>
   );

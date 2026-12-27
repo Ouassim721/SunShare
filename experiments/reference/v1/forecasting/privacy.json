@@ -1,0 +1,9 @@
+{
+  "maisons": 23,
+  "tours": 20,
+  "octets_bruts_centralise": 273792,
+  "octets_bruts_federe": 0,
+  "octets_parametres_par_envoi": 16420,
+  "octets_parametres_total": 15106400,
+  "mae_centralise_validation_pct": 43.1824164912739
+}

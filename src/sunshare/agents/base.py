@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 import mesa
 
 from sunshare.communication.acl import ACLMessage, Ontology, Performative
+from sunshare.coordination.election import Elector
 from sunshare.energy.battery import Battery
 from sunshare.market.orders import EPSILON, Order, Trade
 
@@ -156,8 +157,10 @@ class SunAgent(mesa.Agent):
         return ACLMessage(performative, self.id, receiver, content, ontology, conversation)
 
 
-class EnergyAgent(SunAgent):
+class EnergyAgent(Elector, SunAgent):
     """Agent qui possède des flux d'énergie : maison, service ou batterie communautaire."""
+
+    rank = -1  # rang à l'élection d'un remplaçant ; -1 : électeur, mais pas candidat
 
     def __init__(self, model: NeighborhoodEngine, agent_id: str, label: str, battery: Battery | None) -> None:
         super().__init__(model, agent_id, label)
@@ -173,7 +176,13 @@ class EnergyAgent(SunAgent):
         self.proposals: list[ACLMessage] = []  # offres reçues en négociation bilatérale (M3)
         self.on_sale_kwh = 0.0  # stock encore disponible pendant une négociation bilatérale
         self.ask_price = 0.0  # prix minimal pendant cette négociation
+        self.command: StorageDecision | None = None  # consigne reçue de l'IA centralisée (C3R)
         self.island: IslandState | None = None  # rempli seulement pendant un blackout
+        self.start_watching()
+
+    def receive(self, message: ACLMessage) -> None:
+        self.hear(message.sender)
+        super().receive(message)
 
     def begin_step(self) -> None:
         """Oublie les négociations du pas précédent."""
@@ -266,6 +275,13 @@ class EnergyAgent(SunAgent):
 
     def on_marche_accept_proposal(self, message: ACLMessage) -> list[ACLMessage]:
         """Mon offre est retenue : je m'ENGAGE auprès de chaque acheteur [Cours SMA — COMMIT]."""
+        if (
+            "parts" in message.content
+        ):  # ordres regroupés par rue : mon engagement ne dit pas la quantité (A13)
+            mine = [t for t in self.model.open_trades.values() if t.seller == self.id and t.kind == "p2p"]
+            return [
+                self.message(Performative.COMMIT, t.buyer, Ontology.MARKET, {"trade": t.id}) for t in mine
+            ]
         if "trades" in message.content:  # M2 : le carnet a déjà apparié les échanges
             return self._commit_all(message, Ontology.MARKET)
         # M3 : l'acheteur m'a choisi ; je réserve l'énergie si elle est encore là.
@@ -295,6 +311,13 @@ class EnergyAgent(SunAgent):
         price = self.ask_price + 0.4 * (highest - self.ask_price)  # je demande 40 % du gain possible
         kwh = min(self.on_sale_kwh, message.content["kwh"])
         return [message.reply(Performative.PROPOSE, {"kwh": kwh, "price": round(price, 4)})]
+
+    def on_marche_request(self, message: ACLMessage) -> None:
+        """L'IA centralisée m'envoie sa consigne de batterie : j'obéis (C3R)."""
+        if "action" in message.content:
+            data = message.content
+            limit = float("inf") if data["kwh"] is None else data["kwh"]
+            self.command = StorageDecision(Action(data["action"]), limit, data["reseau"], "consigne centrale")
 
     def on_marche_propose(self, message: ACLMessage) -> None:
         self.proposals.append(message)

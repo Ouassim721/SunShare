@@ -16,7 +16,7 @@ outline: true
 | {{ o.code }} | {{ o.goal }} | **{{ o.verdict }}** | {{ o.proof }} |
 {% endfor %}
 
-Chaque verdict est calculé par une règle écrite dans `experiments/objectives.py` : un objectif n'est « atteint » que si la solution gagne à tous les tirages, dans tous les cas prévus.
+Chaque verdict est calculé par une règle écrite dans `experiments/objectives.py` : un objectif n'est « atteint » que si l'avantage est établi dans tous les cas prévus. Établi veut dire que l'intervalle de confiance à 95 % de l'écart exclut zéro et que le test de Wilcoxon, corrigé pour le nombre de tests (Holm), est sous 5 %.
 
 # Pourquoi l'intelligence artificielle distribuée
 
@@ -63,13 +63,13 @@ Nous avons quand même réalisé la version centralisée (C3). Elle sert de réf
 
 ## Un jour d'été
 
-{{ table("configurations", ETE, [("Soleil utilisé (%)", "autoconsommation_pct", 0), ("Soleil perdu (kWh)", "energie_perdue_kwh", 0), ("Pointe du soir (kW)", "pointe_soir_kw", 1), ("Surcharge (h)", "surcharge_h", 2), ("Coût du quartier (DH)", "cout_total_dh_j", 0), ("CO₂ (kg)", "co2_kg_j", 0)]) }}
+{{ table("configurations", ETE, [("Soleil utilisé (%)", "autoconsommation_pct", 0), ("Soleil perdu (kWh)", "energie_perdue_kwh", 0), ("Pointe du soir (kW)", "pointe_soir_kw", 1), ("Pointe sur 24 h (kW)", "pointe_jour_kw", 1), ("Surcharge (h)", "surcharge_h", 2), ("Coût du quartier (DH)", "cout_total_dh_j", 0), ("CO₂ (kg)", "co2_kg_j", 0)]) }}
 
 ## Un jour d'hiver
 
-{{ table("configurations", HIVER, [("Soleil utilisé (%)", "autoconsommation_pct", 0), ("Soleil perdu (kWh)", "energie_perdue_kwh", 0), ("Pointe du soir (kW)", "pointe_soir_kw", 1), ("Surcharge (h)", "surcharge_h", 2), ("Coût du quartier (DH)", "cout_total_dh_j", 0), ("CO₂ (kg)", "co2_kg_j", 0)]) }}
+{{ table("configurations", HIVER, [("Soleil utilisé (%)", "autoconsommation_pct", 0), ("Soleil perdu (kWh)", "energie_perdue_kwh", 0), ("Pointe du soir (kW)", "pointe_soir_kw", 1), ("Pointe sur 24 h (kW)", "pointe_jour_kw", 1), ("Surcharge (h)", "surcharge_h", 2), ("Coût du quartier (DH)", "cout_total_dh_j", 0), ("CO₂ (kg)", "co2_kg_j", 0)]) }}
 
-L'agrégateur central reste le moins cher. SunShare s'en approche sans collecter de courbe de consommation pendant la journée, et sans s'arrêter avec un serveur.
+L'agrégateur central C3 reste le moins cher, mais il connaît l'avenir : c'est une limite théorique. Face à une IA centralisée qui doit prévoir, comme nous, le coût du quartier est de {{ m("concurrents", ETE, "C6", "cout_total_dh_j", 1) }} DH contre {{ m("concurrents", ETE, "C3R", "cout_total_dh_j", 1) }} en été (écart non établi) et de {{ m("concurrents", HIVER, "C6", "cout_total_dh_j", 1) }} contre {{ m("concurrents", HIVER, "C3R", "cout_total_dh_j", 1) }} en hiver : là, elle gagne. SunShare a pour lui une pointe sur 24 h bien plus basse ({{ m("concurrents", ETE, "C6", "pointe_jour_kw", 1) }} kW contre {{ m("concurrents", ETE, "C3R", "pointe_jour_kw", 1) }} en été), aucune courbe collectée, et pas de serveur dont tout dépend : si un service commun tombe, les maisons élisent un remplaçant.
 
 ![La courbe du canard, moyenne des journées d'été](docs/images/figures/d2_canard.png "78%")
 
@@ -81,14 +81,14 @@ Le carnet d'ordres commun (tableau noir) est le meilleur compromis : presque l'e
 
 ## La batterie : calculer ou apprendre
 
-Le même problème est résolu par programmation dynamique et par Q-Learning. Sur des journées jamais vues, les deux donnent presque le même gain : {{ fr(politiques.loc["Programmation dynamique", "gain_dh_par_kwh_j"], 3) }} et {{ fr(politiques.loc["Q-Learning", "gain_dh_par_kwh_j"], 3) }} DH par kWh de capacité et par jour, contre {{ fr(politiques.loc["Règle simple (B0)", "gain_dh_par_kwh_j"], 3) }} pour la règle simple (un coût, donc plus proche de zéro = meilleur). Le Q-Learning choisit une action optimale, ou presque, dans {{ fr(100 * rl.ql_quasi_optimal) }} % des situations rencontrées.
+Le même problème est résolu par programmation dynamique et par Q-Learning. Sur des journées jamais vues, les deux donnent presque le même gain : {{ fr(politiques.loc["Programmation dynamique", "gain_dh_par_kwh_j"], 3) }} et {{ fr(politiques.loc["Q-Learning", "gain_dh_par_kwh_j"], 3) }} DH par kWh de capacité et par jour, contre {{ fr(politiques.loc["Règle simple (B0)", "gain_dh_par_kwh_j"], 3) }} pour la règle simple (ce que la batterie rapporte par rapport à ne rien faire : plus grand = meilleur). Le Q-Learning choisit une action optimale, ou presque, dans {{ fr(100 * rl.ql_quasi_optimal) }} % des situations rencontrées.
 
 ## Quelle taille de batterie commune ?
 
 {% set retenu = taille.essais | selectattr("kwh", "equalto", 60) | selectattr("pv", "equalto", 1.0) | first %}
 {% set sans = taille.essais | selectattr("kwh", "equalto", 0) | selectattr("pv", "equalto", 1.0) | first %}
 {% set petite = taille.essais | selectattr("kwh", "equalto", 30) | selectattr("pv", "equalto", 1.0) | first %}
-Ray Tune a testé {{ taille.essais | length }} combinaisons de batterie commune et de toits équipés. Avec les toits d'aujourd'hui, une batterie de 30 kWh s'amortit tout juste : {{ fr(petite.cout_dh_j) }} DH par jour, contre {{ fr(sans.cout_dh_j) }} sans batterie. Avec 60 kWh, notre choix, le coût monte à {{ fr(retenu.cout_dh_j) }} DH. La batterie commune se justifie donc surtout par ce que ce coût ne compte pas : l'équité (Gini de {{ fr(sans.gini_effort, 2) }} à {{ fr(retenu.gini_effort, 2) }}) et la réserve pendant un blackout.
+Ray Tune a testé {{ taille.essais | length }} combinaisons de batterie commune et de toits équipés. Avec les toits d'aujourd'hui, la batterie commune ne s'amortit pas : {{ fr(petite.cout_dh_j) }} DH par jour avec 30 kWh et {{ fr(retenu.cout_dh_j) }} avec 60 kWh, notre choix, contre {{ fr(sans.cout_dh_j) }} sans batterie. Elle se justifie seulement par ce que ce coût ne compte pas : l'équité (Gini de {{ fr(sans.gini_effort, 2) }} à {{ fr(retenu.gini_effort, 2) }}) et la réserve pendant un blackout.
 
 ![Coût, autonomie et équité selon le dimensionnement](docs/images/figures/dimensionnement.png "100%")
 
@@ -123,8 +123,8 @@ La correspondance complète est dans `docs/tracabilite_cours.md`.
 1. **Le droit.** La loi 82-21 ne prévoit pas la vente entre voisins. SunShare montre ce que l'autoconsommation collective pourrait apporter.
 2. **Les données.** La forme des journées vient d'un foyer français (UCI), adaptée en niveau. Aucune courbe marocaine publique n'a été trouvée.
 3. **Le réseau.** On suit des puissances, pas des tensions ni des pertes en ligne.
-4. **L'équité.** Un seul indice ne dit pas tout : dans un quartier, aider les modestes peut faire monter le Gini si les foyers moyens deviennent les plus chargés.
-5. **L'apprentissage.** Il apporte quelques pour cent en été ; en hiver, une règle simple fait un peu mieux. La table de batterie utilisée est apprise sur les journées de toutes les maisons réunies, pas en fédéré.
+4. **L'équité.** Un seul indice ne dit pas tout : dans le quartier de la démo, l'effort des modestes baisse nettement, mais la baisse du Gini n'est pas établie.
+5. **L'apprentissage.** Il apporte quelques pour cent en été ; en hiver, une règle simple fait un peu mieux. La table est apprise pour un prix de batterie donné : si ce prix change, son avance disparaît. La table de batterie utilisée est apprise sur les journées de toutes les maisons réunies, pas en fédéré.
 6. **La vie privée.** Aucune courbe n'est envoyée, mais les ordres du marché d'un foyer sans panneaux ni batterie révèlent sa consommation.
 
 # La suite possible

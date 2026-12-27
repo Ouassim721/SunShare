@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+from dataclasses import replace
 from functools import lru_cache
 
 import numpy as np
@@ -14,7 +15,7 @@ from sunshare.learning.federated.parameter_server import ParameterServer, federa
 from sunshare.learning.forecasting.dataset import build_federated_dataset, pool
 from sunshare.learning.forecasting.network import NumpyForecastNet
 from sunshare.learning.rl.dynamic_programming import policy_iteration, q_values, value_iteration
-from sunshare.learning.rl.mdp import BatteryMDP, Economics
+from sunshare.learning.rl.mdp import BatteryMDP, Economics, between_levels, hour_outcome
 from sunshare.learning.rl.q_learning import epsilon_at, evaluate_policy, train_q_learning
 from sunshare.learning.rl.traces import record_traces
 
@@ -134,3 +135,18 @@ def test_no_leak_between_train_and_test():
         assert o["train"].max() < o["validation"].min() <= o["validation"].max() < o["test"].min()
     inputs, targets = pool(build_federated_dataset()[:2], "test")
     assert len(inputs) == len(targets)
+
+
+def test_levels_create_no_energy():
+    """Une charge entre deux niveaux est partagée entre eux : la moyenne reste exacte."""
+    soc = np.linspace(0.05, 0.95, 50)
+    low, high, share = between_levels(soc, 10)
+    assert np.allclose((low * (1 - share) + high * share + 0.5) / 10, soc)
+
+
+def test_waiting_earns_nothing():
+    """La récompense ne compte que l'effet de la batterie, pas la facture du foyer."""
+    _, traces, eco, _ = small_problem()
+    rows = np.arange(len(traces))
+    reward, soc = hour_outcome(3, np.full(len(rows), 1.0), traces, rows, replace(eco, outage_cost=0.0))
+    assert np.allclose(reward, 0) and np.allclose(soc, 1.0)

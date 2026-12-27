@@ -1,0 +1,61 @@
+{
+ "tirages": 10,
+ "lignes": [
+  {
+   "mensonge_pct": 5,
+   "essais": 13864,
+   "prix_bouge_pct": 40.4429,
+   "essais_gagnants_pct": 43.9772,
+   "essais_perdants_pct": 15.7098,
+   "gain_maisons_dh_j": -0.8309,
+   "gain_commune_dh_j": 0.6787,
+   "gain_moyen_dh_j": -0.7432,
+   "gain_max_dh_j": 0.9645,
+   "gain_min_dh_j": -6.0588,
+   "gain_honnete_dh_j": 3.7282,
+   "journees_gagnantes_pct": 21.7241
+  },
+  {
+   "mensonge_pct": 10,
+   "essais": 13864,
+   "prix_bouge_pct": 54.5225,
+   "essais_gagnants_pct": 48.2184,
+   "essais_perdants_pct": 16.5969,
+   "gain_maisons_dh_j": -0.7847,
+   "gain_commune_dh_j": 1.3574,
+   "gain_moyen_dh_j": -0.6529,
+   "gain_max_dh_j": 1.929,
+   "gain_min_dh_j": -6.1302,
+   "gain_honnete_dh_j": 3.7282,
+   "journees_gagnantes_pct": 31.7241
+  },
+  {
+   "mensonge_pct": 20,
+   "essais": 13864,
+   "prix_bouge_pct": 54.5225,
+   "essais_gagnants_pct": 48.2833,
+   "essais_perdants_pct": 16.5392,
+   "gain_maisons_dh_j": -0.6399,
+   "gain_commune_dh_j": 2.7148,
+   "gain_moyen_dh_j": -0.4307,
+   "gain_max_dh_j": 3.858,
+   "gain_min_dh_j": -5.9718,
+   "gain_honnete_dh_j": 3.7282,
+   "journees_gagnantes_pct": 45.5172
+  },
+  {
+   "mensonge_pct": 40,
+   "essais": 13864,
+   "prix_bouge_pct": 46.105,
+   "essais_gagnants_pct": 39.3537,
+   "essais_perdants_pct": 26.8681,
+   "gain_maisons_dh_j": -0.7918,
+   "gain_commune_dh_j": 5.4296,
+   "gain_moyen_dh_j": -0.4112,
+   "gain_max_dh_j": 7.716,
+   "gain_min_dh_j": -6.277,
+   "gain_honnete_dh_j": 3.7282,
+   "journees_gagnantes_pct": 28.6207
+  }
+ ]
+}

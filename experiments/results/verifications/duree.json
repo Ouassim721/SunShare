@@ -1,0 +1,93 @@
+{
+ "duree_h": 72,
+ "lignes": [
+  {
+   "saison": "été",
+   "reserve_pct": 30,
+   "tirages": 10,
+   "vital_premier_manque_h": 72.0,
+   "vital_servi_pct": 100.0,
+   "vital_premier_manque_h_std": 0.0,
+   "vital_servi_pct_std": 0.0,
+   "premier_manque_pire_h": 72.0,
+   "cout_normal_dh_j": 119.58
+  },
+  {
+   "saison": "été",
+   "reserve_pct": 50,
+   "tirages": 10,
+   "vital_premier_manque_h": 72.0,
+   "vital_servi_pct": 100.0,
+   "vital_premier_manque_h_std": 0.0,
+   "vital_servi_pct_std": 0.0,
+   "premier_manque_pire_h": 72.0,
+   "cout_normal_dh_j": 120.91
+  },
+  {
+   "saison": "été",
+   "reserve_pct": 70,
+   "tirages": 10,
+   "vital_premier_manque_h": 72.0,
+   "vital_servi_pct": 100.0,
+   "vital_premier_manque_h_std": 0.0,
+   "vital_servi_pct_std": 0.0,
+   "premier_manque_pire_h": 72.0,
+   "cout_normal_dh_j": 122.83
+  },
+  {
+   "saison": "été",
+   "reserve_pct": 90,
+   "tirages": 10,
+   "vital_premier_manque_h": 72.0,
+   "vital_servi_pct": 100.0,
+   "vital_premier_manque_h_std": 0.0,
+   "vital_servi_pct_std": 0.0,
+   "premier_manque_pire_h": 72.0,
+   "cout_normal_dh_j": 123.97
+  },
+  {
+   "saison": "hiver nuageux",
+   "reserve_pct": 30,
+   "tirages": 10,
+   "vital_premier_manque_h": 8.925,
+   "vital_servi_pct": 69.1514,
+   "vital_premier_manque_h_std": 2.0175,
+   "vital_servi_pct_std": 7.4371,
+   "premier_manque_pire_h": 6.0,
+   "cout_normal_dh_j": 271.15
+  },
+  {
+   "saison": "hiver nuageux",
+   "reserve_pct": 50,
+   "tirages": 10,
+   "vital_premier_manque_h": 13.4,
+   "vital_servi_pct": 75.1514,
+   "vital_premier_manque_h_std": 0.5028,
+   "vital_servi_pct_std": 7.8954,
+   "premier_manque_pire_h": 12.25,
+   "cout_normal_dh_j": 271.15
+  },
+  {
+   "saison": "hiver nuageux",
+   "reserve_pct": 70,
+   "tirages": 10,
+   "vital_premier_manque_h": 15.75,
+   "vital_servi_pct": 75.7512,
+   "vital_premier_manque_h_std": 5.9383,
+   "vital_servi_pct_std": 7.4337,
+   "premier_manque_pire_h": 13.25,
+   "cout_normal_dh_j": 271.21
+  },
+  {
+   "saison": "hiver nuageux",
+   "reserve_pct": 90,
+   "tirages": 10,
+   "vital_premier_manque_h": 20.875,
+   "vital_servi_pct": 77.8531,
+   "vital_premier_manque_h_std": 9.3528,
+   "vital_servi_pct_std": 6.6249,
+   "premier_manque_pire_h": 13.75,
+   "cout_normal_dh_j": 271.69
+  }
+ ]
+}

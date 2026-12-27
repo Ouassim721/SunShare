@@ -30,6 +30,14 @@ Chaque module commence par un commentaire qui cite la notion de cours et le prob
 | SPADE, XMPP | `communication/spade_bus.py`, `SpadeBus` | les mêmes messages, sur un vrai serveur |
 | Client-serveur | `agents/aggregator.py`, `market/centralized_lp.py` | optimal, mais point unique de défaillance |
 | P2P | `protocols/bilateral_cnp.py`, `protocols/islanding.py` | aucun nœud indispensable |
+| Exploration, k-means, silhouette, ACP, données non identiques | `experiments/household_data.py`, `notebooks/exploration.ipynb` | 4 443 vrais foyers de Londres |
+| Gossip Learning | `learning/federated/gossip.py`, `mix` | tous reliés, c'est exactement la moyenne fédérée (test) |
+| Accusé de réception, relance bornée | `communication/bus.py`, `send` | un doublon n'est traité qu'une fois |
+| Agrégation sécurisée, attaque par inférence | `privacy/defenses.py`, `privacy/attacker.py` | aucune maison apprise n'est testée |
+| Théorie des graphes : centralité, connectivité, valeurs propres | `graph/measures.py`, `experiments/graph_study.py` | étoile, anneau et graphe complet servent de tests (ADR-026) |
+| Complexité en calcul et en messages | `experiments/complexity.py`, `slope` | temps du nœud le plus chargé, de 28 à 896 bâtiments |
+| Théorie des jeux coopératifs, valeur de Shapley | `experiments/ablation.py`, `shapley` | la part de chaque brique, moyenne sur tous les ordres d'arrivée (ADR-025) |
+| Tolérance aux pannes, élection de Bully | `coordination/election.py`, `run_election` ; `agents/service.py` | un vote à la majorité empêche deux élus quand des messages se perdent (ADR-023) |
 | Gossip | `market/consensus.py`, `gossip_price` | le prix circule de voisin en voisin |
 | Parameter Server | `learning/federated/parameter_server.py` | `pull`, `push`, synchrone ou asynchrone |
 | Ray, tâches (`test_ray.py`) | `experiments/runner_ray.py`, `run_parallel` | une simulation par tâche |
@@ -69,10 +77,13 @@ Les agents planifient avec une prévision de la consommation de chaque maison (P
 | Synchrone ou asynchrone | `parameter_server.py`, `push_all` et `push_one` | asynchrone : une mise à jour périmée compte moins ; deux maisons sont ralenties exprès |
 | Ray, acteurs | `parameter_server.py`, `run_federated` | une maison par acteur, et le serveur lui-même est un acteur |
 | Local, centralisé ou fédéré | `learning/forecasting/evaluate.py`, `main` | même réseau, trois façons d'apprendre, résultats dans `experiments/results/forecasting/` |
+| Prévision conforme, quantiles | `learning/forecasting/conformal.py` | promesse de 90 %, couverture réelle mesurée (ADR-033) |
+| Détection d'anomalies, précision, rappel, ROC | `trust/anomaly.py`, `experiments/cheating.py` | tricheurs que la réputation ne voit pas (ADR-034) |
+| Décalage de distribution | `experiments/ramadan.py` | d'autres habitudes, sans réapprendre (ADR-035) |
 | Mesure de la vie privée | `metrics/privacy.py` ; `learning/forecasting/dataset.py`, `HouseData.raw_bytes` | octets de données brutes sortis des maisons : 0 en fédéré |
 | Utilisation par les agents | `learning/forecasting/service.py`, `FederatedForecaster` | en C6, chaque maison applique le modèle global à ses propres données |
 
-Dans l'interface : acte 5, panneau « Apprentissage fédéré » et compteur « Courbes privées envoyées ».
+Dans l'interface : acte 5, espace Concepts, page « Apprentissage fédéré » et compteur « Courbes privées envoyées ».
 
 ## Apprentissage par renforcement (Introduction, MDP, PD, TP)
 
@@ -84,19 +95,21 @@ Dans l'interface : acte 5, panneau « Apprentissage fédéré » et compteur « 
 | Équation de Bellman | `learning/rl/dynamic_programming.py`, `q_values` | une ligne |
 | Value Iteration | `dynamic_programming.py`, `value_iteration` | arrêt quand delta < theta |
 | Policy Iteration | `dynamic_programming.py`, `policy_iteration` | évaluation puis amélioration |
-| Q-Learning | `learning/rl/q_learning.py`, `train_q_learning` | alpha = 0,1 et gamma = 0,9, comme le TP |
+| Q-Learning | `learning/rl/q_learning.py`, `train_q_learning` | alpha part de 0,1 (TP) et diminue à chaque visite ; gamma = 0,99, car 0,9 (TP) rend la batterie myope (ADR-020) |
 | Epsilon-glouton | `q_learning.py`, `epsilon_at` | de 1 à 0,05 |
 | Apprentissage puis évaluation | `learning/rl/train.py`, `main` ; `learning/rl/q_learning.py`, `evaluate_policy` | journées de test séparées |
 | Épisodes tirés de la simulation | `learning/rl/traces.py`, `record_traces` | les heures vécues estiment P (programmation dynamique) et nourrissent le Q-Learning |
 | Politique utilisée par les maisons | `learning/rl/policy.py`, `LearnedPolicy` | en C6, la table du Q-Learning (B3), apprise sur les journées de toutes les maisons réunies, et non la version fédérée ; celle de la programmation dynamique sert de comparaison |
 
-Dans l'interface : panneau « Politique de batterie », boutons « Programmation dynamique » et « Q-Learning ».
+Dans l'interface : espace Concepts, page « Batterie qui apprend », boutons « Programmation dynamique » et « Q-Learning ».
 
 ## Configurations et notions
 
 | Configuration | Architecture illustrée |
 |---|---|
-| C3 | client-serveur |
+| C2I | agents isolés, sans communication : la même IA, sans distribution |
+| C3R | client-serveur réaliste : le serveur voit tout, mais doit prévoir |
+| C3 | client-serveur idéal : limite théorique, il connaît l'avenir |
 | C4 | P2P sans coordination |
 | C5 | P2P, tableau noir, Contract Net |
 | C6 | tout ce qui précède, plus apprentissage fédéré (Parameter Server), batterie pilotée par Q-Learning, confiance et coopération |

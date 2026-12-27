@@ -54,6 +54,9 @@ class LearnedPolicy:
             int(sun_level(sun)),
             int(price_level(house.model.last_price)),
         )
+        if self.policy.ndim > len(state):  # table d'essai qui lit aussi le bulletin météo (ADR-020)
+            outlook = house.model.forecaster.outlook_kwh_per_kwp[ctx.step]
+            state = (*state, int(np.searchsorted(house.model.settings.rl.outlook_edges, outlook)))
         if not self.known[state]:  # état jamais rencontré : règle simple, sans risque
             action = Action.CHARGE if house.pv_kwh > house.load_kwh else Action.DISCHARGE
             return StorageDecision(action, reason="situation nouvelle : règle simple")

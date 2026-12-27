@@ -43,6 +43,10 @@ def describe(model: NeighborhoodEngine, reference: NeighborhoodEngine) -> dict:
         "sun": _round(sunlight / total_pv, 3),
         "cloud": _round(model.cloud, 2),
         "temp": _round(model.temp_c, 1),
+        "sun_azimuth": _round(
+            model.weather.sun_azimuth[model.clock.steps_per_day :], 1
+        ),  # pour la vue 3D (A3)
+        "sun_elevation": _round(model.weather.sun_elevation[model.clock.steps_per_day :], 1),
         "sunrise": int(sunny[0]) if len(sunny) else 0,
         "sunset": int(sunny[-1]) if len(sunny) else 0,
         "community_battery": model.community_battery is not None,
@@ -55,9 +59,11 @@ def describe(model: NeighborhoodEngine, reference: NeighborhoodEngine) -> dict:
                 "column": s.column,
                 "row": s.row,
                 "income": s.income,
-                "priority": s.priority,
+                "priority": s.income == "modeste",  # servi en premier par la batterie commune
                 "vital": s.kind in ("sante", "pompe") or s.medical,
                 "pv_kwp": round(s.pv_kwp, 1),
+                "azimuth": cfg.solar.orientations[s.orientation],
+                "tilt": cfg.solar.tilt_deg,
                 "battery_kwh": round(s.battery_kwh, 1) if model.energy_agents[s.id].battery else 0,
                 "car": any(a.startswith("voiture") for a in s.appliances),
             }
@@ -105,11 +111,17 @@ def snapshot(model: NeighborhoodEngine) -> dict:
     solidarity = sum(x.kwh for x in rec.trades if x.kind in ("don", "social", "batterie_solidaire"))
     overload = np.abs(rec.transformer_kw[done]) > model.transformer.capacity_kw + 1e-6
     result = {
+        "facts": _facts(model, shared, float(overload.sum() * dt)),
         "step": t,
         "label": model.clock.label(t),
         "period": model.ctx.period,
         "grid": model.ctx.grid_available,
         "server": model.aggregator.alive if model.aggregator else None,
+        "hosts": {  # services relancés chez une maison élue (A10)
+            s.role: s.house.id
+            for s in (model.market, model.transformer_agent, model.desk)
+            if s.house and s.alive
+        },
         "buildings": buildings,
         "flows": _flows(model),
         "price": round(model.clearing.price, 3) if model.clearing.price is not None else None,
@@ -168,6 +180,19 @@ def _flows(model: NeighborhoodEngine) -> list[dict]:
     return sorted(flows, key=lambda f: -f["kw"])
 
 
+def _facts(model: NeighborhoodEngine, shared_kwh: float, overload_h: float) -> dict[str, float]:
+    """Faits mesurés qui valident les missions du tutoriel (configs/tutorial.yaml, A4)."""
+    return {
+        "surcharge_h": round(overload_h, 2),
+        "echange_kwh": round(shared_kwh, 1),
+        "ecartes": sum(house in model.cheaters for house in model.trust.first_exclusion),
+        "releves": len(model.takeovers),
+        "marche_ouvert": int(model.market.alive and model.settings.market.mechanism == "enchere"),
+        "organisation_partage": int(model.settings.market.mechanism != "aucun"),
+        "fin": int(model.t >= model.total_steps),
+    }
+
+
 def _bubbles(model: NeighborhoodEngine, t: int) -> dict[str, str]:
     """Négociation de flexibilité en cours (P3) : dernier performatif envoyé par chaque agent."""
     bubbles: dict[str, str] = {}
@@ -175,7 +200,10 @@ def _bubbles(model: NeighborhoodEngine, t: int) -> dict[str, str]:
         if message.step < t:
             break
         if message.ontology == Ontology.FLEXIBILITY and message.performative != Performative.INFORM:
-            bubbles.setdefault(message.sender, str(message.performative))
+            service = (
+                message.sender == model.transformer_agent.id
+            )  # son adresse change s'il est remplacé (A10)
+            bubbles.setdefault("transformateur" if service else message.sender, str(message.performative))
     if "transformateur" in bubbles:
         bubbles["transformateur"] = "CFP"
     return bubbles
@@ -281,7 +309,7 @@ def house_card(model: NeighborhoodEngine, agent_id: str) -> dict | None:
         "label": house.label,
         "agent": type(house).__name__,
         "income": spec.income,
-        "priority": spec.priority,
+        "priority": spec.income == "modeste",
         "pv_kwp": round(spec.pv_kwp, 1),
         "battery_kwh": round(house.battery.capacity_kwh, 1) if house.battery else 0,
         "pv": _round(rec.flows["pv"][done, i] / dt, 2),

@@ -12,23 +12,35 @@ from __future__ import annotations
 
 import numpy as np
 
-from sunshare.agents.base import StepContext, SunAgent
+from sunshare.agents.base import EnergyAgent, StepContext
+from sunshare.agents.service import ServiceAgent
 from sunshare.communication.acl import BROADCAST, ACLMessage, Ontology, Performative
-from sunshare.coordination.charging_slots import allocate_slot
+from sunshare.coordination.charging_slots import allocate_slot, smooth_slot
+from sunshare.coordination.election import TRANSFORMER
 from sunshare.core.config import TransformerCfg
 
 
-class TransformerAgent(SunAgent):
+class TransformerAgent(ServiceAgent):
     """Prévoit la charge, lance les CFP, choisit les meilleures offres, attribue les créneaux."""
 
-    def __init__(self, model, cfg: TransformerCfg) -> None:
-        super().__init__(model, "transformateur", "Transformateur")
+    def __init__(self, model, cfg: TransformerCfg, house: EnergyAgent | None = None, term: int = 0) -> None:
+        super().__init__(model, TRANSFORMER, "Transformateur", house, term)
         self.cfg = cfg
         self.expected_base_kw = np.zeros(model.total_steps)  # hors appareils flexibles
         self.plans: dict[str, tuple[float, list[int]]] = {}  # tâche -> (kW, pas prévus)
         self.offers: list[ACLMessage] = []
         self.last_cfp_step = -99
         self.cfp_count = 0
+
+    def open(self, model) -> None:
+        """Nouvel hôte : il refait la prévision du jour à partir du compteur du transformateur, puis la publie.
+
+        Le compteur est un appareil : il reste lisible par tous quand le programme tombe [HYP].
+        """
+        plans = dict(self.plans)  # déjà redits par les maisons
+        self.start_day(model.clock.day(model.t))
+        self.plans = plans
+        self.send(self.publish_forecast())
 
     # --- Croyances ----------------------------------------------------------------------------
 
@@ -99,6 +111,8 @@ class TransformerAgent(SunAgent):
     def on_flexibilite_request(self, message: ACLMessage) -> list[ACLMessage]:
         """Attribue un créneau au pas le moins chargé (remplissage de vallée), ou refuse."""
         data = message.content
+        if "slots" in data:
+            return [self._smooth(message)]
         previous = self.plans.pop(data["task"], None)
         limit = self.cfg.alert_ratio * self.cfg.capacity_kw
         plan = allocate_slot(
@@ -111,3 +125,17 @@ class TransformerAgent(SunAgent):
             return [message.reply(Performative.REFUSE, {"task": data["task"]})]
         self.plans[data["task"]] = (data["power_kw"], plan)
         return [message.reply(Performative.AGREE, {"task": data["task"], "plan": plan})]
+
+    def _smooth(self, message: ACLMessage) -> ACLMessage:
+        """Lissage : le foyer propose des heures qui se valent, on lui donne la moins chargée.
+
+        L'appel à flexibilité ne part qu'au-dessus du seuil d'alerte : un pic à 46 kW sur 63 passait inaperçu.
+        """
+        data = message.content
+        self.plans.pop(data["task"], None)
+        chosen = smooth_slot(self.forecast(), data["steps"], data["slots"], data["interruptible"])
+        if chosen is None:
+            return message.reply(Performative.REFUSE, {"task": data["task"]})
+        plan = sorted(data["kept"] + chosen)
+        self.plans[data["task"]] = (data["power_kw"], plan)
+        return message.reply(Performative.AGREE, {"task": data["task"], "plan": plan, "smoothing": True})
