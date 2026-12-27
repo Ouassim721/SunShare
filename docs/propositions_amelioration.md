@@ -23,7 +23,7 @@
 
 ### A. Des services communs qui survivent à une panne — réalisée (A10, ADR-023)
 
-- **Avant.** Carnet d'ordres en panne dès 7 h, personne ne le remplace : un jour d'été coûte 224 DH au quartier, au lieu de 132.
+- **Avant.** Carnet d'ordres en panne dès 7 h, personne ne le remplace : un jour d'été coûte 224 DH au quartier, au lieu de 133.
 - **Maintenant.** Les maisons élisent un remplaçant (Bully, puis vote à la majorité) : 133 DH. Même chose pour l'agent transformateur et le guichet solidaire.
 - **Prix.** Environ 924 messages par élection.
 - **Limite.** Il faut pouvoir joindre plus de la moitié des maisons.
@@ -48,15 +48,15 @@
 
 ### B. Une batterie qui voit plus loin — réalisée (A14, ADR-020)
 
-- **Essayé, une cause à la fois** (coût du quartier en hiver, en DH par jour) : règle B1, 205,3 ; table du dépôt, 206,1 ; sans la prime de réserve, 206,1 ; avec le soleil annoncé dans l'état, 207,7 ; avec gamma = 0,9, 211,3 ; une table d'hiver avec autant de journées, 206,6.
+- **Essayé, une cause à la fois** (coût du quartier en hiver, en DH par jour) : règle B1, 205,2 ; table du dépôt, 205,9 ; sans la prime de réserve, 205,9 ; avec le soleil annoncé dans l'état, 207,6 ; avec gamma = 0,9, 211,2 ; une table d'hiver avec autant de journées, 206,8.
 - **Ce qui a aidé.** Regarder plus loin (gamma de 0,99) et compter la valeur d'un kWh pour le quartier, pas pour la maison. Le soleil annoncé et la saison n'aident pas.
 - **Réussite en partie.** L'avance d'été est gardée. En hiver, la table perd encore contre B1. Sans le lissage de la nuit, elle gagnerait (9 tirages sur 10).
 - **Reste à essayer.** Apprendre dans un quartier où le lissage et la solidarité existent déjà.
-- **Prévision.** Elle change toujours peu le coût : 125,0 DH par jour avec la prévision fédérée, 125,5 avec la naïve et 124,6 avec une prévision parfaite.
+- **Prévision.** Elle change toujours peu le coût : 125,0 DH par jour avec la prévision fédérée, 125,4 avec la naïve et 124,6 avec une prévision parfaite.
 
 ### E. Relance des messages perdus
 
-Avec 5 % de messages perdus, le quartier paie 11 % de plus ; avec 20 %, 41 % de plus. **Fait** (ADR-029) : avec un accusé et une relance, 20 % de pertes ne coûtent plus que 0,5 % de plus.
+Avec 5 % de messages perdus, le quartier paie 11 % de plus ; avec 20 %, 42 % de plus. **Fait** (ADR-029) : avec un accusé et une relance, 20 % de pertes ne coûtent plus que 0,3 % de plus.
 
 ### F. Coût complet de la triche
 
@@ -66,7 +66,7 @@ Surveiller aussi les gros participants. Une maison qui ment de 10 % sur son prix
 
 ### G. Blackouts plus difficiles
 
-**En partie mesuré.** La campagne ne teste que l'été, par ciel clair, pendant 6 heures. Les vérifications ajoutent l'hiver nuageux et 24 heures. Avec 60 kWh, tout le vital est servi pendant 6 heures d'hiver nuageux et 24 heures d'été. Pour 24 heures d'hiver nuageux, on tombe à 94 % (79 % dans le pire tirage).
+**En partie mesuré.** La campagne ne teste que l'été, par ciel clair, pendant 6 heures. Les vérifications ajoutent l'hiver nuageux et 24 heures. Avec 60 kWh, tout le vital est servi pendant 6 heures d'hiver nuageux et 24 heures d'été. Pour 24 heures d'hiver nuageux, on tombe à 94 % (80 % dans le pire tirage).
 
 Il reste à essayer 48 heures, à trouver la durée exacte où le vital commence à manquer, et à mieux économiser la réserve.
 

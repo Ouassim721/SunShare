@@ -154,10 +154,10 @@ Un bouton permet de trier plutôt par **écart mesuré** (taille d'effet, A12).
 - Le Bilan de fin d'histoire devient un résumé de cette page : moyennes de campagne, et l'IA centralisée y figure.
 
 **Critères d'acceptation.**
-- [ ] Un visiteur comprend le verdict en moins de dix secondes, sans défiler.
-- [ ] Chaque phrase de conclusion est produite à partir des données. Un test injecte des résultats défavorables et vérifie que la phrase devient « SunShare perd… ».
-- [ ] Aucune case n'annonce « gagne » si l'intervalle de confiance à 95 % de la différence contient 0.
-- [ ] Au moins un critère où SunShare n'est pas premier est visible, si les données le disent.
+- [~] Un visiteur comprend le verdict en moins de dix secondes, sans défiler. *(le verdict est la première phrase de la page, visible sans défiler ; la durée n'a pas été chronométrée avec de vrais visiteurs)*
+- [x] Chaque phrase de conclusion est produite à partir des données. Un test injecte des résultats défavorables et vérifie que la phrase devient « SunShare perd… ».
+- [x] Aucune case n'annonce « gagne » si l'intervalle de confiance à 95 % de la différence contient 0.
+- [x] Au moins un critère où SunShare n'est pas premier est visible, si les données le disent.
 
 ### A2 — Une comparaison équitable : les bons concurrents — MUST
 
@@ -169,9 +169,9 @@ Un bouton permet de trier plutôt par **écart mesuré** (taille d'effet, A12).
 4. **Pannes symétriques.** Dans chaque architecture, on coupe le nœud le plus chargé : l'agrégateur en C3R, le carnet d'ordres en C6.
 
 **Critères d'acceptation.**
-- [ ] **Test de non-clairvoyance** : modifier la météo et la consommation futures ne change aucune décision déjà prise par C3R, C2I ou C6.
-- [ ] Même graine, donc même météo et mêmes habitudes pour tous les concurrents.
-- [ ] Un ADR explique le choix des concurrents et ce que chacun a le droit de savoir.
+- [x] **Test de non-clairvoyance** : modifier la météo et la consommation futures ne change aucune décision déjà prise par C3R, C2I ou C6.
+- [x] Même graine, donc même météo et mêmes habitudes pour tous les concurrents.
+- [x] Un ADR explique le choix des concurrents et ce que chacun a le droit de savoir.
 
 ### A3 — Le quartier en 3D — SHOULD
 
@@ -197,9 +197,9 @@ Un bouton permet de trier plutôt par **écart mesuré** (taille d'effet, A12).
 - Dire dans l'interface que les ombres sont visuelles : le modèle de production ne tient pas compte de l'ombrage entre bâtiments.
 
 **Critères d'acceptation.**
-- [ ] 28 bâtiments à 50 images par seconde ou plus sur la machine du projet ; aucun rendu en continu lorsque la simulation est en pause.
-- [ ] Les huit actes se jouent en entier en 3D, dans les deux thèmes, y compris dans la page hors ligne.
-- [ ] Tout ce que montre la 3D reste accessible au clavier par la vue 2D.
+- [x] 28 bâtiments à 50 images par seconde ou plus sur la machine du projet ; aucun rendu en continu lorsque la simulation est en pause.
+- [x] Les huit actes se jouent en entier en 3D, dans les deux thèmes, y compris dans la page hors ligne.
+- [x] Tout ce que montre la 3D reste accessible au clavier par la vue 2D.
 
 ### A4 — Bouton « Tutoriel » — MUST
 
@@ -220,9 +220,9 @@ Plus un **lexique** avec recherche, tiré de `docs/glossaire.md`.
 **Réalisation.** Textes et règles de validation dans `configs/tutorial.yaml` ; `docs/guide_interface.md` réutilise ces textes pour éviter deux versions. À la première visite, une invitation discrète ; jamais de lancement automatique pendant l'histoire.
 
 **Critères d'acceptation.**
-- [ ] Un test de bout en bout parcourt toute la visite guidée et valide une mission.
-- [ ] Un test vérifie que chaque commande citée existe dans `tools/tasks.py`.
-- [ ] Les onglets 1, 2 et le lexique fonctionnent dans la page hors ligne ; ce qui exige le serveur est signalé, jamais cassé.
+- [x] Un test de bout en bout parcourt toute la visite guidée et valide une mission.
+- [x] Un test vérifie que chaque commande citée existe dans `tools/tasks.py`.
+- [x] Les onglets 1, 2 et le lexique fonctionnent dans la page hors ligne ; ce qui exige le serveur est signalé, jamais cassé.
 
 ### A5 — Une interface refondue autour de quatre espaces — MUST
 
@@ -240,10 +240,10 @@ Plus un **lexique** avec recherche, tiré de `docs/glossaire.md`.
 - **Adresses** : `#/histoire`, `#/laboratoire`, `#/preuves`, `#/concepts`, compatibles avec la page hors ligne.
 
 **Critères d'acceptation.**
-- [ ] Utilisable sans défilement horizontal de 1280 à 1920 px de large, lisible à 900 px.
-- [ ] Navigation complète au clavier, focus visible, `prefers-reduced-motion` respecté.
-- [ ] Les raccourcis actuels (espace, flèches, N, S, Échap) fonctionnent toujours.
-- [ ] Captures avant et après dans le rapport.
+- [x] Utilisable sans défilement horizontal de 1280 à 1920 px de large, lisible à 900 px.
+- [x] Navigation complète au clavier, focus visible, `prefers-reduced-motion` respecté.
+- [x] Les raccourcis actuels (espace, flèches, N, S, Échap) fonctionnent toujours.
+- [x] Captures avant et après dans le rapport.
 
 ### A6 — Thème clair ou sombre — MUST
 
@@ -253,9 +253,9 @@ Plus un **lexique** avec recherche, tiré de `docs/glossaire.md`.
 - La 3D, les graphiques et le graphe suivent le thème. Les figures des rapports PDF restent claires.
 
 **Critères d'acceptation.**
-- [ ] Contraste d'au moins 4,5 pour le texte et 3 pour les éléments graphiques, dans les deux thèmes, vérifié par script.
-- [ ] Les six couleurs de l'énergie restent distinctes pour les daltoniens, dans les deux thèmes.
-- [ ] Tous les écrans capturés dans les deux thèmes, sans texte illisible.
+- [x] Contraste d'au moins 4,5 pour le texte et 3 pour les éléments graphiques, dans les deux thèmes, vérifié par script.
+- [x] Les six couleurs de l'énergie restent distinctes pour les daltoniens, dans les deux thèmes.
+- [x] Tous les écrans capturés dans les deux thèmes, sans texte illisible.
 
 ### A7 — Le quartier vu comme un graphe — MUST
 
@@ -281,8 +281,8 @@ Plus un **lexique** avec recherche, tiré de `docs/glossaire.md`.
 **À savoir** : la matrice de `gossip_links` (`core/engine.py:395`) n'est pas doublement stochastique ; la moyenne obtenue est donc biaisée vers les maisons les plus connectées. Des poids de Metropolis corrigent ce biais, mais un essai sur 10 graines n'a pas réduit le coût (+2,4 DH, intervalle de −0,7 à +5,5). À présenter comme un résultat de théorie, pas comme un gain.
 
 **Critères d'acceptation.**
-- [ ] Les mesures sont vérifiées sur des graphes dont la réponse est connue (étoile, anneau, complet).
-- [ ] Le tableau ci-dessus est régénéré par `make experiments`, sur plusieurs graines.
+- [x] Les mesures sont vérifiées sur des graphes dont la réponse est connue (étoile, anneau, complet).
+- [x] Le tableau ci-dessus est régénéré par `make experiments`, sur plusieurs graines.
 
 ### A8 — Deux niveaux de lecture : Simple et Expert — MUST
 
@@ -299,8 +299,8 @@ Plus un **lexique** avec recherche, tiré de `docs/glossaire.md`.
 Toute notion technique affichée porte une infobulle tirée du lexique.
 
 **Critères d'acceptation.**
-- [ ] En mode Simple, aucun code (C1, P3, D4) ni sigle non expliqué n'apparaît ; un test parcourt les écrans pour le vérifier.
-- [ ] Changer de niveau ne relance pas la simulation.
+- [x] En mode Simple, aucun code (C1, P3, D4) ni sigle non expliqué n'apparaît ; un test parcourt les écrans pour le vérifier.
+- [x] Changer de niveau ne relance pas la simulation.
 
 ### A9 — Quelle brique apporte quoi ? Ablation et valeur de Shapley — SHOULD
 
@@ -312,8 +312,8 @@ Toute notion technique affichée porte une infobulle tirée du lexique.
 - Résultat : la cascade de A1 et un classement par critère (coût, équité, pointe).
 
 **Critères d'acceptation.**
-- [ ] La somme des contributions est égale à l'écart total entre « aucune brique » et « toutes » (test).
-- [ ] Une brique inutile ou nuisible sur un critère est affichée comme telle.
+- [x] La somme des contributions est égale à l'écart total entre « aucune brique » et « toutes » (test).
+- [x] Une brique inutile ou nuisible sur un critère est affichée comme telle.
 
 ### A10 — Survivre à la panne d'un service commun : élection d'un remplaçant — MUST
 
@@ -336,10 +336,10 @@ Sans l'agent transformateur dès 7 h, la surcharge revient aussi dans le scénar
 4. **Mesures** : durée de l'interruption, messages de l'élection, coût de la panne. Repère existant : sans marché du tout, C5 passe de 142,6 à 263,1 DH par jour.
 
 **Critères d'acceptation.**
-- [ ] Un seul hôte élu, même si plusieurs maisons lancent l'élection ou si des messages se perdent (test).
-- [ ] Avec la relève, le coût d'une panne se rapproche de celui d'une journée sans panne ; l'écart restant est publié.
-- [ ] Même scénario joué en centralisé et en distribué, côte à côte.
-- [ ] Fonctionne avec `LocalBus` et `SpadeBus`.
+- [x] Un seul hôte élu, même si plusieurs maisons lancent l'élection ou si des messages se perdent (test).
+- [x] Avec la relève, le coût d'une panne se rapproche de celui d'une journée sans panne ; l'écart restant est publié.
+- [x] Même scénario joué en centralisé et en distribué, côte à côte.
+- [x] Fonctionne avec `LocalBus` et `SpadeBus`.
 
 ### A11 — Complexité et passage à l'échelle — MUST
 
@@ -360,8 +360,8 @@ Sans l'agent transformateur dès 7 h, la surcharge revient aussi dans le scénar
 **Attention à la conclusion** : à cette taille, l'optimiseur central tient encore très bien, avec un exposant voisin de 1,4. Ne pas écrire que le centralisé « ne passe pas à l'échelle » si la mesure ne le montre pas.
 
 **Critères d'acceptation.**
-- [ ] Chaque pente est publiée avec son intervalle de confiance.
-- [ ] La théorie et la mesure sont affichées sur le même graphique, et tout écart est commenté.
+- [x] Chaque pente est publiée avec son intervalle de confiance.
+- [x] La théorie et la mesure sont affichées sur le même graphique, et tout écart est commenté.
 
 ### A12 — Rigueur statistique et robustesse aux hypothèses — MUST
 
@@ -373,9 +373,9 @@ Sans l'agent transformateur dès 7 h, la surcharge revient aussi dans le scénar
 - Plages dans `configs/experiments/sensibilite.yaml`, chacune justifiée.
 
 **Critères d'acceptation.**
-- [ ] Les fonctions statistiques sont testées contre des cas connus.
-- [ ] Toute valeur affichée en mode Expert porte son intervalle et son nombre de graines.
-- [ ] Durée de `make experiments` mesurée et annoncée ; une option rapide permet de vérifier la chaîne complète.
+- [x] Les fonctions statistiques sont testées contre des cas connus.
+- [~] Toute valeur affichée en mode Expert porte son intervalle et son nombre de graines. *(en partie : vrai pour toutes les comparaisons entre architectures ; quelques tableaux secondaires (erreur par méthode, pointe pendant le Ramadan) ne montrent que la moyenne)*
+- [x] Durée de `make experiments` mesurée et annoncée ; une option rapide permet de vérifier la chaîne complète.
 
 ### A13 — Vie privée : mesurer la fuite au lieu de la déclarer — SHOULD
 
@@ -386,8 +386,8 @@ Sans l'agent transformateur dès 7 h, la surcharge revient aussi dans le scénar
 - **Difficulté** : avec des ordres regroupés, il faut encore répartir l'énergie et les paiements dans la rue sans tout révéler, et adapter la vérification des tricheurs.
 
 **Critères d'acceptation.**
-- [ ] L'indicateur « 0 octet » reste, mais il est accompagné du score de l'attaquant.
-- [ ] Le paramètre ε n'est annoncé que si les contributions sont bornées ; sinon, parler simplement de « bruit ajouté ».
+- [x] L'indicateur « 0 octet » reste, mais il est accompagné du score de l'attaquant.
+- [x] Le paramètre ε n'est annoncé que si les contributions sont bornées ; sinon, parler simplement de « bruit ajouté ».
 
 ### A14 — Corriger les points faibles connus — MUST
 
@@ -405,10 +405,10 @@ Sans l'agent transformateur dès 7 h, la surcharge revient aussi dans le scénar
 4. **Bilan et guide de soutenance** : les aligner sur les nouvelles comparaisons.
 
 **Critères d'acceptation.**
-- [ ] La pointe sur 24 h de C6 est au plus égale à celle de C5, sans surcoût significatif ; sinon, l'arbitrage est publié.
-- [ ] En hiver, la batterie apprise fait au moins aussi bien que B1 sans perdre son avance en été ; sinon, le résultat est publié.
-- [ ] Le Gini de l'effort baisse dans les deux quartiers, sans que l'effort des foyers modestes dépasse celui d'aujourd'hui ; sinon, l'arbitrage est publié.
-- [ ] Les verdicts D1 à D9 sont recalculés automatiquement.
+- [x] La pointe sur 24 h de C6 est au plus égale à celle de C5, sans surcoût significatif ; sinon, l'arbitrage est publié.
+- [x] En hiver, la batterie apprise fait au moins aussi bien que B1 sans perdre son avance en été ; sinon, le résultat est publié.
+- [x] Le Gini de l'effort baisse dans les deux quartiers, sans que l'effort des foyers modestes dépasse celui d'aujourd'hui ; sinon, l'arbitrage est publié.
+- [x] Les verdicts D1 à D9 sont recalculés automatiquement.
 
 ### A15 — Apprentissage par commérage : du fédéré sans serveur — SHOULD
 
@@ -417,7 +417,7 @@ Sans l'agent transformateur dès 7 h, la surcharge revient aussi dans le scénar
 - Réutiliser les topologies de A7.
 
 **Critère d'acceptation.**
-- [ ] Les écarts sont donnés avec leur intervalle de confiance : l'erreur à 24 h va aujourd'hui de 41,9 % (centralisé) à 43,7 % (local), des écarts faibles qu'il ne faut pas exagérer.
+- [x] Les écarts sont donnés avec leur intervalle de confiance : l'erreur à 24 h va aujourd'hui de 41,9 % (centralisé) à 43,7 % (local), des écarts faibles qu'il ne faut pas exagérer.
 
 ### A16 — De vraies données multi-foyers et leur exploration — SHOULD
 
@@ -434,7 +434,7 @@ Sans l'agent transformateur dès 7 h, la surcharge revient aussi dans le scénar
 - Limite à redire : ces foyers ne sont pas marocains.
 
 **Critère d'acceptation.**
-- [ ] `make data` reste facultatif : la démo fonctionne avec un extrait préparé, léger et versionné si la licence l'autorise ; sinon, avec les données actuelles.
+- [x] `make data` reste facultatif : la démo fonctionne avec un extrait préparé, léger et versionné si la licence l'autorise ; sinon, avec les données actuelles.
 
 ### A17 — « Défiez l'IA », version 2 — COULD
 
@@ -460,8 +460,8 @@ Habitudes décalées (repas du soir et de l'aube) et heure légale : le Maroc re
 Avec 5 % de messages perdus, le quartier paie 12 % de plus ; avec 20 %, 42 % de plus. Ajouter un accusé de réception et une relance bornée.
 
 **Critères d'acceptation.**
-- [ ] Le gain est publié à côté du nombre de messages supplémentaires.
-- [ ] Un message reçu deux fois n'est traité qu'une fois (test).
+- [x] Le gain est publié à côté du nombre de messages supplémentaires.
+- [x] Un message reçu deux fois n'est traité qu'une fois (test).
 
 ### A22 — Blackouts plus durs et taille de la réserve — SHOULD
 
@@ -470,7 +470,7 @@ Avec 5 % de messages perdus, le quartier paie 12 % de plus ; avec 20 %, 42 % de 
 - **Reste à faire.** Essayer 48 heures, trouver la durée où le vital commence à manquer, mieux économiser la réserve.
 
 **Critère d'acceptation.**
-- [ ] La durée tenue sans perte de vital est publiée pour l'été et pour l'hiver nuageux.
+- [x] La durée tenue sans perte de vital est publiée pour l'été et pour l'hiver nuageux.
 
 ---
 
@@ -601,17 +601,17 @@ Un seul nouveau rapport, `rapports/AAAA-MM-JJ_rapport-ameliorations.pdf` : ce qu
 
 ## 7. Critères d'acceptation finaux
 
-- [ ] En moins de dix secondes sur la page Preuves, on sait ce que l'IA distribuée apporte, et ce qu'elle perd.
-- [ ] L'IA centralisée et l'IA isolée sont comparées à armes égales ; aucune ne connaît l'avenir.
-- [ ] Chaque résultat affiché repose sur 30 graines, avec intervalle de confiance.
-- [ ] Une panne du carnet d'ordres ou de l'agent transformateur est relevée sans intervention.
-- [ ] Le quartier s'affiche en 2D, et en 3D si A3 est réalisée, en clair et en sombre, avec le même sens des couleurs.
-- [ ] Le bouton Tutoriel permet à un débutant de comprendre l'écran, de lancer le projet, de le tester et d'y jouer.
-- [ ] Le graphe des agents et les courbes de complexité sont interactifs et régénérables.
-- [ ] Les huit actes, le jeu et la page hors ligne fonctionnent de bout en bout.
-- [ ] Tous les anciens tests passent, et chaque amélioration a les siens.
-- [ ] Aucun chiffre de résultat n'est écrit à la main dans l'interface ou les rapports.
-- [ ] `docs/tracabilite_cours.md`, `docs/sources.md`, `docs/architecture.md` et les ADR sont à jour.
+- [~] En moins de dix secondes sur la page Preuves, on sait ce que l'IA distribuée apporte, et ce qu'elle perd. *(même remarque : non chronométré avec de vrais visiteurs)*
+- [x] L'IA centralisée et l'IA isolée sont comparées à armes égales ; aucune ne connaît l'avenir.
+- [~] Chaque résultat affiché repose sur 30 graines, avec intervalle de confiance. *(en partie : vrai pour la campagne, l'ablation, l'incertitude, les tricheurs et le Ramadan ; 10 tirages pour la vie privée, le commérage, le graphe et les longs blackouts, plus lents, 3 pour les foyers de Londres. Le nombre est écrit à chaque fois)*
+- [x] Une panne du carnet d'ordres ou de l'agent transformateur est relevée sans intervention.
+- [x] Le quartier s'affiche en 2D, et en 3D si A3 est réalisée, en clair et en sombre, avec le même sens des couleurs.
+- [x] Le bouton Tutoriel permet à un débutant de comprendre l'écran, de lancer le projet, de le tester et d'y jouer.
+- [x] Le graphe des agents et les courbes de complexité sont interactifs et régénérables.
+- [x] Les huit actes, le jeu et la page hors ligne fonctionnent de bout en bout.
+- [x] Tous les anciens tests passent, et chaque amélioration a les siens.
+- [x] Aucun chiffre de résultat n'est écrit à la main dans l'interface ou les rapports.
+- [x] `docs/tracabilite_cours.md`, `docs/sources.md`, `docs/architecture.md` et les ADR sont à jour.
 
 ---
 

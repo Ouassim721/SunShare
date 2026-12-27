@@ -13,7 +13,7 @@ En préparant ce scénario, nous avons découvert un fait nouveau : **depuis le 
 - **Un scénario `ramadan`**, entièrement marqué `[HYP]` : une part du petit déjeuner passe à l'aube, le déjeuner à la rupture du jeûne, la soirée s'allonge. L'énergie de la journée ne change pas, et ce qui tourne en permanence ne bouge pas.
 - **Rien n'est réentraîné** : c'est un test d'adaptation.
 - **Une chose change à la fois** : mars ordinaire, puis mars à GMT (l'horloge seule), puis le Ramadan à GMT (les habitudes seules). Le premier jour est étudié à part : les prévisions n'ont encore vu que des journées ordinaires.
-- **Le projet reste à GMT+1 pour l'instant.** Changer l'heure de base touche tous les résultats, les textes et les moments de la démo. Nous avons donc d'abord mesuré l'effet de GMT en été et en hiver, et nous le publions.
+- **Le projet reste à GMT+1** (choix confirmé le 27 décembre 2026, une fois l'effet mesuré). Passer à GMT change peu les coûts et aucun verdict, mais obligerait à réentraîner la batterie et à revoir les heures de la démo. L'écart est publié, et non caché.
 
 ## Ce que la mesure dit
 

@@ -64,6 +64,8 @@ IMAGE_WIDTH_PX = 1800  # largeur maximale d'une capture dans le PDF
 
 # (expérience, scénario) de la campagne -> début de clé dans le texte
 GROUPS = {
+    ("concurrents", "journee_ete_ensoleillee"): "vsete",
+    ("concurrents", "journee_hiver_nuageuse"): "vshiver",
     ("configurations", "journee_ete_ensoleillee"): "ete",
     ("configurations", "journee_hiver_nuageuse"): "hiver",
     ("effet_rebond", "effet_rebond_22h"): "rebond",
@@ -248,6 +250,25 @@ def verified() -> dict[str, str]:
             name = f"duel.{prefix}.{where}.{slug(d['politique'])}.{slug(d['contre'])}"
             out[name] = f"{d['gagnes']} sur {d['tirages']}"
             put(name, {"ecart": abs(d["ecart_moyen"])}, ())
+    return out
+
+
+def studies() -> dict[str, str]:
+    """Phrases et chiffres des études de la version 2 : elles sont écrites par les expériences, jamais à la main."""
+    proofs, private = read("evidence", "evidence.json"), read("privacy", "vie_privee.json")
+    out = {f"phrase.preuves.{day['cle']}": day["phrase"] for day in proofs["journees"]}
+    for name, parts in (
+        ("prive", ("privacy", "vie_privee.json")), ("foyers", ("households", "foyers.json")), ("doute", ("uncertainty", "incertitude.json")),
+        ("triche", ("cheating", "triche.json")), ("ramadan", ("ramadan", "ramadan.json")),
+    ):  # fmt: skip
+        out |= {f"phrase.{name}.{key}": text for key, text in read(*parts)["phrases"].items()}
+    out["phrase.commerage"] = read("learning", "commerage.json")["phrase"]
+    out = {key: tex(text) for key, text in out.items()}
+    out["preuves.tirages"] = str(proofs["tirages"])
+    for line in private["messages"]:
+        name = {"Centralisée": "central", "SunShare": "sunshare"}.get(line["nom"])
+        if name:
+            out |= {f"prive.{name}.{d}": tex(fr(line["score"], d)) for d in range(2)}
     return out
 
 
@@ -926,7 +947,7 @@ def copy_images() -> None:
 def write_generated() -> None:
     campaign = Campaign()
     values, extra = lived_examples()
-    values |= measures(campaign) | verified()
+    values |= measures(campaign) | verified() | studies()
     used = {
         key
         for path in [*sorted((FOLDER / "chapitres").glob("*.tex")), FOLDER / "main.tex"]

@@ -6,12 +6,12 @@
 | | Problème | Solution | Indicateur | Sans | Avec | Problème créé |
 |---|---|---|---|---|---|---|
 | **P1** | Surplus solaire perdu à midi | Marché entre voisins et batteries | Énergie perdue (kWh/j) | 167 | 0,53 | Le soir reste à couvrir |
-| **P2** | Pointe du soir | Batteries et usages décalés | Pointe du soir (kW) | 54 | 2,83 | Tout le monde réagit en même temps |
+| **P2** | Pointe du soir | Batteries et usages décalés | Pointe du soir (kW) | 54 | 1,65 | Tout le monde réagit en même temps |
 | **P3** | Effet rebond à 22 h | Plans coordonnés et appel à flexibilité | Surcharge (h/j) | 1,13 | 0 | Le marché profite aux mieux équipés |
 | **P4** | Inégalité énergétique | Dons, prix social, batterie commune | Gini de l'effort | 0,29 | 0,17 | Prévoir exige des données intimes |
 | **P5** | Vie privée | Apprentissage fédéré | Données brutes sorties (Ko/j) | 64 | 0 | Un marché ouvert attire des tricheurs |
 | **P6** | Triche | Compteurs, réputation, exclusion | Pertes des voisins (DH/j) | 32 | 0 | Les batteries travaillent beaucoup |
-| **P7** | Usure des batteries | Politique apprise (MDP, Q-Learning) | Usure (DH/j) | 38 | 34 | Et si le réseau tombe ? |
+| **P7** | Usure des batteries | Politique apprise (MDP, Q-Learning) | Usure (DH/j) | 37 | 34 | Et si le réseau tombe ? |
 | **P8** | Panne du réseau | Micro-réseau en pair à pair | Besoins vitaux servis (%) | 5,60 | 100 | Beaucoup de messages |
 | **P9** | Coût de la communication | Carnet d'ordres commun | Messages par quart d'heure | 510 | 57 | — |
 | **P10** | Comportement humain | Confort garanti, l'habitant décide | Facture moyenne (DH/j) | 9,93 | 5,04 | — |

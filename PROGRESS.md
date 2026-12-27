@@ -16,7 +16,7 @@
 | 6 | le quartier en 3D : A3 ✅ | ✅ | `v2-lot-6` |
 | 7 | science des données : A13 ✅, A21 ✅, A15 ✅, A22 ✅, A16 ✅ | ✅ | `v2-lot-7` |
 | 8 | bonus : A17 ✅, A18 ✅, A19 ✅, A20 ✅ | ✅ | `v2-lot-8` |
-| 9 | clôture | à faire | |
+| 9 | clôture : campagne complète, rapport des améliorations, rapport expliqué, 57 critères relus (53 remplis, 4 en partie) | ✅ | `v2-lot-9` |
 
 Point de départ : `experiments/reference/v1/` (résultats) et `docs/images/avant_v2/` (23 captures), figés (ADR-017).
 

@@ -1,0 +1,85 @@
+\chapter{La version 2 : reprendre ce qui nous gênait}
+\label{chap:version2}
+
+La première version marchait. Mais en la relisant, quatre choses nous gênaient. Notre adversaire centralisé connaissait l'avenir : ce n'est pas un vrai concurrent. Nos écarts n'avaient pas de preuve statistique. Il restait deux petits chefs cachés. Et certaines limites étaient seulement avouées, jamais mesurées. On a donc tout repris.
+
+\section{Trois concurrents, à armes égales}
+
+\begin{definition}{les trois façons d'être intelligent}
+\textbf{Isolée} (C2I) : la même IA dans chaque maison, mais personne ne se parle. \textbf{Centralisée} (C3R) : un serveur voit tout, décide pour tous et refait son plan tous les quarts d'heure ; il doit \emph{prévoir}, comme nous. \textbf{Distribuée} (C6) : SunShare.
+\end{definition}
+
+L'ancien C3, qui connaît l'avenir, reste comme \textbf{limite théorique} : personne ne peut faire mieux.
+
+Un jour d'été, le quartier coûte \res{vsete.C2I.cout_total_dh_j.0}\,DH avec l'IA isolée, \res{vsete.C3R.cout_total_dh_j.0} avec l'IA centralisée et \res{vsete.C6.cout_total_dh_j.0} avec SunShare. Un jour d'hiver : \res{vshiver.C2I.cout_total_dh_j.0}, \res{vshiver.C3R.cout_total_dh_j.0} et \res{vshiver.C6.cout_total_dh_j.0}. Coopérer change donc tout. Se passer de chef, non : \res{phrase.preuves.ete} \res{phrase.preuves.hiver}
+
+\begin{definition}{un écart établi}
+On rejoue les mêmes journées avec les deux systèmes, et on regarde l'écart jour par jour. Il est \textbf{établi} si l'intervalle de confiance à 95\,\% ne contient pas zéro, et si le test de Wilcoxon le confirme. Comme on fait beaucoup de tests, on corrige avec la méthode de \textbf{Holm} : à force de lancer un dé, on finit toujours par faire un six.
+\end{definition}
+
+\begin{piege}[« aucune différence établie » n'est pas « égalité »]
+Cela veut dire : avec \res{preuves.tirages} journées, on ne peut pas trancher. C'est moins flatteur, mais c'est vrai.
+\end{piege}
+
+\section{Des messages qui insistent}
+
+Dans la version 1, un message perdu était perdu. Maintenant, chaque message attend un \textbf{accusé de réception}, comme une lettre recommandée. Sans réponse, il repart, trois fois au plus. Et un message reçu deux fois n'est traité qu'une fois.
+
+Avec un message sur cinq perdu, la journée coûte \res{pannes.20perdus.cout_total_dh_j.0}\,DH sans relance et \res{pannes.20perdusrelance.cout_total_dh_j.0} avec. Sans aucune perte, elle coûte \res{pannes.0perdus.cout_total_dh_j.0}\,DH.
+
+\section{Que devine-t-on vraiment sur toi ?}
+
+Au chapitre~\ref{chap:vieprivee}, on avouait que les ordres du marché parlent. On a joué l'espion pour mesurer combien. \res{phrase.prive.fuite}
+
+\res{phrase.prive.defense} \res{phrase.prive.reste}
+
+On a aussi essayé la \textbf{confidentialité différentielle}, ce bruit ajouté aux paramètres. \res{phrase.prive.parametres}
+
+\section{Apprendre par commérage}
+
+Le Parameter Server est encore un point central. Le cours cite une autre voie : le \textbf{gossip}. Chacun mélange son modèle avec celui de ses voisins, comme une rumeur qui fait le tour du village. \res{phrase.commerage}
+
+\section{De vrais foyers, enfin}
+
+Nos maisons venaient toutes du même foyer français. On a donc recommencé avec des foyers de Londres. \res{phrase.foyers.groupes} \res{phrase.foyers.difference} \res{phrase.foyers.apprentissage}
+
+\section{Dire « je ne suis pas sûr »}
+
+\begin{definition}{prévision conforme}
+Au lieu d'annoncer « 0,4\,kW », la maison annonce « entre 0,2 et 0,6 ». La largeur vient de ses erreurs passées : on prend celle qui aurait suffi 9 fois sur 10.
+\end{definition}
+
+\res{phrase.doute.promesse} \res{phrase.doute.pire} \res{phrase.doute.usage}
+
+\section{Des tricheurs qui ont lu nos règles}
+
+Les tricheurs du chapitre~\ref{chap:triche} étaient grossiers. Les nouveaux gardent une toute petite part, trichent de temps en temps, ou se relaient à deux.
+
+\res{phrase.triche.cout} \res{phrase.triche.gain}
+
+\res{phrase.triche.vus} \res{phrase.triche.limite}
+
+\begin{piege}[plus de coupables trouvés, mais des innocents accusés]
+Le \textbf{rappel} dit combien de tricheurs on trouve. La \textbf{précision} dit combien d'accusés sont vraiment coupables. On ne gagne presque jamais sur les deux. C'est pourquoi notre détecteur alerte, mais n'exclut personne.
+\end{piege}
+
+\section{Et quand la vie change d'un coup ?}
+
+Le Ramadan change les repas, les horaires, tout. On l'a simulé avec des habitudes \emph{supposées}, sans rien réapprendre. \res{phrase.ramadan.adaptation} \res{phrase.ramadan.surprise}
+
+\begin{piege}[l'heure du simulateur]
+\res{phrase.ramadan.horloge}
+\end{piege}
+
+\section{Ce que la version 2 n'a pas réparé}
+
+\begin{itemize}
+\item En hiver, l'IA centralisée reste moins chère que nous.
+\item En hiver toujours, une règle simple bat encore la batterie apprise.
+\item SunShare envoie beaucoup de messages, et les relances n'arrangent rien.
+\item Un foyer qui demande de l'aide reste transparent : sa demande dit exactement ce qui lui manque.
+\end{itemize}
+
+\begin{enbref}
+Un vrai concurrent, une vraie statistique, et de vraies attaques contre notre propre système. Coopérer vaut beaucoup. Se passer de chef coûte un peu en hiver, et rapporte la vie privée, la solidarité et la résistance aux pannes.
+\end{enbref}

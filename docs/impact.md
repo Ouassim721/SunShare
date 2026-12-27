@@ -9,9 +9,9 @@ Facture moyenne, en DH par jour :
 
 | Catégorie | Été, aujourd'hui (C1) | Été, SunShare (C6) | Hiver, aujourd'hui (C1) | Hiver, SunShare (C6) |
 |---|---|---|---|---|
-| Foyers modestes | 6,28 | 2,01 | 6,59 | 4,20 |
-| Foyers moyens | 15,02 | 5,06 | 14,10 | 8,42 |
-| Foyers aisés | 24,22 | 3,97 | 24,74 | 10,51 |
+| Foyers modestes | 6,28 | 2,00 | 6,59 | 4,27 |
+| Foyers moyens | 15,02 | 5,05 | 14,10 | 8,40 |
+| Foyers aisés | 24,22 | 3,94 | 24,74 | 10,20 |
 
 Les foyers aisés gagnent plus en dirhams, car ils possèdent les panneaux. Les foyers modestes gagnent plus en proportion de leur revenu : 4,7 % dépensés en électricité en été aujourd'hui, 1,5 % avec SunShare.
 
@@ -29,7 +29,7 @@ La surcharge du transformateur disparaît. Son remplacement peut donc attendre, 
 
 | | Aujourd'hui (C1) | SunShare (C6) |
 |---|---|---|
-| CO₂ du quartier, jour d'été (kg) | 143 | 59 |
+| CO₂ du quartier, jour d'été (kg) | 143 | 58 |
 | CO₂ du quartier, jour d'hiver (kg) | 174 | 133 |
 
 Calcul avec l'intensité moyenne du réseau marocain (565 g par kWh). Le gain réel est sans doute plus fort le soir, quand les centrales les plus polluantes démarrent ; nous n'avons pas de donnée horaire pour le prouver.

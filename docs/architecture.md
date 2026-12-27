@@ -50,6 +50,17 @@ La campagne `pannes_reseau_messages` mesure l'effet de 5 % puis 20 % de messages
 | Gossip | `market/consensus.py` | totalement décentralisé | le plus bavard |
 | Parameter Server | `learning/federated/` | apprend sans voir les données | envoi répété des paramètres |
 
+## Ce que la version 2 ajoute
+
+| Besoin | Où | Décision |
+|---|---|---|
+| Relever un service en panne | `coordination/election.py`, `agents/service.py` | ADR-023 |
+| Renvoyer un message perdu | `communication/bus.py` | ADR-029 |
+| Attaquer, puis protéger la vie privée | `privacy/` | ADR-030 |
+| Apprendre sans serveur | `learning/federated/gossip.py` | ADR-031 |
+| Dire l'incertitude, et garder une réserve | `learning/forecasting/conformal.py`, `coordination/reserve.py` | ADR-033 |
+| Repérer un tricheur prudent, un participant trop gros | `trust/anomaly.py`, `market/watch.py` | ADR-034 |
+
 ## L'interface
 
 `api/session.py` tient une simulation par navigateur. La simulation est déterministe et rapide : changer un réglage en cours de journée **rejoue** la même journée jusqu'à l'heure affichée. Le serveur envoie un état complet à chaque pas ; l'interface (`frontend/`) ne calcule rien, elle affiche.
