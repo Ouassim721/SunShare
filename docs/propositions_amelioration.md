@@ -23,8 +23,8 @@
 
 ### A. Des services communs qui survivent à une panne — réalisée (A10, ADR-023)
 
-- **Avant.** Carnet d'ordres en panne dès 7 h, personne ne le remplace : un jour d'été coûte 224 DH au quartier, au lieu de 131.
-- **Maintenant.** Les maisons élisent un remplaçant (Bully, puis vote à la majorité) : 132 DH. Même chose pour l'agent transformateur et le guichet solidaire.
+- **Avant.** Carnet d'ordres en panne dès 7 h, personne ne le remplace : un jour d'été coûte 224 DH au quartier, au lieu de 132.
+- **Maintenant.** Les maisons élisent un remplaçant (Bully, puis vote à la majorité) : 133 DH. Même chose pour l'agent transformateur et le guichet solidaire.
 - **Prix.** Environ 924 messages par élection.
 - **Limite.** Il faut pouvoir joindre plus de la moitié des maisons.
 
@@ -40,39 +40,39 @@
 ### D. Une solidarité selon l'effort réel — réalisée (A14, ADR-021)
 
 - **Avant.** Une liste fixe de foyers prioritaires. Dans le quartier de la démo, le Gini de l'effort montait à 0,25, contre 0,21 sans solidarité.
-- **Maintenant.** L'aide suit la part du revenu dépensée en électricité. Le Gini est de 0,20 dans ce quartier ; dans le quartier inégal, il passe de 0,28 à 0,16.
-- **Réussite en partie.** La baisse est établie dans le quartier inégal, pas dans celui de la démo. L'effort des modestes y est de 1,6 %, contre 1,5 avec l'ancienne liste : c'est l'arbitrage.
+- **Maintenant.** L'aide suit la part du revenu dépensée en électricité. Le Gini est de 0,20 dans ce quartier ; dans le quartier inégal, il passe de 0,29 à 0,17.
+- **Réussite en partie.** La baisse est établie dans le quartier inégal, pas dans celui de la démo. L'effort des modestes y est de 1,7 %, contre 1,5 avec l'ancienne liste : c'est l'arbitrage.
 - **Vie privée.** Chaque foyer déclare une tranche de revenu et un pourcentage arrondi, jamais un montant.
 
 ## Priorité 2 : rendre les preuves plus solides
 
 ### B. Une batterie qui voit plus loin — réalisée (A14, ADR-020)
 
-- **Essayé, une cause à la fois** (coût du quartier en hiver, en DH par jour) : règle B1, 204,9 ; table du dépôt, 205,7 ; sans la prime de réserve, 205,6 ; avec le soleil annoncé dans l'état, 207,2 ; avec gamma = 0,9, 210,8 ; une table d'hiver avec autant de journées, 205,9.
+- **Essayé, une cause à la fois** (coût du quartier en hiver, en DH par jour) : règle B1, 205,3 ; table du dépôt, 206,1 ; sans la prime de réserve, 206,1 ; avec le soleil annoncé dans l'état, 207,7 ; avec gamma = 0,9, 211,3 ; une table d'hiver avec autant de journées, 206,6.
 - **Ce qui a aidé.** Regarder plus loin (gamma de 0,99) et compter la valeur d'un kWh pour le quartier, pas pour la maison. Le soleil annoncé et la saison n'aident pas.
 - **Réussite en partie.** L'avance d'été est gardée. En hiver, la table perd encore contre B1. Sans le lissage de la nuit, elle gagnerait (9 tirages sur 10).
 - **Reste à essayer.** Apprendre dans un quartier où le lissage et la solidarité existent déjà.
-- **Prévision.** Elle change toujours peu le coût : 123,9 DH par jour avec la prévision fédérée, 124,4 avec la naïve et 123,6 avec une prévision parfaite.
+- **Prévision.** Elle change toujours peu le coût : 125,0 DH par jour avec la prévision fédérée, 125,5 avec la naïve et 124,6 avec une prévision parfaite.
 
 ### E. Relance des messages perdus
 
-Avec 5 % de messages perdus, le quartier paie 12 % de plus ; avec 20 %, 42 % de plus. Ajouter un accusé de réception et une relance, puis comparer le gain au nombre de messages supplémentaires.
+Avec 5 % de messages perdus, le quartier paie 11 % de plus ; avec 20 %, 41 % de plus. **Fait** (ADR-029) : avec un accusé et une relance, 20 % de pertes ne coûtent plus que 0,5 % de plus.
 
 ### F. Coût complet de la triche
 
-Avec la réputation, les pertes directes des voisins tombent à 0,0 DH par jour. Mais le quartier paie encore 124 DH par jour, contre 113 sans tricheur. Publier ce coût, et ajouter la collusion de deux vendeurs.
+Avec la réputation, les pertes directes des voisins tombent à 0,0 DH par jour. Mais le quartier paie encore 124 DH par jour, contre 115 sans tricheur. Publier ce coût, et ajouter la collusion de deux vendeurs.
 
-Surveiller aussi les gros vendeurs. Une maison qui ment de 10 % sur son prix y perd en moyenne, mais la batterie commune gagnerait 3,6 DH de plus par jour en demandant 40 % de plus.
+Surveiller aussi les gros vendeurs. Une maison qui ment de 10 % sur son prix y perd en moyenne, mais la batterie commune gagnerait 3,0 DH de plus par jour en demandant 40 % de plus.
 
 ### G. Blackouts plus difficiles
 
-**En partie mesuré.** La campagne ne teste que l'été, par ciel clair, pendant 6 heures. Les vérifications ajoutent l'hiver nuageux et 24 heures. Avec 60 kWh, tout le vital est servi pendant 6 heures d'hiver nuageux et 24 heures d'été. Pour 24 heures d'hiver nuageux, on tombe à 77 % (55 % dans le pire tirage).
+**En partie mesuré.** La campagne ne teste que l'été, par ciel clair, pendant 6 heures. Les vérifications ajoutent l'hiver nuageux et 24 heures. Avec 60 kWh, tout le vital est servi pendant 6 heures d'hiver nuageux et 24 heures d'été. Pour 24 heures d'hiver nuageux, on tombe à 94 % (79 % dans le pire tirage).
 
 Il reste à essayer 48 heures, à trouver la durée exacte où le vital commence à manquer, et à mieux économiser la réserve.
 
 ### H. Taille de la batterie commune
 
-Au taux d'équipement actuel, une batterie de 30 kWh coûte 280 DH par jour au quartier, contre 290 pour les 60 kWh choisis, équipements compris. **La réserve de blackout justifie les 60 kWh**, et c'est maintenant mesuré : c'est la plus petite taille essayée qui sert tout le vital pendant 6 heures d'hiver nuageux. Avec 30 kWh, on en sert 83 %.
+Au taux d'équipement actuel, une batterie de 30 kWh coûte 281 DH par jour au quartier, contre 292 pour les 60 kWh choisis, équipements compris. **La réserve de blackout justifie les 60 kWh**, et c'est maintenant mesuré : c'est la plus petite taille essayée qui sert tout le vital pendant 6 heures d'hiver nuageux. Avec 30 kWh, on en sert 100 %.
 
 Proposition : garder 60 kWh et écrire cette raison dans le cahier des charges.
 

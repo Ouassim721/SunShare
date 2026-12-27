@@ -9,17 +9,17 @@ Facture moyenne, en DH par jour :
 
 | Catégorie | Été, aujourd'hui (C1) | Été, SunShare (C6) | Hiver, aujourd'hui (C1) | Hiver, SunShare (C6) |
 |---|---|---|---|---|
-| Foyers modestes | 6,28 | 1,82 | 6,59 | 4,20 |
-| Foyers moyens | 15,02 | 4,81 | 14,10 | 8,42 |
-| Foyers aisés | 24,22 | 3,82 | 24,74 | 10,51 |
+| Foyers modestes | 6,28 | 2,01 | 6,59 | 4,20 |
+| Foyers moyens | 15,02 | 5,06 | 14,10 | 8,42 |
+| Foyers aisés | 24,22 | 3,97 | 24,74 | 10,51 |
 
-Les foyers aisés gagnent plus en dirhams, car ils possèdent les panneaux. Les foyers modestes gagnent plus en proportion de leur revenu : 4,7 % dépensés en électricité en été aujourd'hui, 1,4 % avec SunShare.
+Les foyers aisés gagnent plus en dirhams, car ils possèdent les panneaux. Les foyers modestes gagnent plus en proportion de leur revenu : 4,7 % dépensés en électricité en été aujourd'hui, 1,5 % avec SunShare.
 
 Ces factures ne comptent pas l'achat des panneaux et des batteries. Le [rapport final](../rapports) présente un coût complet, équipements compris.
 
 ## L'énergie qui n'est plus perdue
 
-Un jour d'été, 167 kWh de soleil sont perdus aujourd'hui, et 0,1 avec SunShare. Au tarif domestique de 1,07 DH/kWh, ce soleil perdu vaut environ 179 DH par jour pour 28 bâtiments.
+Un jour d'été, 167 kWh de soleil sont perdus aujourd'hui, et 0,5 avec SunShare. Au tarif domestique de 1,07 DH/kWh, ce soleil perdu vaut environ 179 DH par jour pour 28 bâtiments.
 
 ## Le réseau
 
